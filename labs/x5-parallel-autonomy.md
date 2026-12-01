@@ -356,7 +356,7 @@ AndThen's `permissions/README.md` recommends `dontAsk` with an explicit allowlis
    | Run | Usage window, before → after | Wall time | Turns | Interventions | Size (list-price estimate) | Outcome |
    |---|---|---|---|---|---|---|
 
-   Route every denied call and every item on the runs' "not done" lists (Playbook §14) to a sensor, a skill, a rule or nowhere. The **AFK policy** is one page: which story types may run unattended, behind which fence, which review must have run, and who reads what afterwards.
+   Route every denied call and every item on the runs' "not done" lists (playbook guide *Learn from errors*) to a sensor, a skill, a rule or nowhere. The **AFK policy** is one page: which story types may run unattended, behind which fence, which review must have run, and who reads what afterwards.
 
 **Verify.**
 
