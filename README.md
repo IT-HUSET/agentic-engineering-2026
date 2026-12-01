@@ -11,9 +11,23 @@ Hands-on lab for practicing the **end-to-end workflow for structured use of AI c
 
 ## Install the tools
 
-Besides `git`, you need the GitHub CLI `gh`, `uv` and Claude Code. On Windows, install and run everything inside [WSL2](https://learn.microsoft.com/windows/wsl/install), because Claude Code has no sandbox on native Windows.
+Pick **one** of four paths. Don't set up two.
 
-Don't want to install anything on your own machine, or on Windows without WSL2? Use the [dev container](.devcontainer/README.md), locally or in GitHub Codespaces. It has all of the tools below, with AndThen already installed, so skip ahead to [Get started](#get-started). In a codespace there is nothing to clone: create your repo in step 1, then start the codespace as the dev container README shows.
+| Path | For whom | What you install on your machine |
+|------|----------|----------------------------------|
+| **A. Local install** | macOS or Linux | `git`, `gh`, `uv`, Claude Code: the three steps below |
+| **B. Local install in WSL2** | Windows | [WSL2](https://learn.microsoft.com/windows/wsl/install) first, then `git`, `gh`, `uv` and Claude Code **inside** WSL2: the three steps below, run in the WSL2 terminal. Claude Code has no sandbox on native Windows |
+| **C. Dev container, local** | Any machine that already runs Docker | Docker and VS Code with the Dev Containers extension. Everything else is in the container: [dev container README](.devcontainer/README.md) |
+| **D. GitHub Codespaces** | A machine you cannot install on, or when A to C fail | `gh`, nothing else. The container runs at GitHub: [dev container README](.devcontainer/README.md) |
+
+- **A or B is the main road.** The course is run and supported there.
+- **D is the fallback.** If an install fails, your company laptop blocks it, or its network inspects TLS traffic, switch to a codespace instead of fighting the machine. It needs no admin rights beyond installing `gh`.
+- **Admin rights:** installing WSL2 or Docker needs them. `uv` and Claude Code install into your home folder and do not.
+- **You don't need:** Python (see step 2), Node, or an IDE on paths A and B.
+
+On paths C and D the container has all of the tools below, with AndThen already installed, so skip ahead to [Get started](#get-started). In a codespace there is nothing to clone: create your repo in step 1, then start the codespace as the dev container README shows.
+
+Paths A and B, three steps:
 
 1. **`gh`**, signed in. AndThen's `ship` step uses it to push and open your pull request. Install it with `brew install gh` on macOS. On Ubuntu and WSL2, follow [GitHub's Linux instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md), because Ubuntu's own package can be years old. Other systems: [cli.github.com](https://cli.github.com). Then sign in:
    ```bash
@@ -72,7 +86,7 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
    ```bash
    uv run check.py
    ```
-   It checks `git`, `gh`, Claude Code (signed in, AndThen installed) and the `todo-app` tests, and ends with a `GREEN` or `RED` line. Fix every `FAIL` before Day 1: everyone runs it again when Day 1 starts.
+   It checks `git`, `gh`, Claude Code (signed in, AndThen installed) and the `todo-app` tests, and ends with a `GREEN` or `RED` line. Fix every `FAIL` before Day 1, and **send that last line to your facilitator before Day 1**: a `RED` you report in advance gets fixed in advance. Everyone runs it again when Day 1 starts.
 4. **Start the app once** to see what you'll work on:
    ```bash
    cd todo-app && ./run.sh

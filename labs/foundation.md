@@ -27,11 +27,30 @@ The worked feature is **shared lists**: an owner lets another registered user se
   Every path below, such as `docs/specs/...`, is relative to it.
 - **One fresh session per step.** Most pipeline steps end by printing a `Next (fresh session):` line with the full command (`init` and `decide` do so only in some cases, so use this lab's order when there is none). Run `/clear`, then paste it. Each step reads the files the previous one wrote, not the chat.
 - **`<feature-dir>`** is the directory `clarify` prints for your PRD in F2 (it looks like `docs/specs/<something>/`). For example, if it prints `Wrote docs/specs/shared-lists/prd.md`, your `<feature-dir>` is `docs/specs/shared-lists/`. Write it down. Later steps use it.
-- **Answer the questions.** `clarify`, `decide` and `plan` interview you, each question with a recommended answer. The recommendation is a starting point, not a default to accept unread.
+- **The recommendation is yours to change.** `clarify`, `decide` and `plan` interview you, each question with a recommended answer. A recommendation you accept unread is a decision nobody made. In F2, F3 and F4 you change or reject at least one, and say why. The skill is a tool, not the judgment: what you put in the prompt, and what you ask after it answers, decide what comes out.
+- **Ask one follow-up before you `/clear`.** When a skill has written its artifact, ask: *"What in this are you least sure of, and what did you assume?"* The answer is gone once the session is.
+- **Keep a friction log, from the first step.** One row each time you correct the agent or the workflow gets in your way. See [Open your friction log](#open-your-friction-log) below.
+- **Ahead of the room?** Most steps end with a **Going deeper** task. It is optional, and none of them changes what the next step reads.
 - **Joining late or stuck?** Your facilitator has a prepared version of each upstream artifact (PRD, ADR, glossary, FIS). Ask for the one you need, and do not paste them over your own. For F5 you need a **bundle**, not a bare FIS: `exec-plan` requires a FIS whose `**Plan**:` and `**Story-ID**:` header points at a `plan.json` that holds that story, so ask for the FIS and its `plan.json` together.
 - **Describe symptoms, not fixes**, when something is off ("the scenarios don't cover a non-registered email"). Better input gives better output.
 
 The *Agentic Engineering Playbook* has a chapter behind each step if you want the background: F1 §6 and §10, F2 §6, F3 §5, F4 §6 and §7, F5 §6 and §11, F6 §11, F7 §6 and §14. Your facilitator has the link.
+
+### Open your friction log
+
+Do this once, before F1. The log is **GitHub issues in your own repo**, one issue per row, labelled `friction`. It is not a file in the repo, on purpose: anything in the working tree ends up in the agent's context, and a raw log reads like instructions.
+
+1. Create the label, from anywhere in your clone:
+   ```bash
+   gh label create friction --description "A row in the friction log" --color D93F0B
+   ```
+2. Log a row the moment something happens. One command:
+   ```bash
+   gh issue create --label friction --title "Friction: F2 – clarify accepted a vague answer" --body "Should have happened: it asks who 'anyone' is. Fix belongs: not sure yet."
+   ```
+   Or on github.com: **Issues → New issue → Friction**, which gives you the same fields to fill in.
+
+A row says where it happened, what happened, what should have happened, and your guess at where the fix belongs: a test, the spec, a skill or hook, a document, or a line in the rules file. Every step's Verify asks for a row, or for you to say there was none. In F7 you read the rows back and route two of them. Your clone has no GitHub repo of your own behind it? Keep the rows in a text file **outside** the repo instead.
 
 ---
 
@@ -62,7 +81,7 @@ The *Agentic Engineering Playbook* has a chapter behind each step if you want th
    ```text
    /andthen:now-what
    ```
-   It inspects the project (setup, codebase, workflow state), prints the chain `clarify (optional) → plan → exec-plan → review --fix → ship`, and offers `init` because the project has no Project Document Index yet. Answer yes. (Started in the repo root instead of `todo-app/`, it reads the root `CLAUDE.md` and `init` writes the Index there. Restart in `todo-app/`.)
+   It inspects the project (setup, codebase, workflow state), prints the chain `clarify (optional) → plan → exec-plan → review --fix → ship`, and offers `init` because the project has no Project Document Index yet. Answer yes. (Started in the repo root instead of `todo-app/`, Claude Code loads the root `CLAUDE.md`, so that is the file `now-what` judges and `init` writes the Index there. Restart in `todo-app/`.)
 5. **`init`.** It asks nothing in an existing repository. It adds the **Project Document Index** to the `CLAUDE.md` in `todo-app/`, with short Overview, Guidelines and Key Development Commands sections, without rewriting what is there. It writes a `Key Dev Commands` document with the project's fast and full test commands (the same command here, because the suite has no slower tier), and adds two `.gitignore` entries (`.agent_temp/` and review reports). `PRODUCT.md` and `ARCHITECTURE.md` in `docs/` (see step 6) get an Index entry too. The two discovered files do not, because the Index has no entry for them. Its closing summary then offers extras one line each (role agents, critical rules, `describe`, more documents, a testing strategy, visual validation). **Ignore the offers for now.** An ignored offer writes nothing, and the catalog exercises pick them up when a case needs them.
 6. **`describe`: read the map of the code.** `describe` maps an existing codebase into `docs/ARCHITECTURE.md`, `docs/requirements-discovered.md` and `docs/decisions-discovered.md`. It fans out subagents, so **do not run it here**. The output of a prepared run is already committed in `todo-app/docs/`, and your facilitator re-runs `/andthen:describe` on screen. You run it yourself on your case repo in C1. If `todo-app/docs/` is missing or empty, tell your facilitator before you go on.
 7. **Learn to right-size.** Your facilitator introduces it. This is the whole course in one table:
@@ -95,10 +114,15 @@ A project AndThen can navigate: a Document Index in `todo-app/CLAUDE.md`, `docs/
 - [ ] `.gitignore` contains `.agent_temp/`.
 - [ ] In the committed `docs/requirements-discovered.md`, find one discovered requirement. Read its evidence and confidence. It is headed *Discovered – requires validation by team*: it is the code's story about itself, not yet a fact. Name one you would confirm and one you would doubt.
 - [ ] You can state the entry test and the three sizes.
+- [ ] The `friction` label exists, and you logged a row for this step or can say there was none.
 
 ### Sizing check
 
 *Did the app earn `init` and `describe`?* A throwaway script earns neither. A codebase you will live in for weeks, or one you inherited, earns both once, up front. The one-line docstring change in step 3 was the smallest size: no spec, just verify. `implement-fix` is the AndThen version of it.
+
+### Going deeper
+
+Start a fresh session in `todo-app/` and run `/context` before you type anything else. What is loaded already, and which part did `init` add? Then open `docs/decisions-discovered.md` and pick the one discovered decision you would not sign as it stands. Say what evidence you would want first. Write nothing.
 
 ---
 
@@ -129,9 +153,17 @@ One line: **"Let people share their lists."** Nothing else. There is no prior PR
    - A fresh reviewer checks the PRD and usually puts Notes to you, some marked as blocking. Answer them: they are often real contradictions with the code.
 
    **Let it do its job.** Answer the question asked, and let it push back. If you dictate every answer up front you have skipped discovery and written down your first guess. Answer one thing vaguely on purpose ("anyone should be able to share") and watch it probe.
-4. **Read the PRD.** It prints the path relative to the project root, `docs/specs/<slug>/prd.md`. That directory is your `<feature-dir>`. The PRD is the one planning file that outlives the branch, and every story is cut from it, so this is where you read it carefully. It is long for a one-line idea: start with the MVP boundary, **Out of Scope** and the `If` rules.
+
+   **Your input is half the result.** Pair up with a neighbour. One of you runs the bare line above. The other adds two constraints of their own to the prompt, for example:
+   ```text
+   /andthen:clarify "let people share their lists. Only the owner can share a list, and a recipient can read it but never change it"
+   ```
+   You compare the two PRDs in step 6. And whichever line you ran: **change or reject at least one recommendation** during the interview, and note which one and why.
+4. **Read the PRD.** It prints the path relative to the project root, `docs/specs/<slug>/prd.md`. That directory is your `<feature-dir>`. The PRD is the one planning file that outlives the branch, and every story is cut from it, so this is where you read it carefully. It is long for a one-line idea: start with the MVP boundary, **Out of Scope** and the `If` rules. Then, before you `/clear`, ask the session: *"What in this PRD are you least sure of, and what did you assume?"* Decide whether any answer belongs in the PRD's Open Questions.
 5. **Check the Non-Goal, then finish the job.** `clarify` curates `docs/PRODUCT.md`'s Non-Goals in both directions, so the sharing bullet should now be narrowed to what you still reject, or gone. Read it and say whether that matches what you decided. Two lines outside that section are still yours: the *Value Propositions* line "Lists stay private to their owner" and the *Decisions Log* row saying the same. Ask the agent to amend them, so the whole product document agrees with the PRD. `decide` and `plan` read it next and would flag the contradiction.
 6. **Compare with your hand-written criteria.** Did it ask things you missed, or did you ask things it didn't? The PRD writes each requirement's acceptance criteria as one rule each (`While <precondition>, when <trigger>, the system shall <response>`), with an `If <unwanted condition>, then the system shall <response>` rule per unwanted condition: compare your awkward edge with those `If` rules. Look at **Out of Scope** and the MVP boundary: what got parked on purpose so the first slice stays small?
+
+   Then put your PRD beside your neighbour's. Which questions did the two extra constraints make `clarify` skip, and which requirements differ because of them? Neither PRD is the right one. The difference is what your prompt decided.
 
 ### Output
 
@@ -145,10 +177,16 @@ One line: **"Let people share their lists."** Nothing else. There is no prior PR
 - [ ] The awkward edges (non-user, duplicate, self-share, revoke) have stated expected behavior, or sit in Open Questions on purpose.
 - [ ] `docs/PRODUCT.md` has a Proportionality section with stage, scale and technical non-goals, and no longer says sharing is out.
 - [ ] The PRD is **decision-ready**: someone could design and plan from it without guessing.
+- [ ] You changed or rejected at least one recommendation and can say why, and you can name one thing your neighbour's prompt changed in their PRD.
+- [ ] You logged a friction row for this step, or can say there was none.
 
 ### Sizing check
 
 *Did "shared lists" earn a full `clarify` conversation?* Yes. A one-line idea that fans out into a dozen scope and edge-case forks is what discovery is for. For a sentence with no real unknowns ("rename the *Done* button to *Complete*"), no: that is `implement-fix`, where the requirement is the sentence. If your clarification is trying to pin down all of collaboration at once (invites, roles, assignment, notifications), that is a product, not a feature. Name the first slice and defer the rest.
+
+### Going deeper
+
+More requirements, by hand. Take the next slice after view-only sharing (inviting someone who has no account) and write three acceptance criteria for it in `.agent_temp/f2-next-slice.md`, one of them an unwanted condition. Then find the lines in your PRD's Open Questions that those criteria would force you to close. Do not run `clarify` on it: the PRD stays as it is.
 
 ---
 
@@ -168,10 +206,11 @@ One line: **"Let people share their lists."** Nothing else. There is no prior PR
    ```
    What to expect:
    - It lists the decision points and sorts each: already settled by the code or an ADR (cited, not asked), a requirement (goes back to the PRD via `clarify`), a choice that binds beyond one story or is costly to reverse (decided now), or local to one story (left to `plan`). It asks you to confirm the sorting, and you can add, drop or move a point.
-   - A decision where no option stands out is **contested** and gets a weighted trade-off. It proposes options, criteria and weights and asks you to confirm or adjust **before** researching. That gate is the whole point, so don't rush it. It compares five options unless you name a count; say *"compare three options"* if it proposes more. The floor option comes on top as an extra row.
-   - After the research it recommends one option and asks whether to accept it, refine it or go deeper. The research runs in subagents, so expect a wait before this question.
+   - A decision where no option stands out is **contested** and gets a weighted trade-off. It proposes options, criteria and weights and asks you to confirm or adjust **before** researching. That gate is the whole point, so don't rush it. **Change at least one weight or criterion** to what you believe matters for this app, and note why: the table only adds up what you put into it. It compares five options unless you name a count; say *"compare three options"* if it proposes more. The floor option comes on top as an extra row.
+   - After the research it recommends one option and asks whether to accept it, refine it or go deeper. The research runs in subagents, so expect a wait before this question. Where your host can draw an interactive visual in the chat, it first shows the weighted scores with weights you can move: try yours and see whether the winner changes. A weight you keep counts as a refine.
    - Each decision is labelled a **one-way or two-way door**: costly or cheap to reverse. Close options on a two-way door skip the analysis, because either pick is cheap to undo. Expect it to tell you when a fork does not earn one.
-   - Before it writes anything it plays the settled set back and asks whether the ADRs go in as `Accepted` or `Proposed`. You just decided, so `Accepted`.
+   - For a one-way door it takes one read-only second opinion from a fresh `oracle` subagent before the playback. An objection the skill accepts reopens the question. One the decision is kept over is named in the playback, with the reason, and lands in the ADR's *Consequences*.
+   - Before it writes anything it plays the settled set back and, in the same question, asks whether the ADRs go in as `Accepted` or `Proposed`. You just decided, so `Accepted`.
 2. **Read the ADR.** It lands in `docs/adrs/` (`ADR-001…`) and is registered in `docs/DECISIONS.md`. Find the **Reversal** line: which kind of door is it, and what would reversing it take? Find **Alternatives Considered**: the rejected options and why, plus the floor option (do nothing, or extend what exists). Then open the PRD: the *Open Questions* line that said the sharing model waits for an ADR should now name the ADR that settles it, with its own text intact. Nothing else in the PRD changes, because a requirement goes back through `clarify`.
 3. **Name the terms.** In a fresh session:
    ```text
@@ -199,10 +238,19 @@ An ADR in `docs/adrs/` with its row in `docs/DECISIONS.md`, and `docs/UBIQUITOUS
 - [ ] The PRD's *Open Questions* row for the sharing model names the ADR that settles it, and still reads as it did otherwise.
 - [ ] Glossary terms are canonical: one name per concept, banned synonyms in **Avoid**, no mechanism or rationale smuggled into a cell.
 - [ ] Both are ready for the next step: the FIS can cite the ADR and use the terms verbatim.
+- [ ] You changed at least one weight or criterion before the research ran, and can say whether it moved the recommendation.
+- [ ] You logged a friction row for this step, or can say there was none.
 
 ### Sizing check
 
 *Did this fork earn an ADR and a glossary?* For the sharing model, yes: a real fork with different long-term consequences, and new words the spec must use consistently. For renaming a button, no: no fork, no new vocabulary, straight to `implement-fix` or `plan`. Two ways to go the other direction: a question only running code can answer goes to `spike` (X1), and a tangle of subdomains and unclear boundaries across many features wants a Domain Map (X3), not one ADR.
+
+### Going deeper
+
+Two tasks, the first without a skill.
+
+1. **Reverse your own ADR.** Write three lines: what would have to be true about this app for the runner-up option to win? Then ask the agent the same question and compare. If neither of you can answer, the decision was not contested.
+2. **A second decision.** Pick a fork from the PRD's Open Questions that belongs to a **later** phase, such as how an invitation reaches someone without an account, and run `/andthen:decide "<the fork>"` in a fresh session. When it asks, record the ADR as `Proposed`, not `Accepted`. It lands in `docs/adrs/` next to the first and is committed in step 5. It must not touch the view-only slice: if it does, you picked a fork from the wrong phase.
 
 ---
 
@@ -220,13 +268,19 @@ An ADR in `docs/adrs/` with its row in `docs/DECISIONS.md`, and `docs/UBIQUITOUS
    ```text
    /andthen:plan <feature-dir>
    ```
-   `plan` decides whether the PRD is one story or several, asks about missing requirements, writes `plan.json` and a FIS per story, reviews them together, then runs a final round of open questions. It drafts the stories in dependency order, a batch at a time, so this is the slowest run of the day: start it, then write the skeleton in step 2 while it works. The final round asks one question per open item, which on a broad PRD can be twenty or more. Take the recommendations unless one is wrong. **Do not run `exec-plan` on the result.** Read:
-   - `plan.json`: how many stories, each one's `scope`, and the `dependsOn` edges between them. Which could run at the same time?
-   - Any `OVERSIZE:` line. It means one FIS is too big for a single run; the skill asks whether to split it or keep it. A well-cut plan has none.
+   `plan` decides whether the PRD is one story or several, asks about missing requirements, writes `plan.json` and a FIS per story, reviews them together, then runs a final round of open questions. It drafts the stories in dependency order, a batch at a time, so this is the slowest run of the day: start it, then write the skeleton in step 2 while it works. The final round asks one question per open item, which on a broad PRD can be twenty or more. This plan is reading material that you park, so here, and only here, you may take the recommendations as a batch. In step 3 the answers land in the FIS you build from, and there you read each one. **Do not run `exec-plan` on the result.** Read:
+   - `plan.json`: how many stories, each one's `scope`, and the `dependsOn` edges between them. An edge is every order the run must keep: a story that uses what another built, and also two stories that change the same or adjacent lines. Which could run at the same time?
+   - Any `OVERSIZE:` line. It means one story is too big for a single run. In this run the skill re-cuts that story into thinner ones, or asks in the final round whether to trade away the requirement that makes it big. A well-cut plan has none.
    - Where the story seams fall relative to your ADR and glossary.
    - Whether story S01 is a **walking skeleton**: when the main flow crosses several stories, the first story's `scope` says it is the thinnest end-to-end path of that flow, and every story that thickens it lists S01 in `dependsOn`.
 
    If your PRD's scope was narrow and you got one story, that is an answer too: your PRD is one story. Your facilitator shows what a several-story plan looks like on a wider scope.
+
+   **See it as a picture.** `plan.json` is data, and a dependency graph is easier to read drawn. In a fresh session:
+   ```text
+   /andthen:visualize <feature-dir>/plan.json "story dependencies, and which stories could run at the same time"
+   ```
+   It writes one self-contained page, `.agent_temp/visualize/plan.html`, and looks at the rendered page before it hands it over. With no browser in reach it reports the page as **unchecked**: open it yourself. Compare it with what you read out of the JSON: did you get the parallel stories right? The page is a derived copy and is never committed. If you run AndThen Studio (it is installed in the dev container), its Plan board shows the same plan, live.
 
    Then park the result so the next run starts clean:
    ```bash
@@ -246,8 +300,10 @@ An ADR in `docs/adrs/` with its row in `docs/DECISIONS.md`, and `docs/UBIQUITOUS
    ```text
    /andthen:plan "<feature-dir>/ as one story: share a list view-only with a registered user, and revoke"
    ```
-   "As one story" overrides the sizing: a vertical slice that fits one fresh-context run is one story. Expect a requirements round, a self-review by a fresh reviewer, and a final round of open questions that closes with `Decided:` and `Assumed:` lists. Read them: each open item is listed with what settled it. `Assumed:` stays empty when you answered every item; it fills with questions nobody answered, as in an `--auto` run. The skill writes no code.
-4. **Compare with your skeleton.** Did it find edge cases you missed, or the other way round? Look at how it grounds tasks in real files in this repo (routes, models, templates), and at **What We're NOT Doing** and **Architecture Decision**, which should point at your ADR.
+   "As one story" overrides the sizing: a vertical slice that fits one fresh-context run is one story. Expect a requirements round, a self-review by a fresh reviewer, and a final round of open questions. The run closes with an `Approach:` block (how the story will be built, and the simpler option it was chosen over where the FIS names one), then `Decided:` and `Assumed:` lists. Read them: each open item is listed with what settled it. `Assumed:` is left out when you answered every item; it lists questions nobody answered, as in an `--auto` run. The skill writes no code.
+
+   This time **read every question in the final round**, and change or reject at least one recommendation. Each answer becomes a line in the contract `exec-plan` builds from, so an answer you did not read is a requirement you did not choose.
+4. **Compare with your skeleton.** Did it find edge cases you missed, or the other way round? Look at how it grounds tasks in real files in this repo (routes, models, templates), and at **What We're NOT Doing** and **Architecture Decision**, which should point at your ADR. Then, before you `/clear`, ask the session: *"Which scenario in this FIS is weakest proved, and what did you assume about the code?"* If the answer names a real gap, tell it to amend the FIS now.
 5. **Commit any PRD change.** F5 starts with nothing uncommitted but the bundle. Read `git diff <feature-dir>/prd.md`. If it changed and you agree, commit it by path:
    ```bash
    git add <feature-dir>/prd.md
@@ -269,10 +325,17 @@ A spec you can't verify against isn't a contract.
 - [ ] The **Architecture Decision** matches your ADR instead of reopening it, and the FIS uses your glossary's terms.
 - [ ] It is **execution-sized**: no unresolved `OVERSIZE:`, one coherent slice rather than three features in a trench coat.
 - [ ] `plan.json` has one story, story `S01`, `status: pending`, `dependsOn: []`.
+- [ ] You opened the visualized whole-PRD plan and can point at two stories that could run at the same time, or say why none can.
+- [ ] In the one-story run you changed or rejected at least one recommendation, and can say why.
+- [ ] You logged a friction row for this step, or can say there was none.
 
 ### Sizing check
 
 *Was a FIS the right amount of structure?* For view-only sharing, which touches the data model and permissions: yes. For renaming a button: no, that is `implement-fix`. The other direction matters just as much: if the FIS comes out secretly huge, with unrelated scenarios and several demos hiding in it, climb to several stories rather than writing a bigger spec. That is what step 1 showed you.
+
+### Going deeper
+
+Open the parked plan in `.agent_temp/whole-prd-plan/`. Pick the story you would have cut differently. Write, in `.agent_temp/f4-my-cut.md`, the two stories you would make of it: one scenario each, and the `dependsOn` edge between them. Is each still a vertical slice you could demo, or did you cut by layer? Change nothing in `<feature-dir>`.
 
 ---
 
@@ -294,10 +357,10 @@ The FIS and `plan.json` from F4. Start on `feat/shared-lists` with `uv run pytes
    There is no hand-implementation step here: the loop you would do by hand (change, run the check, repeat) is what the skill runs, task by task. Watch for:
    - **Tasks in FIS order**, each passing its `Verify` before the next. Your session writes the code itself, so this is the long, context-heavy part. Tests are written through the `testing` skill.
    - **Falsifiability**: a test must fail when the behavior it protects is removed.
-   - **The full proof run.** After the tasks it runs the project's checks, every proof the FIS names and every Final Validation Checklist item, and keeps one line per proof: what ran, the exit status, the runner's own result line. A checklist item that needs a person in a browser it records as not run. That one is yours (see Verify).
+   - **The full proof run.** After the tasks it runs the project's checks, every proof the FIS names and every Final Validation Checklist item, and keeps one line per proof: what ran, the exit status, the runner's own result line. A checklist item that needs a person in a browser it cannot run, so the report names it under *Where to read closely*. That one is yours (see Verify).
    - **A fresh reviewer.** It spawns a reviewer that did not write the code (`review --quick --fix`) over the story's changes. A quick pass gives findings, not a verdict. F6 gives the verdict.
    - **Commit.** A commit with a brief subject and `Story-ID:` and `Plan:` trailers, and the story's row in `plan.json` set to `done`. Each finished story then gets one `simplify-code` pass over its code. When the pass changes something, it lands as a separate `refactor` commit carrying the story's trailers.
-   - **The report.** It ends with a `Reviewed:` line (what reviewed the change, what stays open), a Chain Attestation (one sentence per Expected Outcome), and `Next (fresh session):`. The simplify pass prints a `Next` line of its own: use the one at the very end of the `exec-plan` report.
+   - **The report.** It leads with what lets you answer for the story without reading the diff: *How it works*, *Where to read closely*, and a `Decided without asking:` list, each `ASSUMPTION:` line and each reading the run chose for you, or `none`. Then the `Reviewed:` line (what reviewed the change, what stays open). Commits, tidies and proof lines follow as reference, and it ends on `Next (fresh session):`. Read the `Decided without asking:` list: every line on it is a call you did not make.
 
    If it stops on a red gate, that is work to finish, not a caveat. A failed story ends with a route out: `review --fix` over the story's changed paths, then `exec-plan` again on the same FIS.
 3. **Read what it learned.** Open the `## Implementation Observations` section at the bottom of the FIS: traps, drift from the spec, things it noticed but did not touch. In the case work this is the **reflection between stories**: before the next FIS runs, you check it against what this story taught you.
@@ -316,12 +379,17 @@ The agent attested. You still check, and it is cheap because the FIS says exactl
 - [ ] Story `S01`'s `completedTaskIds` in `plan.json` lists every task in the FIS, and the report has a passing proof line behind each task's `Verify`. The FIS itself only gains the `## Implementation Observations` section.
 - [ ] **Run the browser item yourself.** Start `./run.sh`, share a list as the demo user, register a second user in a private window, and check that they can read the list but not change it. Then revoke and reload as the second user.
 - [ ] The report's `Reviewed:` line says a fresh reviewer looked, and you know what it left open.
+- [ ] You logged a friction row for this step, or can say there was none. A run that stopped, or a check you had to redo by hand, is a row.
 
 > **Tests pass is not it works.** Green tests prove the scenarios you *wrote* in F4. Whether those were the right and complete scenarios is F6's question. If a scenario could not be proved because it was written un-observably, fix the *spec*, then re-run.
 
 ### Sizing check
 
 *Was `exec-plan` on a FIS the right amount of structure?* For a feature with a real FIS and tasks across the data model and permissions: yes, you want the task-by-task proof loop. For a one-sentence change there is no FIS to execute, and `implement-fix` gives you the same verify discipline without a contract. Several stories would mean `exec-plan` on each story's FIS in turn, a fresh session each, or `exec-plan <dir>` to run every story in one sweep (the form for `--auto` and `--worktree` runs).
+
+### Going deeper
+
+The reflection between stories, which you do for real in the case work. Open the story in `.agent_temp/whole-prd-plan/` that would come after this slice, and read it against the `## Implementation Observations` you read in step 3. Name one line in that FIS you would change before running it, and one you can now confirm. Change nothing: that plan is parked.
 
 ---
 
@@ -364,10 +432,15 @@ A review report beside `plan.json`, the Fix-routed findings applied and committe
 - [ ] Every **Fix** finding is resolved with evidence, and every **Note** is decided by you, not waved through.
 - [ ] No fix crept past the FIS (no editor roles, no notifications).
 - [ ] Any follow-up review the report asked for has run, and `uv run pytest` passes after the last fix round. You can say in one sentence how much you trust this change and why.
+- [ ] You logged a friction row for this step, or can say there was none. A finding you disagree with is a row.
 
 ### Sizing check
 
 *Was a full `review` the right weight?* For an authorization-bearing feature touching mutating routes, yes: a missed enforcement check is a real vulnerability, so you want spec fit, code, and security together. For a one-line copy tweak mid-flow, a full report is overkill: `review --quick` gives one pass's findings inline. Match the review weight to the risk of the change. If the feature has a UI surface, the UI lens is `visual-validation` (X2).
+
+### Going deeper
+
+Falsify a second test. Pick another acceptance scenario, find the line of code that makes it true, comment that line out, and run `uv run pytest`. Put it back with `git restore <file>`. Red means the test protects the behavior. Green is a finding review did not report: log it as a friction row, with the scenario and the test.
 
 ---
 
@@ -379,6 +452,22 @@ A review report beside `plan.json`, the Fix-routed findings applied and committe
 
 A reviewed branch: `plan.json` with story `S01` done, a clean review, and the `Next (fresh session):` line for `ship` that `review` printed. The pull-request target is your own repo created from this one.
 
+### What stays and what goes
+
+`ship` deletes files, on your yes. Know which before you answer:
+
+| After the merge | Which files | Why |
+|-----------------|-------------|-----|
+| **Stays on `main`** | `docs/PRODUCT.md`, `prd.md` (gains a `> **Shipped**:` line), the ADRs and `docs/DECISIONS.md`, the glossary, the code and its tests, `docs/LEARNINGS.md`, `docs/TECH-DEBT-BACKLOG.md` | They describe the product, and the next piece of work reads them |
+| **Lived on the branch only** | `plan.json` and the FIS files | A plan governs one branch and goes stale when it merges. `ship` first moves what the FIS learned into Learnings, then deletes them if you say yes |
+| **Never left your machine** | review reports (gitignored), everything in `.agent_temp/`: handoffs, visualize pages, your own notes | Working files for one run |
+| **On GitHub** | the pull request, your friction issues | The pull request text carries the intent and the proof once the plan files are gone |
+
+Two rules, one per part of the course, because they differ:
+
+- **In this lab: delete, then squash-merge.** That is AndThen's default and what most teams will do.
+- **In the case work: answer keep.** This is the course's deliberate exception. There the artifact trail is what you deliver, and your facilitator reads the gates from the files in your repo. A kept `plan.json` gets a `shipped` marker, so `now-what` reads it as finished.
+
 ### Steps
 
 1. **Look before you ship.** `git status` and `git log --oneline`. The plan bundle (`plan.json` and the FIS) is tracked, because `exec-plan` committed it with the story.
@@ -389,16 +478,16 @@ A reviewed branch: `plan.json` with story `S01` done, a clean review, and the `N
    What it does, in order:
    - **Checks for open work** (a story not done, an open CRITICAL or HIGH finding) and asks once whether to ship anyway.
    - **Lands what the FIS learned.** It reads each FIS's `## Implementation Observations` and writes the real traps as `docs/LEARNINGS.md` bullets. The rest it *recommends* (a `Decisions` line, a `decide` run); it does not write them for you.
-   - **Writes the pull request** for a reviewer deciding whether to merge: the intent, the outcomes, the proof of each (from `verified.summary`), the review's verdict, and whether the change is a **one-way or two-way door** and what breaks if it is wrong. It also names where a reviewer should read closely and what stays open, and ends on a fixed `## Ship summary` section.
+   - **Writes the pull request** for a reviewer deciding whether to merge: the intent, the outcomes, the proof of each (from `verified.summary`), the review's verdict, and whether the change is a **one-way or two-way door** and what breaks if it is wrong. It also names where a reviewer should read closely and what stays open, puts what the runs decided without asking into a visible `## Decided without asking` table (the choice, where it is recorded, what would change it), and ends on a fixed `## Ship summary` section.
    - **Commits** the Learnings, and anything still uncommitted (F6's `review --fix` already committed its fixes).
-   - **Asks once before anything leaves the machine**: base branch, the commits leaving, the title and the body. For a ready plan the same question asks whether to **delete `plan.json` and the FIS** (they govern one branch and never merge), recommending deletion. A clone with no remote at all gets no push question, only the question about the bundle.
+   - **Asks once before anything leaves the machine**: base branch, the commits leaving, the title and the body. For a ready plan the same question asks whether to **delete `plan.json` and the FIS** (they govern one branch and never merge), recommending deletion. Because the change touches visible UI, it also offers screenshots of the pushed commit; with no Visual Validation document in this project it does not recommend them, and the lab does not need them. A clone with no remote at all gets no push question, only the question about the bundle.
 3. **Read the PR text before you say yes.** Does it put what the merge decision needs first? Could a reviewer who never saw your chat tell what the change is for, and how it was proved? The proof comes from `verified.summary`, written before F6's fixes, so its test count can be lower than your last run: the PR text should say so, and the `## Ship summary` lens table marks that review `Remediated: yes`. Then answer:
    - **Your own repo as the target:** accept the recommended delete and say yes.
    - **A clone of the course repo** (your remote is the course repo, which you cannot push to): say no. The skill prints the title, the body and the commands to run later, and deletes nothing.
    - **No remote at all:** answer **keep**. A delete goes ahead at once here, and nothing was pushed.
 
-   If you did not push, copy the title and body into `.agent_temp/f7-pr.md` now: the PR text exists only in this session. (`ship --auto` stops before anything leaves the machine and prints the same commands.)
-4. **Check the aftermath.** `git log` shows the Learnings commit. `docs/LEARNINGS.md` exists (`ship` creates it on first use) and holds what passed its test for a durable trap, often only one bullet. The output says why it left out the other observations. If you said yes: the bundle's deletion is committed before the push, `git ls-files <feature-dir>` shows only `prd.md` (a `ls` would also show the review report, which is gitignored), and `prd.md` gains a `> **Shipped**: ...` header line. If you answered keep, the bundle stays and `plan.json` carries a `shipped` marker. If you said no, the bundle is still there and nothing is stamped.
+   If you did not push, copy the title and body into `.agent_temp/f7-pr.md` now: the PR text exists only in this session. (`ship --auto` asks nothing: it pushes and opens the pull request, so do not use it here.)
+4. **Check the aftermath.** `git log` shows the Learnings commit. `docs/LEARNINGS.md` exists (`exec-plan` in F5 or `ship` here creates it on first use) and holds what passed its test for a durable trap, often only one bullet. The output says why it left out the other observations. If you said yes: the bundle's deletion is committed before the push, `git ls-files <feature-dir>` shows only `prd.md` (a `ls` would also show the review report, which is gitignored), and `prd.md` gains a `> **Shipped**: ...` header line. If you answered keep, the bundle stays and `plan.json` carries a `shipped` marker. If you said no, the bundle is still there and nothing is stamped.
 5. **Merge the pull request.** Only if you said yes and the pull request is open in your own repo; otherwise skip this step. GitHub does not let you approve your own pull request, and your own repo needs no approval, so merging is the decision. Merge on github.com or with `gh` from here: both give the same result. The web page is the recommendation: you see exactly what gets merged, you pick the merge method with one click, and it is how most teams work. Choose **Squash and merge**, confirm, and click **Delete branch**. The branch becomes one commit on `main`, and `plan.json` and the FIS, added and deleted on the branch, never reach `main`'s history. From here, the same with the URL `ship` printed:
    ```bash
    gh pr merge <PR URL> --squash --delete-branch
@@ -419,11 +508,20 @@ A reviewed branch: `plan.json` with story `S01` done, a clean review, and the `N
    ```text
    Resume from .agent_temp/handoff/handoff-<UTC-ts>.md
    ```
-   Then ask: *"What is the state of the shared-lists work and what is the next step?"* The fresh session should answer correctly from the handoff and the files it points to, without you retyping any context. If it can't, the handoff is missing something: fix the handoff, not the prompt.
+   Then ask: *"What is the state of the shared-lists work and what is the next step?"* The fresh session should answer correctly from the handoff and the files it points to, without you retyping any context. If it can't, the handoff is missing something: fix the handoff, not the prompt. Each question the fresh session had to ask you is a friction row.
+8. **Read your friction log back.** A log nobody reads is noise, so the loop closes here:
+   ```bash
+   gh issue list --label friction
+   ```
+   Pick the two rows that cost you most. For each, decide where the fix belongs, in this order: a test or check the agent runs, the spec, a skill or hook, a document the rules file points to, and last a line in the rules file. Write it as a comment, concretely enough that someone could do it:
+   ```bash
+   gh issue comment <number> --body "Route: a line in todo-app/CLAUDE.md – run uv run pytest before reporting done."
+   ```
+   Close a row only when its fix exists. Your facilitator takes two rows from the room and routes them aloud. In the case work your team does this at every presentation.
 
 ### Output
 
-A merged pull request (or, if you did not push, its title, body and commands saved), new `docs/LEARNINGS.md` bullets, the plan bundle deleted (if you pushed) or marked `shipped` (if you kept it), and a handoff a fresh session resumed from.
+A merged pull request (or, if you did not push, its title, body and commands saved), new `docs/LEARNINGS.md` bullets, the plan bundle deleted (if you pushed) or marked `shipped` (if you kept it), a handoff a fresh session resumed from, and a friction log with two rows routed.
 
 ### Verify
 
@@ -433,10 +531,32 @@ A merged pull request (or, if you did not push, its title, body and commands sav
 - [ ] If you pushed: the pull request is squash-merged, and your clone is on an up-to-date `main` with the feature branch deleted.
 - [ ] The handoff names artifacts **by path**; it does not paste them.
 - [ ] The fresh session passed the handoff test.
+- [ ] You can say, for `plan.json`, the FIS, `prd.md` and the review report, where each is now and why.
+- [ ] Two friction rows carry a `Route:` comment that names a concrete change.
 
 ### Sizing check
 
 *Did the change need `ship`'s full close-out?* For a plan: yes. For a one-sentence fix: `implement-fix`, which commits the verified change, then `ship`, which just opens the PR with no bundle to land. When the plan is not ready, `ship` asks whether to keep the bundle and recommends keeping it while it opens the PR without the close-out, which is the per-story PR case. `handoff` is for a session that must end mid-work or has grown heavy; a short task that finishes in one sitting needs none.
+
+### Where an issue tracker fits
+
+You ran the loop without a tracker, and that works. When your team has one, it connects at three points, none of them part of this lab:
+
+- **In.** A tracker item can be the starting point: give `clarify` or `plan` the issue URL instead of a sentence.
+- **Out.** `tracker publish` projects a PRD and its plan into a parent issue and one child issue per story, so people outside your session can follow the work ([X4](x4-show-plan.md)).
+- **Backlog.** `tracker triage` labels incoming items and routes each one toward implementation or a human decision ([X8](x8-ship-backlog.md)).
+
+The files stay the source of truth, and the tracker is a view of them. Your friction log already lives there, as issues.
+
+### Going deeper
+
+Check the outcome, not the code. In a fresh session on `main` after the merge:
+
+```text
+/andthen:review --mode outcome <feature-dir>/prd.md
+```
+
+The outcome lens reads what was built against the problem the PRD set out to solve. F6's review usually runs this lens too. Does this run report anything that one did not? If it does, ask what changed between the two runs.
 
 ---
 
