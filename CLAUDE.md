@@ -17,7 +17,7 @@ The course assumes Claude Code. Install AndThen as a plugin in Claude Code:
 /plugin install andthen@andthen
 ```
 
-This installs the latest release; the course material is based on AndThen 1.0.0 and rechecked against 1.1.0. If AndThen is already installed, update it with `claude plugin update andthen@andthen`. If it was added from a tag or `@develop`, run `/plugin marketplace remove andthen` first and add it again: a marketplace stays on the ref it was added with. Using Codex CLI or GitHub Copilot CLI instead: see the [README](README.md#install-the-tools).
+This installs the latest release; the foundation lab is checked against AndThen 1.4.1 and the catalog exercises against 1.1.0. If AndThen is already installed, update it with `claude plugin update andthen@andthen`. If it was added from a tag or `@develop`, run `/plugin marketplace remove andthen` first and add it again: a marketplace stays on the ref it was added with. Using Codex CLI or GitHub Copilot CLI instead: see the [README](README.md#install-the-tools).
 
 Then, when unsure where to start, run `/andthen:now-what`: it inspects the project and routes you to the right skill.
 
