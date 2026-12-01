@@ -1,11 +1,11 @@
 ---
 title: AndThen Guide
-version: 1.57
-date: 2026-11-12
-status: published
+version: 1.58
+date: 2026-12-01
+status: built locally, awaiting review (published: 1.57)
 html: html/andthen-guide.html
 artifact: https://claude.ai/artifact/HAVpWj74fHd8ZMU5xyUJyT
-description: Course guide to AndThen: setup, what andthen:init does step by step, a clickable map of all 21 skills, the Core Loop from idea to pull request, the other paths and what each step leaves behind, the Foundation Lab step by step, where AndThen Studio helps along the way, where every part of AndThen lives, and, on a side tab, where Claude's memory lives and how to manage it.
+description: Course guide to AndThen: setup, what andthen:init does step by step, a clickable map of all 21 skills, the Core Loop from idea to pull request with what each of its five skills does step by step, the other paths and what each step leaves behind, the Foundation Lab step by step, where AndThen Studio helps along the way, where every part of AndThen lives, and, on a side tab, where Claude's memory lives and how to manage it.
 icon: workflow
 tabs: [01-start, 02-setup, 03-init, 04-skills, 05-anatomy, 06-core-loop, 07-paths, 08-foundation-lab, 09-studio, 10-memory]
 depends_on: [shared/skills.md, shared/icons.md]

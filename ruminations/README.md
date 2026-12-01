@@ -20,7 +20,7 @@ ruminations/
 │   ├── 03-init.md                Flik Init · processdiagrammet för andthen:init
 │   ├── 04-skills.md              Flik Skills · skill-kartan och översiktstabellen
 │   ├── 05-anatomy.md             Flik Anatomy · kartan över tre platser, var man ställer in vad, modellerna
-│   ├── 06-core-loop.md           Flik Core Loop · vägval, steg, produkt och PRD, plan, stories och FIS, parallella stories och regler
+│   ├── 06-core-loop.md           Flik Core Loop · vägval, steg, stegflöden för de fem skills i Core Loop, produkt och PRD, plan, stories och FIS, parallella stories och regler
 │   ├── 07-paths.md               Flik Paths · vägval, vad som blir kvar, efter ship, två exempel
 │   ├── 08-foundation-lab.md      Flik Foundation Lab · labbets sju steg F1–F7 med checklistor
 │   ├── 09-studio.md              Flik Studio · start, vyerna, AI-åtgärder och regler
@@ -44,8 +44,8 @@ ruminations/
 
 | Sida | Källa | HTML | Artifact | Status |
 | - | - | - | - | - |
-| AndThen Guide | `docs/00-guide.md` + `01`–`10` + `shared/` | `html/andthen-guide.html` | [AndThen Guide](https://claude.ai/artifact/HAVpWj74fHd8ZMU5xyUJyT) | v1.57 · publicerad |
-| AndThen-guiden (svenska) | `docs/sv/` | `html/andthen-guide.sv.html` | samma artifact, fil `andthen-guide.sv.html` | v1.57 · publicerad |
+| AndThen Guide | `docs/00-guide.md` + `01`–`10` + `shared/` | `html/andthen-guide.html` | [AndThen Guide](https://claude.ai/artifact/HAVpWj74fHd8ZMU5xyUJyT) | v1.57 · publicerad. v1.58 · byggd lokalt, inte publicerad, väntar på Gregers granskning |
+| AndThen-guiden (svenska) | `docs/sv/` | `html/andthen-guide.sv.html` | samma artifact, fil `andthen-guide.sv.html` | v1.57 · publicerad. v1.58 · byggd lokalt, inte publicerad, väntar på Gregers granskning |
 
 Publiceras en sida som artifact skrivs URL:en in i ramfilens frontmatter (`artifact`) och i tabellen ovan. Därefter republiceras alltid mot samma URL. Artifacten har den engelska sidan som huvudsida och båda sidorna som filer (`andthen-guide.html` och `andthen-guide.sv.html`), så att växlarens länkar fungerar åt båda hållen.
 
@@ -92,6 +92,7 @@ Ett eventuellt framtida byggskript ska implementera samma kontrakt.
 - **Skills** (`shared/skills.md`): ett `###`-block per skill med fälten Group, Role, Optional, Map, Document, Summary, When, Reads, Command, Works with, Result och Tag. Gruppordningen och gruppernas etiketter och tints står i tabellen Groups.
 - **Skill-kartan** (`04-skills.md`): tabellerna Bands och Arrows. Skill-rutornas läge kommer från Map i `shared/skills.md`.
 - **Core Loop** (`06-core-loop.md`): tabellen över vägar och ett `###`-block per steg. `Command (several):` och `Note (several):` gäller bara den vägen; en Note blir en nedtonad ruta under When, med den fetstilta inledningen som etikett. `Studio:` blir en lavendelremsa i stegkortet med länk till fliken AndThen Studio. Stegets resultat och tagg hämtas från skillens Result och Tag. Avsnittet om produkt och PRD har två `####`-kort (Eyebrow, Tint, Arrow, Text, Row med två fält och en Note) som ritas bredvid varandra med en pil, i samma stil som korten om plan, stories och FIS, följt av hur clarify väljer nivå och en tumregel. Källan är `skills/clarify/SKILL.md` och `references/product-template.md` i AndThen 1.1.0. Avsnittet om plan, stories och FIS har tre `####`-kort (Eyebrow, Tint, Arrow, Text, Row med tre fält, i plan.json fyra med status, och en eller flera Note) som ritas som ett diagram med pilar, fyra regler för slices som kort och ett namntips. Källan är `references/plan-schema.md`, `skills/plan/SKILL.md` steg 3, `skills/plan/references/breakdown.md` och `fis-template.md` i AndThen 1.1.0. Avsnittet om parallella stories har exempelplanen (Story, Name, Depends on), banorna (kommando · stories med `→`, `[a, b]` för samtidiga och `merge` · förklaring), tre kort och förutsättningarna. Källan är `skills/plan/references/breakdown.md` och `skills/exec-plan/references/plan-run.md` samt `story-worktrees.md` i AndThen 1.1.0.
+- **Stegflödena** (`06-core-loop.md`, sektionen efter stegen): ett `### Flow: <skill>`-block för var och en av `clarify`, `plan`, `exec-plan`, `review` och `ship` (D37 i kursledarrepots `course-design/DECISIONS.md`: fem diagram, ingen genomgång av hela skill-katalogen). Varje block har fälten Skill, Title, Version, Lead, Size, Rows, Starts on och Source, en nodtabell som init-diagrammets (Id, Label, Subtitle, Shape, Box, Border) med kolumnen Label side för start, end och gateway, en valfri tabell Bands (märkta band bakom banorna), tabellen Lines (From, To, Kind – flow är en sekvenspil och assoc en prickad association – Route som SVG-path, Label och Label at) och detaljer med Kind, Path, Text, Ref och ett valfritt Example. Till skillnad från init-diagrammet står alltså pilarnas dragning i md, så att sidan går att bygga om utan att gissa geometri. Streckad ram betyder ”bara i vissa körningar”, och en streckad user-symbol är en fråga som bara ställs när dess villkor gäller. Ref anger fil och rader under `plugin/` som texten bygger på. Källan är `plugin/skills/<skill>/SKILL.md` med `references/`, `plugin/references/` och `plugin/README.md` vid git-taggen `v1.4.0` i AndThen, inte 1.1.0 som resten av guiden: varje flöde visar sin version, och `andthen_version` i `shared/skills.md` är oförändrad. Stäm av texter och radnummer mot den version som kursen kör vid en ny AndThen-version.
 - **Init-diagrammet** (`03-init.md`): processdiagrammet för `init` i BPMN-lik stil (tabell med Id, Label, Subtitle, Shape – start, end, task, user, gateway eller data – Box och Border, och detaljer med Kind, Path, Text och ett valfritt Example i kodblock).
 - **Köra init igen** (`03-init.md`): fyra `###`-block under processen (Eyebrow, Tint och rader med namn · förklaring) som ritas som kolumner i samma stil som kolumnerna efter ship, plus en rad med undantaget. Källan är `skills/init/SKILL.md`, `references/partial-setup.md` och `references/offers.md` i AndThen 1.1.0.
 - **Claudes minne** (`10-memory.md`): minnesdiagrammets nodtabell (id, etikett, undertext, läge, ram, märke) och detaljlista, samt måltabellen för `/memory`.
@@ -105,7 +106,7 @@ Ett eventuellt framtida byggskript ska implementera samma kontrakt.
 ### Interaktiva komponenter
 
 - **Skill-karta:** klickbara SVG-noder, markering av valt skill och dess samarbeten, detaljkort under kartan och översiktstabell som väljer på kartan. Tangentbord: Tab och Enter.
-- **Core Loop:** vägval, stegrad med piltangenter, stegkort med Föregående och Nästa och kopieringsknappar.
+- **Core Loop:** vägval, stegrad med piltangenter, stegkort med Föregående och Nästa och kopieringsknappar. Under stegkortet följer stegflödet det valda steget: processdiagrammet är klickbart med ett detaljkort som visar ett exempel när det finns och källraden i AndThen, och en kryssruta tonar ned det som bara görs i vissa körningar. Ett steg utan stegflöde visar en kort text i stället.
 - **Init:** processdiagrammet, klickbart med ett detaljkort som visar ett exempel när det finns, och "Hide offers".
 - **Claudes minne:** minnesdiagrammet, klickbart med sticky detaljkort, och målväljaren för `/memory`.
 - **Start:** skärmbilderna på todo-appen öppnas i full storlek vid klick.
