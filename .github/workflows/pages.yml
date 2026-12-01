@@ -1,0 +1,41 @@
+# Publishes the AndThen Guide as the repo's GitHub Pages site.
+# index.html is the English guide; both language files are published too,
+# because the guide's language switch links to them by file name.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ruminations/html/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site
+        run: |
+          mkdir _site
+          cp ruminations/html/andthen-guide.html ruminations/html/andthen-guide.sv.html _site/
+          cp ruminations/html/andthen-guide.html _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
