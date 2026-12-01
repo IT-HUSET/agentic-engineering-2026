@@ -36,12 +36,15 @@ Component: en kompakt ruta med en punktlista, formulerad som i labs/foundation.m
   Alla sökvägar i labbet, som `docs/specs/...`, är relativa till den.
 - **En ny session per steg.** De flesta steg slutar med en rad `Next (fresh session):`. Kör `/clear` och klistra sedan in raden. Varje steg läser filerna som det förra steget skrev, inte chatten.
 - **`<feature-dir>`** är mappen som `clarify` skriver ut för din PRD i F2, till exempel `docs/specs/<slug>/`. Skriver den ut `Wrote docs/specs/shared-lists/prd.md` är din `<feature-dir>` alltså `docs/specs/shared-lists/`. Anteckna den, eftersom senare steg använder den. Kopieringsrutorna i stegkorten använder referenskörningens mapp, `docs/specs/let-people-share-their-lists/`: heter din något annat byter du ut den när du klistrar in.
-- **Svara på frågorna.** `clarify`, `decide` och `plan` intervjuar dig, och varje fråga har ett rekommenderat svar. Rekommendationen är en utgångspunkt, inte ett standardval att godta oläst.
+- **Rekommendationen är din att ändra.** `clarify`, `decide` och `plan` intervjuar dig, och varje fråga har ett rekommenderat svar. En rekommendation som du godtar oläst är ett beslut som ingen har fattat. I F2, F3 och F4 ändrar eller avvisar du minst en och säger varför.
+- **Ställ en följdfråga innan du kör `/clear`.** När en skill har skrivit sin artefakt frågar du: ”What in this are you least sure of, and what did you assume?” Svaret är borta när sessionen är det.
+- **För en friktionslogg från första steget.** En issue per rad, märkt `friction`, varje gång du rättar agenten eller arbetsflödet står i vägen: var det hände, vad som hände, vad som borde ha hänt och din gissning om var rättelsen hör hemma. Loggen är med avsikt ingen fil i repot, eftersom allt i arbetskatalogen hamnar i agentens kontext. Skapa etiketten en gång, före F1, med det första kommandot på F1-kortet. Varje stegs Verify kräver en rad, och F7 pekar ut var rättelsen hör hemma för två av dem.
+- **Är du före de andra?** De flesta steg slutar med en uppgift under Fördjupning. Den är valfri, och ingen av dem ändrar vad nästa steg läser.
 - **Kommer du in sent eller har kört fast?** Kursledaren har en förberedd PRD, ADR, ordlista och FIS. Be om FIS:en tillsammans med dess `plan.json` för F5.
 
 ## De sju stegen (F1–F7)
 
-Interactive component: en stegrad med de sju stegen, F1 till F7, med ”/clear” mellan dem och varje stegs resultat under dess etikett. Piltangenterna flyttar längs raden. När ett steg väljs visas dess kort, tonat efter stegets Tint: stegnumret, Skills, titeln, Input, en grön startlinje, Steps som numrerad lista, sedan en sidokolumn med Output-rutan (ikon, titel, text), en grön startlinje, kommandona med kopieringsknappar, eventuell Prompt som ren text utan kopieringsknapp, eventuell Stop-rad som en röd linje över kolumnen med stoppikonen före texten (Steps-listan har då en ensam röd linje på samma ställe). Startlinjerna är 3 px i den gröna accentfärgen och Stop-linjerna 3 px i rött. När kolumnerna står bredvid varandra ritas varje par i samma höjd, och den högre linjen flyttas ned. Därefter kommer eventuella Example-länkar i sin ordning, sedan, när steget har ett Studio-fält, en lavendelfärgad ruta ”I AndThen Studio · valfritt” med Studio-kommandot och dess kopieringsknapp, texten och en länk till fliken Studio, därefter Verify-checklistan och Sizing check, och knapparna Föregående och Nästa. Varje kommandoruta är dold från början bakom en knapp ”Visa kommando”, som på fliken Installation.
+Interactive component: en stegrad med de sju stegen, F1 till F7, med ”/clear” mellan dem och varje stegs resultat under dess etikett. Piltangenterna flyttar längs raden. När ett steg väljs visas dess kort, tonat efter stegets Tint: stegnumret, Skills, titeln, Input, en grön startlinje, Steps som numrerad lista, sedan en sidokolumn med Output-rutan (ikon, titel, text), en grön startlinje, kommandona med kopieringsknappar, eventuell Prompt som ren text utan kopieringsknapp, eventuell Stop-rad som en röd linje över kolumnen med stoppikonen före texten (Steps-listan har då en ensam röd linje på samma ställe). Startlinjerna är 3 px i den gröna accentfärgen och Stop-linjerna 3 px i rött. När kolumnerna står bredvid varandra ritas varje par i samma höjd, och den högre linjen flyttas ned. Därefter kommer eventuella Example-länkar i sin ordning, sedan, när steget har ett Studio-fält, en lavendelfärgad ruta ”I AndThen Studio · valfritt” med Studio-kommandot och dess kopieringsknapp, texten och en länk till fliken Studio, därefter Verify-checklistan, Sizing check och, när steget har ett Going deeper-fält, en ruta ”Fördjupning · valfri” i samma stil som Sizing check, och knapparna Föregående och Nästa. Varje kommandoruta är dold från början bakom en knapp ”Visa kommando”, som på fliken Installation.
 
 Component: Verify-punkterna är kryssrutor. Bockarna sparas bara i den här webbläsaren. En förloppsrad ovanför stegraden räknar bockarna i alla steg och har en knapp Återställ. Varje stegetikett visar sitt eget antal när minst en ruta är ibockad.
 
@@ -53,6 +56,8 @@ Hint under the card: Välj ett steg på raden, eller använd piltangenterna. Boc
 - Skills: now-what, init, describe
 - Input: En klon av ditt eget repo, skapat från kursens repo, Claude Code inloggat och AndThen installerat enligt fliken Installation.
 - Output: folder · Ett projekt som AndThen hittar i · Ett Document Index i CLAUDE.md, dokumentet Key Dev Commands och två rader i .gitignore, committade på din branch.
+- Command: `gh label create friction --description "A row in the friction log" --color D93F0B` (Före steg 1. Öppna din friktionslogg: skapa etiketten en gång, var som helst i din klon)
+- Command: `gh issue create --label friction --title "Friction: F2 – clarify accepted a vague answer" --body "Should have happened: it asks who 'anyone' is. Fix belongs: not sure yet."` (I vilket steg som helst. Logga en rad i samma stund som något händer, med egen titel och egen brödtext. Eller på github.com: Issues, New issue, Friction)
 - Command: `git switch -c feat/shared-lists` (1. Skapa en branch)
 - Command: `uv run pytest` (2. Kontrollera att arbetskatalogen är i gott skick)
 - Command: `./run.sh` (2. Starta appen i en egen terminal och stoppa den med Ctrl-C)
@@ -85,7 +90,7 @@ Steps:
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
-4. **Låt `now-what` peka ut vägen i ett repo utan AndThen.** Kör `/andthen:now-what` i Claude Code, startat i `todo-app/`. Den skriver ut Core Loop och erbjuder `init`. Svara ja. (Startade du i repots rot i stället läser den rotens `CLAUDE.md`, och `init` skriver indexet där: starta om i `todo-app/`.)
+4. **Låt `now-what` peka ut vägen i ett repo utan AndThen.** Kör `/andthen:now-what` i Claude Code, startat i `todo-app/`. Den skriver ut Core Loop och erbjuder `init`. Svara ja. (Startade du i repots rot i stället läser Claude Code rotens `CLAUDE.md`, så det är den filen som `now-what` bedömer, och `init` skriver indexet där: starta om i `todo-app/`.)
 5. **`init`.** Den frågar ingenting här. Den lägger till Project Document Index i `CLAUDE.md`, med korta avsnitt för Overview, Guidelines och Key Development Commands, skriver dokumentet Key Dev Commands och lägger till två rader i `.gitignore`. `PRODUCT.md` och `ARCHITECTURE.md` får också en rad i indexet. Strunta så länge i de extra erbjudandena i sammanfattningen.
 6. **`describe`: läs kartan över koden.** Kör den inte här. Läs det förberedda resultatet i `docs/` medan kursledaren kör den på skärmen. Saknas `todo-app/docs/`, eller är mappen tom, säger du till kursledaren innan du går vidare.
 7. **Lär dig välja rätt storlek.** Lär dig de tre storlekarna och ingångstestet: kan du inte räkna upp tre acceptanskriterier börjar du med `clarify`, annars med `plan`.
@@ -99,8 +104,11 @@ Verify:
 - `.gitignore` innehåller `.agent_temp/`.
 - Du har valt ett upptäckt krav som du skulle bekräfta och ett som du skulle ifrågasätta.
 - Du kan formulera ingångstestet och de tre storlekarna.
+- Etiketten `friction` finns, och du har loggat en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon.
 
 Sizing check: Var appen värd `init` och `describe`? En kodbas som du ska arbeta i under flera veckor är värd båda, en gång, från början. Ett engångsskript är inte värt någotdera.
+
+Going deeper: Starta en ny session i `todo-app/` och kör `/context` innan du skriver något annat. Vad är redan inläst, och vilken del lade `init` till? Öppna sedan `docs/decisions-discovered.md` och välj det upptäckta beslut som du inte skulle skriva under som det står. Säg vilket underlag du först skulle vilja ha. Skriv ingenting.
 
 ### F2 – Klargör
 
@@ -112,6 +120,7 @@ Sizing check: Var appen värd `init` och `describe`? En kodbas som du ska arbeta
 - Example: 2. Genomarbetat exempel: tre acceptanskriterier → (criteria)
 - Stop: **Stopp.** Gå inte vidare förrän dina tre kriterier ligger i `.agent_temp/f2-my-criteria.md`: när `clarify` väl börjar fråga kan du inte längre skriva dina egna utan att påverkas.
 - Command: `/andthen:clarify "let people share their lists"` (3. Kör intervjun, i en ny session)
+- Command: `/andthen:clarify "let people share their lists. Only the owner can share a list, and a recipient can read it but never change it"` (3. Eller, om du är den i paret som lägger till två egna begränsningar: till exempel så här)
 - Text: 3. Omfång: be om hela delningsriktningen i etapper, med bara läsrätt som första skiva. Lämna hur åtkomsten modelleras till F3
 - Command: `ls docs/specs/` (4. Hitta din <feature-dir>)
 - Example: 4. Genomarbetat exempel: var PRD:n hamnar → (prd)
@@ -127,10 +136,10 @@ Steps:
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
-3. **Med AndThen: kör intervjun.** Kör `clarify` i en ny session. Svara på frågorna och låt den säga emot. Svara medvetet vagt på en sak och se hur den gräver vidare. Dess första omfång är den minsta MVP:n: be i stället om hela delningsriktningen (delning, inbjudningar, roller, aviseringar) i etapper, med bara läsrätt mellan registrerade användare som första skiva, och lämna hur åtkomsten modelleras till F3. En ny granskare ställer sedan oftast Note-frågor till dig, några blockerande: svara på dem, de är ofta verkliga motsägelser mot koden.
-4. **Läs PRD:n.** Den hamnar i `docs/specs/<slug>/prd.md`, och den mappen är din `<feature-dir>`: anteckna den. PRD:n lever längre än branchen, så läs den noga. Den är lång för en idé på en rad: börja med MVP-gränsen, Out of Scope och `If`-reglerna.
+3. **Med AndThen: kör intervjun.** Kör `clarify` i en ny session. Svara på frågorna och låt den säga emot. Svara medvetet vagt på en sak och se hur den gräver vidare. Dess första omfång är den minsta MVP:n: be i stället om hela delningsriktningen (delning, inbjudningar, roller, aviseringar) i etapper, med bara läsrätt mellan registrerade användare som första skiva, och lämna hur åtkomsten modelleras till F3. En ny granskare ställer sedan oftast Note-frågor till dig, några blockerande: svara på dem, de är ofta verkliga motsägelser mot koden. Det du skriver in är halva resultatet, så para ihop dig med en bordsgranne: en av er kör den bara raden, den andra lägger till två egna begränsningar i prompten, och ni jämför de två PRD:erna i steg 6. Vilken rad du än körde ändrar eller avvisar du minst en rekommendation under intervjun och noterar vilken och varför.
+4. **Läs PRD:n.** Den hamnar i `docs/specs/<slug>/prd.md`, och den mappen är din `<feature-dir>`: anteckna den. PRD:n lever längre än branchen, så läs den noga. Den är lång för en idé på en rad: börja med MVP-gränsen, Out of Scope och `If`-reglerna. Innan du kör `/clear` frågar du sedan sessionen: ”What in this PRD are you least sure of, and what did you assume?” Avgör om något av svaren hör hemma under Open Questions i PRD:n.
 5. **Kontrollera icke-målet och gör klart jobbet.** `clarify` sköter icke-målen i `docs/PRODUCT.md`, så punkten om delning ska nu vara snävad till det du fortfarande avvisar, eller borta. Två rader utanför det avsnittet är fortfarande ditt ansvar: raden ”Lists stay private to their owner” under Value Propositions och raden i Decisions Log som säger samma sak. Be agenten ändra dem, så att hela produktdokumentet stämmer med PRD:n.
-6. **Jämför med kriterierna som du skrev för hand.** Vad frågade den om som du missade, och tvärtom? PRD:n skriver varje kriterium som en regel (`While …, when …, the system shall …`), med en regel `If …, then the system shall …` per oönskat tillstånd: jämför ditt besvärliga kantfall med dem. Läs Out of Scope: vad parkerades för att den första skivan ska förbli liten?
+6. **Jämför med kriterierna som du skrev för hand.** Vad frågade den om som du missade, och tvärtom? PRD:n skriver varje kriterium som en regel (`While …, when …, the system shall …`), med en regel `If …, then the system shall …` per oönskat tillstånd: jämför ditt besvärliga kantfall med dem. Läs Out of Scope: vad parkerades för att den första skivan ska förbli liten? Lägg sedan din PRD bredvid din bordsgrannes: vilka frågor lät de två extra begränsningarna `clarify` hoppa över, och vilka krav skiljer sig på grund av dem? Ingen av PRD:erna är den rätta. Skillnaden är det som din prompt avgjorde.
 
 Verify:
 
@@ -139,8 +148,12 @@ Verify:
 - En minsta levererbara skiva är namngiven: bara läsrätt, registrerade användare.
 - De besvärliga kantfallen har ett förväntat beteende, eller ligger medvetet under Open Questions.
 - `docs/PRODUCT.md` anger fas, skala och tekniska icke-mål, och säger inte längre att delning ligger utanför.
+- Du ändrade eller avvisade minst en rekommendation och kan säga varför, och du kan peka ut en sak som din bordsgrannes prompt ändrade i deras PRD.
+- Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon.
 
 Sizing check: Var delade listor värda en fullständig `clarify`? Ja, en enda rad förgrenar sig i ett dussin vägval. En mening utan verkliga frågetecken går till `implement-fix`.
+
+Going deeper: Fler krav, för hand. Ta nästa skiva efter delning med bara läsrätt, att bjuda in någon som inte har något konto, och skriv tre acceptanskriterier för den i `.agent_temp/f2-next-slice.md`, varav ett för ett oönskat tillstånd. Hitta sedan raderna under Open Questions i din PRD som de kriterierna skulle tvinga dig att avsluta. Kör inte `clarify` på den: PRD:n förblir som den är.
 
 ### F3 – Besluta
 
@@ -161,7 +174,7 @@ Sizing check: Var delade listor värda en fullständig `clarify`? Ja, en enda ra
 
 Steps:
 
-1. **Avgör vägvalet med `decide`.** Peka den på PRD:n. Bekräfta hur den sorterar beslutspunkterna, och sedan alternativen, kriterierna och vikterna innan den börjar undersöka dem. Den kontrollpunkten är hela poängen. Efter undersökningen rekommenderar den ett alternativ: godta det, förfina det eller gå djupare. Du har just fattat beslutet, så ADR:en läggs in som `Accepted`.
+1. **Avgör vägvalet med `decide`.** Peka den på PRD:n. Bekräfta hur den sorterar beslutspunkterna, och sedan alternativen, kriterierna och vikterna innan den börjar undersöka dem. Den kontrollpunkten är hela poängen. Ändra minst en vikt eller ett kriterium till det som du tror spelar roll för den här appen, och notera varför: tabellen summerar bara det som du lägger i den. Efter undersökningen rekommenderar den ett alternativ: godta det, förfina det eller gå djupare. Där din klient kan rita en interaktiv bild i chatten visar den först de viktade poängen med vikter som du kan flytta: prova dina och se om vinnaren ändras. För en envägsdörr tar den en andra bedömning från en ny `oracle`-subagent innan den läser upp de avgjorda punkterna, och en invändning som beslutet står fast trots hamnar under Consequences i ADR:en. Du har just fattat beslutet, så ADR:en läggs in som `Accepted`.
 2. **Läs ADR:en.** Den hamnar i `docs/adrs/` med en rad i `docs/DECISIONS.md`. Hitta Reversal-raden, en envägsdörr eller en tvåvägsdörr, och Alternatives Considered, där basalternativet ingår. Öppna sedan PRD:n: raden om delningsmodellen under Open Questions nämner nu ADR:en, med sin egen text orörd.
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
@@ -177,8 +190,12 @@ Verify:
 - `docs/DECISIONS.md` har en rad för ADR:en.
 - Raden om delningsmodellen under Open Questions i PRD:n nämner ADR:en och lyder i övrigt som förut.
 - Ordlistan har ett namn per begrepp, med förbjudna synonymer under Avoid.
+- Du ändrade minst en vikt eller ett kriterium innan undersökningen kördes och kan säga om det flyttade rekommendationen.
+- Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon.
 
 Sizing check: Var det här vägvalet värt en ADR? För delningsmodellen, ja. En fråga som bara körbar kod kan besvara går till `spike` i stället.
+
+Going deeper: Två uppgifter. **Vänd på din egen ADR**, utan någon skill: skriv tre rader om vad som måste gälla för den här appen för att tvåan ska vinna, fråga sedan agenten samma sak och jämför. Kan ingen av er svara, så var beslutet inte omstritt. **Ett andra beslut:** före steg 5 väljer du ett vägval ur PRD:ns Open Questions som hör till en senare fas, till exempel hur en inbjudan når någon utan konto, och kör `/andthen:decide "<vägvalet>"` i en ny session. Skriv in ADR:en som `Proposed`, inte `Accepted`. Den får inte röra skivan med bara läsrätt: gör den det har du valt ett vägval ur fel fas.
 
 ### F4 – Planera
 
@@ -188,12 +205,13 @@ Sizing check: Var det här vägvalet värt en ADR? För delningsmodellen, ja. En
 - Output: stack · FIS + plan.json · En FIS för den vertikala skivan och en plan.json med en enda story, där story S01 är pending. En vertikal skiva är en tunn bit av funktionen genom alla lager (data, routes, UI, tester) som du kan demonstrera för sig.
 - Command: `/andthen:plan docs/specs/let-people-share-their-lists` (1. /andthen:plan <feature-dir>: planera hela PRD:n, i en ny session. Dagens längsta körning: skriv ditt skelett i steg 2 medan den arbetar. Kör inte exec-plan på den)
 - Example: 1. Genomarbetat exempel: vad plan skrev → (plan-files)
+- Command: `/andthen:visualize docs/specs/let-people-share-their-lists/plan.json "story dependencies, and which stories could run at the same time"` (1. /andthen:visualize <feature-dir>/plan.json "…": se planen som en bild, i en ny session, innan du parkerar den. Den skriver .agent_temp/visualize/plan.html)
 - Text: 1. Parkera den sedan: flytta plan.json och FIS-filerna till .agent_temp/whole-prd-plan/ och behåll prd.md
 - Example: 1. Genomarbetat exempel: vart den parkerade planen tar vägen → (parked)
 - Text: 2. För hand: skriv ett eget FIS-skelett i .agent_temp/f4-my-fis.md
 - Example: 2. Genomarbetat exempel: ett FIS-skelett skrivet för hand → (fis)
 - Stop: **Stopp.** Gå inte vidare förrän ditt eget skelett ligger i `.agent_temp/f4-my-fis.md` och planen för hela PRD:n är parkerad: när `plan` väl har skrivit sin FIS kan du inte längre skriva ditt eget utan att påverkas.
-- Command: `/andthen:plan "docs/specs/let-people-share-their-lists/ as one story: share a list view-only with a registered user, and revoke"` (3. /andthen:plan "<feature-dir>/ as one story: …": planera den vertikala skivan som en story, i en ny session. Läs listorna Decided: och Assumed: som den avslutar med)
+- Command: `/andthen:plan "docs/specs/let-people-share-their-lists/ as one story: share a list view-only with a registered user, and revoke"` (3. /andthen:plan "<feature-dir>/ as one story: …": planera den vertikala skivan som en story, i en ny session. Läs varje fråga i sista rundan, sedan listorna Decided: och Assumed: som den avslutar med)
 - Command: `git status --short` (3. Kontrollera arbetskatalogen: plan.json och FIS:en för den vertikala skivan är de enda nya filerna under docs/. prd.md kan visa M: det tar steg 5 hand om)
 - Text: 4. Jämför FIS:en med ditt skelett och kontrollera att dess Architecture Decision pekar på din ADR
 - Example: 4. Genomarbetat exempel: vilka filer du jämför → (compare)
@@ -206,13 +224,13 @@ Sizing check: Var det här vägvalet värt en ADR? För delningsmodellen, ja. En
 
 Steps:
 
-1. **Planera hela PRD:n, och läs bara.** Kör `plan` på din `<feature-dir>` i en ny session. Den skriver en omgång stories i taget, så det här är dagens längsta körning: starta den och skriv ditt skelett i steg 2 medan den arbetar. Sista frågerundan kan ställa tjugo frågor eller fler: ta rekommendationerna om inte någon är fel. Läs hur många stories den skapar, deras `dependsOn`-kanter, eventuella `OVERSIZE:`-rader (en väl skuren plan har inga) och om S01 är ett gående skelett, den tunnaste vägen genom hela flödet som de andra storyna bygger på. Flytta sedan `plan.json` och FIS-filerna till `.agent_temp/whole-prd-plan/`. `prd.md` ligger kvar, och ett krav som sista rundan ändrade ligger kvar i den till steg 5. (AndThen kan sedan föreslå `exec-plan`. Kör den inte: den här planen är bara till för att läsas.)
+1. **Planera hela PRD:n, och läs bara.** Kör `plan` på din `<feature-dir>` i en ny session. Den skriver först FIS:en för det gående skelettet och sedan de andra storynas FIS:ar parallellt, och det är fortfarande dagens längsta körning: starta den och skriv ditt skelett i steg 2 medan den arbetar. Sista frågerundan ställer en fråga per beslut som fortfarande är öppet. En tolkning som körningen kunde försvara på egen hand ställs inte: den blir en `ASSUMPTION:`-rad, som listas under `Assumed:` i det avslutande svaret, så läs den listan också. Den här planen är läsmaterial som du parkerar, så här, och bara här, får du ta rekommendationerna i ett svep. Läs hur många stories den skapar, deras `dependsOn`-kanter (varje ordning som körningen måste hålla: en story som använder det en annan byggde, och två stories som ändrar samma eller angränsande rader), eventuella `OVERSIZE:`-rader (en väl skuren plan har inga) och om S01 är ett gående skelett, den tunnaste vägen genom hela flödet som de andra storyna bygger på. Se den sedan som en bild: kör `visualize` på `plan.json` i en ny session. Den skriver `.agent_temp/visualize/plan.html`, en härledd kopia som aldrig committas. Fick du de parallella storyna rätt? Flytta sedan `plan.json` och FIS-filerna till `.agent_temp/whole-prd-plan/`. `prd.md` ligger kvar, och ett krav som sista rundan ändrade ligger kvar i den till steg 5. (AndThen kan sedan föreslå `exec-plan`. Kör den inte: den här planen är bara till för att läsas.)
 2. **För hand: skriv ett eget FIS-skelett.** I `.agent_temp/f4-my-fis.md`: syfte, utfall, tre scenarier, vad du inte gör och uppgifter med en Verify-rad.
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
-3. **Planera den vertikala skivan som en story.** Kör `plan` med den vertikala skivan i en ny session. Läs listorna `Decided:` och `Assumed:` som den avslutar med. `Assumed:` är tom när du har svarat på varje punkt. (AndThen kan sedan föreslå `exec-plan`. Det är F5, efter steg 5.)
-4. **Jämför FIS:en med ditt skelett.** Vad lade den till som du missade, och tvärtom? Kontrollera att dess Architecture Decision pekar på din ADR.
+3. **Planera den vertikala skivan som en story.** Kör `plan` med den vertikala skivan i en ny session. Den här gången läser du varje fråga i sista rundan och ändrar eller avvisar minst en rekommendation: varje svar blir en rad i kontraktet som `exec-plan` bygger från, så ett svar som du inte läste är ett krav som du inte valde. Körningen avslutas med ett `Approach:`-block (hur storyn ska byggas), sedan listorna `Decided:` och `Assumed:`. `Assumed:` listar det som körningen avgjorde utan ditt svar: en tolkning som den kunde försvara på egen hand, eller en fråga som ingen besvarade. (AndThen kan sedan föreslå `exec-plan`. Det är F5, efter steg 5.)
+4. **Jämför FIS:en med ditt skelett.** Vad lade den till som du missade, och tvärtom? Kontrollera att dess Architecture Decision pekar på din ADR. Innan du kör `/clear` frågar du sedan sessionen: ”Which scenario in this FIS is weakest proved, and what did you assume about the code?” Nämner svaret en verklig lucka säger du åt den att ändra FIS:en nu.
 5. **Committa eventuella ändringar i PRD:n och bocka av Verifiera.** F5 börjar med inget ocommittat utom bundeln. Läs `git diff <feature-dir>/prd.md`: har planeringen ändrat den och håller du med committar du den per sökväg. Låt `plan.json` och FIS:en vara ocommittade: `exec-plan` committar dem med storyn. Bocka sedan av punkterna under Verifiera nedan mot FIS:en: varje scenario har ett bevis och kan spåras till ett Expected Outcome, och `plan.json` har en story, S01, `pending`.
 
 Verify:
@@ -222,8 +240,13 @@ Verify:
 - What We're NOT Doing är uttryckligt.
 - FIS:en följer din ADR och använder ordlistans termer.
 - Inga olösta `OVERSIZE:`, och plan.json har en story, S01, pending, utan beroenden.
+- Du öppnade den visualiserade planen för hela PRD:n och kan peka ut två stories som skulle kunna köras samtidigt, eller säga varför ingen kan det.
+- I körningen med en story ändrade eller avvisade du minst en rekommendation och kan säga varför.
+- Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon.
 
 Sizing check: Var en FIS lagom mycket? För delning som berör datamodellen och behörigheterna, ja. Visar den sig vara mycket större än den såg ut delar du upp den i stories i stället för att skriva en större spec.
+
+Going deeper: Öppna den parkerade planen i `.agent_temp/whole-prd-plan/`. Välj den story som du skulle ha skurit annorlunda och skriv i `.agent_temp/f4-my-cut.md` de två stories som du skulle göra av den: ett scenario var, och `dependsOn`-kanten mellan dem. Är var och en fortfarande en vertikal skiva som du kan demonstrera, eller skar du efter lager? Ändra ingenting i `<feature-dir>`.
 
 ### F5 – Implementera
 
@@ -252,9 +275,9 @@ Steps:
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
-3. **Kör den.** Din session skriver koden uppgift för uppgift, och varje uppgift klarar sin kontroll innan nästa börjar, så det här är den långa delen. Sedan kommer den fullständiga beviskörningen, en snabbgranskning av en ny granskare (fynd, inget utlåtande: det ger F6) och en förenklingsrunda, som kan lägga till en `refactor`-commit. Använd `Next`-raden allra sist i rapporten.
+3. **Kör den.** Din session skriver koden uppgift för uppgift, och varje uppgift klarar sin kontroll innan nästa börjar, så det här är den långa delen. Sedan kommer den fullständiga beviskörningen, en snabbgranskning av en ny granskare (fynd, inget utlåtande: det ger F6) och en förenklingsrunda, som kan lägga till en `refactor`-commit. Rapporten inleds med How it works, Where to read closely och en lista `Decided without asking:`: varje rad på den är ett val som du inte gjorde, så läs den. Använd `Next`-raden allra sist i rapporten.
 4. **Läs vad körningen lämnade i FIS:en.** Öppna `<feature-dir>/s01-<name>.md`, alltså `docs/specs/let-people-share-their-lists/s01-shared-lists.md` i `todo-app/` – samma fil som du gav till `exec-plan` – och scrolla till dess sista avsnitt, `## Implementation Observations`, med `## Discovered Requirements` ovanför om körningen hittade ett krav som specen missade. Där står vad granskaren hittade och hur det rättades. Där står också varje `#### DRIFT`-rad, om det finns någon, där koden medvetet avviker från specen (inget DRIFT-avsnitt betyder att körningen hävdar att koden stämmer med specen, ett påstående som F6 prövar), de små städningarna på vägen, `NOTICED BUT NOT TOUCHING`-punkter som lämnats till senare och varje kontroll som inte kördes. Läs de vanliga punkterna också: en liten omtolkning kan gömma sig i en av dem. Bestäm för var och en: godta den, ta den till F6 eller lämna den till senare. `ship` i F7 behåller det som är värt att behålla och tar bort FIS:en.
-5. **Gör kontrollen i webbläsaren själv.** Gröna tester är inte samma sak som att se den fungera, och beviskörningen markerar en kontroll som kräver en person i en webbläsare som inte körd: den är din. Starta appen från `todo-app/` med `./run.sh`, eller be Claude i Claudes skrivbordsapp starta den och öppna den i webbläsarpanelen. Använd två användare: logga in som demoanvändaren, `demo@example.com` / `demo123`, i ett fönster och registrera en ny användare i ett privat fönster i din egen webbläsare, eftersom flikarna i webbläsarpanelen delar en inloggning. Ge den nya användaren en `@example.com`-adress: registreringen nekar `.test`. Öppna som demoanvändaren en listas inställningar med pennan och dela listan med den nya användarens e-postadress. Ladda om det andra fönstret: listan ligger under ”Shared with me”, utan kontroller för att ändra. Återkalla, ladda om igen, och listan är borta. Stoppa servern med Ctrl-C, eller be Claude stoppa den om det var Claude som startade den.
+5. **Gör kontrollen i webbläsaren själv.** Gröna tester är inte samma sak som att se den fungera, och beviskörningen kan inte köra en kontroll som kräver en person i en webbläsare, så rapporten nämner den under Where to read closely: den är din. Starta appen från `todo-app/` med `./run.sh`, eller be Claude i Claudes skrivbordsapp starta den och öppna den i webbläsarpanelen. Använd två användare: logga in som demoanvändaren, `demo@example.com` / `demo123`, i ett fönster och registrera en ny användare i ett privat fönster i din egen webbläsare, eftersom flikarna i webbläsarpanelen delar en inloggning. Ge den nya användaren en `@example.com`-adress: registreringen nekar `.test`. Öppna som demoanvändaren en listas inställningar med pennan och dela listan med den nya användarens e-postadress. Ladda om det andra fönstret: listan ligger under ”Shared with me”, utan kontroller för att ändra. Återkalla, ladda om igen, och listan är borta. Stoppa servern med Ctrl-C, eller be Claude stoppa den om det var Claude som startade den.
 
 Verify:
 
@@ -264,8 +287,11 @@ Verify:
 - `completedTaskIds` för S01 i plan.json listar varje uppgift, var och en med en godkänd bevisrad i rapporten.
 - I webbläsaren kan mottagaren läsa den delade listan men inte ändra den, och förlorar den efter en återkallelse.
 - Raden `Reviewed:` säger att en ny granskare har tittat, och du vet vad den lämnade öppet.
+- Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon. En körning som stannade, eller en kontroll som du fick göra om för hand, är en rad.
 
 Sizing check: Att testerna går igenom betyder inte att det fungerar. Gröna tester bevisar de scenarier som du skrev. Om det var rätt scenarier är frågan för F6.
+
+Going deeper: Reflektionen mellan stories, som du gör på riktigt i casearbetet. Öppna storyn i `.agent_temp/whole-prd-plan/` som skulle komma efter den här skivan och läs den mot de `## Implementation Observations` som du läste i steg 4. Peka ut en rad i den FIS:en som du skulle ändra innan du körde den, och en som du nu kan bekräfta. Ändra ingenting: den planen är parkerad.
 
 ### F6 – Verifiera och granska
 
@@ -307,15 +333,18 @@ Verify:
 - En direkt begäran från en läsare nekas på serversidan, och ett test skulle fallera utan kontrollen.
 - Varje Fix är löst, och varje Note är avgjord av dig.
 - Varje uppföljningsgranskning som rapporten bad om har körts, och `uv run pytest` går igenom efter den sista fixrundan.
+- Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon. Ett fynd som du inte håller med om är en rad.
 
 Sizing check: En fullständig granskning passar en ändring av behörigheter på routes som ändrar data. En textjustering på en rad behöver bara `review --quick`.
+
+Going deeper: Falsifiera ett andra test. Välj ett annat acceptansscenario, hitta kodraden som gör det sant, ändra den som du gjorde i steg 2 så att beteendet är borta, och kör `uv run pytest`. Sätt tillbaka den med `git restore <file>`. Rött betyder att testet skyddar beteendet. Grönt är ett fynd som granskningen inte rapporterade: logga det som en rad i friktionsloggen, med scenariot och testet.
 
 ### F7 – Leverera och lämna över
 
 - Tint: rust
 - Skills: ship, handoff
 - Input: En granskad branch: plan.json med S01 done, en ren senaste granskning och Next-raden för ship som den skrev ut. Pull requesten går till ditt eget repo.
-- Output: pr · Pull request + överlämning · En mergad pull request, nya lärdomar och en överlämning som en ny session kan fortsätta från.
+- Output: pr · Pull request + överlämning · En mergad pull request, nya lärdomar, en överlämning som en ny session kan fortsätta från och en friktionslogg där två rader har en utpekad rättelse.
 - Command: `git status --short` (1. Från todo-app/: vad är ocommittat? Oftast ingenting: review --fix committade sina rättelser)
 - Command: `git log --oneline main..HEAD` (1. De commits som kommer att lämna din dator)
 - Command: `git ls-files docs/specs/let-people-share-their-lists` (1. git ls-files <feature-dir>: spårade är prd.md, plan.json och FIS:en. Granskningsrapporten är gitignorerad)
@@ -340,6 +369,8 @@ Sizing check: En fullständig granskning passar en ändring av behörigheter på
 - Command: `/clear` (8. Starta en ny session)
 - Prompt: Resume from .agent_temp/handoff/handoff-<UTC-ts>.md (8. Klistra in raden för att fortsätta som handoff skrev ut, med dess tidsstämpel)
 - Prompt: Vad är läget för arbetet med delade listor, och vad är nästa steg? (8. Fråga sedan, utan att skriva in något sammanhang igen)
+- Command: `gh issue list --label friction` (9. Läs din friktionslogg igen)
+- Command: `gh issue comment <number> --body "Route: a line in todo-app/CLAUDE.md – run uv run pytest before reporting done."` (9. Peka ut rättelsen för de två rader som kostade dig mest: en kommentar som anger en konkret ändring, med radens nummer)
 - Studio: Walkthroughs: innan du mergar i steg 6 tar du fram en genomgång av pull requesten via dess nummer, eller av intervallet `main...feat/shared-lists`. Det är en agentkörning, så ge den några minuter. Gå sedan igenom dess fokuspunkter och markera varje fil som granskad. Efter en `ship` som tog bort bundeln visar startsidan 0 plans.
 
 Steps:
@@ -349,8 +380,8 @@ Steps:
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
 2. **Kör `ship` i en ny session.** Skriv `/clear` (eller öppna en ny session) och klistra in raden `Next (fresh session):` från F6:s senaste rapport, från `todo-app/`.
-3. **Läs vad den gör innan den frågar.** Först kontrollerar den om det finns öppet arbete: en story som inte är done, eller ett öppet CRITICAL- eller HIGH-fynd, även ett uppskjutet. Nämner den något sådant svarar du nej och går tillbaka till F6. Att leverera trots något som blockerar är ett beslut, inte ett standardval. Sedan för den in det som FIS:en lärde ut: de verkliga fällorna i `## Implementation Observations` blir punkter i `docs/LEARNINGS.md`, och resten rekommenderar den bara, till exempel en `Decisions`-rad eller en `decide`-körning. Den committar lärdomarna och allt som fortfarande är ocommittat. Sedan frågar den en gång innan något lämnar datorn: basbranchen, de commits som lämnar, titeln och brödtexten, och för en färdig plan om `plan.json` och FIS:en ska tas bort, eftersom de styr en enda branch och aldrig mergas. Den rekommenderar att ta bort dem. `prd.md` ligger kvar.
-4. **Läs PR-texten innan du säger ja.** När FIS:en är borttagen och granskningsrapporten stannar lokalt är det PR:en som bär syftet vidare. Kontrollera att den sätter beslutet om merge först: vad ändringen är till för, utfallen, beviset för vart och ett (`verified.summary` och granskningens utlåtande), om den är en envägsdörr eller en tvåvägsdörr och vad som går sönder om den är fel, och vad den medvetet lämnar öppet, till exempel fynden som du sköt upp till teknisk skuld. Den anger var en granskare ska läsa noga och slutar med ett avsnitt `## Ship summary`. Beviset kommer från `verified.summary`, som skrevs före rättelserna i F6, så antalet tester kan vara lägre än i din senaste körning: det ska PR:en säga. Skulle en granskare som aldrig har sett din chatt förstå vad ändringen är till för och hur den bevisades? Svara sedan. Är ditt eget repo målet godtar du den rekommenderade borttagningen och säger ja. En klon av kursens repo, som du inte kan pusha till: säg nej, så skriver `ship` ut titeln, brödtexten och kommandona och tar inte bort något. Ingen remote alls: svara keep. Pushade du inte? Kopiera titeln och brödtexten till `.agent_temp/f7-pr.md` nu: PR-texten finns bara i den här sessionen.
+3. **Läs vad den gör innan den frågar.** Först kontrollerar den om det finns öppet arbete: en story som inte är done, eller ett öppet CRITICAL- eller HIGH-fynd, även ett uppskjutet. Nämner den något sådant svarar du nej och går tillbaka till F6. Att leverera trots något som blockerar är ett beslut, inte ett standardval. Sedan för den in det som FIS:en lärde ut: de verkliga fällorna i `## Implementation Observations` blir punkter i `docs/LEARNINGS.md`, och resten rekommenderar den bara, till exempel en `Decisions`-rad eller en `decide`-körning. Den committar lärdomarna och allt som fortfarande är ocommittat. Sedan frågar den en gång innan något lämnar datorn: basbranchen, de commits som lämnar, titeln och brödtexten, och för en färdig plan om `plan.json` och FIS:en ska tas bort, eftersom de styr en enda branch och aldrig mergas. Den rekommenderar att ta bort dem. `prd.md` ligger kvar. Eftersom ändringen rör synligt UI erbjuder den också skärmbilder av den pushade committen: den rekommenderar dem inte här, och labbet behöver dem inte. Ta reda på vilka filer ett ja tar bort: `prd.md`, ADR:erna, ordlistan, koden och `docs/LEARNINGS.md` ligger kvar på `main`; `plan.json` och FIS:en fanns bara på branchen; granskningsrapporter och allt i `.agent_temp/` lämnade aldrig din dator; pull requesten och issuesen i din friktionslogg finns på GitHub. Två regler, en per del av kursen: i det här labbet tar du bort och squash-mergar, vilket är AndThens standard; i casearbetet svarar du keep, eftersom artefaktspåret är det som du levererar där.
+4. **Läs PR-texten innan du säger ja.** När FIS:en är borttagen och granskningsrapporten stannar lokalt är det PR:en som bär syftet vidare. Kontrollera att den sätter beslutet om merge först: vad ändringen är till för, utfallen, beviset för vart och ett (`verified.summary` och granskningens utlåtande), om den är en envägsdörr eller en tvåvägsdörr och vad som går sönder om den är fel, och vad den medvetet lämnar öppet, till exempel fynden som du sköt upp till teknisk skuld. Den anger var en granskare ska läsa noga, lägger det som körningarna avgjorde utan att fråga i en synlig tabell `## Decided without asking` (valet, var det står dokumenterat, vad som skulle ändra det) och slutar med ett avsnitt `## Ship summary`. Beviset kommer från `verified.summary`, som skrevs före rättelserna i F6, så antalet tester kan vara lägre än i din senaste körning: det ska PR:en säga. Skulle en granskare som aldrig har sett din chatt förstå vad ändringen är till för och hur den bevisades? Svara sedan. Är ditt eget repo målet godtar du den rekommenderade borttagningen och säger ja. En klon av kursens repo, som du inte kan pusha till: säg nej, så skriver `ship` ut titeln, brödtexten och kommandona och tar inte bort något. Ingen remote alls: svara keep. Pushade du inte? Kopiera titeln och brödtexten till `.agent_temp/f7-pr.md` nu: PR-texten finns bara i den här sessionen.
 5. **Kontrollera vad den lämnade.** Sa du ja visar `git ls-files <feature-dir>` bara `prd.md`, som får en rad `> **Shipped**:` överst (`ls` visar också den gitignorerade granskningsrapporten), och `git log --oneline --stat -3` visar committen med lärdomarna och borttagningen av `plan.json` och FIS:en. Svarade du keep ligger bundeln kvar med en `shipped`-markering. Öppna `docs/LEARNINGS.md` och läs de nya punkterna: ofta klarar bara en testet för en varaktig fälla, och utdata säger varför den lämnade resten. FIS:en är borta från branchen men inte ur historiken, så be Claude visa dess observationer bredvid dem: varje punkt ska gå att spåra till en observation.
 
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
@@ -360,7 +391,8 @@ Steps:
    Stop line: en ensam röd linje, i höjd med Stop-raden i sidokolumnen.
 
 7. **Lämna över.** Kör `handoff` med nästa fokus. Den skickar varaktig kunskap till `docs/LEARNINGS.md`, rekommenderar en `decide`-körning för ett strukturellt beslut i stället för att skriva en ADR och skriver resten till `.agent_temp/handoff/handoff-<UTC-ts>.md`: nästa fokus, var du står, öppna frågor, vad som har prövats, nästa skill och ett index över artefakter per sökväg. Öppna filen: den ska ange artefakter med sökväg, inte klistra in dem. Hemligheter maskeras, men filen är inte privat.
-8. **Testa överlämningen.** Skriv `/clear` (eller öppna en ny session), klistra in raden `Resume from …` som `handoff` skrev ut och fråga vad läget är för arbetet med delade listor och vad nästa steg är. Den nya sessionen ska svara utifrån överlämningen och filerna som den pekar på, utan att du skriver in något igen. Klarar den inte det rättar du överlämningen, inte prompten.
+8. **Testa överlämningen.** Skriv `/clear` (eller öppna en ny session), klistra in raden `Resume from …` som `handoff` skrev ut och fråga vad läget är för arbetet med delade listor och vad nästa steg är. Den nya sessionen ska svara utifrån överlämningen och filerna som den pekar på, utan att du skriver in något igen. Klarar den inte det rättar du överlämningen, inte prompten. Varje fråga som den nya sessionen måste ställa till dig är en rad i friktionsloggen.
+9. **Läs din friktionslogg igen.** En logg som ingen läser är brus, så det är här loopen sluts. Kör `gh issue list --label friction` och välj de två rader som kostade dig mest. För var och en avgör du var rättelsen hör hemma, i den här ordningen: ett test eller en kontroll som agenten kör, specen, en skill eller hook, ett dokument som regelfilen pekar på och sist en rad i regelfilen. Skriv den som en kommentar, så konkret att någon kan göra den. Stäng en rad först när dess rättelse finns. I casearbetet gör ditt team det här vid varje redovisning.
 
 Verify:
 
@@ -370,6 +402,10 @@ Verify:
 - Pushade du är pull requesten squash-mergad, och din klon står på en uppdaterad `main` där funktionsbranchen är borttagen.
 - Överlämningen anger artefakter med sökväg i stället för att klistra in dem.
 - En ny session kunde fortsätta enbart utifrån överlämningen.
+- Du kan säga var `plan.json`, FIS:en, `prd.md` och granskningsrapporten finns nu och varför.
+- Två rader i friktionsloggen har en kommentar med `Route:` som anger en konkret ändring.
 
 Sizing check: En plan är värd hela avslutet. En rättelse som ryms i en mening kör `implement-fix` och sedan `ship`. En kort uppgift som blir klar under ett och samma pass behöver ingen överlämning.
+
+Going deeper: Kontrollera utfallet, inte koden. I en ny session på `main` efter mergen kör du `/andthen:review --mode outcome <feature-dir>/prd.md`. Outcome-linsen läser det som byggdes mot problemet som PRD:n skulle lösa. F6:s granskning kör oftast den linsen också. Rapporterar den här körningen något som den inte gjorde? Gör den det, fråga vad som ändrades mellan de två körningarna.
 

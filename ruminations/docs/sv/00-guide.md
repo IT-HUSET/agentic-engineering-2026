@@ -1,6 +1,6 @@
 ---
 title: AndThen-guiden
-version: 1.58
+version: 1.59
 date: 2026-12-01
 status: built locally, awaiting review (published: 1.57)
 html: html/andthen-guide.sv.html
