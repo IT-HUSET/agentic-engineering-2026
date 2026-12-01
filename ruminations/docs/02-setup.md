@@ -35,7 +35,7 @@ Component: numbered white cards (01, 02, …), each with title, text and the com
    Command: `/plugin marketplace update andthen`
 4. **Update the plugin** – only if already installed, not from a tag. Updates AndThen from the marketplace. Restart Claude Code afterwards.
    Command: `/plugin update andthen@andthen`
-5. **Add the AndThen marketplace** – unless you just updated. Tells Claude Code where to find AndThen. It follows the latest release. The course is based on AndThen 1.0.0 and rechecked against 1.1.0, so a later release may differ in details.
+5. **Add the AndThen marketplace** – unless you just updated. Tells Claude Code where to find AndThen. It follows the latest release. The course runs AndThen 1.4.1 or later; a release after that may differ from the lab texts in details.
    Command: `/plugin marketplace add IT-HUSET/andthen`
 6. **Install the plugin** – unless you just updated. Installs the plugin from the marketplace you just added. The name reads plugin@marketplace:
    Component: annotated name, `andthen` labelled "plugin", `@`, `andthen` labelled "marketplace".

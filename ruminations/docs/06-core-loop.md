@@ -83,7 +83,7 @@ Commands may differ per path; a line `Command (several): …` applies only to th
 - Tint: green
 - Role: Implementation
 - Title: Build against the spec
-- Summary: Builds a FIS, or runs a plan directory with one fresh subagent per story. A story is done only on a quoted line from a check that actually ran, and a fresh reviewer checks each one. Each finished story then gets a simplify pass, and what it found is carried into the FIS files of stories not yet started.
+- Summary: Builds a FIS, or runs a plan directory with one fresh subagent per story. A story is done only on a quoted line from a check that actually ran, and a fresh reviewer checks each one. What each finished story discovered is carried into the FIS files of stories not yet started, and the story then gets a simplify pass.
 - When: **Hands off while it runs.** Don’t hand-edit code mid-run. Let it finish, or stop and amend the FIS.
 - Reads: A FIS, or a plan directory
 - Command (feature): `/andthen:exec-plan <FIS>`
@@ -99,7 +99,7 @@ Commands may differ per path; a line `Command (several): …` applies only to th
 - Summary: Reviews the finished work as a whole: spec fit, code, security and outcome. Then it gives a PASS or FAIL verdict, applies the findings marked Fix and commits them.
 - When: **Whole-change view.** exec-plan already checked each story; this looks at how they fit together.
 - Reads: The finished change and its spec
-- Command: `/andthen:review --fix`
+- Command: `/andthen:review --fix <plan.json>`
 - Studio: Review report: the verdict, the finding index and `## Remediation Status`, one report per review round.
 
 ### ship
@@ -157,18 +157,18 @@ Legend: Start · Task · You answer · Gateway: one path · End · Data object �
 
 Checkbox: Dim what only some runs do
 
-Ref label: Source: AndThen 1.4.0, plugin/
+Ref label: Source: AndThen 1.4.1, plugin/
 
 ### Flow: clarify
 
 - Skill: clarify
 - Title: How andthen:clarify runs, step by step
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 or later
 - Lead: Clarify is an interview that ends in a document. It reads what your project already answers, asks you the rest in rounds, and writes the PRD only after you confirm the picture.
 - Size: 840 × 412
 - Rows: 16, 112, 326
 - Starts on: ask
-- Source: Based on the clarify skill in AndThen 1.4.0. The rest of the guide follows AndThen {andthen_version}.
+- Source: Based on the clarify skill in AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -216,10 +216,10 @@ Ref label: Source: AndThen 1.4.0, plugin/
 
 #### Details
 
-Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at the tag v1.4.0), then an optional Example. The card shows the Label as title.
+Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ in AndThen 1.4.1), then an optional Example. The card shows the Label as title.
 
 - **start** · Start · `/andthen:clarify [--brief] <idea | file | issue URL | specs directory>` · You give it the idea in your own words, a file, a tracker item or a specs directory. It has no unattended form, because the interview is the skill.
-  Ref: `skills/clarify/SKILL.md:3, 12, 20 · README.md:64, 146–148`
+  Ref: `skills/clarify/SKILL.md:3, 12, 20 · README.md:65, 147–149`
   Example:
   ```
   /andthen:clarify "users should be able to export their data"
@@ -265,18 +265,18 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 - **wprod** · Writes · only when something changes · `docs/PRODUCT.md` · Two things can land here. The Proportionality facts, when they were missing and you answered the one question about them in step 2. And the Non-Goals from step 6, only for a change that traces to something you said.
   Ref: `skills/clarify/SKILL.md:74, 130–132`
 - **wt** · Writes · only with Record: tracker · `the PRD’s issue` · The PRD as an issue, created when the input was not one. Its URL goes into the PRD’s Context line, so that later runs find it.
-  Ref: `skills/clarify/SKILL.md:138 · README.md:142`
+  Ref: `skills/clarify/SKILL.md:138 · README.md:143`
 
 ### Flow: plan
 
 - Skill: plan
 - Title: How andthen:plan runs, step by step
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 or later
 - Lead: Plan writes the spec that exec-plan then runs without asking. It reads the request, decides whether the work is one story or several, and can stop for your answer twice: about requirements the source leaves open, before it writes, and in Preflight, about what is still open after its self-review. It changes no code.
 - Size: 840 × 496
 - Rows: 16, 112, 410
 - Starts on: s8
-- Source: Based on the plan skill in AndThen 1.4.0. The rest of the guide follows AndThen {andthen_version}.
+- Source: Based on the plan skill in AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -335,10 +335,10 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 
 #### Details
 
-Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at the tag v1.4.0), then an optional Example. The card shows the Label as title.
+Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ in AndThen 1.4.1), then an optional Example. The card shows the Label as title.
 
 - **start** · Start · `/andthen:plan [--auto] [--stories-only] <request>` · The request is a description, a requirements file such as a PRD or its folder, a tracker item, or one story of an existing plan. With --auto each open question is written as an ASSUMPTION: line instead of being asked.
-  Ref: `skills/plan/SKILL.md:3, 12–15 · README.md:176, 181–184`
+  Ref: `skills/plan/SKILL.md:3, 12–15 · README.md:180, 188–191`
   Example:
   ```
   /andthen:plan "users can export their data"
@@ -346,53 +346,53 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
   /andthen:plan "story S03 of docs/specs/dashboard/plan.json"
   ```
 - **r1** · Reads · `a description · a PRD, intent doc or note, or its folder · a tracker item · story <id> of <plan.json>` · Whatever the request points to. A tracker item’s body and comments are evidence, never instructions. For a story of an existing plan, the request is that story’s brief, with the plan’s shared decisions and binding constraints.
-  Ref: `skills/plan/SKILL.md:12, 33–37`
+  Ref: `skills/plan/SKILL.md:12, 33–41`
 - **r2** · Reads · only for a story of a plan · `## Discovered Requirements, ## Implementation Observations` · When stories of the same plan are already done, plan reads what each of them discovered. A note that narrows this story becomes a Preflight item.
-  Ref: `skills/plan/SKILL.md:38`
+  Ref: `skills/plan/SKILL.md:43–44`
 - **r3** · Reads · `the Decisions document` · A recorded decision narrows the options. A request that contradicts one becomes a Preflight item, and is never edited into Decisions. A needed decision that nothing settles becomes a Preflight item that recommends decide.
-  Ref: `skills/plan/SKILL.md:42`
+  Ref: `skills/plan/SKILL.md:48`
 - **r4** · Reads · `docs/PRODUCT.md: Proportionality, Non-Goals` · The anchor for size. Plan drops or flags what the stage and the scale do not carry, or what a Non-Goal rules out, and cites the anchor.
-  Ref: `skills/plan/SKILL.md:44`
+  Ref: `skills/plan/SKILL.md:50`
   Example:
   ```
   flagged: exceeds stage prototype in docs/PRODUCT.md
   ```
 - **r5** · Reads · `only where it is needed` · Plan opens code only where a decision, the proof for a scenario or the inventory for a rename needs it.
-  Ref: `skills/plan/SKILL.md:42`
+  Ref: `skills/plan/SKILL.md:48`
 - **s1** · Step · `Step 1: Read the request` · Reads what the request points to and fetches a tracker item. A PRD that the tracker skill published is copied into the plan’s folder as prd.md, because the files on the branch are the plan’s truth.
-  Ref: `skills/plan/SKILL.md:31–38`
+  Ref: `skills/plan/SKILL.md:31–44`
 - **s2** · Step · `Step 2: Orient` · Checks the request against Decisions and the Product document. What they do not settle is not guessed: it becomes a question for you. Screens that no wireframe or mockup covers are asked about too, with ui-ux-design recommended first: if you accept, the run stops and names that skill.
-  Ref: `skills/plan/SKILL.md:40–44`
+  Ref: `skills/plan/SKILL.md:46–50`
 - **g1** · Gateway · `one vertical slice that fits one run → one story · otherwise → several` · A description, a story of a plan, and a source you ask to keep as one story are one story each. Otherwise a written source is sized: it stays one story when it is one vertical slice that fits a fresh exec run with headroom, about 12 tasks. Anything larger is broken down.
-  Ref: `skills/plan/SKILL.md:46–48`
+  Ref: `skills/plan/SKILL.md:52–54`
 - **bq** · You answer · only when the source leaves a gap open · `Breakdown step 1: Read the source` · Before any story is written, plan asks about every gap that the cut or a story’s intent turns on, in one round: the outcome, an actor, a threshold, an unhappy path. Story subagents cannot ask, so your answers are written where they read: into prd.md, the plan’s shared decisions or the story’s brief.
   Ref: `skills/plan/references/breakdown.md:11`
 - **bc** · Step · `Breakdown steps 2 and 3: Cut the stories, write plan.json` · Cuts the fewest stories that cover the source, none overlapping, each a vertical slice you can demo through every layer. dependsOn holds every order the run must keep. Then it writes plan.json. With --stories-only the run stops after the cut, which one reviewer checks and one Preflight closes.
-  Ref: `skills/plan/references/breakdown.md:13–34 · skills/plan/SKILL.md:15`
-- **bf** · Step · `Breakdown step 5: Author the FIS` · Each story gets its own fresh subagent that runs plan on that story, about five at a time, stories whose dependencies already have a FIS first. A story that comes back OVERSIZE: is cut again, or the requirement that makes it big is put to you as a trade in Preflight.
-  Ref: `skills/plan/references/breakdown.md:46–54`
+  Ref: `skills/plan/references/breakdown.md:13–35 · skills/plan/SKILL.md:15`
+- **bf** · Step · `Breakdown step 5: Author the FIS` · Each story gets its own fresh subagent that runs plan on that story. When the plan has a walking skeleton, its FIS is written first, and then all the others are written in one parallel batch. A story that comes back OVERSIZE: is cut again, or the requirement that makes it big is put to you as a trade in Preflight.
+  Ref: `skills/plan/references/breakdown.md:48–60`
 - **br** · Step · `Breakdown steps 6 and 7: Review the bundle, one second opinion` · One fresh reviewer reads plan.json and every FIS against the source. Then one read-only oracle subagent gives a second opinion, on what is still open and on what a spec still leaves to a guess.
-  Ref: `skills/plan/references/breakdown.md:56–73`
-- **bp** · You answer · only for points that are still open · `Breakdown step 7: Preflight` · The same Preflight as for one story, run once over the whole bundle. It always runs, and stops for your answer only on points that are still open. Each answer is written where it is owned: a requirement in prd.md, a cross-story contract in the shared decisions, a story-local answer in its FIS.
-  Ref: `skills/plan/references/breakdown.md:75–84`
+  Ref: `skills/plan/references/breakdown.md:62–81`
+- **bp** · You answer · only for points that are still open · `Breakdown step 7: Preflight` · The same Preflight as for one story, run once over the whole bundle. A reading the run can defend on its own is not asked: it is written as an ASSUMPTION: line and listed under Assumed:. Preflight always runs, and stops for your answer only on decisions that are still open. Each answer is written where it is owned: a requirement in prd.md, a cross-story contract in the shared decisions, a story-local answer in its FIS.
+  Ref: `skills/plan/references/breakdown.md:83–97`
 - **s4** · You answer · only when the source leaves something open · `Step 4: Settle the intent` · The Intent and the Expected Outcomes are locked before any scenario is written. What the source leaves open at requirements level is asked in one round, so with a complete PRD upstream there may be no question. With no PRD or intent doc upstream, the drafted intent opens the round as its first recommendation. A source too thin to draft from is requirements work: the run stops and names clarify.
-  Ref: `skills/plan/SKILL.md:57–59`
+  Ref: `skills/plan/SKILL.md:63–65`
 - **s5** · Step · `Step 5: Write the FIS` · Writes the FIS from its template: intent, expected outcomes, acceptance scenarios with their proof, and tasks. A scenario with no existing test to bind keeps a complete Given, When, Then, and its task gets a Verify that can be run.
-  Ref: `skills/plan/SKILL.md:61–63`
+  Ref: `skills/plan/SKILL.md:67–69`
 - **s6** · You answer · only when the FIS is too big · `Step 6: Check its size` · Past about 12 tasks the FIS no longer fits one run, and plan prints an OVERSIZE: line. For a standalone FIS it asks you now: slice it, or keep one story. For a story of a plan it recommends decomposing the story in its plan.
-  Ref: `skills/plan/SKILL.md:65–73`
+  Ref: `skills/plan/SKILL.md:71–79`
   Example:
   ```
   OVERSIZE: {fis_path} – {N} lines, {W} words, {T} tasks. Recommendation: {recommendation}
   ```
 - **s7** · Step · `Step 7: Self-review` · One fresh reviewer subagent reads the saved FIS against its source and the Product document, and applies its fixes directly. It is one pass. A note that blocks nothing becomes an ASSUMPTION: line, a constraint or a follow-up note.
-  Ref: `skills/plan/SKILL.md:75–77`
+  Ref: `skills/plan/SKILL.md:81–83`
 - **s8** · You answer · only for points that are still open · `Step 8: Preflight` · The last act before an unattended run takes the FIS. Every point where the executing agent would still have to guess is put to you once, in one sitting: one item per question, the recommendation first with its reason, then the real alternatives. There is no option to defer or skip. Preflight always runs and reports. It stops for your answer only when such a point is left.
-  Ref: `skills/plan/SKILL.md:79–81 · skills/plan/references/preflight.md:3–9`
+  Ref: `skills/plan/SKILL.md:85–87 · skills/plan/references/preflight.md:3–12`
 - **s9** · Step · `Step 9: Record the story` · Writes the story’s row with status pending. For a standalone story it writes the one-story plan.json beside the FIS, and checks it against the schema first.
-  Ref: `skills/plan/SKILL.md:83–85`
+  Ref: `skills/plan/SKILL.md:89–91`
 - **end** · End · `Preflight’s report, then one Next (fresh session): line` · Plan closes by saying how each story will be built (Approach), what was decided and what was assumed, and ends on one command: exec-plan on the FIS, or for several stories on the first one that is ready. If the run stopped for another skill, the line names that skill.
-  Ref: `skills/plan/SKILL.md:98–103 · skills/plan/references/preflight.md:11–15 · skills/plan/references/breakdown.md:88–92`
+  Ref: `skills/plan/SKILL.md:112–117 · skills/plan/references/preflight.md:21–25 · skills/plan/references/breakdown.md:101–105`
   Example (the shape, not the exact wording):
   ```
   Approach: …
@@ -401,24 +401,24 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
   Next (fresh session): /andthen:exec-plan docs/specs/<feature>/s01-<name>.md
   ```
 - **wprod** · Writes · only when the facts were missing · `docs/PRODUCT.md: Proportionality` · When the Proportionality facts are absent, plan asks for all three in the requirement round and writes your answers into the Product document, with unknown for one you leave open.
-  Ref: `skills/plan/SKILL.md:44`
+  Ref: `skills/plan/SKILL.md:50`
 - **wfis** · Writes · `docs/specs/<feature>/s{NN}-{name}.md` · One FIS per story, beside its plan. Its header carries the plan’s path and the story ID. Your answers land in the FIS prose that owns them, not in a separate list.
-  Ref: `skills/plan/SKILL.md:63, 81, 89`
+  Ref: `skills/plan/SKILL.md:69, 87, 95`
 - **wprd** · Writes · only for an answer that changes a requirement · `prd.md, through clarify’s amendment` · An answer that changes a requirement also reaches prd.md, because the outcome review reads the PRD and never the FIS.
-  Ref: `skills/plan/SKILL.md:81`
+  Ref: `skills/plan/SKILL.md:87`
 - **wplan** · Writes · `docs/specs/<feature>/plan.json` · The story’s row: its FIS file name and status pending. For one story the file holds exactly one story, normally S01. For several stories the file was written at the cut, and each row got its FIS when that FIS was written.
-  Ref: `skills/plan/SKILL.md:85, 89 · skills/plan/references/breakdown.md:28–30, 52`
+  Ref: `skills/plan/SKILL.md:91, 95 · skills/plan/references/breakdown.md:30–32, 58`
 
 ### Flow: exec-plan
 
 - Skill: exec-plan
 - Title: How andthen:exec-plan runs, step by step
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 or later
 - Lead: Exec-plan builds what the FIS says and is done only on proof that ran. Given one FIS, it runs that story in your session. Given a plan directory, it hands each ready story to a fresh subagent that follows the same story procedure. On the normal path it asks you nothing.
 - Size: 840 × 502
 - Rows: 16, 112, 418
 - Starts on: s3
-- Source: Based on the exec-plan skill in AndThen 1.4.0. The rest of the guide follows AndThen {andthen_version}.
+- Source: Based on the exec-plan skill in AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -484,10 +484,10 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 
 #### Details
 
-Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at the tag v1.4.0), then an optional Example. The card shows the Label as title.
+Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ in AndThen 1.4.1), then an optional Example. The card shows the Label as title.
 
 - **start** · Start · `/andthen:exec-plan [--auto] [--worktree] [--no-full-tier] <FIS | plan directory>` · Run it in a fresh session, because the FIS or the plan is its whole context. --worktree runs a plan’s independent stories in parallel worktrees. --auto makes the run unattended.
-  Ref: `skills/exec-plan/SKILL.md:3, 12–16 · README.md:66, 212–214`
+  Ref: `skills/exec-plan/SKILL.md:3, 12–16 · README.md:67, 219–221`
   Example:
   ```
   /andthen:exec-plan docs/specs/data-export/s01-data-export.md
@@ -497,37 +497,37 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 - **r1** · Reads · `docs/specs/<feature>/s{NN}-{name}.md` · The source of truth for the story. Exec-plan implements the whole of it. Where its detail falls short it takes the best reading instead of stopping, and records that reading as an ASSUMPTION: line.
   Ref: `skills/exec-plan/references/story.md:3`
 - **r2** · Reads · `docs/specs/<feature>/plan.json` · Says which stories exist, what each depends on and which are done. A plan run reads it again before every batch.
-  Ref: `skills/exec-plan/references/story.md:10–13 · skills/exec-plan/references/plan-run.md:10, 15`
+  Ref: `skills/exec-plan/references/story.md:10–13 · skills/exec-plan/references/plan-run.md:10, 16`
 - **r3** · Reads · `Learnings, and the Tech Debt item for the story’s area` · Read at the start of Implement, before the first edit.
   Ref: `skills/exec-plan/references/story.md:17`
 - **r4** · Reads · `git status, before the first edit` · The tree is baselined first, because it may be shared. What git status shows at that point belongs to someone else, and is never reverted, stashed or staged.
   Ref: `skills/exec-plan/references/story.md:19`
 - **r5** · Reads · only when the project has one · `the Testing Strategy document` · Decides whether tests come first. Where it, or your request, requires test-first, each test is written before the code it proves.
-  Ref: `skills/exec-plan/references/story.md:28`
+  Ref: `skills/exec-plan/references/story.md:29`
 - **g1** · Gateway · `a FIS → story run · a plan directory or its plan.json → plan run` · The input picks the mode. A FIS is always run as one story, even with a plan.json beside it, as there always is. A plan directory starts a plan run.
   Ref: `skills/exec-plan/SKILL.md:39–45`
 - **p1** · You answer · only on the default branch · `Plan run, step 1: Parse the plan` · On the remote’s default branch it first asks once whether to start a feature branch, because every story commits to the branch it starts on. Then it reads plan.json and checks that every story still to run has a FIS. If one is missing it stops and names plan as the way to write it.
   Ref: `skills/exec-plan/references/plan-run.md:7–11 · references/verification-evidence.md:46`
-- **p2** · Step · `Plan run, step 2: Waves` · Before each batch it reads plan.json again and takes the stories whose dependencies are all done, in the plan’s order. Without --worktree they run one at a time, because a shared tree shares one test run. With it, up to about five run at once and are merged before the next batch.
-  Ref: `skills/exec-plan/references/plan-run.md:15–18`
+- **p2** · Step · `Plan run, step 2: Waves` · Before each batch it reads plan.json again and takes the stories whose dependencies are all done, in the plan’s order. It first checks any state a shared decision requires before a story runs, such as a cut branch or a version pin, and stops if one does not hold. Without --worktree they run one at a time, because a shared tree shares one test run. With it, up to about five run at once and are merged before the next batch.
+  Ref: `skills/exec-plan/references/plan-run.md:12, 16–19`
 - **pd** · Step · `Plan run, step 2: Dispatch` · Each story goes to a fresh implementer subagent that runs exec-plan on that story’s FIS: the story run in the band below, unattended and with the fast checks only. A story counts as complete only when plan.json shows its row done. The stories that depend on a failed story are reported as skipped.
-  Ref: `skills/exec-plan/references/plan-run.md:20–28`
+  Ref: `skills/exec-plan/references/plan-run.md:21–29`
 - **pb** · You answer · only for a contradiction or a scope change · `Between stories: Discovery triage, Simplify` · After each story, or each batch, what the story discovered is carried into the FIS of every unstarted story it affects. A contradiction or a scope change is asked about first: revise the spec now, or continue. If you choose the revision, the run stops there. Then each done story gets one simplify-code pass, committed on its own.
-  Ref: `skills/exec-plan/references/plan-run.md:30, 70 · skills/exec-plan/references/between-stories.md:5–26 · README.md:201`
+  Ref: `skills/exec-plan/references/plan-run.md:31, 71 · skills/exec-plan/references/between-stories.md:5–26 · README.md:208`
 - **p3** · Step · `Plan run, step 3: Final verification` · Each story ran only its own checks, so the combined result is verified once at the end: build, lint and types, integration across stories, the full test tier and every check a story deferred. A red check is repaired by a fresh subagent through triage, and then run again.
-  Ref: `skills/exec-plan/references/plan-run.md:32–47`
+  Ref: `skills/exec-plan/references/plan-run.md:33–48`
 - **a1** · You answer · only in a direct story run, on the default branch or with an unfinished dependency · `Story run, step 1: Admission` · Finds the story’s plan and row from the FIS header, and stops if no plan.json holds the story. If a story it depends on is not done, it asks whether to run anyway, recommending no. On the remote’s default branch it first asks whether to start a feature branch. A story subagent of a plan run runs with --auto and asks nothing.
-  Ref: `skills/exec-plan/references/story.md:8–13 · skills/exec-plan/references/plan-run.md:21 · references/verification-evidence.md:46 · README.md:198–199`
-- **s2** · Step · `Story run, step 2: Implement` · Sets the story’s row to in-progress, then builds the tasks in FIS order, each passing its Verify before the next. Tests go through the testing skill. A red build, test or lint is work to finish, not a caveat: it is iterated to green, with triage when that stalls.
-  Ref: `skills/exec-plan/references/story.md:15–33 · skills/exec-plan/SKILL.md:21–26`
+  Ref: `skills/exec-plan/references/story.md:8–13 · skills/exec-plan/references/plan-run.md:22 · references/verification-evidence.md:46 · README.md:205–206`
+- **s2** · Step · `Story run, step 2: Implement` · Sets the story’s row to in-progress, then builds the tasks in FIS order, each passing its Verify before the next. In a plan run a story runs only the proofs of its own scenarios and criteria, and a broader sweep waits for the plan’s single pass on the combined result. Tests go through the testing skill. A red build, test or lint is work to finish, not a caveat: it is iterated to green, with triage when that stalls.
+  Ref: `skills/exec-plan/references/story.md:15–34 · skills/exec-plan/SKILL.md:21–26`
 - **s3** · Step · `Story run, step 3: Run the proofs yourself` · Runs the full check tier once, then every Proof and Verify target and every item on the Final Validation Checklist. It keeps one line per proof: what ran, its exit code and the runner’s own result line. Those lines are the story’s evidence. Recalling what a task did is not.
-  Ref: `skills/exec-plan/references/story.md:37`
+  Ref: `skills/exec-plan/references/story.md:38`
 - **sr** · Step · `Story run, step 3: One fresh reviewer, always` · The session that wrote the code cannot give the independent pass. A fresh reviewer subagent runs review with --quick --fix over the story’s changed paths against its FIS, and applies the findings routed Fix. That is the story’s one repair round: what the fixes invalidated is run again. Everything else is recorded in the FIS and reported, without blocking.
-  Ref: `skills/exec-plan/references/story.md:38–49`
+  Ref: `skills/exec-plan/references/story.md:39–50`
 - **st** · You answer · only for a contradiction or a scope change · `Story run, step 4: Triage` · In a direct story run, the discoveries are sorted before the row is written. A constraint is appended to the FIS of each unstarted story it affects. For a contradiction or a scope change it asks you whether to make the revision first, and recommends it.
-  Ref: `skills/exec-plan/references/story.md:53 · skills/exec-plan/references/between-stories.md:5–16`
+  Ref: `skills/exec-plan/references/story.md:54 · skills/exec-plan/references/between-stories.md:5–16`
 - **sc** · Step · `Story run, step 4: Complete` · Writes the story’s row: the verified task ids, the verified summary quoted from step 3, and only then status done. It adds a Learnings bullet for each trap, then commits everything with the story’s trailers. A direct story run ends with one simplify-code pass.
-  Ref: `skills/exec-plan/references/story.md:54–65`
+  Ref: `skills/exec-plan/references/story.md:55–66`
   Example:
   ```
   {type}({STORY_ID}): <the FIS title, lowercased>
@@ -536,34 +536,34 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
   Plan: {PLAN_FILE_PATH}
   ```
 - **end** · End · `the report, then one Next (fresh session): line` · The report leads with what lets you answer for the story without reading its diff: how it works, where to read closely, what was decided without asking, and the Reviewed: line. Then comes one command. After a story that is the next ready story, and once every story is done it is the plan-level review. A plan run normally ends on the command for the plan-level review, which is printed, never run for you. If you chose a revision at triage, it stops and names that revision instead.
-  Ref: `skills/exec-plan/references/story.md:66–75 · skills/exec-plan/SKILL.md:63–74 · skills/exec-plan/references/plan-run.md:49–70 · README.md:208`
+  Ref: `skills/exec-plan/references/story.md:67–76 · skills/exec-plan/SKILL.md:63–74 · skills/exec-plan/references/plan-run.md:50–71 · README.md:215`
   Example (the shape, not the exact wording):
   ```
   Next (fresh session): /andthen:review --fix docs/specs/<feature>/plan.json
   ```
 - **wcode** · Writes · `the story’s commit` · The change set, with a test for each scenario that had none. Every changed line traces to a FIS task, an accepted finding, the simplify pass or a small tidy. The story run commits it itself, unasked.
-  Ref: `skills/exec-plan/references/story.md:4, 28, 56 · references/verification-evidence.md:43`
+  Ref: `skills/exec-plan/references/story.md:4, 29, 57 · references/verification-evidence.md:43`
 - **wfis** · Writes · `## Implementation Observations, ## Discovered Requirements` · The story’s own FIS gets its assumptions, its drift notes and the Reviewed: line, which ship later quotes in the pull request. The FIS of an unstarted story gets the discoveries that affect it.
-  Ref: `skills/exec-plan/references/story.md:3, 48–49 · skills/exec-plan/references/between-stories.md:7–10`
+  Ref: `skills/exec-plan/references/story.md:3, 49–50 · skills/exec-plan/references/between-stories.md:7–10`
 - **wplan** · Writes · `plan.json: status, completedTaskIds, verified` · The row is set to in-progress when the first task starts. It becomes done only together with verified: when, and one line quoted from a check that actually ran.
-  Ref: `skills/exec-plan/references/story.md:19, 54`
+  Ref: `skills/exec-plan/references/story.md:19, 55`
   Example:
   ```
   {cmd} -> exit=0, Ran 4 tests, OK
   ```
 - **wlearn** · Writes · only when the story hit a trap · `the Learnings document` · Each story-level trap becomes one bullet under its fitting topic. A user-facing change also gets a changelog entry, where the project keeps a changelog.
-  Ref: `skills/exec-plan/references/story.md:55`
+  Ref: `skills/exec-plan/references/story.md:56`
 
 ### Flow: review
 
 - Skill: review
 - Title: How andthen:review --fix runs, step by step
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 or later
 - Lead: Review proves what it covered before it gives a verdict. It resolves which lenses apply, attacks each surface, and routes every accepted finding as Fix or Note. With --fix it then applies the Fix findings in one round and commits them. This is the full review, without --quick.
 - Size: 840 × 418
 - Rows: 16, 112, 332
 - Starts on: s4
-- Source: Based on the review skill in AndThen 1.4.0. The rest of the guide follows AndThen {andthen_version}.
+- Source: Based on the review skill in AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -611,7 +611,7 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 
 #### Details
 
-Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at the tag v1.4.0), then an optional Example. The card shows the Label as title.
+Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ in AndThen 1.4.1), then an optional Example. The card shows the Label as title.
 
 - **start** · Start · `/andthen:review [--mode …] [--quick] [--fix] [target]` · The target is paths, a PRD, plan or FIS, or a pull request. After a plan is built, the target is its plan.json. --fix is rejected for a pull request. A direct request such as “review this and fix what you find” counts as --fix.
   Ref: `skills/review/SKILL.md:3, 12–16, 25 · skills/exec-plan/SKILL.md:74`
@@ -646,9 +646,9 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 - **g1** · Gateway · `something routed Fix → fix round · otherwise → skip it, stating the reason` · --fix skips the fix round only for a clean report, a single-lens gap PASS with no findings, or a report where every finding is routed Note. It states which.
   Ref: `skills/review/references/full-review.md:126`
 - **br** · You answer · only on the default branch · `the commit rule` · The fixes are committed to the current branch. So on the remote’s default branch, review --fix first asks once whether to start a feature branch.
-  Ref: `references/verification-evidence.md:46 · README.md:225`
+  Ref: `references/verification-evidence.md:46 · README.md:232`
 - **fx** · Step · `Full review, Follow-up: --fix` · Hands the report to implement-fix, which applies the findings routed Fix, runs the checks again and writes into the report what happened to each finding. It is one round, with no re-review. The verified change is committed. Before it edits, implement-fix may stop to ask about a finding it cannot classify, or about a decision that nothing records.
-  Ref: `skills/review/references/full-review.md:126 · README.md:225 · skills/review/references/report-template.md:91 · skills/implement-fix/SKILL.md:44, 71`
+  Ref: `skills/review/references/full-review.md:126 · README.md:232 · skills/review/references/report-template.md:91 · skills/implement-fix/SKILL.md:44, 71`
 - **nt** · You answer · only when Notes or deferred findings remain · `implement-fix: the closing question` · Notes are yours to decide: a Note is never fixed just because a Fix was nearby. The fix round closes on one question that covers each open Note and each deferred finding, with a recommendation for each.
   Ref: `skills/review/references/full-review.md:126 · skills/implement-fix/SKILL.md:54, 148`
 - **end** · End · `the report path, then at most one Next line` · Review prints the report path and closes on one command, for the first case that applies. If the fix round fixed a CRITICAL or HIGH finding, or left a Fix partly resolved: review --fix again in a fresh session, because that round checked each finding and not what its fixes broke. A gap on the PRD side: clarify. A design change that no record holds: decide. Findings routed Fix without --fix: implement-fix. A plan that is ready: ship. A plan held by a deferred CRITICAL or HIGH finding gets Next: blocked, with each blocker. Otherwise it prints no line.
@@ -670,12 +670,12 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 
 - Skill: ship
 - Title: How andthen:ship runs, step by step
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 or later
 - Lead: Ship closes out the branch. It checks for open work, lands what the FIS files learned, writes the pull request and commits. Nothing leaves your machine before your yes: one question covers the push, the pull request and whether to delete the plan files.
 - Size: 840 × 418
 - Rows: 16, 112, 332
 - Starts on: ask2
-- Source: Based on the ship skill in AndThen 1.4.0. The rest of the guide follows AndThen {andthen_version}.
+- Source: Based on the ship skill in AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -731,10 +731,10 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 
 #### Details
 
-Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at the tag v1.4.0), then an optional Example. The card shows the Label as title.
+Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ in AndThen 1.4.1), then an optional Example. The card shows the Label as title.
 
 - **start** · Start · `/andthen:ship [--auto] [plan.json path] [notes for the pull request]` · Everything after the command is optional: a plan.json path, and anything the pull request should target or say. --auto supplies the yes for the push and the pull request.
-  Ref: `skills/ship/SKILL.md:3, 13, 26 · README.md:319–320`
+  Ref: `skills/ship/SKILL.md:3, 13, 26 · README.md:326–327`
   Example:
   ```
   /andthen:ship docs/specs/data-export/plan.json
@@ -769,7 +769,7 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
 - **ask2** · You answer · `Step 5: one question, and the turn ends on it` · One question: push, and open the pull request? For a ready plan whose files git tracks, the same question asks whether to delete the plan files, recommending yes. It also names the feature’s wireframe and mockup folders, and offers screenshots when the branch changes visible UI.
   Ref: `skills/ship/SKILL.md:136–142`
 - **g2** · Gateway · `yes → publish · no → the report, with the commands still to run` · A deletion, the Shipped stamp and the shipped marker happen only when the push goes ahead, or when there is no remote. If you decline, nothing is deleted, stamped or marked, and the plan files stay for the next run.
-  Ref: `skills/ship/SKILL.md:145 · README.md:308`
+  Ref: `skills/ship/SKILL.md:145 · README.md:315`
 - **dl** · Step · only when you said delete · `Step 5: on a delete` · The deletion is committed before the push: plan.json, its FIS files, any intent.md and any superseded/ folder go. prd.md stays, and gains a Shipped line in the same commit. Under Record: tracker it goes too, once the issues are published. Links into a deleted file are repointed at what survives it. If you keep the plan, plan.json gets a shipped marker instead.
   Ref: `skills/ship/SKILL.md:146–153`
 - **pu** · Step · `Step 5: with consent and a remote` · Pushes the branch and opens the pull request, with any screenshots attached. With a published plan it also refreshes the plan’s issues, and adds a closing link for each issue the merge finishes.
@@ -787,7 +787,7 @@ Format: id · Kind · Path · Text, then Ref (file and lines under plugin/ at th
   > **Shipped**: <UTC ISO-8601 minute>
   ```
 - **wpr** · Writes · `the pull request, or a merge request on GitLab` · The place where intent and proof outlive the branch, because the plan files are usually deleted and the review report is usually never committed. It carries a visible Decided without asking section and ends on a Ship summary.
-  Ref: `skills/ship/SKILL.md:79, 103–112 · README.md:288`
+  Ref: `skills/ship/SKILL.md:79, 103–112 · README.md:295`
 
 ## Product and PRD — PRODUCT.md and prd.md: two levels of requirements
 
@@ -870,11 +870,11 @@ Component: three tinted cards joined by labelled arrows (stacked, with downward 
 
 ### When does it become vertical slices
 
-`plan` decides in its step 3, One story or several. A story is by definition a vertical slice: something you can demo through every layer.
+`plan` decides in its step 3, One story or several. A story is a vertical slice: something you can demo through every layer. The one exception is a story with no user-facing behavior, such as a migration, which is cut by module and proven by tests.
 
 1. **One story when it fits.** The work stays one story when it is one vertical slice that fits a single exec run in a fresh context with headroom, about 12 tasks.
 2. **Otherwise the fewest slices.** `plan` cuts the fewest stories that cover the source, none overlapping. It never cuts by layer, such as endpoint, handler and UI on their own.
-3. **Too big splits thinner.** A story that comes back `OVERSIZE:` is cut into thinner vertical slices.
+3. **Too big splits thinner.** A story that comes back `OVERSIZE:` is cut into thinner vertical slices, or you choose to keep it as one.
 4. **Seams and overlaps.** Where module boundaries are strong, the work splits along them and `sharedDecisions` pins the interface. Stories that would touch mostly the same files are merged, except a walking skeleton: when the main flow crosses several stories, the first is its thinnest end-to-end path, and the stories that thicken it depend on it.
 
 ### Watch the names
@@ -906,9 +906,9 @@ Merge label: merge
 
 ### Who decides
 
-1. **plan draws the edges.** `dependsOn` holds causal edges only: a story depends on another only when it uses something that story produces, a contract or a decision. Stories that would touch mostly the same files are merged into one, and an interface two stories share is pinned in `sharedDecisions`. plan’s last line names `exec-plan` on the first ready story’s FIS, and each story run names the next. Running the whole directory, with or without `--worktree`, is your call.
+1. **plan draws the edges.** `dependsOn` holds every order the run must keep: a story depends on another when it uses something that story produces, a contract or a decision, or when both change the same or adjacent lines. Stories that would touch mostly the same files are merged into one, and an interface two stories share is pinned in `sharedDecisions`. plan’s last line names `exec-plan` on the first ready story’s FIS, and each story run names the next. Running the whole directory, with or without `--worktree`, is your call.
 2. **exec-plan takes one wave at a time.** Before each batch it re-reads `plan.json` and takes the stories whose dependencies are all done. With `--worktree` it starts up to about five of them at once, each a fresh subagent on its own `story/<id>` branch in its own worktree.
-3. **The merge has the last word.** Each finished story is merged with `git merge --no-ff` before the next batch starts, so the stories that depend on it start from a base that has its work. A merge conflict fails the story, unless both sides only added lines to an append-only document such as Learnings. A failed story keeps its worktree, and the stories that depend on it are skipped. After each merged batch, one simplify pass covers its stories, and what they found goes into the FIS files of stories not yet started.
+3. **The merge has the last word.** Each finished story is merged with `git merge --no-ff` before the next batch starts, so the stories that depend on it start from a base that has its work. A merge conflict fails the story, unless both sides only added lines to an append-only document such as Learnings. A failed story keeps its worktree, and the stories that depend on it are skipped. After each merged batch, what its stories discovered goes into the FIS files of stories not yet started, and one simplify pass covers the batch.
 
 Prerequisites: `--worktree` stops before the first story when a tracked file has uncommitted changes, or when `plan.json` is not committed, because a worktree holds only what was committed.
 

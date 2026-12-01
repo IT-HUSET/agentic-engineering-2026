@@ -35,7 +35,7 @@ Component: numrerade vita kort (01, 02 …), vart och ett med rubrik, text och k
    Command: `/plugin marketplace update andthen`
 4. **Uppdatera pluginet** – bara om AndThen redan är installerat, inte från en tagg. Uppdaterar AndThen från marketplacen. Starta om Claude Code efteråt.
    Command: `/plugin update andthen@andthen`
-5. **Lägg till AndThens marketplace** – om du inte just har uppdaterat. Kommandot talar om för Claude Code var AndThen finns. Det följer den senaste releasen. Kursen bygger på AndThen 1.0.0 och är avstämd mot 1.1.0, så en senare release kan skilja sig i detaljer.
+5. **Lägg till AndThens marketplace** – om du inte just har uppdaterat. Kommandot talar om för Claude Code var AndThen finns. Det följer den senaste releasen. Kursen kör AndThen 1.4.1 eller senare, och en ännu senare release kan skilja sig från labbtexterna i detaljer.
    Command: `/plugin marketplace add IT-HUSET/andthen`
 6. **Installera pluginet** – om du inte just har uppdaterat. Kommandot installerar pluginet från den marketplace du just lade till. Namnet läses plugin@marketplace:
    Component: annoterat namn, `andthen` märkt ”plugin”, `@`, `andthen` märkt ”marketplace”.

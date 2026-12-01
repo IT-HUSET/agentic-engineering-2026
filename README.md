@@ -77,7 +77,7 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
    /plugin marketplace add IT-HUSET/andthen
    /plugin install andthen@andthen
    ```
-   This installs the latest AndThen release. The foundation lab is checked against AndThen 1.4.1 and the catalog exercises against 1.1.0, so a later release may differ in details. You run its skills as `/andthen:<name>`, for example `/andthen:now-what`.
+   This installs the latest AndThen release. The course runs AndThen 1.4.1 or later; a release after that may differ from the lab texts in details. You run its skills as `/andthen:<name>`, for example `/andthen:now-what`.
    <details>
    <summary>AndThen already installed?</summary>
 

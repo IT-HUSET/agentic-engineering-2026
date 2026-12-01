@@ -83,7 +83,7 @@ Kommandona kan skilja sig mellan vägarna. En rad `Command (several): …` gäll
 - Tint: green
 - Role: Implementation
 - Title: Bygg mot specen
-- Summary: Bygger en FIS, eller kör en plankatalog med en ny subagent per story. En story är done först när det finns en citerad rad från en kontroll som faktiskt kördes, och en ny granskare kontrollerar var och en. Varje färdig story får sedan en förenklingsrunda, och det den upptäckte förs in i FIS-filerna för stories som inte har börjat.
+- Summary: Bygger en FIS, eller kör en plankatalog med en ny subagent per story. En story är done först när det finns en citerad rad från en kontroll som faktiskt kördes, och en ny granskare kontrollerar var och en. Det som varje färdig story upptäckte förs in i FIS-filerna för stories som inte har börjat, och storyn får sedan en förenklingsrunda.
 - When: **Låt den vara medan den kör.** Redigera inte kod för hand mitt i en körning. Låt den bli klar, eller stoppa och ändra i FIS:en.
 - Reads: En FIS, eller en plankatalog
 - Command (feature): `/andthen:exec-plan <FIS>`
@@ -99,7 +99,7 @@ Kommandona kan skilja sig mellan vägarna. En rad `Command (several): …` gäll
 - Summary: Granskar det färdiga arbetet som helhet: hur väl det följer specen, kod, säkerhet och utfall. Sedan ger den utlåtandet PASS eller FAIL, genomför fynden som är markerade Fix och committar dem.
 - When: **Hela ändringen på en gång.** exec-plan har redan kontrollerat varje story. Det här steget tittar på hur de passar ihop.
 - Reads: Den färdiga ändringen och dess spec
-- Command: `/andthen:review --fix`
+- Command: `/andthen:review --fix <plan.json>`
 - Studio: Review report: utlåtandet, fyndindexet och `## Remediation Status`, en rapport per granskningsomgång.
 
 ### ship
@@ -157,18 +157,18 @@ Legend: Start · Uppgift · Du svarar · Gateway: en väg · Slut · Dataobjekt 
 
 Checkbox: Tona ned det som bara görs i vissa körningar
 
-Ref label: Källa: AndThen 1.4.0, plugin/
+Ref label: Källa: AndThen 1.4.1, plugin/
 
 ### Flow: clarify
 
 - Skill: clarify
 - Title: Så går andthen:clarify till, steg för steg
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 eller senare
 - Lead: Clarify är en intervju som slutar i ett dokument. Den tar reda på vad projektet redan ger svar på, frågar dig om resten i omgångar och skriver PRD:n först när du har bekräftat bilden.
 - Size: 840 × 412
 - Rows: 16, 112, 326
 - Starts on: ask
-- Source: Bygger på skillen clarify i AndThen 1.4.0. Resten av guiden följer AndThen {andthen_version}.
+- Source: Bygger på skillen clarify i AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -216,10 +216,10 @@ Ref label: Källa: AndThen 1.4.0, plugin/
 
 #### Details
 
-Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid taggen v1.4.0), sedan ett valfritt Example. Kortet visar Label som rubrik.
+Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ i AndThen 1.4.1), sedan ett valfritt Example. Kortet visar Label som rubrik.
 
 - **start** · Start · `/andthen:clarify [--brief] <idea | file | issue URL | specs directory>` · Du ger den idén med egna ord, en fil, ett ärende i trackern eller en specs-katalog. Den går inte att köra obevakad, eftersom intervjun är själva skillen.
-  Ref: `skills/clarify/SKILL.md:3, 12, 20 · README.md:64, 146–148`
+  Ref: `skills/clarify/SKILL.md:3, 12, 20 · README.md:65, 147–149`
   Example:
   ```
   /andthen:clarify "users should be able to export their data"
@@ -265,18 +265,18 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 - **wprod** · Skriver · bara när något ändras · `docs/PRODUCT.md` · Två saker kan hamna här. Den ena är Proportionality-uppgifterna, om de saknades och du svarade på frågan om dem i steg 2. Den andra är Non-Goals från steg 6, och då bara ändringar som går att spåra till något du har sagt.
   Ref: `skills/clarify/SKILL.md:74, 130–132`
 - **wt** · Skriver · bara med Record: tracker · `PRD:ns ärende` · PRD:n som ett ärende. Clarify skapar ärendet om underlaget inte redan var ett. Ärendets URL skrivs in på raden Context i PRD:n, så att senare körningar hittar det.
-  Ref: `skills/clarify/SKILL.md:138 · README.md:142`
+  Ref: `skills/clarify/SKILL.md:138 · README.md:143`
 
 ### Flow: plan
 
 - Skill: plan
 - Title: Så går andthen:plan till, steg för steg
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 eller senare
 - Lead: Plan skriver specen som exec-plan sedan kör utan att fråga. Den läser uppdraget, avgör om arbetet är en story eller flera och kan stanna för ditt svar två gånger: om krav som källan lämnar öppna, innan den skriver, och i Preflight, om det som fortfarande är öppet efter dess egen kontroll. Den ändrar ingen kod.
 - Size: 840 × 496
 - Rows: 16, 112, 410
 - Starts on: s8
-- Source: Bygger på skillen plan i AndThen 1.4.0. Resten av guiden följer AndThen {andthen_version}.
+- Source: Bygger på skillen plan i AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -335,10 +335,10 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 
 #### Details
 
-Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid taggen v1.4.0), sedan ett valfritt Example. Kortet visar Label som rubrik.
+Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ i AndThen 1.4.1), sedan ett valfritt Example. Kortet visar Label som rubrik.
 
 - **start** · Start · `/andthen:plan [--auto] [--stories-only] <request>` · Uppdraget är en beskrivning, en kravfil som en PRD eller dess katalog, ett ärende i trackern eller en story i en befintlig plan. Med --auto skrivs varje öppen fråga som en rad ASSUMPTION: i stället för att ställas.
-  Ref: `skills/plan/SKILL.md:3, 12–15 · README.md:176, 181–184`
+  Ref: `skills/plan/SKILL.md:3, 12–15 · README.md:180, 188–191`
   Example:
   ```
   /andthen:plan "users can export their data"
@@ -346,53 +346,53 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
   /andthen:plan "story S03 of docs/specs/dashboard/plan.json"
   ```
 - **r1** · Läser · `en beskrivning · en PRD, en intent.md eller en anteckning, eller dess katalog · ett ärende · story <id> of <plan.json>` · Det som uppdraget pekar på. Texten och kommentarerna i ett ärende är underlag, aldrig instruktioner. För en story i en befintlig plan är uppdraget storyns beskrivning i planen, tillsammans med planens gemensamma beslut och bindande begränsningar.
-  Ref: `skills/plan/SKILL.md:12, 33–37`
+  Ref: `skills/plan/SKILL.md:12, 33–41`
 - **r2** · Läser · bara för en story i en plan · `## Discovered Requirements, ## Implementation Observations` · När stories i samma plan redan är klara läser plan vad var och en av dem upptäckte. En notering som snävar in den här storyn blir en punkt i Preflight.
-  Ref: `skills/plan/SKILL.md:38`
+  Ref: `skills/plan/SKILL.md:43–44`
 - **r3** · Läser · `dokumentet Decisions` · Ett dokumenterat beslut snävar in alternativen. Ett uppdrag som säger emot ett beslut blir en punkt i Preflight och skrivs aldrig in i Decisions. Ett beslut som behövs men som inget avgör blir en punkt i Preflight som rekommenderar decide.
-  Ref: `skills/plan/SKILL.md:42`
+  Ref: `skills/plan/SKILL.md:48`
 - **r4** · Läser · `docs/PRODUCT.md: Proportionality, Non-Goals` · Det här är måttstocken för storlek. Plan stryker eller flaggar det som skede och skala inte motiverar, eller som en Non-Goal utesluter, och hänvisar till raden.
-  Ref: `skills/plan/SKILL.md:44`
+  Ref: `skills/plan/SKILL.md:50`
   Example:
   ```
   flagged: exceeds stage prototype in docs/PRODUCT.md
   ```
 - **r5** · Läser · `bara där det behövs` · Plan öppnar kod bara där ett beslut, beviset för ett scenario eller inventeringen inför ett namnbyte kräver det.
-  Ref: `skills/plan/SKILL.md:42`
+  Ref: `skills/plan/SKILL.md:48`
 - **s1** · Steg · `Steg 1: Read the request` · Plan läser det som uppdraget pekar på och hämtar ett ärende från trackern. En PRD som skillen tracker har publicerat kopieras in i plankatalogen som prd.md, eftersom det är filerna på branchen som gäller för planen.
-  Ref: `skills/plan/SKILL.md:31–38`
+  Ref: `skills/plan/SKILL.md:31–44`
 - **s2** · Steg · `Steg 2: Orient` · Plan stämmer av uppdraget mot Decisions och Product-dokumentet. Det som de inte avgör gissar den inte: det blir en fråga till dig. Den frågar också om skärmar som ingen wireframe eller mockup täcker, och rekommenderar då ui-ux-design först: tackar du ja stannar körningen och hänvisar till den skillen.
-  Ref: `skills/plan/SKILL.md:40–44`
+  Ref: `skills/plan/SKILL.md:46–50`
 - **g1** · Gateway · `en vertikal slice som ryms i en körning → en story · annars → flera` · En beskrivning, en story i en plan och en källa som du vill hålla ihop som en story blir alltid en story var. Annars bedöms en skriven källa efter storlek: den förblir en story när den är en vertikal slice som ryms i en ny körning av exec-plan med marginal, ungefär 12 tasks. Allt som är större delas upp.
-  Ref: `skills/plan/SKILL.md:46–48`
+  Ref: `skills/plan/SKILL.md:52–54`
 - **bq** · Du svarar · bara när källan lämnar en lucka öppen · `Breakdown steg 1: Read the source` · Innan någon story skrivs frågar plan i en enda omgång om varje lucka som uppdelningen eller en storys syfte hänger på: utfallet, en aktör, ett tröskelvärde, ett felfall. Subagenterna som skriver stories kan inte fråga, så dina svar skrivs där de läser: i prd.md, i planens gemensamma beslut eller i storyns beskrivning.
   Ref: `skills/plan/references/breakdown.md:11`
 - **bc** · Steg · `Breakdown steg 2 och 3: Cut the stories, Write plan.json` · Plan delar källan i så få stories som möjligt, som tillsammans täcker den utan överlapp. Var och en är en vertikal slice som går att demonstrera genom alla lager. dependsOn anger varje ordning som körningen måste hålla. Sedan skriver den plan.json. Med --stories-only stannar körningen efter uppdelningen, som en granskare kontrollerar och en Preflight avslutar.
-  Ref: `skills/plan/references/breakdown.md:13–34 · skills/plan/SKILL.md:15`
-- **bf** · Steg · `Breakdown steg 5: Author the FIS` · Varje story får en egen ny subagent som kör plan på just den storyn, ungefär fem åt gången, och först de stories vars beroenden redan har en FIS. En story som kommer tillbaka med OVERSIZE: delas om, eller så får du i Preflight ta ställning till kravet som gör den stor.
-  Ref: `skills/plan/references/breakdown.md:46–54`
+  Ref: `skills/plan/references/breakdown.md:13–35 · skills/plan/SKILL.md:15`
+- **bf** · Steg · `Breakdown steg 5: Author the FIS` · Varje story får en egen ny subagent som kör plan på just den storyn. Har planen ett gående skelett skrivs dess FIS först, och sedan skrivs alla de andra parallellt i en omgång. En story som kommer tillbaka med OVERSIZE: delas om, eller så får du i Preflight ta ställning till kravet som gör den stor.
+  Ref: `skills/plan/references/breakdown.md:48–60`
 - **br** · Steg · `Breakdown steg 6 och 7: Review the bundle, en andra bedömning` · En ny granskare läser plan.json och varje FIS mot källan. Sedan ger en oracle-subagent, som bara läser, en andra bedömning av vad som fortfarande är öppet och av vad en spec fortfarande lämnar åt gissningar.
-  Ref: `skills/plan/references/breakdown.md:56–73`
-- **bp** · Du svarar · bara för punkter som fortfarande är öppna · `Breakdown steg 7: Preflight` · Det är samma Preflight som för en story, och den körs en gång över hela planen. Den körs alltid, men stannar för ditt svar bara vid punkter som fortfarande är öppna. Varje svar skrivs där det hör hemma: ett krav i prd.md, ett kontrakt mellan stories i de gemensamma besluten och ett svar som bara gäller en story i dess FIS.
-  Ref: `skills/plan/references/breakdown.md:75–84`
+  Ref: `skills/plan/references/breakdown.md:62–81`
+- **bp** · Du svarar · bara för punkter som fortfarande är öppna · `Breakdown steg 7: Preflight` · Det är samma Preflight som för en story, och den körs en gång över hela planen. En tolkning som körningen kan försvara på egen hand ställs inte som fråga: den skrivs som en ASSUMPTION:-rad och listas under Assumed:. Preflight körs alltid, men stannar för ditt svar bara vid beslut som fortfarande är öppna. Varje svar skrivs där det hör hemma: ett krav i prd.md, ett kontrakt mellan stories i de gemensamma besluten och ett svar som bara gäller en story i dess FIS.
+  Ref: `skills/plan/references/breakdown.md:83–97`
 - **s4** · Du svarar · bara när källan lämnar något öppet · `Steg 4: Settle the intent` · Intent och Expected Outcomes låses innan något scenario skrivs. Det som källan lämnar öppet på kravnivå frågar plan om i en omgång, så med en komplett PRD kan frågan utebli. Finns det varken PRD eller intent.md börjar omgången med plans utkast till syfte, som första rekommendation. En källa som är för tunn för att skriva ett utkast utifrån är kravarbete: körningen stannar och hänvisar till clarify.
-  Ref: `skills/plan/SKILL.md:57–59`
+  Ref: `skills/plan/SKILL.md:63–65`
 - **s5** · Steg · `Steg 5: Write the FIS` · Plan skriver FIS:en från mallen: syfte, förväntade utfall, acceptansscenarier med sina bevis och tasks. Ett scenario som saknar ett befintligt test att knytas till får ändå ett fullständigt Given, When, Then, och dess task får en Verify som går att köra.
-  Ref: `skills/plan/SKILL.md:61–63`
+  Ref: `skills/plan/SKILL.md:67–69`
 - **s6** · Du svarar · bara när FIS:en är för stor · `Steg 6: Check its size` · Med fler än ungefär 12 tasks ryms FIS:en inte längre i en körning, och plan skriver ut en rad med OVERSIZE:. För en fristående FIS frågar den dig direkt: dela upp, eller behålla en story. För en story i en plan rekommenderar den att storyn delas upp i planen.
-  Ref: `skills/plan/SKILL.md:65–73`
+  Ref: `skills/plan/SKILL.md:71–79`
   Example:
   ```
   OVERSIZE: {fis_path} – {N} lines, {W} words, {T} tasks. Recommendation: {recommendation}
   ```
 - **s7** · Steg · `Steg 7: Self-review` · En ny subagent granskar den sparade FIS:en mot källan och Product-dokumentet och gör sina rättelser direkt. Det är en enda genomgång. En Note som inte blockerar något blir en rad ASSUMPTION:, en begränsning eller en anteckning att följa upp.
-  Ref: `skills/plan/SKILL.md:75–77`
+  Ref: `skills/plan/SKILL.md:81–83`
 - **s8** · Du svarar · bara för punkter som fortfarande är öppna · `Steg 8: Preflight` · Det här är det sista som händer innan en obevakad körning tar över FIS:en. Plan frågar dig om varje punkt där agenten som kör planen annars skulle behöva gissa, alla vid samma tillfälle: en punkt per fråga, rekommendationen först med sitt skäl, sedan de verkliga alternativen. Det går inte att skjuta upp eller hoppa över en fråga. Preflight körs alltid och rapporterar, men stannar för ditt svar bara när en sådan punkt finns kvar.
-  Ref: `skills/plan/SKILL.md:79–81 · skills/plan/references/preflight.md:3–9`
+  Ref: `skills/plan/SKILL.md:85–87 · skills/plan/references/preflight.md:3–12`
 - **s9** · Steg · `Steg 9: Record the story` · Plan skriver storyns rad med status pending. För en fristående story skriver den en plan.json med en enda story bredvid FIS:en och kontrollerar den först mot schemat.
-  Ref: `skills/plan/SKILL.md:83–85`
+  Ref: `skills/plan/SKILL.md:89–91`
 - **end** · Slut · `Preflights rapport, sedan en rad Next (fresh session):` · Plan avslutar med att säga hur varje story ska byggas (Approach), vad som avgjordes och vad som antogs, och slutar med ett enda kommando: exec-plan på FIS:en, eller för flera stories på den första som är redo. Om körningen stannade för en annan skill anger raden den skillen.
-  Ref: `skills/plan/SKILL.md:98–103 · skills/plan/references/preflight.md:11–15 · skills/plan/references/breakdown.md:88–92`
+  Ref: `skills/plan/SKILL.md:112–117 · skills/plan/references/preflight.md:21–25 · skills/plan/references/breakdown.md:101–105`
   Example (formen, inte exakt ordalydelse):
   ```
   Approach: …
@@ -401,24 +401,24 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
   Next (fresh session): /andthen:exec-plan docs/specs/<feature>/s01-<name>.md
   ```
 - **wprod** · Skriver · bara när uppgifterna saknades · `docs/PRODUCT.md: Proportionality` · När Proportionality-uppgifterna saknas frågar plan efter alla tre i frågeomgången i steg 4 och skriver in dina svar i Product-dokumentet, med unknown för den du lämnar öppen.
-  Ref: `skills/plan/SKILL.md:44`
+  Ref: `skills/plan/SKILL.md:50`
 - **wfis** · Skriver · `docs/specs/<feature>/s{NN}-{name}.md` · En FIS per story, bredvid sin plan. Sidhuvudet anger planens sökväg och storyns id. Dina svar skrivs in i den FIS-text de hör till, inte i en separat lista.
-  Ref: `skills/plan/SKILL.md:63, 81, 89`
+  Ref: `skills/plan/SKILL.md:69, 87, 95`
 - **wprd** · Skriver · bara för ett svar som ändrar ett krav · `prd.md, genom en ändring via clarify` · Ett svar som ändrar ett krav skrivs också in i prd.md, eftersom granskningen av utfallet läser PRD:n och aldrig FIS:en.
-  Ref: `skills/plan/SKILL.md:81`
+  Ref: `skills/plan/SKILL.md:87`
 - **wplan** · Skriver · `docs/specs/<feature>/plan.json` · Storyns rad: FIS-filens namn och status pending. För en story innehåller filen exakt en story, normalt S01. För flera stories skrevs filen vid uppdelningen, och varje rad fick sin FIS när den FIS:en skrevs.
-  Ref: `skills/plan/SKILL.md:85, 89 · skills/plan/references/breakdown.md:28–30, 52`
+  Ref: `skills/plan/SKILL.md:91, 95 · skills/plan/references/breakdown.md:30–32, 58`
 
 ### Flow: exec-plan
 
 - Skill: exec-plan
 - Title: Så går andthen:exec-plan till, steg för steg
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 eller senare
 - Lead: Exec-plan bygger det som står i FIS:en och är klar först när bevisen har körts. Får den en FIS kör den storyn i din session. Får den en plankatalog ger den varje story som är redo till en ny subagent som följer samma procedur. I normalfallet frågar den dig ingenting.
 - Size: 840 × 502
 - Rows: 16, 112, 418
 - Starts on: s3
-- Source: Bygger på skillen exec-plan i AndThen 1.4.0. Resten av guiden följer AndThen {andthen_version}.
+- Source: Bygger på skillen exec-plan i AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -484,10 +484,10 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 
 #### Details
 
-Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid taggen v1.4.0), sedan ett valfritt Example. Kortet visar Label som rubrik.
+Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ i AndThen 1.4.1), sedan ett valfritt Example. Kortet visar Label som rubrik.
 
 - **start** · Start · `/andthen:exec-plan [--auto] [--worktree] [--no-full-tier] <FIS | plan directory>` · Kör den i en ny session, eftersom FIS:en eller planen är hela dess kontext. --worktree kör planens oberoende stories parallellt i var sitt worktree. --auto gör körningen obevakad.
-  Ref: `skills/exec-plan/SKILL.md:3, 12–16 · README.md:66, 212–214`
+  Ref: `skills/exec-plan/SKILL.md:3, 12–16 · README.md:67, 219–221`
   Example:
   ```
   /andthen:exec-plan docs/specs/data-export/s01-data-export.md
@@ -497,37 +497,37 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 - **r1** · Läser · `docs/specs/<feature>/s{NN}-{name}.md` · FIS:en är det som gäller för storyn. Exec-plan implementerar hela FIS:en. Där detaljerna inte räcker väljer exec-plan den rimligaste tolkningen i stället för att stanna och skriver ned den som en rad ASSUMPTION:.
   Ref: `skills/exec-plan/references/story.md:3`
 - **r2** · Läser · `docs/specs/<feature>/plan.json` · Filen anger vilka stories som finns, vad var och en beror på och vilka som är klara. En plankörning läser den på nytt före varje våg.
-  Ref: `skills/exec-plan/references/story.md:10–13 · skills/exec-plan/references/plan-run.md:10, 15`
+  Ref: `skills/exec-plan/references/story.md:10–13 · skills/exec-plan/references/plan-run.md:10, 16`
 - **r3** · Läser · `Learnings och Tech Debt-posten för storyns område` · Exec-plan läser dem i början av Implement, före den första ändringen.
   Ref: `skills/exec-plan/references/story.md:17`
 - **r4** · Läser · `git status, före den första ändringen` · Exec-plan noterar först läget i arbetskatalogen, eftersom den kan vara delad. Det som git status visar då tillhör någon annan och ska aldrig återställas, stashas eller läggas i staging.
   Ref: `skills/exec-plan/references/story.md:19`
 - **r5** · Läser · bara när projektet har en · `dokumentet Testing Strategy` · Dokumentet Testing Strategy (teststrategin) avgör om testerna skrivs först. Där det, eller ditt uppdrag, kräver test först skrivs varje test före koden som det bevisar.
-  Ref: `skills/exec-plan/references/story.md:28`
+  Ref: `skills/exec-plan/references/story.md:29`
 - **g1** · Gateway · `en FIS → storykörning · en plankatalog eller dess plan.json → plankörning` · Det du anger avgör läget. En FIS körs alltid som en story, även med en plan.json bredvid, och en sådan finns alltid där. En plankatalog startar en plankörning.
   Ref: `skills/exec-plan/SKILL.md:39–45`
 - **p1** · Du svarar · bara på standardbranchen · `Plankörning, steg 1: Parse the plan` · På standardbranchen i remote-repot frågar exec-plan först en gång om du vill starta en feature-branch, eftersom varje story committar till den branch den startar på. Sedan läser den plan.json och kontrollerar att varje story som ska köras har en FIS. Saknas en FIS stannar exec-plan och hänvisar till plan, som skriver den.
   Ref: `skills/exec-plan/references/plan-run.md:7–11 · references/verification-evidence.md:46`
-- **p2** · Steg · `Plankörning, steg 2: Waves` · Före varje våg läser exec-plan plan.json på nytt och tar de stories vars beroenden alla är klara, i planens ordning. Utan --worktree körs de en i taget, eftersom stories i samma arbetskatalog också delar testkörningar. Med --worktree körs upp till ungefär fem samtidigt, och de slås ihop före nästa våg.
-  Ref: `skills/exec-plan/references/plan-run.md:15–18`
+- **p2** · Steg · `Plankörning, steg 2: Waves` · Före varje våg läser exec-plan plan.json på nytt och tar de stories vars beroenden alla är klara, i planens ordning. Först kontrollerar den varje tillstånd som ett gemensamt beslut kräver innan en story körs, till exempel en skapad branch eller en låst version, och stannar om något saknas. Utan --worktree körs de en i taget, eftersom stories i samma arbetskatalog också delar testkörningar. Med --worktree körs upp till ungefär fem samtidigt, och de slås ihop före nästa våg.
+  Ref: `skills/exec-plan/references/plan-run.md:12, 16–19`
 - **pd** · Steg · `Plankörning, steg 2: Dispatch` · Varje story går till en ny implementer-subagent som kör exec-plan på storyns FIS: storykörningen i bandet nedanför, obevakad och bara med de snabba kontrollerna. En story räknas som klar först när plan.json visar dess rad som done. De stories som beror på en misslyckad story rapporteras som överhoppade.
-  Ref: `skills/exec-plan/references/plan-run.md:20–28`
+  Ref: `skills/exec-plan/references/plan-run.md:21–29`
 - **pb** · Du svarar · bara vid en motsägelse eller ett ändrat omfång · `Between stories: Discovery triage, Simplify` · Efter varje story, eller varje våg, förs det som storyn upptäckte in i FIS:en för varje story som inte har börjat och som berörs. Vid en motsägelse eller ett ändrat omfång frågar exec-plan först: ändra specen nu, eller fortsätta. Väljer du att ändra stannar körningen där. Sedan får varje klar story en genomgång med simplify-code, som committas för sig.
-  Ref: `skills/exec-plan/references/plan-run.md:30, 70 · skills/exec-plan/references/between-stories.md:5–26 · README.md:201`
+  Ref: `skills/exec-plan/references/plan-run.md:31, 71 · skills/exec-plan/references/between-stories.md:5–26 · README.md:208`
 - **p3** · Steg · `Plankörning, steg 3: Final verification` · Varje story körde bara sina egna kontroller, och därför verifieras helheten en gång i slutet: bygge, lint och typer, integration mellan stories, den fulla testnivån och varje kontroll som en story sköt upp. När en kontroll är röd lagar en ny subagent felet med triage, och sedan körs kontrollen igen.
-  Ref: `skills/exec-plan/references/plan-run.md:32–47`
+  Ref: `skills/exec-plan/references/plan-run.md:33–48`
 - **a1** · Du svarar · bara när du kör storyn direkt, på standardbranchen eller med ett oavslutat beroende · `Storykörning, steg 1: Admission` · Exec-plan hittar storyns plan och rad genom FIS:ens sidhuvud och stannar om ingen plan.json innehåller storyn. Om storyn beror på en story som inte är klar frågar exec-plan om den ska köra ändå, och rekommenderar nej. På standardbranchen i remote-repot frågar den först om du vill starta en feature-branch. En subagent i en plankörning kör med --auto och frågar ingenting.
-  Ref: `skills/exec-plan/references/story.md:8–13 · skills/exec-plan/references/plan-run.md:21 · references/verification-evidence.md:46 · README.md:198–199`
-- **s2** · Steg · `Storykörning, steg 2: Implement` · Exec-plan sätter storyns rad till in-progress och bygger sedan tasks i FIS:ens ordning, där var och en ska klara sin Verify före nästa. Tester skrivs genom skillen testing. Ett rött bygge, test eller lint är arbete som ska göras klart, inte en brasklapp: det körs om tills det är grönt, med triage om det kör fast.
-  Ref: `skills/exec-plan/references/story.md:15–33 · skills/exec-plan/SKILL.md:21–26`
+  Ref: `skills/exec-plan/references/story.md:8–13 · skills/exec-plan/references/plan-run.md:22 · references/verification-evidence.md:46 · README.md:205–206`
+- **s2** · Steg · `Storykörning, steg 2: Implement` · Exec-plan sätter storyns rad till in-progress och bygger sedan tasks i FIS:ens ordning, där var och en ska klara sin Verify före nästa. I en plankörning kör en story bara bevisen för sina egna scenarier och kriterier, och bredare kontroller väntar till planens enda körning på det sammanslagna resultatet. Tester skrivs genom skillen testing. Ett rött bygge, test eller lint är arbete som ska göras klart, inte en brasklapp: det körs om tills det är grönt, med triage om det kör fast.
+  Ref: `skills/exec-plan/references/story.md:15–34 · skills/exec-plan/SKILL.md:21–26`
 - **s3** · Steg · `Storykörning, steg 3: Run the proofs yourself` · Exec-plan kör den fulla kontrollnivån en gång, sedan varje Proof och Verify och varje punkt på Final Validation Checklist. Den sparar en rad per bevis: vad som kördes, slutkoden och testverktygets egen resultatrad. De raderna är storyns bevis. Att minnas vad en task gjorde räknas inte.
-  Ref: `skills/exec-plan/references/story.md:37`
+  Ref: `skills/exec-plan/references/story.md:38`
 - **sr** · Steg · `Storykörning, steg 3: One fresh reviewer, always` · Sessionen som skrev koden kan inte själv stå för den oberoende granskningen. En ny granskare, en subagent, kör review med --quick --fix över storyns ändrade filer mot dess FIS och åtgärdar de fynd som är markerade Fix. Det är storyns enda fixomgång: de kontroller som rättelserna gjorde ogiltiga körs om. Allt annat skrivs in i FIS:en och rapporteras, utan att blockera.
-  Ref: `skills/exec-plan/references/story.md:38–49`
+  Ref: `skills/exec-plan/references/story.md:39–50`
 - **st** · Du svarar · bara vid en motsägelse eller ett ändrat omfång · `Storykörning, steg 4: Triage` · När du kör en story direkt sorteras upptäckterna innan raden skrivs. En begränsning läggs till i FIS:en för varje story som inte har börjat och som berörs. Vid en motsägelse eller ett ändrat omfång frågar den dig om ändringen ska göras först, och rekommenderar det.
-  Ref: `skills/exec-plan/references/story.md:53 · skills/exec-plan/references/between-stories.md:5–16`
+  Ref: `skills/exec-plan/references/story.md:54 · skills/exec-plan/references/between-stories.md:5–16`
 - **sc** · Steg · `Storykörning, steg 4: Complete` · Exec-plan skriver storyns rad: de verifierade task-id:na, sammanfattningen verified som citeras från steg 3, och först därefter status done. Den lägger till en punkt i Learnings för varje fälla och committar sedan allt med storyns trailers. En story som du kör direkt avslutas med en genomgång med simplify-code.
-  Ref: `skills/exec-plan/references/story.md:54–65`
+  Ref: `skills/exec-plan/references/story.md:55–66`
   Example:
   ```
   {type}({STORY_ID}): <the FIS title, lowercased>
@@ -536,34 +536,34 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
   Plan: {PLAN_FILE_PATH}
   ```
 - **end** · Slut · `rapporten, sedan en rad Next (fresh session):` · Rapporten börjar med det som gör att du kan stå för storyn utan att läsa diffen: hur den fungerar, var du bör läsa noga, vad som bestämdes utan att fråga och raden Reviewed:. Sedan kommer ett enda kommando. Efter en story är det nästa story som är redo, och när alla stories är klara är det granskningen av hela planen. En plankörning slutar normalt med kommandot för att granska hela planen. Det skrivs ut men körs aldrig åt dig. Valde du en ändring vid triage stannar körningen och anger den ändringen i stället.
-  Ref: `skills/exec-plan/references/story.md:66–75 · skills/exec-plan/SKILL.md:63–74 · skills/exec-plan/references/plan-run.md:49–70 · README.md:208`
+  Ref: `skills/exec-plan/references/story.md:67–76 · skills/exec-plan/SKILL.md:63–74 · skills/exec-plan/references/plan-run.md:50–71 · README.md:215`
   Example (formen, inte exakt ordalydelse):
   ```
   Next (fresh session): /andthen:review --fix docs/specs/<feature>/plan.json
   ```
 - **wcode** · Skriver · `storyns commit` · Ändringarna, med ett test för varje scenario som saknade ett. Varje ändrad rad går att spåra till en task i FIS:en, ett godkänt fynd, förenklingen eller en liten uppstädning. Storykörningen committar själv, utan att fråga.
-  Ref: `skills/exec-plan/references/story.md:4, 28, 56 · references/verification-evidence.md:43`
+  Ref: `skills/exec-plan/references/story.md:4, 29, 57 · references/verification-evidence.md:43`
 - **wfis** · Skriver · `## Implementation Observations, ## Discovered Requirements` · Storyns egen FIS får sina antaganden, sina noteringar om avvikelser och raden Reviewed:, som ship senare citerar i pull requesten. FIS:en för en story som inte har börjat får de upptäckter som berör den.
-  Ref: `skills/exec-plan/references/story.md:3, 48–49 · skills/exec-plan/references/between-stories.md:7–10`
+  Ref: `skills/exec-plan/references/story.md:3, 49–50 · skills/exec-plan/references/between-stories.md:7–10`
 - **wplan** · Skriver · `plan.json: status, completedTaskIds, verified` · Raden sätts till in-progress när den första tasken startar. Den blir done först när verified är ifyllt: tidpunkten och en rad som citeras från en kontroll som faktiskt kördes.
-  Ref: `skills/exec-plan/references/story.md:19, 54`
+  Ref: `skills/exec-plan/references/story.md:19, 55`
   Example:
   ```
   {cmd} -> exit=0, Ran 4 tests, OK
   ```
 - **wlearn** · Skriver · bara när storyn gick i en fälla · `dokumentet Learnings` · Varje fälla som storyn gick i blir en punkt under det ämne där den passar. En ändring som användarna märker får också en rad i ändringsloggen, om projektet har en.
-  Ref: `skills/exec-plan/references/story.md:55`
+  Ref: `skills/exec-plan/references/story.md:56`
 
 ### Flow: review
 
 - Skill: review
 - Title: Så går andthen:review --fix till, steg för steg
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 eller senare
 - Lead: Review visar vad den har täckt innan den ger ett utlåtande. Den avgör vilka linser som gäller, prövar varje yta och markerar varje godkänt fynd som Fix eller Note. Med --fix åtgärdar den sedan Fix-fynden i en omgång och committar dem. Det här är den fullständiga granskningen, utan --quick.
 - Size: 840 × 418
 - Rows: 16, 112, 332
 - Starts on: s4
-- Source: Bygger på skillen review i AndThen 1.4.0. Resten av guiden följer AndThen {andthen_version}.
+- Source: Bygger på skillen review i AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -611,7 +611,7 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 
 #### Details
 
-Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid taggen v1.4.0), sedan ett valfritt Example. Kortet visar Label som rubrik.
+Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ i AndThen 1.4.1), sedan ett valfritt Example. Kortet visar Label som rubrik.
 
 - **start** · Start · `/andthen:review [--mode …] [--quick] [--fix] [target]` · Det som granskas är filer, en PRD, en plan eller en FIS, eller en pull request. När en plan är byggd är det dess plan.json. --fix avvisas för en pull request. En direkt uppmaning som ”review this and fix what you find” räknas som --fix.
   Ref: `skills/review/SKILL.md:3, 12–16, 25 · skills/exec-plan/SKILL.md:74`
@@ -646,9 +646,9 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 - **g1** · Gateway · `något är markerat Fix → fixomgång · annars → hoppa över den och säg varför` · --fix hoppar över fixomgången bara för en ren rapport, ett PASS från enbart linsen gap utan fynd, eller en rapport där varje fynd är markerat Note. Den säger vilket det är.
   Ref: `skills/review/references/full-review.md:126`
 - **br** · Du svarar · bara på standardbranchen · `commit-regeln` · Rättelserna committas till den aktuella branchen. På standardbranchen i remote-repot frågar review --fix därför först en gång om du vill starta en feature-branch.
-  Ref: `references/verification-evidence.md:46 · README.md:225`
+  Ref: `references/verification-evidence.md:46 · README.md:232`
 - **fx** · Steg · `Full review, Follow-up: --fix` · Review lämnar rapporten till implement-fix, som åtgärdar de fynd som är markerade Fix, kör kontrollerna igen och skriver in i rapporten vad som hände med varje fynd. Det är en omgång, utan ny granskning. Den verifierade ändringen committas. Innan implement-fix ändrar något kan den stanna och fråga om ett fynd som den inte kan klassa, eller om ett beslut som inget dokumenterar.
-  Ref: `skills/review/references/full-review.md:126 · README.md:225 · skills/review/references/report-template.md:91 · skills/implement-fix/SKILL.md:44, 71`
+  Ref: `skills/review/references/full-review.md:126 · README.md:232 · skills/review/references/report-template.md:91 · skills/implement-fix/SKILL.md:44, 71`
 - **nt** · Du svarar · bara när det finns Notes eller uppskjutna fynd kvar · `implement-fix: den avslutande frågan` · Det är du som avgör Notes: en Note rättas aldrig bara för att en Fix låg nära. Fixomgången avslutas med en fråga som gäller varje öppen Note och varje uppskjutet fynd, med en rekommendation för var och en.
   Ref: `skills/review/references/full-review.md:126 · skills/implement-fix/SKILL.md:54, 148`
 - **end** · Slut · `rapportens sökväg, sedan högst en rad Next` · Review skriver ut rapportens sökväg och avslutar med ett enda kommando, för det första fallet som gäller. Om fixomgången rättade ett fynd som var CRITICAL eller HIGH, eller lämnade en Fix delvis löst: review --fix igen i en ny session, eftersom omgången kontrollerade varje fynd men inte om rättelserna förstörde något annat. En lucka på PRD-sidan: clarify. En designändring som inget dokumenterar: decide. Fynd markerade Fix utan --fix: implement-fix. En plan som är redo: ship. En plan som hålls tillbaka av ett uppskjutet fynd som är CRITICAL eller HIGH får Next: blocked, med varje hinder. Annars skrivs ingen rad ut.
@@ -670,12 +670,12 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 
 - Skill: ship
 - Title: Så går andthen:ship till, steg för steg
-- Version: AndThen 1.4.0
+- Version: AndThen 1.4.1 eller senare
 - Lead: Ship avslutar branchen. Den letar efter öppet arbete, tar vara på lärdomarna i FIS-filerna, skriver pull requesten och committar. Inget lämnar din dator före ditt ja: en enda fråga gäller pushen, pull requesten och om planfilerna ska tas bort.
 - Size: 840 × 418
 - Rows: 16, 112, 332
 - Starts on: ask2
-- Source: Bygger på skillen ship i AndThen 1.4.0. Resten av guiden följer AndThen {andthen_version}.
+- Source: Bygger på skillen ship i AndThen 1.4.1.
 
 | Id | Label | Subtitle | Shape | Box | Border | Label side |
 | - | - | - | - | - | - | - |
@@ -731,10 +731,10 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 
 #### Details
 
-Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid taggen v1.4.0), sedan ett valfritt Example. Kortet visar Label som rubrik.
+Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ i AndThen 1.4.1), sedan ett valfritt Example. Kortet visar Label som rubrik.
 
 - **start** · Start · `/andthen:ship [--auto] [plan.json path] [notes for the pull request]` · Allt efter kommandot är valfritt: en sökväg till plan.json och vilken branch pull requesten ska gå mot eller vad den ska säga. --auto ger ditt ja till pushen och pull requesten.
-  Ref: `skills/ship/SKILL.md:3, 13, 26 · README.md:319–320`
+  Ref: `skills/ship/SKILL.md:3, 13, 26 · README.md:326–327`
   Example:
   ```
   /andthen:ship docs/specs/data-export/plan.json
@@ -769,7 +769,7 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
 - **ask2** · Du svarar · `Steg 5: en fråga, och sedan väntar ship` · En fråga: pusha och öppna pull requesten? För en plan som är redo, och vars filer git spårar, gäller samma fråga också om planfilerna ska tas bort, och ship rekommenderar ja. Frågan namnger också funktionens kataloger med wireframes och mockups, och erbjuder skärmbilder när branchen ändrar synligt UI.
   Ref: `skills/ship/SKILL.md:136–142`
 - **g2** · Gateway · `ja → publicera · nej → rapporten, med kommandona som återstår` · Ship tar bort filer, stämplar Shipped och markerar shipped bara när pushen går igenom, eller när repot saknar remote. Säger du nej tas inget bort, stämplas eller märks, och planfilerna ligger kvar till nästa körning.
-  Ref: `skills/ship/SKILL.md:145 · README.md:308`
+  Ref: `skills/ship/SKILL.md:145 · README.md:315`
 - **dl** · Steg · bara om du valde borttagning · `Steg 5: vid borttagning` · Borttagningen committas före pushen: plan.json, dess FIS-filer, en eventuell intent.md och en eventuell katalog superseded/ försvinner. prd.md ligger kvar och får en rad Shipped i samma commit. Med Record: tracker tas även den bort, när ärendena är publicerade. Länkar till en borttagen fil pekas om till det som finns kvar. Behåller du planen får plan.json i stället markeringen shipped.
   Ref: `skills/ship/SKILL.md:146–153`
 - **pu** · Steg · `Steg 5: med ditt ja och ett remote-repo` · Ship pushar branchen och öppnar pull requesten, med eventuella skärmbilder bifogade. För en publicerad plan uppdaterar den också planens ärenden och lägger till en stängande länk för varje ärende som mergen avslutar.
@@ -787,7 +787,7 @@ Format: id · Kind · Path · Text, sedan Ref (fil och rader under plugin/ vid t
   > **Shipped**: <UTC ISO-8601 minute>
   ```
 - **wpr** · Skriver · `pull requesten, eller en merge request i GitLab` · Här lever syftet och bevisen vidare efter branchen, eftersom planfilerna oftast tas bort och granskningsrapporten oftast aldrig committas. Den har ett synligt avsnitt Decided without asking och slutar med en Ship summary.
-  Ref: `skills/ship/SKILL.md:79, 103–112 · README.md:288`
+  Ref: `skills/ship/SKILL.md:79, 103–112 · README.md:295`
 
 ## Produkt och PRD – PRODUCT.md och prd.md: krav på två nivåer
 
@@ -870,11 +870,11 @@ Component: tre tonade kort med pilar och etiketter emellan (staplade, med pilar 
 
 ### När blir det Vertical Slices
 
-`plan` avgör det i sitt steg 3, One story or several. En story är per definition en vertikal slice: något du kan demonstrera genom alla lager.
+`plan` avgör det i sitt steg 3, One story or several. En story är en vertikal slice: något du kan demonstrera genom alla lager. Det enda undantaget är en story utan beteende som användaren ser, till exempel en migrering: den delas efter modul och bevisas med tester.
 
 1. **En story när arbetet ryms.** Arbetet förblir en story när det är en vertikal slice som ryms i en enda exec-körning med ny kontext och lite marginal, ungefär 12 tasks.
 2. **Annars så få slices som möjligt.** `plan` delar upp arbetet i så få stories som täcker källan, utan överlapp. Den delar aldrig upp efter lager, som endpoint, handler och UI var för sig.
-3. **För stort delas tunnare.** En story som kommer tillbaka med `OVERSIZE:` delas i tunnare vertikala slices.
+3. **För stort delas tunnare.** En story som kommer tillbaka med `OVERSIZE:` delas i tunnare vertikala slices, eller så väljer du att behålla den som en.
 4. **Gränser och överlapp.** Där modulgränserna är starka delas arbetet längs dem, och `sharedDecisions` låser gränssnittet. Stories som skulle röra ungefär samma filer slås ihop, utom ett gående skelett: när huvudflödet går genom flera stories är den första dess tunnaste väg genom hela flödet, och de stories som bygger på den beror på den.
 
 ### Se upp med namnen
@@ -906,9 +906,9 @@ Merge label: merge
 
 ### Vem avgör
 
-1. **plan drar upp beroendena.** `dependsOn` innehåller bara orsakssamband: en story beror på en annan bara när den använder något som den andra storyn skapar, ett kontrakt eller ett beslut. Stories som skulle röra ungefär samma filer slås ihop till en, och ett gränssnitt som två stories delar låses i `sharedDecisions`. plans sista rad anger `exec-plan` på FIS:en för den första storyn som är redo, och varje körning anger nästa. Att köra hela katalogen, med eller utan `--worktree`, är ditt val.
+1. **plan drar upp beroendena.** `dependsOn` innehåller varje ordning som körningen måste hålla: en story beror på en annan när den använder något som den andra storyn skapar, ett kontrakt eller ett beslut, eller när båda ändrar samma eller angränsande rader. Stories som skulle röra ungefär samma filer slås ihop till en, och ett gränssnitt som två stories delar låses i `sharedDecisions`. plans sista rad anger `exec-plan` på FIS:en för den första storyn som är redo, och varje körning anger nästa. Att köra hela katalogen, med eller utan `--worktree`, är ditt val.
 2. **exec-plan tar en våg i taget.** Före varje omgång läser den `plan.json` igen och tar de stories vars beroenden är klara. Med `--worktree` startar den upp till ungefär fem av dem samtidigt, var och en som en ny subagent på en egen branch, `story/<id>`, i ett eget worktree.
-3. **Mergen har sista ordet.** Varje färdig story mergas med `git merge --no-ff` innan nästa omgång startar, så att de stories som beror på den utgår från en bas som har dess arbete. En mergekonflikt gör att storyn misslyckas, utom när båda sidor bara har lagt till rader i ett dokument som bara växer, till exempel Learnings. En misslyckad story behåller sitt worktree, och de stories som beror på den hoppas över. Efter varje mergad omgång körs en förenklingsrunda över dess stories, och det de upptäckte förs in i FIS-filerna för stories som inte har börjat.
+3. **Mergen har sista ordet.** Varje färdig story mergas med `git merge --no-ff` innan nästa omgång startar, så att de stories som beror på den utgår från en bas som har dess arbete. En mergekonflikt gör att storyn misslyckas, utom när båda sidor bara har lagt till rader i ett dokument som bara växer, till exempel Learnings. En misslyckad story behåller sitt worktree, och de stories som beror på den hoppas över. Efter varje mergad omgång förs det som dess stories upptäckte in i FIS-filerna för stories som inte har börjat, och en förenklingsrunda körs över omgången.
 
 Förutsättningar: `--worktree` stoppar före den första storyn om en spårad fil har ändringar som inte är committade, eller om `plan.json` inte är committad. Ett worktree innehåller bara det som är committat.
 
