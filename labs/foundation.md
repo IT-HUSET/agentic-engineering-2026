@@ -41,7 +41,7 @@ The *Agentic Engineering Playbook* has a chapter behind each step if you want th
 
 ### Input
 
-- A clone of your own repo created from this one (recommended, see the [README](../README.md#get-started)), Claude Code authenticated, AndThen installed as in the [README](../README.md#get-started).
+- A clone of your own repo created from this one (see the [README](../README.md#get-started)), Claude Code authenticated, AndThen installed as in the [README](../README.md#get-started).
 - The prep session (live or recorded).
 - **Check the install.** Open a terminal in `todo-app/`. In Claude Code run `/plugin` and confirm `andthen` is installed. If `/andthen:` commands are unknown, restart Claude Code.
 

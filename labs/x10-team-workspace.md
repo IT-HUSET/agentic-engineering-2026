@@ -6,7 +6,7 @@
 
 **What you have at the end:** a personal home each, `team-home` with an `AGENTS.md`, a catalog file per repo and a plugin installed in one of your repos, two ADRs for the choices that are hard to undo, and a measured answer to "what does each one add?" from three questions asked in three arms.
 
-> **Skills:** `clarify`, `decide`, `plan`, `exec-plan`, `review`, `ship`, `init`, and Claude Code's plugin marketplace, hooks and `AGENTS.md` · Builds on the skill and hooks from [X9](x9-harness-workshop.md). Claude Code only: a team on Codex or Copilot CLI can keep `AGENTS.md` and the catalog, but the plugin format here is not checked for their hosts.
+> **Skills:** `clarify`, `decide`, `plan`, `exec-plan`, `review`, `ship`, `init`, and Claude Code's plugin marketplace, hooks and `AGENTS.md` · Builds on the skill and hooks from [X9](x9-harness-workshop.md).
 
 ## When to pull it
 
