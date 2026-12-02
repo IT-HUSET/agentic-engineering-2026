@@ -27,7 +27,7 @@ Pick **one** of four paths. Don't set up two.
 - **Admin rights:** installing WSL2 or Docker needs them. `uv` and Claude Code install into your home folder and do not.
 - **You don't need:** Python (see step 2), Node, or an IDE on paths A and B.
 
-On paths C and D the container has all of the tools below, with AndThen already installed, so skip ahead to [Get started](#get-started). In a codespace there is nothing to clone: create your repo in step 1, then start the codespace as the dev container README shows.
+On paths C and D the container has all of the tools below, with AndThen already installed, so skip ahead to [Get started](#get-started). In a codespace there is nothing to clone: create your repo in step 1, then start the codespace as the dev container README shows. Skip step 2, and [sign in inside the container](.devcontainer/README.md#sign-in-inside-the-container) before step 3.
 
 Paths A and B, three steps:
 

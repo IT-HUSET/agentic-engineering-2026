@@ -185,6 +185,8 @@ print()
 if failures == 0:
     print("GREEN: ready for Day 1.")
     print("Next: start claude in todo-app/ and ask 'What does this app do? Answer in three lines.'")
+elif os.environ.get("CODESPACES") or os.environ.get("REMOTE_CONTAINERS") or Path("/.dockerenv").exists():
+    print(f"RED: {failures} thing(s) to fix above. In the dev container: see 'Sign in inside the container' in .devcontainer/README.md.")
 else:
     print(f"RED: {failures} thing(s) to fix above. Stuck? Use the dev container (see README).")
 sys.exit(1 if failures else 0)
