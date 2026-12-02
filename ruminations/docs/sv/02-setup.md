@@ -75,21 +75,23 @@ Component: lavendelfärgat kort med en rand överst.
 
 Studio är ett visuellt komplement till AndThen. Den visar filerna som AndThen skriver som tavlor du kan bläddra i, så att specar, planer och beslut blir lättare att granska tillsammans. Studio är en enda binärfil som bara körs på din dator.
 
-Note (med låsikon): Repot är privat. Be din kursledare om åtkomst om länken ger 404.
+Installera Studio med installationsskriptet, i en terminal och inte i Claude Code. Binärfilerna är publika, så du behöver varken GitHub-konto eller åtkomst till något. I dev containern finns Studio redan. Välj ditt system:
 
-Installera Studio med GitHub CLI. Du behöver vara inloggad (`gh auth login`) och ha åtkomst till repot. Kör kommandot i en terminal, inte i Claude Code. Välj ditt system:
+Interactive component: tre små växlingsknappar, ”macOS (Apple silicon) / Linux”, ”Windows (PowerShell)” och ”macOS (Intel)”, som väljer vilket kommando som visas. Standard: Windows när webbläsaren rapporterar Windows, annars macOS (Apple silicon) / Linux. Kommandorutan är dold från början bakom samma knapp ”Visa kommando” som i stegen ovan.
 
-Interactive component: två små växlingsknappar, ”macOS / Linux” och ”Windows (PowerShell)”, som väljer vilket kommando som visas. Standard: Windows när webbläsaren rapporterar Windows, annars macOS / Linux. Kommandorutan är dold från början bakom samma knapp ”Visa kommando” som i stegen ovan.
-
-- macOS / Linux: Skriptet installerar i `~/.local/bin`. Om mappen inte finns i din `PATH` skriver skriptet ut raden som du ska lägga till i din skalprofil.
-  Command: `gh release download -R IT-HUSET/andthen-studio -p install.sh -O - | sh`
+- macOS (Apple silicon) / Linux: Skriptet installerar i `~/.local/bin`. Om mappen inte finns i din `PATH` skriver skriptet ut raden som du ska lägga till i din skalprofil.
+  Command: `curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.sh | sh`
 - Windows (PowerShell): Skriptet installerar i `%LOCALAPPDATA%\Programs\andthen-studio` och lägger till mappen i `PATH` för din användare. Öppna en ny terminal efteråt.
-  Command: `gh release download -R IT-HUSET/andthen-studio -p install.ps1 -O - | Out-String | Invoke-Expression`
+  Command: `irm https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.ps1 | iex`
+- macOS (Intel): Studio 0.3.0 och senare kräver Apple silicon. Kommandot installerar 0.2.2, den sista releasen för Intel-Mac, i `~/.local/bin`.
+  Command: `curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/download/v0.2.2/install.sh | ANDTHEN_STUDIO_VERSION=v0.2.2 sh`
 
-Kontrollera: `andthen_studio --version` skriver ut den installerade releasen.
+Hellre Homebrew eller Scoop? Kommandona finns på releasesidan. Välj ett sätt per dator, eftersom vart och ett installerar en egen kopia.
+
+Kontrollera: `andthen_studio --version` skriver ut den installerade releasen. Vid start säger Studio till om det finns en nyare.
 
 Button: Så använder du Studio i kursen → (studio)
-Button: [Öppna AndThen Studio på GitHub →](https://github.com/IT-HUSET/andthen-studio)
+Button: [Studios releaser på GitHub →](https://github.com/IT-HUSET/homebrew-andthen-studio)
 
 ## Vart du går härnäst
 

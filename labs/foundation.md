@@ -288,7 +288,7 @@ Two tasks, the first without a skill.
    ```text
    /andthen:visualize <feature-dir>/plan.json "story dependencies, and which stories could run at the same time"
    ```
-   It writes one self-contained page, `.agent_temp/visualize/plan.html`, and looks at the rendered page before it hands it over. With no browser in reach it reports the page as **unchecked**: open it yourself. Compare it with what you read out of the JSON: did you get the parallel stories right? The page is a derived copy and is never committed. If you run AndThen Studio (it is installed in the dev container), its Plan board shows the same plan, live.
+   It writes one self-contained page, `.agent_temp/visualize/plan.html`, and looks at the rendered page before it hands it over. With no browser in reach it reports the page as **unchecked**: open it yourself. Compare it with what you read out of the JSON: did you get the parallel stories right? The page is a derived copy and is never committed. If you run AndThen Studio (the guide's Setup tab installs it, and the dev container has it), its Plan board shows the same plan, live.
 
    Then park the result so the next run starts clean. Because this run is reading material, its edits to `prd.md` are parked too: answers in the requirements round and the final round can each edit it, through a `clarify` run inside `plan`. Save the PRD diff beside the parked plan, then restore the PRD you committed in F3:
    ```bash

@@ -1248,21 +1248,19 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
         <p class="eyebrow">Installera också</p>
         <h3 id="studio-title">AndThen Studio</h3>
         <p>Studio är ett visuellt komplement till AndThen. Den visar filerna som AndThen skriver som tavlor du kan bläddra i, så att specar, planer och beslut blir lättare att granska tillsammans. Studio är en enda binärfil som bara körs på din dator.</p>
-        <p class="note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-          Repot är privat. Be din kursledare om åtkomst om länken ger 404.
-        </p>
-        <p>Installera Studio med GitHub CLI. Du behöver vara inloggad (<span class="k">gh auth login</span>) och ha åtkomst till repot. Kör kommandot i en terminal, inte i Claude Code. Välj ditt system:</p>
+        <p>Installera Studio med installationsskriptet, i en terminal och inte i Claude Code. Binärfilerna är publika, så du behöver varken GitHub-konto eller åtkomst till något. I dev containern finns Studio redan. Välj ditt system:</p>
         <div class="os-toggle" role="radiogroup" aria-label="Ditt system" id="os-toggle">
-          <button type="button" role="radio" id="os-unix" aria-checked="true">macOS / Linux</button>
+          <button type="button" role="radio" id="os-unix" aria-checked="true">macOS (Apple silicon) / Linux</button>
           <button type="button" role="radio" id="os-win" aria-checked="false" tabindex="-1">Windows (PowerShell)</button>
+          <button type="button" role="radio" id="os-intel" aria-checked="false" tabindex="-1">macOS (Intel)</button>
         </div>
         <p id="studio-os-text"></p>
         <div class="cmd"><code id="studio-cmd"></code><button type="button" id="studio-copy" aria-label="Kopiera installationskommandot">Kopiera</button></div>
-        <p class="studio-check">Kontrollera: <span class="k">andthen_studio --version</span> skriver ut den installerade releasen.</p>
+        <p>Hellre Homebrew eller Scoop? Kommandona finns på releasesidan. Välj ett sätt per dator, eftersom vart och ett installerar en egen kopia.</p>
+        <p class="studio-check">Kontrollera: <span class="k">andthen_studio --version</span> skriver ut den installerade releasen. Vid start säger Studio till om det finns en nyare.</p>
         <div class="next-row">
           <button type="button" class="primary" data-goto="studio">Så använder du Studio i kursen →</button>
-          <a class="ghost" href="https://github.com/IT-HUSET/andthen-studio" target="_blank" rel="noopener">Öppna AndThen Studio på GitHub →</a>
+          <a class="ghost" href="https://github.com/IT-HUSET/homebrew-andthen-studio" target="_blank" rel="noopener">Studios releaser på GitHub →</a>
         </div>
       </div>
 
@@ -2851,13 +2849,13 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
       <p class="lead">AndThen lämnar sitt arbete i filer: PRD:n, ADR:er, plan.json, FIS:en och granskningsrapporter. Studio visar filerna i din webbläsare, live från arbetskatalogen och git, så att du kan läsa, kontrollera och diskutera dem medan Core Loop pågår. Du arbetar kvar i Claude Code och tittar i Studio.</p>
       <ul class="lab-facts">
         <li><span class="lab-fact-k">Körs på:</span> bara din dator, <span class="k">http://127.0.0.1:7420</span></li>
-        <li><span class="lab-fact-k">Läser:</span> artefakterna från AndThen <span class="k">1.0.0-rc.6</span> och senare</li>
-        <li><span class="lab-fact-k">Skärm:</span> webbläsare på dator, ingen mobillayout</li>
-        <li><span class="lab-fact-k">Status:</span> privat repo, före 1.0</li>
+        <li><span class="lab-fact-k">Läser:</span> artefakterna från AndThen <span class="k">1.4.1</span></li>
+        <li><span class="lab-fact-k">Skärm:</span> webbläsare på dator, smala fönster fungerar också</li>
+        <li><span class="lab-fact-k">Status:</span> före 1.0, publika binärfiler, privat källkod</li>
       </ul>
       <div class="next-row">
         <button type="button" class="primary" data-goto="setup">Installera Studio på fliken Installation →</button>
-        <a class="ghost" href="https://github.com/IT-HUSET/andthen-studio" target="_blank" rel="noopener">AndThen Studio på GitHub →</a>
+        <a class="ghost" href="https://github.com/IT-HUSET/homebrew-andthen-studio" target="_blank" rel="noopener">Studios releaser på GitHub →</a>
       </div>
     </section>
 
@@ -2887,6 +2885,7 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
             <tr><td><strong>Project home</strong></td><td class="desc">Alla artefakter som Studio har hittat, grupperade efter typ: projektdokument, ADR:er, krav, granskningsrapporter, modeller och tavlor, och dessutom git-worktrees. Sidofältet länkar till de dokument som Index nämner.</td><td><span class="f-chips"><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F1" aria-label="Öppna steg F1 i Foundation Lab">F1</button></span></td></tr>
             <tr><td><strong>Reader</strong></td><td class="desc">PRD:er, ADR:er, ordlistan och annan markdown, med en lista över avsnitten och avsnitt som går att länka till.</td><td><span class="f-chips"><button type="button" class="f-chip tint-red" data-goto="lab" data-lab-step="F2" aria-label="Öppna steg F2 i Foundation Lab">F2</button><button type="button" class="f-chip tint-cream" data-goto="lab" data-lab-step="F3" aria-label="Öppna steg F3 i Foundation Lab">F3</button></span></td></tr>
             <tr><td><strong>Plan board</strong></td><td class="desc">En plans stories som statuskolumner, med beroenden och hur långt uppgifterna har kommit. En story öppnar sin FIS och diffen för sina ändringar, som Studio hittar via storyns commit-trailers, dess branch eller ändringar som inte är committade.</td><td><span class="f-chips"><button type="button" class="f-chip tint-green" data-goto="lab" data-lab-step="F4" aria-label="Öppna steg F4 i Foundation Lab">F4</button><button type="button" class="f-chip tint-teal" data-goto="lab" data-lab-step="F5" aria-label="Öppna steg F5 i Foundation Lab">F5</button></span></td></tr>
+            <tr><td><strong>Decision inbox</strong></td><td class="desc">Valen som agenterna gjorde utan att fråga dig och besluten som behöver dig, hämtade ur planens filer och pull requesten, vart och ett med en länk till sitt avsnitt. Markera en post som sedd så försvinner den ur räkningen.</td><td><span class="f-chips"><button type="button" class="f-chip tint-teal" data-goto="lab" data-lab-step="F5" aria-label="Öppna steg F5 i Foundation Lab">F5</button><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F7" aria-label="Öppna steg F7 i Foundation Lab">F7</button></span></td></tr>
             <tr><td><strong>Review report</strong></td><td class="desc">En granskningsrapport med lins, granskningsobjekt, utlåtande, fyndindex, täckningsmatris och <span class="k">## Remediation Status</span>.</td><td><span class="f-chips"><button type="button" class="f-chip tint-lav" data-goto="lab" data-lab-step="F6" aria-label="Öppna steg F6 i Foundation Lab">F6</button></span></td></tr>
             <tr><td><strong>Walkthroughs</strong></td><td class="desc">En guidad genomgång som en agent har skrivit av en pull request eller ett git-intervall, till exempel <span class="k">main...feat/shared-lists</span>. Den har fokuspunkter för granskaren och en ”reviewed”-markering per fil.</td><td><span class="f-chips"><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F7" aria-label="Öppna steg F7 i Foundation Lab">F7</button></span></td></tr>
             <tr><td><strong>Notes</strong></td><td class="desc">Anteckningar som du fäster vid ett avsnitt i vilken vy som helst. Kopiera dem som markdown eller skicka dem till en agent.</td><td><span class="f-chips"><button type="button" class="f-chip tint-red" data-goto="lab" data-lab-step="F2" aria-label="Öppna steg F2 i Foundation Lab">F2</button><button type="button" class="f-chip tint-cream" data-goto="lab" data-lab-step="F3" aria-label="Öppna steg F3 i Foundation Lab">F3</button><button type="button" class="f-chip tint-green" data-goto="lab" data-lab-step="F4" aria-label="Öppna steg F4 i Foundation Lab">F4</button></span></td></tr>
@@ -2926,7 +2925,7 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
       <details class="trouble"><summary>Startsidan visar 0 planer</summary><div class="trouble-body"><p><span class="k">plan.json</span> finns under <span class="k">docs/specs/</span> bara mellan F4 och F7. Före F4 finns ingen än, och <span class="k">ship</span> tar bort den i F7, så då är 0 planer rätt svar. En plan som du har parkerat i <span class="k">.agent_temp/</span> visas inte heller. Om en plan borde synas: kontrollera raden Specs &amp; Plans i Index, eller starta Studio med <span class="k">--specs-dir docs/specs</span>.</p></div></details>
       <details class="trouble"><summary>Modeller, tavlor och genomgångar är tomma</summary><div class="trouble-body"><p>Det är väntat i Foundation Lab. Atlasen kräver <span class="k">andthen:describe --model</span>, event storms och kontextkartor kräver <span class="k">andthen:architecture</span>, och en genomgång dyker upp först när du har skapat en.</p></div></details>
       <details class="trouble"><summary>AI-åtgärderna är avstängda</summary><div class="trouble-body"><p>Studio kräver Claude Code <span class="k">2.1.273</span> eller senare, eller Codex <span class="k">0.154.0</span> eller senare, i <span class="k">PATH</span>. Utskriften vid start visar vilken av dem Studio hittade. Peka på en annan körbar fil med <span class="k">--agent claude --agent-bin &lt;path&gt;</span>.</p></div></details>
-      <details class="trouble"><summary>Är min version aktuell?</summary><div class="trouble-body"><p><span class="k">andthen_studio --version</span> skriver ut den installerade releasen. Studio letar aldrig själv efter uppdateringar: jämför med releasesidan och kör installationskommandot igen för att uppdatera.</p></div></details>
+      <details class="trouble"><summary>Är min version aktuell?</summary><div class="trouble-body"><p><span class="k">andthen_studio --version</span> skriver ut den installerade releasen, och vid start säger Studio till när en nyare finns. Uppdatera genom att köra installationskommandot igen, eller med <span class="k">brew upgrade andthen-studio</span> eller <span class="k">scoop update andthen-studio</span> om du installerade så.</p></div></details>
     </section>
 
     <section class="wrap studio-end" aria-label="Vart du går härnäst">
@@ -4092,9 +4091,10 @@ var ARTS = {
     copy($('studio-cmd').textContent, $('studio-cmd'), this);
   });
   /* Studio install command: macOS / Linux or Windows */
-  var OS = {"unix": {"text": "Skriptet installerar i <span class=\"k\">~/.local/bin</span>. Om mappen inte finns i din <span class=\"k\">PATH</span> skriver skriptet ut raden som du ska lägga till i din skalprofil.", "cmd": "gh release download -R IT-HUSET/andthen-studio -p install.sh -O - | sh"}, "win": {"text": "Skriptet installerar i <span class=\"k\">%LOCALAPPDATA%\\Programs\\andthen-studio</span> och lägger till mappen i <span class=\"k\">PATH</span> för din användare. Öppna en ny terminal efteråt.", "cmd": "gh release download -R IT-HUSET/andthen-studio -p install.ps1 -O - | Out-String | Invoke-Expression"}};
+  var OS = {"unix": {"text": "Skriptet installerar i <span class=\"k\">~/.local/bin</span>. Om mappen inte finns i din <span class=\"k\">PATH</span> skriver skriptet ut raden som du ska lägga till i din skalprofil.", "cmd": "curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.sh | sh"}, "win": {"text": "Skriptet installerar i <span class=\"k\">%LOCALAPPDATA%\\Programs\\andthen-studio</span> och lägger till mappen i <span class=\"k\">PATH</span> för din användare. Öppna en ny terminal efteråt.", "cmd": "irm https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.ps1 | iex"}, "intel": {"text": "Studio 0.3.0 och senare kräver Apple silicon. Kommandot installerar 0.2.2, den sista releasen för Intel-Mac, i <span class=\"k\">~/.local/bin</span>.", "cmd": "curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/download/v0.2.2/install.sh | ANDTHEN_STUDIO_VERSION=v0.2.2 sh"}};
+  var OS_ORDER = ['unix', 'win', 'intel'];
   function pickOs(k, focus) {
-    ['unix', 'win'].forEach(function (o) {
+    OS_ORDER.forEach(function (o) {
       var b = $('os-' + o), on = o === k;
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
@@ -4105,10 +4105,13 @@ var ARTS = {
   }
   $('os-unix').addEventListener('click', function () { pickOs('unix'); });
   $('os-win').addEventListener('click', function () { pickOs('win'); });
+  $('os-intel').addEventListener('click', function () { pickOs('intel'); });
   $('os-toggle').addEventListener('keydown', function (e) {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
     e.preventDefault();
-    pickOs($('os-unix').getAttribute('aria-checked') === 'true' ? 'win' : 'unix', true);
+    var i = OS_ORDER.filter(function (o) { return $('os-' + o).getAttribute('aria-checked') === 'true'; })[0];
+    var step = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1;
+    pickOs(OS_ORDER[(OS_ORDER.indexOf(i) + step + OS_ORDER.length) % OS_ORDER.length], true);
   });
   pickOs(/Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent) ? 'win' : 'unix');
   /* Copy buttons on the Studio tab */

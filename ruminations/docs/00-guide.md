@@ -1,6 +1,6 @@
 ---
 title: AndThen Guide
-version: 1.62
+version: 1.63
 date: 2026-12-02
 status: published on GitHub Pages from main
 html: html/andthen-guide.html

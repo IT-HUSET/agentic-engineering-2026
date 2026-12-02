@@ -1248,21 +1248,19 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
         <p class="eyebrow">Also install</p>
         <h3 id="studio-title">AndThen Studio</h3>
         <p>Studio is a visual companion to AndThen. It shows the files AndThen writes as boards you can look through, so specs, plans and decisions are easier to review together. It is one binary that runs on your machine only.</p>
-        <p class="note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-          The repository is private. Ask your facilitator for access if the link gives you a 404.
-        </p>
-        <p>Install it with the GitHub CLI, signed in (<span class="k">gh auth login</span>) with access to the repository. Run the command in a terminal, not in Claude Code. Pick your system:</p>
+        <p>Install it with the install script, in a terminal, not in Claude Code. The binaries are public, so you need no GitHub account and no access to anything. The dev container already has Studio. Pick your system:</p>
         <div class="os-toggle" role="radiogroup" aria-label="Your system" id="os-toggle">
-          <button type="button" role="radio" id="os-unix" aria-checked="true">macOS / Linux</button>
+          <button type="button" role="radio" id="os-unix" aria-checked="true">macOS (Apple silicon) / Linux</button>
           <button type="button" role="radio" id="os-win" aria-checked="false" tabindex="-1">Windows (PowerShell)</button>
+          <button type="button" role="radio" id="os-intel" aria-checked="false" tabindex="-1">macOS (Intel)</button>
         </div>
         <p id="studio-os-text"></p>
         <div class="cmd"><code id="studio-cmd"></code><button type="button" id="studio-copy" aria-label="Copy the install command">Copy</button></div>
-        <p class="studio-check">Check it: <span class="k">andthen_studio --version</span> prints the installed release.</p>
+        <p>Prefer Homebrew or Scoop? The releases page has those commands. Use one way per machine: each installs its own copy.</p>
+        <p class="studio-check">Check it: <span class="k">andthen_studio --version</span> prints the installed release. At startup Studio says when a newer one exists.</p>
         <div class="next-row">
           <button type="button" class="primary" data-goto="studio">How to use it in the course →</button>
-          <a class="ghost" href="https://github.com/IT-HUSET/andthen-studio" target="_blank" rel="noopener">Open AndThen Studio on GitHub →</a>
+          <a class="ghost" href="https://github.com/IT-HUSET/homebrew-andthen-studio" target="_blank" rel="noopener">AndThen Studio releases on GitHub →</a>
         </div>
       </div>
 
@@ -2851,13 +2849,13 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
       <p class="lead">AndThen leaves its work in files: the PRD, ADRs, plan.json, the FIS, review reports. Studio renders those files in your browser, live from the working tree and git, so you can read, check and discuss them while the Core Loop runs. Claude Code stays where you work; Studio is where you look.</p>
       <ul class="lab-facts">
         <li><span class="lab-fact-k">Runs on:</span> your machine only, <span class="k">http://127.0.0.1:7420</span></li>
-        <li><span class="lab-fact-k">Reads:</span> the artifacts of AndThen <span class="k">1.0.0-rc.6</span> and later</li>
-        <li><span class="lab-fact-k">Screen:</span> desktop browsers, no phone layout</li>
-        <li><span class="lab-fact-k">Status:</span> private repository, pre-1.0</li>
+        <li><span class="lab-fact-k">Reads:</span> the artifacts of AndThen <span class="k">1.4.1</span></li>
+        <li><span class="lab-fact-k">Screen:</span> desktop browsers; narrow windows reflow</li>
+        <li><span class="lab-fact-k">Status:</span> pre-1.0, public binaries, private source</li>
       </ul>
       <div class="next-row">
         <button type="button" class="primary" data-goto="setup">Install it in the Setup tab →</button>
-        <a class="ghost" href="https://github.com/IT-HUSET/andthen-studio" target="_blank" rel="noopener">AndThen Studio on GitHub →</a>
+        <a class="ghost" href="https://github.com/IT-HUSET/homebrew-andthen-studio" target="_blank" rel="noopener">Studio releases on GitHub →</a>
       </div>
     </section>
 
@@ -2887,6 +2885,7 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
             <tr><td><strong>Project home</strong></td><td class="desc">Every artifact Studio found, grouped by type: project documents, ADRs, requirements, review reports, models and boards, plus the git worktrees. The sidebar links the documents the Index names.</td><td><span class="f-chips"><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F1" aria-label="Open Foundation Lab step F1">F1</button></span></td></tr>
             <tr><td><strong>Reader</strong></td><td class="desc">PRDs, ADRs, the glossary and other markdown, with a section list and linkable sections.</td><td><span class="f-chips"><button type="button" class="f-chip tint-red" data-goto="lab" data-lab-step="F2" aria-label="Open Foundation Lab step F2">F2</button><button type="button" class="f-chip tint-cream" data-goto="lab" data-lab-step="F3" aria-label="Open Foundation Lab step F3">F3</button></span></td></tr>
             <tr><td><strong>Plan board</strong></td><td class="desc">One plan's stories as status columns, with their dependencies and task progress. A story opens its FIS and the diff of its changes, found through its commit trailers, its branch or uncommitted work.</td><td><span class="f-chips"><button type="button" class="f-chip tint-green" data-goto="lab" data-lab-step="F4" aria-label="Open Foundation Lab step F4">F4</button><button type="button" class="f-chip tint-teal" data-goto="lab" data-lab-step="F5" aria-label="Open Foundation Lab step F5">F5</button></span></td></tr>
+            <tr><td><strong>Decision inbox</strong></td><td class="desc">The choices agents made without asking you, and the decisions that need you, gathered from the plan's files and the pull request, each linked to its section. Mark an entry seen to take it off the count.</td><td><span class="f-chips"><button type="button" class="f-chip tint-teal" data-goto="lab" data-lab-step="F5" aria-label="Open Foundation Lab step F5">F5</button><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F7" aria-label="Open Foundation Lab step F7">F7</button></span></td></tr>
             <tr><td><strong>Review report</strong></td><td class="desc">A review report with its lens, target, verdict, finding index, coverage matrix and <span class="k">## Remediation Status</span>.</td><td><span class="f-chips"><button type="button" class="f-chip tint-lav" data-goto="lab" data-lab-step="F6" aria-label="Open Foundation Lab step F6">F6</button></span></td></tr>
             <tr><td><strong>Walkthroughs</strong></td><td class="desc">A guided tour of a pull request or a git range such as <span class="k">main...feat/shared-lists</span>, written by an agent, with focus points for the reviewer and a "reviewed" mark per file.</td><td><span class="f-chips"><button type="button" class="f-chip tint-rust" data-goto="lab" data-lab-step="F7" aria-label="Open Foundation Lab step F7">F7</button></span></td></tr>
             <tr><td><strong>Notes</strong></td><td class="desc">Remarks you attach to a section of any view. Copy them as markdown, or send them to an agent.</td><td><span class="f-chips"><button type="button" class="f-chip tint-red" data-goto="lab" data-lab-step="F2" aria-label="Open Foundation Lab step F2">F2</button><button type="button" class="f-chip tint-cream" data-goto="lab" data-lab-step="F3" aria-label="Open Foundation Lab step F3">F3</button><button type="button" class="f-chip tint-green" data-goto="lab" data-lab-step="F4" aria-label="Open Foundation Lab step F4">F4</button></span></td></tr>
@@ -2926,7 +2925,7 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
       <details class="trouble"><summary>The home page says 0 plans</summary><div class="trouble-body"><p><span class="k">plan.json</span> lives under <span class="k">docs/specs/</span> only between F4 and F7. Before F4 there is none yet, and <span class="k">ship</span> deletes it in F7, so 0 plans is the right answer then. A plan you parked in <span class="k">.agent_temp/</span> is not shown either. If a plan should be there, check the Specs &amp; Plans row in the Index, or start Studio with <span class="k">--specs-dir docs/specs</span>.</p></div></details>
       <details class="trouble"><summary>Models, boards and tours are empty</summary><div class="trouble-body"><p>Expected in the Foundation Lab. The atlas needs <span class="k">andthen:describe --model</span>, event storms and context maps need <span class="k">andthen:architecture</span>, and a walkthrough appears only after you produce one.</p></div></details>
       <details class="trouble"><summary>AI actions are off</summary><div class="trouble-body"><p>Studio needs Claude Code <span class="k">2.1.273</span> or later, or Codex <span class="k">0.154.0</span> or later, on the <span class="k">PATH</span>. Its startup output says which one it found. Point it at another executable with <span class="k">--agent claude --agent-bin &lt;path&gt;</span>.</p></div></details>
-      <details class="trouble"><summary>Is my version current?</summary><div class="trouble-body"><p><span class="k">andthen_studio --version</span> prints the installed release. Studio never checks for updates itself: compare with the releases page, and run the install command again to update.</p></div></details>
+      <details class="trouble"><summary>Is my version current?</summary><div class="trouble-body"><p><span class="k">andthen_studio --version</span> prints the installed release, and at startup Studio says when a newer one exists. To update, run the install command again, or <span class="k">brew upgrade andthen-studio</span> or <span class="k">scoop update andthen-studio</span> if you installed that way.</p></div></details>
     </section>
 
     <section class="wrap studio-end" aria-label="Where to go next">
@@ -4092,9 +4091,10 @@ var ARTS = {
     copy($('studio-cmd').textContent, $('studio-cmd'), this);
   });
   /* Studio install command: macOS / Linux or Windows */
-  var OS = {"unix": {"text": "Installs to <span class=\"k\">~/.local/bin</span>. If that folder is not on your <span class=\"k\">PATH</span>, the script prints the line to add to your shell profile.", "cmd": "gh release download -R IT-HUSET/andthen-studio -p install.sh -O - | sh"}, "win": {"text": "Installs to <span class=\"k\">%LOCALAPPDATA%\\Programs\\andthen-studio</span> and adds it to your user <span class=\"k\">PATH</span>. Open a new terminal afterwards.", "cmd": "gh release download -R IT-HUSET/andthen-studio -p install.ps1 -O - | Out-String | Invoke-Expression"}};
+  var OS = {"unix": {"text": "Installs to <span class=\"k\">~/.local/bin</span>. If that folder is not on your <span class=\"k\">PATH</span>, the script prints the line to add to your shell profile.", "cmd": "curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.sh | sh"}, "win": {"text": "Installs to <span class=\"k\">%LOCALAPPDATA%\\Programs\\andthen-studio</span> and adds it to your user <span class=\"k\">PATH</span>. Open a new terminal afterwards.", "cmd": "irm https://github.com/IT-HUSET/homebrew-andthen-studio/releases/latest/download/install.ps1 | iex"}, "intel": {"text": "Studio 0.3.0 and later need Apple silicon. This installs 0.2.2, the last release built for Intel Macs, to <span class=\"k\">~/.local/bin</span>.", "cmd": "curl -fsSL https://github.com/IT-HUSET/homebrew-andthen-studio/releases/download/v0.2.2/install.sh | ANDTHEN_STUDIO_VERSION=v0.2.2 sh"}};
+  var OS_ORDER = ['unix', 'win', 'intel'];
   function pickOs(k, focus) {
-    ['unix', 'win'].forEach(function (o) {
+    OS_ORDER.forEach(function (o) {
       var b = $('os-' + o), on = o === k;
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
@@ -4105,10 +4105,13 @@ var ARTS = {
   }
   $('os-unix').addEventListener('click', function () { pickOs('unix'); });
   $('os-win').addEventListener('click', function () { pickOs('win'); });
+  $('os-intel').addEventListener('click', function () { pickOs('intel'); });
   $('os-toggle').addEventListener('keydown', function (e) {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
     e.preventDefault();
-    pickOs($('os-unix').getAttribute('aria-checked') === 'true' ? 'win' : 'unix', true);
+    var i = OS_ORDER.filter(function (o) { return $('os-' + o).getAttribute('aria-checked') === 'true'; })[0];
+    var step = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1;
+    pickOs(OS_ORDER[(OS_ORDER.indexOf(i) + step + OS_ORDER.length) % OS_ORDER.length], true);
   });
   pickOs(/Win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent) ? 'win' : 'unix');
   /* Copy buttons on the Studio tab */

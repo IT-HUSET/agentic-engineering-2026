@@ -96,7 +96,7 @@ Remote Control lets you steer a session in the container from your phone or [cla
 
 ## AndThen Studio
 
-[AndThen Studio](https://github.com/IT-HUSET/andthen-studio-releases) shows a project's AndThen artifacts in your browser: plans as a board, FIS and review reports, PRDs, and walkthroughs of a pull request. Pages update as files and git change. Start it from the project root, `todo-app/` in the foundation lab:
+[AndThen Studio](https://github.com/IT-HUSET/homebrew-andthen-studio) shows a project's AndThen artifacts in your browser: plans as a board, FIS and review reports, PRDs, and walkthroughs of a pull request. Pages update as files and git change. Start it from the project root, `todo-app/` in the foundation lab:
 
 ```bash
 cd todo-app && andthen_studio --no-open
