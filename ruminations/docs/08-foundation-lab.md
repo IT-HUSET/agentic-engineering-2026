@@ -40,7 +40,7 @@ Component: one compact box holding a bulleted list, worded as in labs/foundation
 - **Ask one follow-up before you `/clear`.** When a skill has written its artifact, ask: "What in this are you least sure of, and what did you assume?" The answer is gone once the session is.
 - **Keep a friction log, from the first step.** One GitHub issue per row, labelled `friction`, each time you correct the agent or the workflow gets in your way: where it happened, what happened, what should have happened, and your guess at where the fix belongs. It is not a file in the repo, on purpose: anything in the working tree ends up in the agent's context. Create the label once, before F1, with the first command on the F1 card. Every step's Verify asks for a row, and F7 routes two of them.
 - **Ahead of the room?** Most steps end with a Going deeper task. It is optional, and none of them changes what the next step reads.
-- **Joining late or stuck?** Your facilitator has a prepared PRD, ADR, glossary and FIS. For F5, ask for the FIS together with its `plan.json`.
+- **Joining late or stuck?** `solutions/` in the course repo has a PRD, ADRs, glossary and FIS from one run. For F5, copy the FIS together with its `plan.json`.
 
 ## The seven steps (F1–F7)
 

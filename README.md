@@ -102,6 +102,7 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
 |------|------------|
 | [`labs/`](labs/README.md) | The foundation lab, the case work gates and the exercise catalog |
 | [`todo-app/`](todo-app/) | The lab's brownfield base: an existing FastAPI app you evolve by running the loop on a real feature |
+| [`solutions/`](solutions/README.md) | What one run of the foundation lab produced, step by step: compare with yours, or catch up |
 | [`check.py`](check.py) | The setup check |
 | [`CLAUDE.md`](CLAUDE.md) | The workflow and conventions; your agent reads it too |
 | [`.devcontainer/`](.devcontainer/README.md) | The dev container, for Docker or GitHub Codespaces |
