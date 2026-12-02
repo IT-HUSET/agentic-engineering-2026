@@ -24,6 +24,10 @@ concurrency:
 # ("Found 0 artifact(s)") on the first run.
 jobs:
   build:
+    # Only in the course repo: a repo created from this template has no Pages
+    # site, so the run would fail on the template's first commit and mail its
+    # owner. Skipping build skips deploy, which needs it.
+    if: github.repository == 'IT-HUSET/agentic-engineering-2026'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -1,7 +1,7 @@
 ---
 title: AndThen-guiden
-version: 1.60
-date: 2026-12-01
+version: 1.61
+date: 2026-12-02
 status: published on GitHub Pages from main
 html: html/andthen-guide.sv.html
 pages: https://it-huset.github.io/agentic-engineering-2026/andthen-guide.sv.html
