@@ -1,4 +1,4 @@
-# Publishes the AndThen Guide as the repo's GitHub Pages site.
+# Publishes the AndThen Guide and the course page as the repo's GitHub Pages site.
 # index.html is the English guide; both language files are published too,
 # because the guide's language switch links to them by file name.
 name: Pages
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - ruminations/html/**
+      - course/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -36,6 +37,7 @@ jobs:
           mkdir _site
           cp ruminations/html/andthen-guide.html ruminations/html/andthen-guide.sv.html _site/
           cp ruminations/html/andthen-guide.html _site/index.html
+          cp course/course.html _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -4,6 +4,8 @@ Hands-on lab for practicing the **end-to-end workflow for structured use of AI c
 
 New to AndThen? Start with the **[AndThen Guide](https://it-huset.github.io/agentic-engineering-2026/)**, in English and Swedish.
 
+The days, the gates and what is assessed are on the **[course page](https://it-huset.github.io/agentic-engineering-2026/course.html)**, in Swedish.
+
 ## Prerequisites
 
 - A personal **GitHub account**; a free one works. Your copy of this repo, your pull requests and any codespace live there.
@@ -106,6 +108,7 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
 | [`check.py`](check.py) | The setup check |
 | [`CLAUDE.md`](CLAUDE.md) | The workflow and conventions; your agent reads it too |
 | [`.devcontainer/`](.devcontainer/README.md) | The dev container, for Docker or GitHub Codespaces |
+| [`course/`](course/README.md) | The course page in Swedish, published at [it-huset.github.io/agentic-engineering-2026/course.html](https://it-huset.github.io/agentic-engineering-2026/course.html) |
 | [`ruminations/`](ruminations/README.md) | AndThen Guide, an interactive page about AndThen in English and Swedish, published at [it-huset.github.io/agentic-engineering-2026](https://it-huset.github.io/agentic-engineering-2026/) |
 
 ## How the course runs
