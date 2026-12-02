@@ -44,8 +44,8 @@ ruminations/
 
 | Sida | Källa | HTML | Publicerad | Status |
 | - | - | - | - | - |
-| AndThen Guide | `docs/00-guide.md` + `01`–`10` + `shared/` | `html/andthen-guide.html` | [AndThen Guide](https://it-huset.github.io/agentic-engineering-2026/) | v1.61 · publiceras från `main`. Stegflödena (sedan v1.58) väntar på Gregers granskning |
-| AndThen-guiden (svenska) | `docs/sv/` | `html/andthen-guide.sv.html` | [AndThen-guiden](https://it-huset.github.io/agentic-engineering-2026/andthen-guide.sv.html) | v1.61 · publiceras från `main`. Stegflödena (sedan v1.58) väntar på Gregers granskning |
+| AndThen Guide | `docs/00-guide.md` + `01`–`10` + `shared/` | `html/andthen-guide.html` | [AndThen Guide](https://it-huset.github.io/agentic-engineering-2026/) | v1.62 · publiceras från `main`. Stegflödena (sedan v1.58) väntar på Gregers granskning |
+| AndThen-guiden (svenska) | `docs/sv/` | `html/andthen-guide.sv.html` | [AndThen-guiden](https://it-huset.github.io/agentic-engineering-2026/andthen-guide.sv.html) | v1.62 · publiceras från `main`. Stegflödena (sedan v1.58) väntar på Gregers granskning |
 
 Sidorna publiceras på GitHub Pages av `.github/workflows/pages.yml` vid varje push till `main` som ändrar `html/`. Den engelska sidan publiceras som `index.html`, och båda sidorna under sina filnamn (`andthen-guide.html` och `andthen-guide.sv.html`), så att växlarens länkar fungerar åt båda hållen. Adressen står i ramfilens frontmatter (`pages`). Artifact-sidan på claude.ai används inte längre.
 
