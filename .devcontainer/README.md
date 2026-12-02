@@ -108,7 +108,7 @@ It listens on port 7420 inside the container, or the next free port up to 7429 i
 ssh -N -L 7420:localhost:7420 course-codespace
 ```
 
-Its AI actions (Explain, Send notes, Produce walkthrough) need Claude Code or Codex signed in inside the container, for example `claude auth login`. Without that, Studio starts with them off and says so. To update, run the install line from `setup.sh` again.
+Its AI actions (Explain, Send notes, Produce walkthrough) run Claude Code or Codex inside the container. Studio turns them on because the container has both, but a run fails with `Not logged in` until you sign in there, for example with `claude auth login`. To update, run the install line from `setup.sh` again.
 
 ## Stopped codespaces, and ones that won't stop
 
