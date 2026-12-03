@@ -79,7 +79,7 @@ Component: en hopfälld detaljruta per fråga.
 
 Summary: Startsidan visar 0 planer
 
-`plan.json` finns under `docs/specs/` bara mellan F4 och F7. Före F4 finns ingen än, och `ship` tar bort den i F7, så då är 0 planer rätt svar. En plan som du har parkerat i `.agent_temp/` visas inte heller. Om en plan borde synas: kontrollera raden Specs & Plans i Index, eller starta Studio med `--specs-dir docs/specs`.
+`plan.json` finns under `docs/specs/` bara mellan F4 och F7. Före F4 finns ingen än, och `ship` tar bort den i F7, så då är 0 planer rätt svar. Om en plan borde synas: kontrollera raden Specs & Plans i Index, eller starta Studio med `--specs-dir docs/specs`.
 
 Summary: Modeller, tavlor och genomgångar är tomma
 

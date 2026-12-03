@@ -79,7 +79,7 @@ Component: a collapsed details box per question.
 
 Summary: The home page says 0 plans
 
-`plan.json` lives under `docs/specs/` only between F4 and F7. Before F4 there is none yet, and `ship` deletes it in F7, so 0 plans is the right answer then. A plan you parked in `.agent_temp/` is not shown either. If a plan should be there, check the Specs & Plans row in the Index, or start Studio with `--specs-dir docs/specs`.
+`plan.json` lives under `docs/specs/` only between F4 and F7. Before F4 there is none yet, and `ship` deletes it in F7, so 0 plans is the right answer then. If a plan should be there, check the Specs & Plans row in the Index, or start Studio with `--specs-dir docs/specs`.
 
 Summary: Models, boards and tours are empty
 

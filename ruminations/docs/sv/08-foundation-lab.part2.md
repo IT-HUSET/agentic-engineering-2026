@@ -183,13 +183,13 @@ todo-app/
 
 Det är `clarify` som väljer katalognamnet, så ditt kan skilja sig från `let-people-share-their-lists`. Kör `ls docs/specs/` från `todo-app/` för att se det.
 
-I F4 skriver `plan` in `plan.json` och FIS:en (`s01-….md`) i samma katalog. I F7 tar `ship` bort de två och behåller `prd.md`: PRD:n är den enda planeringsfil som lever kvar efter branchen.
+I F4 skriver `plan` in `plan.json` och en FIS per story (`s01-….md`, `s02-….md`, …) i samma katalog. I F7 tar `ship` bort de filerna och behåller `prd.md`: PRD:n är den enda planeringsfil som lever kvar efter branchen.
 
 ## Genomarbetat exempel: det här skrev plan
 
-Component: en dialog med id:t `plan-files`, som öppnas från exempellänken på F4-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F4 · Steg 1”, en Stäng-knapp och sedan innehållet nedan. Projektträdet är ett mörkt kodblock med nedtonade anteckningar, som trädet i F2. Raderna bryts aldrig, och blocket rullar i sidled på en smal skärm.
+Component: en dialog med id:t `plan-files`, som öppnas från exempellänken på F4-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F4 · Steg 3”, en Stäng-knapp och sedan innehållet nedan. Projektträdet är ett mörkt kodblock med nedtonade anteckningar, som trädet i F2. Raderna bryts aldrig, och blocket rullar i sidled på en smal skärm.
 
-`plan` skriver sina filer bredvid `prd.md` i din `<feature-dir>`. När den körs på hela PRD:n avgör den hur många stories arbetet behöver och skriver en FIS per story. En körning delade den här PRD:n i två:
+`plan` skriver sina filer bredvid `prd.md` i din `<feature-dir>`. Den avgör hur många stories arbetet behöver och skriver en FIS per story. Referenskörningen delade den här PRD:n i tre:
 
 ```text
 todo-app/
@@ -201,128 +201,26 @@ todo-app/
 │       └── let-people-share-their-lists/   ← din <feature-dir>
 │           ├── prd.md                      PRD:n, från F2
 │           ├── plan.json                   ← ny: stories och deras dependsOn
-│           ├── s01-share-a-list-….md       ← ny: FIS:en för story S01
-│           └── s02-recipient-leaves-….md   ← ny: FIS:en för story S02
+│           ├── s01-share-a-list-….md       ← ny: FIS:en för story S01, det gående skelettet
+│           ├── s02-refuse-every-recipient-….md   ← ny: FIS:en för story S02
+│           └── s03-refuse-bad-shares-….md  ← ny: FIS:en för story S03
 ├── src/
 └── tests/
 ```
 
-Dina stories och deras namn kan skilja sig, eftersom det är `plan` som väljer uppdelningen. Det här steget är bara till för läsning, så öppna filerna men kör dem inte:
+Dina stories och deras namn kan skilja sig, eftersom det är `plan` som väljer uppdelningen, och två till fyra är normalt. Öppna filerna men kör dem inte än:
 
-- **`plan.json`**: under `stories` varje storys `scope` och `dependsOn`. Här beror S02 på S01, så de två kan inte köras samtidigt.
-- **Varje FIS**: dess Intent, dess scenarier och What We're NOT Doing. Se hur uppdelningen i stories förhåller sig till din ADR och din ordlista.
+- **`plan.json`**: under `stories` varje storys `scope` och `dependsOn`. I referensplanen beror S02 och S03 bara på S01, så när S01 är klar skulle de kunna köras samtidigt.
+- **Varje FIS**: dess Intent, dess scenarier och What We're NOT Doing. Se hur gränserna mellan storyna förhåller sig till din ADR och din ordlista.
 - **Utdata från `plan`**: eventuella `OVERSIZE:`-rader och listorna `Decided:` och `Assumed:` som den avslutar med.
 
-Parkera sedan filerna: flytta `plan.json` och `s*.md`-filerna till `.agent_temp/whole-prd-plan/`, spara PRD-diffen bredvid dem och återställ `prd.md`, eftersom steg 3 planerar utifrån PRD:n som du committade i F3.
-
-## Genomarbetat exempel: dit den parkerade planen flyttar
-
-Component: en dialog med id:t `parked`, som öppnas från exempellänken på F4-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F4 · Steg 1”, en Stäng-knapp och sedan innehållet nedan. Kommandona är ett mörkt kodblock med en Kopiera-knapp. Projektträdet är ett mörkt kodblock med nedtonade anteckningar, som trädet i F2. Raderna bryts aldrig, och blocket rullar i sidled på en smal skärm.
-
-Parkera planen för hela PRD:n före steg 3, annars hamnar planen med en story bredvid den. Dess ändringar i `prd.md` parkeras också: svar i kravrundan och i sista rundan kan båda ändra den, genom en `clarify`-körning inuti `plan`. Kör de här kommandona från `todo-app/` och anpassa katalognamnen till din `<feature-dir>`:
-
-```bash
-mkdir -p .agent_temp/whole-prd-plan
-mv docs/specs/let-people-share-their-lists/plan.json docs/specs/let-people-share-their-lists/s*.md .agent_temp/whole-prd-plan/
-git diff docs/specs/let-people-share-their-lists/prd.md > .agent_temp/whole-prd-plan/prd.diff
-git restore docs/specs/let-people-share-their-lists/prd.md
-```
-
-`git status --short` ska nu inte visa något. Har körningen ändrat en annan spårad fil, till exempel `docs/PRODUCT.md`, lägger du till dess diff med `git diff docs/PRODUCT.md >> .agent_temp/whole-prd-plan/prd.diff` och kör sedan `git restore docs/PRODUCT.md`.
-
-Efter flytten ser projektet ut så här:
-
-```text
-todo-app/
-├── .agent_temp/                            ← git ignorerar den (init lade till den i F1)
-│   └── whole-prd-plan/                     ← ny: den parkerade planen, bara för läsning
-│       ├── plan.json
-│       ├── prd.diff                        ← det som körningen ändrade i prd.md
-│       ├── s01-share-a-list-….md
-│       └── s02-recipient-leaves-….md
-├── docs/
-│   └── specs/
-│       └── let-people-share-their-lists/   ← din <feature-dir>
-│           └── prd.md                      ← återställd: steg 3 planerar utifrån den igen
-├── src/
-└── tests/
-```
-
-Använd `.agent_temp/` inuti `todo-app/`. Git ignorerar just den katalogen, så den parkerade planen hamnar aldrig i en commit. En `.agent_temp/` i repots rot ignoreras inte.
-
-Kontrollera: `ls docs/specs/let-people-share-their-lists/` visar bara `prd.md`, och `git status --short` visar ingenting.
-
-## Genomarbetat exempel: ett handskrivet FIS-skelett
-
-Component: en dialog med id:t `fis`, som öppnas från exempellänken på F4-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F4 · Steg 2”, en Stäng-knapp och sedan innehållet nedan. Skelettet är ett mörkt kodblock med en Kopiera-knapp, så att det kan klistras in direkt i filen.
-
-Så här kan du skriva det, i `.agent_temp/f4-my-fis.md`, för den vertikala skivan **dela en lista med bara läsrätt**. Ditt kan se annorlunda ut. Formatet är enkelt, och besluten ligger i scenarierna.
-
-```markdown
-# Share a list view-only – my FIS skeleton
-
-## Intent
-A household member follows another member's list as it is right now, without copying it, while only the owner can change it.
-
-## Expected Outcomes
-- [OC1] The owner shares a list with a registered user by email, and can revoke it.
-- [OC2] The recipient reads the list and all its todos under "Shared with me".
-- [OC3] The recipient can change nothing, in the UI or by a direct request.
-
-## Acceptance Scenarios
-S01 [OC1, OC2] Share with a registered user
-  Given Alice owns "Groceries" and bob@example.com has an account
-  When Alice shares "Groceries" with bob@example.com
-  Then Bob sees "Groceries" under "Shared with me", marked with
-       Alice's email, and can open it and read every todo
-
-S02 [OC1] Awkward edge: an email with no account
-  Given no account exists for carol@example.com
-  When Alice shares "Groceries" with carol@example.com
-  Then she sees "No user with that email" and no share is stored
-
-S03 [OC3] The recipient cannot change it, even directly
-  Given "Groceries" is shared with Bob
-  When Bob sends PATCH /api/todos/{id}/toggle for one of its todos,
-       outside the UI
-  Then he gets 403 and the todo is unchanged
-
-## What We're NOT Doing
-- Leave (the recipient drops the list): a later story
-- Edit rights, invitations for emails without an account, notifications
-- Reordering shared lists in the sidebar
-
-## Tasks
-T1 Add ListShare as ADR-001 decides
-   Verify: uv run pytest tests/test_sharing.py -k model
-           (a duplicate share fails; deleting the list removes its shares)
-T2 Add get_owned_list and get_readable_list (ADR-002), and switch
-   every list and todo route to one of them
-   Verify: grep -n "_verify_list_access" src/app/routes/todos.py finds nothing,
-           and uv run pytest is green
-T3 Share and revoke routes, and the Share section in list settings
-   Verify: uv run pytest tests/test_sharing.py -k share (S01, S02)
-T4 "Shared with me" in the sidebar, and a list view with no change controls
-   for the recipient
-   Verify: uv run pytest tests/test_sharing.py -k recipient (S03);
-           inspect: signed in as Bob, no add field, pencil or trash icon
-```
-
-### Lägg märke till
-
-- **Varje scenario anger sitt utfall.** [OC]-taggarna visar vad som bevisar vad. OC1 lovar att delningen går att återkalla, men inget scenario bevisar det. Det är en sådan lucka som steg 4 ska fånga.
-- **S03 skickar anropet direkt.** En dold knapp är ingen vägran. Servern måste säga nej, och scenariot anger hur du ser det: 403, och todon är oförändrad.
-- **Varje uppgift har en Verify som du kan köra eller inspektera.** ”Det fungerar” är ingen Verify. Ett testnamn, ett kommando eller något att titta på är det.
-- **Uppgifterna bygger på ADR:erna.** T1 och T2 följer ADR-001 och ADR-002 i stället för att göra om modellen eller åtkomstkontrollen.
-- **Att låta bli är också ett beslut.** Leave finns i PRD:n (FR5), men den här skivan parkerar den medvetet.
-
-Spara filen. I steg 4 jämför du den med FIS:en som `plan` skriver. Räkna med att den lägger till scenarier som du hoppade över, som återkallning, att dela två gånger och en tom e-postadress, och ett bevis för varje route som ändrar data, inte bara för en.
+Låt filerna ligga kvar, eftersom F5 kör varje story utifrån dem.
 
 ## Genomarbetat exempel: en uppgift och dess Verify-rad
 
 Component: en dialog med id:t `task`, som öppnas från exempellänken på F5-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F5 · Steg 2”, en Stäng-knapp och sedan innehållet nedan. Uppgiften är ett mörkt kodblock med nedtonade anteckningar, som trädet i F2. Raderna bryts aldrig, och blocket rullar i sidled på en smal skärm. De tre formerna av Verify är en punktlista.
 
-Öppna FIS:en, `<feature-dir>/s01-<name>.md`, och leta upp `### Implementation Tasks` under Implementation Plan. Agenten tar uppgifterna i ordning och går vidare först när en uppgifts Verify går igenom. Här är TI04 från S01:
+Öppna FIS:en för story S01, `<feature-dir>/s01-<name>.md`, och leta upp `### Implementation Tasks` under Implementation Plan. Agenten tar uppgifterna i ordning och går vidare först när en uppgifts Verify går igenom. Här är TI04 från S01 i en tidigare körning med en enda story:
 
 ```text
 - **TI04** Every change route refuses a       ← det som måste gälla
@@ -357,7 +255,7 @@ Ett mål i Verify har en av tre former. Alla tre finns i S01:
 
 Component: en dialog med id:t `observations`, som öppnas från exempellänken på F5-kortet och är uppbyggd som de andra genomarbetade exemplen. Eyebrow ”F5 · Steg 4”, en Stäng-knapp och sedan innehållet nedan. Tabellen rullar i sidled på en smal skärm.
 
-En körning av S01 lämnade de här punkterna under `## Implementation Observations` i slutet av `docs/specs/let-people-share-their-lists/s01-shared-lists.md`. Din körning skriver sina egna, men de faller i samma kategorier:
+En tidigare körning med en enda story lämnade de här punkterna under `## Implementation Observations` i slutet av sin FIS. Din körning skriver ett sådant avsnitt per story, med punkter i samma kategorier:
 
 | I FIS:en | Det här pekar du ut | Sedan |
 |------------|-------------------|------|
