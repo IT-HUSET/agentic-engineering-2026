@@ -40,6 +40,8 @@ jobs:
           cp ruminations/html/andthen-guide.html ruminations/html/andthen-guide.sv.html _site/
           cp ruminations/html/andthen-guide.html _site/index.html
           cp course/course.html _site/
+          # Also at its repo path, so the decks' home link works on Pages and locally.
+          mkdir _site/course && cp course/course.html _site/course/
           cp -R slides _site/slides && rm _site/slides/README.md
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
