@@ -2,7 +2,7 @@
 title: Claude’s memory
 tab: Claude’s memory
 token: memory
-order: 10
+order: 11
 depends_on: []
 ---
 

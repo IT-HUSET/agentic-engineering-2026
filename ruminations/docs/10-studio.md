@@ -2,7 +2,7 @@
 title: AndThen Studio
 tab: Studio
 token: studio
-order: 9
+order: 10
 depends_on: []
 source: https://github.com/IT-HUSET/andthen-studio (README)
 ---

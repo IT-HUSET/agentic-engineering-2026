@@ -2,7 +2,7 @@
 title: Claudes minne
 tab: Claudes minne
 token: memory
-order: 10
+order: 11
 depends_on: []
 ---
 
