@@ -1,6 +1,6 @@
 # Case work – from brief to first pull request
 
-> **The loop, on your case:** `clarify` (product) → `clarify` (MVP) → `decide` (stack and the MVP's forks) → scaffold → [`domain` · `ui-ux-design`] → `plan` → `exec-plan` → `review --fix` → `ship`
+> **The loop, on your case:** `clarify` (product) → `clarify` (MVP) → `decide` (stack and the MVP's forks) → scaffold → `ui-ux-design` (wireframes, if there is a UI) → `plan` → `exec-plan` → `review --fix` → `ship`
 > **You'll produce on Day 2:** a case repo on GitHub with `docs/PRODUCT.md`, the stack as ADRs, a project whose test command passes, and a first pull request that builds the MVP, through gates C1 to C4.
 
 Your team gets a one-page brief and builds it from an empty repo. This page takes you from the brief to the first pull request, step by step, and says what each gate checks. The gates themselves are in [`README.md`](README.md#2-case-work), and the deck is [`slides/case-work.md`](../slides/case-work.md).
@@ -14,7 +14,7 @@ Your team gets a one-page brief and builds it from an empty repo. This page take
 | [3 – Frame the MVP](#3--frame-the-mvp) | `clarify` in feature mode | `docs/specs/<case>/prd.md` | |
 | [4 – Decide the stack](#4--decide-the-stack) | `decide` | ADRs in `docs/adrs/`, with door types | |
 | [5 – Scaffold](#5--scaffold) | `implement-fix`, `init` | A project with one passing test | **C1**, then **R1** |
-| [6 – Branch, then design screens and names](#6--branch-then-design-screens-and-names) | `domain --mode glossary`, `ui-ux-design` | The branch `feat/mvp`, and a glossary or wireframes if needed | |
+| [6 – Branch, then wireframe the screens](#6--branch-then-wireframe-the-screens) | `ui-ux-design`, `domain --mode glossary` | The branch `feat/mvp`, wireframes for a case with a UI, a glossary if needed | |
 | [7 – Plan](#7--plan) | `plan` | `plan.json` and a FIS per story | **C2**, then **R2** |
 | [8 – Build](#8--build) | `exec-plan` | Stories `done` on run proof | **C3** |
 | [9 – Review and ship](#9--review-and-ship) | `review --fix`, `ship` | A pull request on GitHub | **C4**, then **R3** |
@@ -111,15 +111,29 @@ Your brief is a file called `docs/case/<case>.md`, so `clarify` would take it as
 
 - **Check the mode before you answer anything.** `clarify` states the mode it picked before its first question. It must say product. If it says feature, answer *"product scope"* and it switches.
 - **No `--brief`.** That flag writes a short `intent.md` for a feature and is ignored in product mode.
-- **What product mode does differently:** it writes `docs/PRODUCT.md`, not a PRD under `docs/specs/`. It asks about the whole product: vision, users, value, principles, non-goals, Proportionality, success metrics, constraints and roadmap themes. It writes no acceptance criteria and runs no reviewer, so C1's three acceptance criteria come from step 5.
+- **What product mode does differently:** it writes `docs/PRODUCT.md`, not a PRD under `docs/specs/`. It asks about the whole product: vision, users, value, principles, non-goals, Proportionality, success metrics, constraints and roadmap themes. It writes no acceptance criteria and runs no reviewer, so C1's three acceptance criteria come from step 3. `PRODUCT.md` does not exist yet (`init` does not create it), so this run writes it fresh.
+
+### Where the brief lands
+
+The interview walks through `PRODUCT.md`'s sections. Most answers are already in the brief. Your job is the gaps it leaves:
+
+| In `PRODUCT.md` | From the brief | What you decide |
+|-----------------|----------------|-----------------|
+| Vision, Problem Statement | Context | One sentence on what the product changes for whom |
+| Target Users & Personas | Users | Which user the MVP serves first |
+| Non-Goals, Strategic Constraints | Constraints | What you will not build, including what the brief does not require |
+| Proportionality | Metadata: expected size | Stage **prototype** unless the brief says otherwise; scale as the brief gives it; standing technical non-goals |
+| Roadmap Themes | The musts | The musts as themes, not features. Which one the MVP takes first is step 3 |
+| Success Metrics | Demo goal | What the two-minute demo must show |
+| Open Questions | The musts the brief left vague | Leave them open here. Step 3 decides those that touch the MVP |
 
 ### Steps
 
 1. Open a sizing issue for the product frame.
 2. Run the command above, and check the mode it states.
-3. Answer the interview as a team. The brief already answers most of it, so this is short: the questions are mostly about what the brief leaves open, and those gaps are left on purpose. For the stage, a three-day case is a **prototype** unless the brief says otherwise. Put the musts the demo does not need under **Roadmap Themes**: that is where Day 3's feature comes from.
+3. Answer the interview as a team, using the table above. It is short, because the brief answers most of it, and the gaps in it are left on purpose.
 4. Before it writes, `clarify` plays back what it understood and asks you to confirm. Correct it there, not afterwards in the file.
-5. Read `docs/PRODUCT.md`: non-goals, constraints and Proportionality first. These lines will push back on every later proposal, so make sure you agree with them.
+5. Read `docs/PRODUCT.md`: non-goals, constraints and Proportionality first. These lines will push back on every later proposal, so make sure you agree with them. To change something, run the same command again with what to change. With `PRODUCT.md` in place, `clarify` treats your words as a change and updates the file. It does not start over.
 6. Commit and push.
 
 **`Next` line:** product scope points at `domain --mode contexts`, the Domain Map. Skip it unless the brief has several clearly separate areas, which is the trigger for [X3](x3-strategic-design.md). Go to step 3.
@@ -147,9 +161,10 @@ Your brief is a file called `docs/case/<case>.md`, so `clarify` would take it as
 
    Check the mode it states: it must say feature.
 3. Answer the interview. The musts the brief left vague are decided here, and the edge cases with them. The skill proposes an MVP boundary. Check it against the demo goal and change it if it is too wide.
-4. **Leave the stack open.** If `clarify` asks about technology, answer that the stack is decided next, with `decide`. `clarify` keeps technical choices out of requirements and records them as open, which is what makes its `Next` line point at `decide`. A constraint that is a real requirement, such as "runs offline" or "no paid services", belongs in the PRD.
-5. Read the PRD, starting with **MVP Boundary**, **Out of Scope** and the acceptance criteria. Then ask the session: *"What in this PRD are you least sure of, and what did you assume?"*
-6. Commit and push to `main`.
+4. **Design before planning: yes, if the MVP has screens.** When the MVP adds screens, `clarify` asks whether design runs before planning. For a case with a UI, answer yes: step 6 draws them.
+5. **Leave the stack open.** If `clarify` asks about technology, answer that the stack is decided next, with `decide`. `clarify` keeps technical choices out of requirements and records them as open, which is what makes its `Next` line point at `decide`. A constraint that is a real requirement, such as "runs offline" or "no paid services", belongs in the PRD.
+6. Read the PRD, starting with **MVP Boundary**, **Out of Scope** and the acceptance criteria. Then ask the session: *"What in this PRD are you least sure of, and what did you assume?"*
+7. Commit and push to `main`.
 
 ## 4 – Decide the stack
 
@@ -168,7 +183,7 @@ No AndThen skill picks a stack for you. The stack binds everything after it and 
 4. **The trade-off.** A contested decision gets a weighted comparison of the options, including the option of the simplest thing that could work. You confirm the criteria and their weights before it recommends. Change a weight if it does not match your team: that is the reason the picked speaker will be asked about at R1.
 5. **Door type.** Each decision is labelled a one-way door (costly to reverse) or a two-way door. A one-way door gets a second opinion from a fresh subagent before you confirm it. The language and the storage are usually one-way. A library is usually two-way.
 6. **The stack your team knows is a strong option.** You have three days, and "what we already master" belongs in the trade-off as a criterion with a weight.
-7. Accept the ADRs, read them, and commit them with `docs/DECISIONS.md`. Push to `main`.
+7. Accept the ADRs and read each one for four things, because C1 checks all four: **Alternatives Considered** names the options you weighed, **Decision** says which criterion decided, **Consequences** says what the choice costs you, and **Reversal** gives the door type. Ask the session to fill in a missing one before you commit. Commit them with `docs/DECISIONS.md` and push to `main`.
 
 **`Next` line:** usually `plan`. The lab's order wins: scaffold first, so C1 can run the test command.
 
@@ -194,11 +209,11 @@ This is the smallest size in the loop: one sentence of work, so `implement-fix`,
 4. Commit and push to `main`.
 5. **Prove it on a clean clone.** In another folder, clone the repo and run the test command from `docs/KEY_DEVELOPMENT_COMMANDS.md`. It must pass there, with no setup only your machine has. This is the check C1 runs.
 
-**C1 – Case framed.** Call your facilitator when you have: the repo on GitHub, `docs/PRODUCT.md` with its Proportionality facts, `prd.md` with at least three acceptance criteria, the stack ADRs with door types, the test command passing on a clean clone, and your sizing rows. Then comes **R1**: the whole team presents the case, the MVP boundary, and the stack decision with its trade-offs.
+**C1 – Case framed.** Call your facilitator when you have: the repo on GitHub, `docs/PRODUCT.md` with its Proportionality facts, `prd.md` with at least three acceptance criteria, the stack ADRs, each naming the alternatives it weighed, the criterion that decided, a consequence and its door type, the test command passing on a clean clone, and your sizing rows. Then comes **R1**: the whole team presents the case, the MVP boundary, and the stack decision with its trade-offs.
 
-## 6 – Branch, then design screens and names
+## 6 – Branch, then wireframe the screens
 
-**Input:** the PRD, after C1. **Output:** the branch for your first pull request, and only the design the PRD calls for, often none.
+**Input:** the PRD, after C1. **Output:** the branch for your first pull request, and a wireframe for every screen the MVP adds.
 
 1. **Start the branch.** Everything after C1 belongs to the MVP's pull request: the design for its screens, its plan and its code. AndThen commits to the current branch and ties a plan, its FIS files and its design folders to that branch, so one plan is one branch and one PR.
 
@@ -206,14 +221,20 @@ This is the smallest size in the loop: one sentence of work, so `implement-fix`,
    git switch main && git pull && git switch -c feat/mvp
    ```
 
-2. Run a design skill only when its trigger holds:
+2. **Wireframes, if your case has a UI.** A case with screens gets wireframes before `plan`, every time: a screen nobody has drawn gets decided by the agent while it builds, and you meet its choices at the demo. Open a sizing issue, then run:
 
-| Do it when | Skill | What you get |
-|------------|-------|--------------|
-| `clarify` asked whether design runs before planning and you said yes, because the MVP adds screens and the brief's design hooks name the UI | `/andthen:ui-ux-design docs/specs/<case>/` | Wireframes. Ask for wireframes, not a design system. Going further: [X2](x2-ui-ux.md) |
-| `clarify` offered a glossary, or the brief uses two names for one thing | `/andthen:domain --mode glossary` | One name per concept, which saves a rename in every story. Going further: [X1](x1-decide-model.md) |
+   ```text
+   /andthen:ui-ux-design wireframes for docs/specs/<case>/
+   ```
 
-Neither applies? Go straight to `plan`.
+   - **Wireframes only, no design system.** `clarify`'s `Next` line asks for the design-system mode first when the project has none. The lab's order wins: a design system and clickable mockups belong to [X2](x2-ui-ux.md), not to Day 2.
+   - It lists every screen in `docs/wireframes/<feature>/page-inventory.md`, including empty, error and loading states, and writes one grayscale HTML page per screen, plus `index.html` that links them all.
+   - **Read them as a team.** Open `index.html` in a browser. Walk the demo goal through the screens, and check each acceptance criterion against the screen it happens on. A missing state or a step the demo needs is cheaper to fix here than in a story.
+   - Commit them. `plan` reads them, so the FIS build these screens rather than ones the agent invents.
+
+   No UI (an API, a CLI, a library)? Skip this step.
+
+3. **A glossary, if `clarify` offered one** or the brief uses two names for one thing: `/andthen:domain --mode glossary`. One name per concept saves a rename in every story ([X1](x1-decide-model.md) goes deeper).
 
 ## 7 – Plan
 
@@ -225,11 +246,11 @@ Neither applies? Go straight to `plan`.
    /andthen:plan docs/specs/<case>/
    ```
 
-2. `plan` decides how many stories there are. With an MVP the first is the walking skeleton. Check the count against step 5: **two to four**. More than that, or an `OVERSIZE:` line, means the MVP is too wide. Narrow the PRD's MVP boundary, and plan again.
-3. Read one FIS as a team: the acceptance scenarios and the proof for each. Every scenario needs a command that proves it. `inspect:` is not runnable proof.
+2. `plan` decides how many stories there are. With an MVP the first is the walking skeleton. Check the count against step 3: **two to four**. More than that, or an `OVERSIZE:` line, means the MVP is too wide. Narrow the PRD's MVP boundary, and plan again.
+3. Read one FIS as a team: the acceptance scenarios and the proof for each. Every scenario needs a command that proves it. `inspect:` is not runnable proof. For a case with a UI, check that the FIS builds the screens in your wireframes.
 4. Assign Definer and Builder for the first story.
 
-**C2 – Plan approved.** The facilitator opens `plan.json`, reads one FIS, and asks the picked speaker which command proves a scenario, what door type the ADR has, and which recommendation you changed. **No `exec-plan` before C2.** Then **R2**: the plan and its decisions, to the room.
+**C2 – Plan approved.** The facilitator opens `plan.json`, reads one FIS, and asks the picked speaker which command proves a scenario, what door type the ADR has, and which recommendation you changed. For a case with a UI, the facilitator also opens the wireframes and asks which screen a chosen scenario happens on. A new ADR from step 6 or `plan` meets the same four points as the stack ADRs at C1. **No `exec-plan` before C2.** Then **R2**: the plan and its decisions, to the room.
 
 ## 8 – Build
 
@@ -271,7 +292,23 @@ Day 2 ends with **R3**: your PR, or the gate that stopped you, which is your fir
 
 ## Day 3 – the next pull request
 
-The musts left in `PRODUCT.md`'s Roadmap Themes become the next feature, the same way: `clarify` in feature mode and `decide` if its `Next` line says so, on `main` once the MVP's PR is merged, then a new branch for its plan, C2, and so on. Use a one-line description of the feature as the input, so its spec gets its own directory under `docs/specs/`. **R4** at midday presents the second plan and what you changed after the first. A team that finishes early takes the next must, never polish on an approved story. The day closes with **C5** and **R5**: see [`README.md`](README.md#2-case-work) and Slide 8 of the deck.
+The musts left in `PRODUCT.md`'s Roadmap Themes become the next feature, the same way: `clarify` in feature mode and `decide` if its `Next` line says so, on `main` once the MVP's PR is merged, then a new branch for its plan, C2, and so on. Use a one-line description of the feature as the input, so its spec gets its own directory under `docs/specs/`. **R4** at midday presents the second plan, what you changed after the first, and the architecture check below. A team that finishes early takes the next must, never polish on an approved story. The day closes with **C5** and **R5**: see [`README.md`](README.md#2-case-work) and Slide 8 of the deck.
+
+### The architecture check, before R4
+
+The ADRs say what you meant to build. After the first pull request, the code says what you built. `describe` maps code that exists, so now it has something to map. Once the MVP's PR is merged, on `main`:
+
+```text
+/andthen:describe
+```
+
+It writes `docs/ARCHITECTURE.md` (how the parts fit, from the code), and `docs/decisions-discovered.md`, the decisions the code makes that no document records. Read them as a team:
+
+- **Does the structure match the ADRs?** A module, a dependency or a data store that no ADR mentions is a decision somebody made without the team.
+- **Which discovered decisions matter?** Its `Next` line is `decide` on `docs/decisions-discovered.md`. Run it for the ones that bind beyond one story or are costly to reverse, and let the rest stand as discovered.
+- **At R4,** show one discovered decision and what you did with it: a new ADR, a fix in the next plan, or a deliberate "it stands".
+
+Commit `docs/ARCHITECTURE.md` and any new ADRs before the second plan, so its FIS authors read them.
 
 ## Where things live
 
@@ -282,7 +319,9 @@ The musts left in `PRODUCT.md`'s Roadmap Themes become the next feature, the sam
 | `docs/PRODUCT.md` | `clarify` at product scope | The vision, users, non-goals, constraints and Proportionality |
 | `docs/adrs/`, `docs/DECISIONS.md` | `decide` | One ADR per decision with its door type, and the register |
 | `docs/KEY_DEVELOPMENT_COMMANDS.md` | `init`, after the scaffold | The run and test commands |
+| `docs/ARCHITECTURE.md`, `docs/decisions-discovered.md` | `describe`, Day 3 | The structure as built, and decisions the code makes that no ADR records |
 | `docs/specs/<case>/prd.md` | `clarify` at feature scope | The MVP's requirements. It outlives the branch |
+| `docs/wireframes/<feature>/` | `ui-ux-design`, step 6 | One HTML wireframe per screen, `page-inventory.md`, `index.html` |
 | `docs/specs/<case>/plan.json`, `s{NN}-<name>.md` | `plan` | The plan and a FIS per story |
 | Issues labelled `friction`, `sizing` | You | The two logs, outside the working tree |
 
@@ -293,10 +332,13 @@ The musts left in `PRODUCT.md`'s Roadmap Themes become the next feature, the sam
 | Running `describe` on the empty repo | Skip it. It maps code you already have. |
 | Starting the feature branch at the case start, or working the plan on `main` | `main` until C1, then a branch. The PR is the plan, nothing more and nothing less. |
 | One `clarify` run straight to a PRD of the whole brief | First product scope for `PRODUCT.md`, then feature scope for the MVP. |
+| Editing `PRODUCT.md` by hand after step 2 | Fine for a typo. For content, run step 2's command again with the change, so it is asked and played back. |
 | `clarify` on the brief comes back with a PRD under `docs/specs/` in step 2 | It ran in feature mode. Delete that directory and run step 2's command again, with the words *product scope*. |
 | Taking the stack the agent recommends without a reason of your own | Write your reason into the ADR. The picked speaker will be asked for it at R1. |
 | Deciding the stack before the MVP's PRD exists | The trade-off needs requirements to weigh. Product, then MVP, then `decide`. |
 | Settling every technical choice in step 4 | The stack and the forks that bind beyond one story. `plan` settles story-local choices. |
 | An MVP with all the musts | The demo goal sets the size. What does not fit one PR on Day 2 is Day 3's feature. |
 | Code before C2 | Stop and do C2. The scaffold is the only code before it. |
+| Planning a UI case without wireframes | Step 6 first. `plan` then builds your screens, not ones the agent invents. |
+| A design system or mockups on Day 2 | Wireframes are enough for the MVP. The rest is [X2](x2-ui-ux.md). |
 | "It works, look at the app" | The gates start in the files. The app opens last. |

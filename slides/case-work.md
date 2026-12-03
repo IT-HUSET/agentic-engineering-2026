@@ -31,7 +31,7 @@ The foundation ran the loop once, on a feature we chose. Now you run it on a **c
 
 `clarify` → [`decide` · `domain` · `ui-ux-design`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
-- The brackets are the **design step**, sized to the work: `decide` when a choice is contested (C2 reads its ADRs), `domain` and `ui-ux-design` when the design hooks in your brief fire (X1–X3).
+- The brackets are the **design step**, sized to the work: `decide` when a choice is contested (C2 reads its ADRs), **wireframes with `ui-ux-design` for every case with a UI**, before `plan`, and `domain` when the brief's design hooks fire (X1, X3).
 - **Day 2 starts the product, on `main`.** `clarify` in product mode writes `PRODUCT.md` (say *product scope* in the command, or it picks feature), `clarify` in feature mode frames the MVP, `decide` weighs the stack against it, `implement-fix` scaffolds it. After C1, a branch for the MVP's plan: [`labs/case-work.md`](../labs/case-work.md).
 - Each story runs in a **fresh session** once its FIS is approved. Between stories you reflect (F5).
 - After the last story: `review --fix` over `plan.json`, then `ship`.
@@ -56,8 +56,8 @@ Both are read at C2 and C5. At **every presentation** your team reads one fricti
 
 | Gate | Artifact | Approved when |
 |------|----------|---------------|
-| **C1** Case framed | case repo on GitHub, `PRODUCT.md` with Proportionality facts, stack ADRs, `prd.md` | three acceptance criteria, test command passes on a clean clone, sizing choice written |
-| **C2** Plan approved *(per PR)* | `plan.json`, a FIS per story, ADRs | every scenario has a runnable proof, no open `OVERSIZE:`, ADR names the door type, first plan fits one PR on day 2 |
+| **C1** Case framed | case repo on GitHub, `PRODUCT.md` with Proportionality facts, stack ADRs, `prd.md` | three acceptance criteria, each stack ADR names alternatives, deciding criterion, consequence and door type, test command passes on a clean clone, sizing choice written |
+| **C2** Plan approved *(per PR)* | `plan.json`, a FIS per story, ADRs, wireframes for a case with a UI | every scenario has a runnable proof, no open `OVERSIZE:`, each new ADR as at C1, every screen has a wireframe, first plan fits one PR on day 2 |
 | **C3** First story green *(per PR)* | the story's row `done` with `verified.summary`, `Reviewed:` line, commit | summary quotes a run check, next FIS changed or confirmed |
 | **C4** PR open *(per PR)* | `review --fix` report, PR opened by `ship` | `PASS` on every lens (or `FAIL` marked `Remediated` with its findings resolved), no open CRITICAL or HIGH (`DEFERRED` counts as open), PR text states proof per story and door type |
 | **C5** Finished | repo with all PRs, demo, friction and sizing logs | the demo shows the six things on Slide 8, one friction line names a harness change |
@@ -74,7 +74,7 @@ The facilitator approves a gate **at your table** when you are ready. Five times
 |-----|-------|
 | **1** | Foundation: the loop for one feature, once |
 | **2** | **Case start**: your repo, `PRODUCT.md`, the MVP's PRD, the stack, a scaffold, **C1** · **R1** in the morning: the case framed · **C2** · **R2** midday: the plan and its decisions · **C3, C4** and the first PR · **R3** at the end of the day |
-| **3** | Next PR through C2 to C4 · **R4** midday: what changed and what you learned · **C5** · catalog deepening if there is time · **R5**: final presentation and demo |
+| **3** | Next PR through C2 to C4 · **R4** midday: what changed, what you learned, and the architecture check (`describe` on the merged MVP) · **C5** · catalog deepening if there is time · **R5**: final presentation and demo |
 
 > notes: This placement is a recommendation, not a timetable (D44: the foundation takes day 1, and the case start, `clarify`, C1 and R1 open day 2). The first plan is the MVP, sized by the brief's demo goal to two to four stories (D44): what does not fit one PR on day 2 becomes the next plan, not a bigger first plan. A team that finishes early takes the next feature from its backlog through the same gates, never polishing an approved story. Facilitator ratio: one per two or three teams, and the sizing log is read at C2 and C5.
 
@@ -115,7 +115,7 @@ No points, no form: we talk it through at R5. The shiniest screen wins nothing h
 | Exercise | Pull it when |
 |----------|--------------|
 | **X1** Decide and model | `clarify` showed a fork in the road, or two names for one thing |
-| **X2** UI/UX | the case has a UI surface |
+| **X2** UI/UX | the case needs more than the MVP's wireframes: a design system, mockups, a built screen checked |
 | **X3** Strategic design | several subdomains, or an unclear module boundary |
 | **X4** Show and publish the plan | someone outside the session must read the plan, or it goes to a tracker |
 | **X5** Parallelize, run unattended | after C3, with two stories that do not depend on each other |

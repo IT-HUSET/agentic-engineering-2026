@@ -10,7 +10,7 @@
 
 ## When to pull it
 
-Pull X2 when one of these is true for your case:
+In case work, wireframes for the MVP's screens are not this exercise: they are step 6 of [`case-work.md`](case-work.md), before every plan. Pull X2 for what comes after them: a design system, clickable mockups, or checking a built screen. Outside case work, pull it when one of these is true:
 
 - **Your plan builds a screen that does not exist yet:** a page, dialog, form or list. *Check:* the PRD or a FIS describes it, and `docs/wireframes/<feature>/` has nothing for it.
 - **`clarify` pointed you here.** *Check:* its `Next (fresh session):` line named `ui-ux-design`, or the PRD's *Decisions Log* records that design runs before planning. If that line asks for a design system first and you have only one or two screens, ask for wireframes instead (step 4).

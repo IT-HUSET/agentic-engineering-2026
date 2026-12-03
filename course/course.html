@@ -504,12 +504,12 @@ installera AndThen · logga in · kör check</pre>
       <li>
         <div><span class="gid">C1</span><span class="gname">Caset inramat</span><span class="gmeta"><span>gäller caset</span><span class="rr">R1</span></span></div>
         <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med <code>docs/PRODUCT.md</code> och Proportionality-faktan, MVP:ns <code>docs/specs/&lt;slug&gt;/prd.md</code> och stack-ADR:erna i <code>docs/adrs/</code>.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, stack-ADR:erna anger dörrtyp, testkommandot går igenom på en ren klon och dimensioneringsvalet är nedskrivet.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, varje stack-ADR anger de vägda alternativen, kriteriet som avgjorde, en konsekvens och dörrtyp, testkommandot går igenom på en ren klon och dimensioneringsvalet är nedskrivet.</p></div>
       </li>
       <li>
         <div><span class="gid">C2</span><span class="gname">Planen godkänd</span><span class="gmeta"><span>per PR</span><span class="rr">R2</span><span class="rr">R4</span></span></div>
-        <div><p class="lbl">Ska finnas</p><p><code>plan.json</code> och en FIS per story (<code>s{NN}-&lt;namn&gt;.md</code>) i plankatalogen, ADR:erna i <code>docs/adrs/</code>.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Varje scenario har ett körbart bevis, inget <code>OVERSIZE:</code> är olöst och varje ADR anger dörrtyp. Första planen ryms i en PR på dag 2.</p></div>
+        <div><p class="lbl">Ska finnas</p><p><code>plan.json</code> och en FIS per story (<code>s{NN}-&lt;namn&gt;.md</code>) i plankatalogen, ADR:erna i <code>docs/adrs/</code>, och för ett case med UI wireframes i <code>docs/wireframes/&lt;feature&gt;/</code>.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Varje scenario har ett körbart bevis, inget <code>OVERSIZE:</code> är olöst, varje ny ADR uppfyller samma fyra punkter som vid C1 och varje skärm planen bygger har en wireframe. Första planen ryms i en PR på dag 2.</p></div>
       </li>
       <li>
         <div><span class="gid">C3</span><span class="gname">Första storyn grön</span><span class="gmeta"><span>per PR</span><span class="rr">R3</span></span></div>
@@ -766,7 +766,7 @@ installera AndThen · logga in · kör check</pre>
         steps:['Vad ni bygger och åt vem, enligt `PRODUCT.md`.','Var MVP-gränsen går och tre acceptanskriterier.','Stackbeslutet: vilket kriterium avgjorde, och vilken dörrtyp.','Hur ni dimensionerade arbetet, och varför.','Har ni inte nått C1: var ni står och vad som hindrar er.']},
       {id:'d2-plan',kind:'case',when:'Före R2',start:null,end:null,name:'Plan och beslut',res:'C2: planen godkänd',
         who:'Hela teamet.',out:'`plan.json`, en FIS per story och ADR:erna med dörrtyp, godkända vid bordet.',gates:['C2'],
-        steps:['Skapa grenen `feat/mvp`. Glossary eller wireframes bara om `clarify` föreslog dem.','`plan` på PRD:n, två till fyra stories: varje scenario får ett körbart bevis, och inget `OVERSIZE:` lämnas olöst.','Dimensionera första planen så att den ryms i en PR i dag. Resten blir nästa plan.','Vid bordet öppnar facilitatorn `plan.json`, läser en FIS och frågar den slumpade talaren vilket kommando som bevisar ett utvalt scenario.']},
+        steps:['Skapa grenen `feat/mvp`. Har caset ett UI: wireframes för MVP:ns skärmar med `ui-ux-design`, inget designsystem. Glossary om `clarify` föreslog en.','`plan` på PRD:n, två till fyra stories: varje scenario får ett körbart bevis, och inget `OVERSIZE:` lämnas olöst.','Dimensionera första planen så att den ryms i en PR i dag. Resten blir nästa plan.','Vid bordet öppnar facilitatorn `plan.json`, läser en FIS och frågar den slumpade talaren vilket kommando som bevisar ett utvalt scenario.']},
       {id:'r2',kind:'r',when:'Mitt på dag 2',start:null,end:null,name:'R2',res:'Planen, ADR:erna, trade-offs',
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams plan och beslut.',gates:['C2'],
         steps:['Planen: vilka stories, och i vilken ordning.','ADR:erna och deras dörrtyp.','Vilka trade-offs ni gjorde och vad de kostar.','Har ni inte nått C2: var ni står och vad som hindrar er.']},
@@ -786,7 +786,7 @@ installera AndThen · logga in · kör check</pre>
         steps:['`plan` för nästa PR, med det ni lärde er av den första.','Det som inte fick plats i första PR:en blir nästa plan. Ett team som var klart tar nästa feature ur backloggen.','C2 vid bordet innan någon `exec-plan` körs.']},
       {id:'r4',kind:'r',when:'Mitt på dag 3',start:null,end:null,name:'R4',res:'Nästa plan och lärdomarna',
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams plan för nästa PR och vad teamet lärde sig.',gates:['C2'],
-        steps:['Planen för nästa PR.','Vad ni ändrade jämfört med första planen, och varför.','Vad teamet lärde sig av första PR:en.']},
+        steps:['Planen för nästa PR.','Vad ni ändrade jämfört med första planen, och varför.','Arkitekturkollen: `describe` på den mergade MVP:n. Ett beslut koden fattade utan ADR, och vad ni gjorde med det.','Vad teamet lärde sig av första PR:en.']},
       {id:'d3-c5',kind:'case',when:'Efter R4',start:null,end:null,name:'Nästa PR och C5',res:'C3, C4 och C5',
         who:'Hela teamet.',out:'Nästa PR har passerat C3 och C4, och caset avslutat i C5.',gates:['C3','C4','C5'],
         steps:['Stories genom C3, sedan `review --fix` och `ship` genom C4.','Gör friktionsloggen och dimensioneringsloggen kompletta.','C5 vid bordet: case-repot med alla PR:er, demon och loggarna.']},
@@ -853,7 +853,7 @@ installera AndThen · logga in · kör check</pre>
   // ---- catalog X1–X8 (BLUEPRINT §3.5): exercise, skills, trigger ----
   var CATALOG=[
     ['X1','Besluta och modellera','`decide`, `domain --mode glossary`, `spike`','`clarify` visade ett vägval mellan lösningar, eller två namn på samma sak.'],
-    ['X2','UI/UX','`ui-ux-design`, `visual-validation`','Caset har en UI-yta.'],
+    ['X2','UI/UX','`ui-ux-design`, `visual-validation`','Caset behöver mer än MVP:ns wireframes: ett designsystem, klickbara mockups eller en byggd skärm som ska kontrolleras.'],
     ['X3','Strategisk design','`domain --mode event-storming`, `subdomains,contexts`, `visualize`','Flera subdomäner eller en oklar modulgräns. Första frågan: förtjänar det här en Domain Map?'],
     ['X4','Visa och publicera planen','`visualize`, `tracker publish`','Någon utanför sessionen ska läsa planen, eller den ska till en tracker.'],
     ['X5','Parallellisera, köra obevakat','`exec-plan --worktree`, `--auto`','Efter C3, när planen har två stories utan beroenden mellan sig.'],

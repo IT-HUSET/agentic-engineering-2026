@@ -1,5 +1,5 @@
 ---
-source_sha: "652ac95e79f36ea9288b71534ea2d287e262a7ad"
+source_sha: "67fafef69af589d58ccb64bacf16655c44208106"
 ---
 # Casearbete – Processen är produkten (bildkälla)
 
@@ -34,7 +34,7 @@ Grundpasset körde loopen en gång, på en feature vi valde. Nu kör du den på 
 
 `clarify` → [`decide` · `domain` · `ui-ux-design`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
-- Hakparenteserna är **designsteget**, dimensionerat efter arbetet: `decide` när ett vägval är omstritt (C2 läser ADR:erna), `domain` och `ui-ux-design` när **designkrokarna** i din brief slår till (X1–X3).
+- Hakparenteserna är **designsteget**, dimensionerat efter arbetet: `decide` när ett vägval är omstritt (C2 läser ADR:erna), **wireframes med `ui-ux-design` för varje case med UI**, före `plan`, och `domain` när **designkrokarna** i din brief slår till (X1, X3).
 - **Dag 2 startar produkten, på `main`.** `clarify` i produktläge skriver `PRODUCT.md` (skriv *product scope* i kommandot, annars väljer den featureläge), `clarify` i featureläge ramar in MVP:n, `decide` väger stacken mot den, `implement-fix` sätter upp projektet. Efter C1 en gren för MVP:ns plan: [`labs/case-work.md`](../labs/case-work.md).
 - Varje story körs i en **färsk session** när dess FIS är godkänd. Mellan stories reflekterar du (F5).
 - Efter sista storyn: `review --fix` över `plan.json`, sedan `ship`.
@@ -59,8 +59,8 @@ Båda läses vid C2 och C5. Vid **varje redovisning** läser teamet upp en frikt
 
 | Gate | Artefakt | Godkänd när |
 |------|----------|-------------|
-| **C1** Case inramat | case-repo på GitHub, `PRODUCT.md` med Proportionality-fakta, stack-ADR:er, `prd.md` | tre acceptanskriterier, testkommandot går igenom på en ren klon, dimensioneringsvalet nedskrivet |
-| **C2** Plan godkänd *(per PR)* | `plan.json`, en FIS per story, ADR:er | varje scenario har körbart bevis, inget öppet `OVERSIZE:`, ADR:n anger dörrtyp, första planen ryms i en PR dag 2 |
+| **C1** Case inramat | case-repo på GitHub, `PRODUCT.md` med Proportionality-fakta, stack-ADR:er, `prd.md` | tre acceptanskriterier, varje stack-ADR anger alternativ, avgörande kriterium, konsekvens och dörrtyp, testkommandot går igenom på en ren klon, dimensioneringsvalet nedskrivet |
+| **C2** Plan godkänd *(per PR)* | `plan.json`, en FIS per story, ADR:er, wireframes för ett case med UI | varje scenario har körbart bevis, inget öppet `OVERSIZE:`, varje ny ADR som vid C1, varje skärm har en wireframe, första planen ryms i en PR dag 2 |
 | **C3** Första storyn grön *(per PR)* | storyns rad `done` med `verified.summary`, `Reviewed:`-rad, commit | summary citerar en körd kontroll, nästa FIS ändrad eller bekräftad |
 | **C4** PR öppnad *(per PR)* | `review --fix`-rapport, PR öppnad av `ship` | `PASS` på varje lins (eller `FAIL` märkt `Remediated` med sina findings lösta), ingen öppen CRITICAL eller HIGH (`DEFERRED` räknas som öppet), PR-texten anger bevis per story och dörrtyp |
 | **C5** Avslutat | repo med alla PR:er, demo, friktions- och dimensioneringslogg | demon visar de sex sakerna på Bild 8, en friktionsrad anger en harness-ändring |
@@ -77,7 +77,7 @@ Facilitatorn godkänner en gate **vid ert bord** när ni är redo. Fem gånger u
 |-----|-------|
 | **1** | Grundpasset: loopen för en feature, en gång |
 | **2** | **Casestart**: ert repo, `PRODUCT.md`, MVP:ns PRD, stacken, ett projektskelett, **C1** · **R1** på morgonen: caset inramat · **C2** · **R2** mitt på dagen: planen och besluten · **C3, C4** och första PR:en · **R3** i slutet av dagen |
-| **3** | Nästa PR genom C2 till C4 · **R4** mitt på dagen: vad som ändrades och vad ni lärde er · **C5** · fördjupning ur katalogen om tid finns · **R5**: slutredovisning och demo |
+| **3** | Nästa PR genom C2 till C4 · **R4** mitt på dagen: vad som ändrades, vad ni lärde er och arkitekturkollen (`describe` på den mergade MVP:n) · **C5** · fördjupning ur katalogen om tid finns · **R5**: slutredovisning och demo |
 
 > notes: Placeringen är en rekommendation, ingen tidsplan (D44: grundpasset tar dag 1, och casestarten, `clarify`, C1 och R1 öppnar dag 2). Första planen är MVP:n, dimensionerad efter briefens demomål till två till fyra stories (D44): det som inte ryms i en PR dag 2 blir nästa plan, inte en större första plan. Ett team som blir klart tidigt tar nästa feature ur backloggen genom samma gates, och polerar aldrig en godkänd story. Facilitatorer: en per två–tre team, och dimensioneringsloggen läses vid C2 och C5.
 
@@ -118,7 +118,7 @@ Inga poäng, ingen mall: vi pratar igenom det vid R5. Den snyggaste skärmen vin
 | Övning | Dra den när |
 |--------|-------------|
 | **X1** Besluta och modellera | `clarify` visade ett vägval i lösningen, eller två namn på samma sak |
-| **X2** UI/UX | caset har en UI-yta |
+| **X2** UI/UX | caset behöver mer än MVP:ns wireframes: ett designsystem, mockups, en byggd skärm som ska kontrolleras |
 | **X3** Strategisk design | flera subdomäner, eller en oklar modulgräns |
 | **X4** Visa och publicera planen | någon utanför sessionen ska läsa planen, eller den ska till en tracker |
 | **X5** Parallellisera, köra obevakat | efter C3, med två stories som inte beror på varandra |

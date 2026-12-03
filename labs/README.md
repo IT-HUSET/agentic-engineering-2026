@@ -32,8 +32,8 @@ Five gates, each approved by your facilitator against the **files**, not the run
 
 | Gate | Passed when |
 |------|-------------|
-| **C1 – Case framed** | Your team's own case repo is on GitHub (one repo per team, not a fork) with `docs/PRODUCT.md` and its Proportionality facts, `docs/specs/<slug>/prd.md` for the MVP with at least three acceptance criteria, the stack decided in ADRs that state their door type, the test command passing on a clean clone, and your sizing choice written down. |
-| **C2 – Plan approved** | `plan.json` and a FIS per story exist, every scenario has a runnable proof, no `OVERSIZE:` is unresolved, each ADR in `docs/adrs/` states its door type, and the plan fits one pull request. **No `exec-plan` before C2.** |
+| **C1 – Case framed** | Your team's own case repo is on GitHub (one repo per team, not a fork) with `docs/PRODUCT.md` and its Proportionality facts, `docs/specs/<slug>/prd.md` for the MVP with at least three acceptance criteria, the stack decided in ADRs that name the alternatives weighed, the criterion that decided, a consequence and the door type, the test command passing on a clean clone, and your sizing choice written down. |
+| **C2 – Plan approved** | `plan.json` and a FIS per story exist, every scenario has a runnable proof, no `OVERSIZE:` is unresolved, each new ADR in `docs/adrs/` meets the same four points as at C1, and the plan fits one pull request. A case with a UI has a wireframe in `docs/wireframes/<feature>/` for every screen the plan builds. **No `exec-plan` before C2.** |
 | **C3 – First story green** | The story's `plan.json` row is `done` with a `verified.summary` quoting a check that was run (command, exit status, result line), the report has its `Reviewed:` line, and you reflected on whether the next FIS needs to change. |
 | **C4 – PR opened** | `review --fix` came back `PASS` on every lens (or `FAIL` marked `**Remediated**:` with every finding behind it resolved), with no open CRITICAL or HIGH finding, every scenario traces to a run proof, and `ship` opened a PR whose text gives the proof per story and the door type. |
 | **C5 – Closed** | The case repo has all its PRs, your demo has shown the six things your facilitator looks for, your friction log names one concrete next change to your harness, and your sizing log is complete. |
@@ -58,7 +58,7 @@ Optional deepening. Do them at the end of Day 3 if there is time, or earlier whe
 | Exercise | Skills | Pull it when |
 |----------|--------|--------------|
 | [X1 – Decide and model](x1-decide-model.md) | `decide`, `domain --mode glossary`, `spike` | `clarify` showed a solution fork, or the artifacts use two names for one thing |
-| [X2 – UI/UX](x2-ui-ux.md) | `ui-ux-design`, `visual-validation` | The case has a UI surface with no wireframes |
+| [X2 – UI/UX](x2-ui-ux.md) | `ui-ux-design`, `visual-validation` | The case needs more than the MVP's wireframes: a design system, clickable mockups, or a built screen checked against its design |
 | [X3 – Strategic design](x3-strategic-design.md) | `domain --mode event-storming`, `domain --mode subdomains,contexts`, `visualize` | Several subdomains, or no one can say where a module ends. First ask whether it deserves a Domain Map |
 | [X4 – Show and publish the plan](x4-show-plan.md) | `visualize`, `tracker publish` | Someone outside your session must read the plan, or it should go to a tracker |
 | [X5 – Parallelize, run unattended](x5-parallel-autonomy.md) | `exec-plan --worktree`, `exec-plan --auto`, role agents, `permissions/`, `hooks/` | After C3 you choose parallel or unattended runs. Entry check: two stories with no dependency path between them. [Going further](x5-parallel-autonomy.md#going-further): who holds a parallel plan, and [a pipeline with no one in the chair](x5-parallel-autonomy.md#a-pipeline-with-no-one-in-the-chair) |
