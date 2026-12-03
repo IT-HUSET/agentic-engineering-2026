@@ -568,4 +568,4 @@ The outcome lens reads what was built against the problem the PRD set out to sol
 
 ## What's next
 
-You have run the whole loop once, and it ends at a merged pull request. The case work is the same loop on a case you are handed, built from an empty repo, with your sizing choices written down and a gate at each artifact. It starts on Day 2: [`labs/case-work.md`](case-work.md) takes you from the brief to the first pull request.
+You have run the whole loop once, and it ends at a merged pull request. The case work is the same loop on a case you are handed, built from an empty repo, sized to each piece of work, with a gate at each artifact. It starts on Day 2: [`labs/case-work.md`](case-work.md) takes you from the brief to the first pull request.

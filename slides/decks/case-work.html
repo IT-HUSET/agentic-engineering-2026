@@ -27,7 +27,7 @@
 
 `clarify` → [`decide`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
-The foundation ran the loop once, on a feature we chose. Now you run it on a **case**, in your team, with five gates that say when a step is really done.
+The foundation ran the loop once, on a feature we chose. Now you run it on a **case**, alone or in a team, with five gates that say when a step is really done.
 
 > notes: Recap in one breath: you have been through clarify, decide, plan, exec-plan, review and ship once, on shared lists. What changes now is the owner (the team), the size (more than one story) and the checking (gates a facilitator approves against the files). Hand out the briefs: one prepared case per team, built from an empty repo (D15). The case start comes first on day 2 (D44), step by step in `labs/case-work.md`. Keep this slide short, the energy is "go".
 
@@ -50,22 +50,22 @@ The foundation ran the loop once, on a feature we chose. Now you run it on a **c
 
 - The brackets are the **design step**, sized to the work: `decide` when a choice is contested (C2 reads its ADRs), **wireframes with `ui-ux-design` for every case with a UI**, before `plan`, and `domain` when the brief's design hooks fire (X1, X3).
 - **Day 2 starts the product, on `main`.** `clarify` in product mode writes `PRODUCT.md` (say *product scope* in the command, or it picks feature), `clarify` in feature mode frames the MVP, `decide` weighs the stack against it, `implement-fix` scaffolds it. After C1, a branch for the MVP's plan: [`labs/case-work.md`](https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md).
-- Each story runs in a **fresh session** once its FIS is approved. Between stories you reflect (F5).
-- After the last story: `review --fix` over `plan.json`, then `ship`.
+- The **first story runs alone**, then C3 and a reflection on the next FIS, then the rest of the plan in one run.
+- When every story is `done`: `review --fix` over `plan.json`, C4, `ship`, then merge.
 - **Size first.** A sentence is `implement-fix`, one feature is `plan` with one story, several features are `plan` with several. Small things take the smallest size.
 
-> notes: A case is an outer loop; each story is an inner loop. HITL work (you are the input): the `clarify` interview, approving the PRD and the ADRs, the reflection between stories, the PR. Each story runs AFK once its FIS is approved (PB §2, §6). Caseathon skipped `plan` and `exec-plan` because one day was too short; three days run them fully on every case. `now-what` routes when a team is unsure which skill is next. The sizing is theirs: it goes in the sizing log before the work starts.
+> notes: A case is an outer loop; each story is an inner loop. HITL work (you are the input): the `clarify` interview, approving the PRD and the ADRs, the reflection between stories, the PR. Each story runs AFK once its FIS is approved (PB §2, §6). Caseathon skipped `plan` and `exec-plan` because one day was too short; three days run them fully on every case. `now-what` routes when a team is unsure which skill is next. The sizing is theirs, and C2 asks them to defend it (D47). The first story runs alone so its lessons reach the next FIS before the rest runs (D49).
 
 ---
 
-## Two logs, as GitHub issues
+## The friction log, and sizing out loud
 
 - **Friction log.** One issue per row, labelled `friction`, the way you kept it in the foundation. Written when you correct the agent: what happened, what should have happened, where the fix belongs.
-- **Sizing log.** One issue per piece of work, labelled `sizing`: its size, the path you chose, and afterwards **right, too much or too little**.
+- **Sizing, out loud.** No log: at C2 you say why the plan has the stories it has, and at the close where the structure was **too much or too little**.
 
-Both are read at C2 and C5. At **every presentation** your team reads one friction row aloud and says where its fix belongs.
+At **every presentation** you read one friction row aloud and say where its fix belongs.
 
-> notes: Issues in the case repo (D35): the team copies `.github/ISSUE_TEMPLATE/` from the participant repo and creates the two labels at the case start. A row is closed only when its fix exists, so the open rows are what is left. One row read aloud at each of R1 to R5 is what keeps the log alive; a team with no row since the last presentation gets the question "when did you last correct the agent?". Outside the working tree on purpose: anything in a working tree eventually lands in an agent's context, and a raw log reads like instructions (PB §14). The weekly or end-of-case pass routes each friction line to a test, a spec, a rules-file line or a skill, and clears it. The sizing log makes right-sizing concrete: the team sizes work up front and judges the size afterwards, which feeds the retrospective. The templates are in the participant repo's `.github/ISSUE_TEMPLATE/`; the rest of the case kit (`case-kit/`) is not built yet.
+> notes: Issues in the case repo (D35): the team copies `.github/ISSUE_TEMPLATE/` from the participant repo and creates the `friction` label at the case start. A row is closed only when its fix exists, so the open rows are what is left. One row read aloud at each of R1 to R5 is what keeps the log alive; a team with no row since the last presentation gets the question "when did you last correct the agent?". Outside the working tree on purpose: anything in a working tree eventually lands in an agent's context, and a raw log reads like instructions (PB §14). The weekly or end-of-case pass routes each friction line to a test, a spec, a rules-file line or a skill, and clears it. No sizing log (D47): the rows were a formality where the guide fixes the size, and a solo participant wrote issues to themself. The template is in the participant repo's `.github/ISSUE_TEMPLATE/`; the rest of the case kit (`case-kit/`) is not built yet.
 
 ---
 
@@ -73,15 +73,15 @@ Both are read at C2 and C5. At **every presentation** your team reads one fricti
 
 | Gate | Artifact | Approved when |
 |------|----------|---------------|
-| **C1** Case framed | case repo on GitHub, `PRODUCT.md` with Proportionality facts, stack ADRs, `prd.md` | three acceptance criteria, each stack ADR names alternatives, deciding criterion, consequence and door type, test command passes on a clean clone, sizing choice written |
-| **C2** Plan approved *(per PR)* | `plan.json`, a FIS per story, ADRs, wireframes for a case with a UI | every scenario has a runnable proof, no open `OVERSIZE:`, each new ADR as at C1, every screen has a wireframe, first plan fits one PR on day 2 |
+| **C1** Case framed | case repo on GitHub, `PRODUCT.md` with Proportionality facts, stack ADRs, `prd.md` | three acceptance criteria, each stack ADR names alternatives, deciding criterion, consequence and door type, test command passes on a clean clone |
+| **C2** Plan approved *(per PR)* | `plan.json`, a FIS per story, ADRs, wireframes for a case with a UI | every scenario has a runnable proof, no open `OVERSIZE:`, ADRs added since C1 name alternatives, criterion, consequence and door type, every screen has a wireframe, first plan fits one PR on day 2 |
 | **C3** First story green *(per PR)* | the story's row `done` with `verified.summary`, `Reviewed:` line, commit | summary quotes a run check, next FIS changed or confirmed |
-| **C4** PR open *(per PR)* | `review --fix` report, PR opened by `ship` | `PASS` on every lens (or `FAIL` marked `Remediated` with its findings resolved), no open CRITICAL or HIGH (`DEFERRED` counts as open), PR text states proof per story and door type |
-| **C5** Finished | repo with all PRs, demo, friction and sizing logs | the demo shows the six things on Slide 8, one friction line names a harness change |
+| **C4** Review passed *(per PR, before `ship`)* | every story `done`, `review --fix` report | `PASS` on every lens (or `FAIL` marked `Remediated` with its findings resolved), no open CRITICAL or HIGH (`DEFERRED` counts as open) |
+| **C5** Finished | repo with all PRs merged, demo, friction log | the demo shows the six things on Slide 8, one friction line names a harness change |
 
-The facilitator approves a gate **at your table** when you are ready. Five times in the three days, every team **presents to the room**: decisions, solution, consequences and trade-offs, as at a whiteboard, and which gates it has passed. The facilitator picks who explains.
+The facilitator approves a gate **at your table** when you are ready. Five times in the three days, every team **presents to the room**: decisions, solution, consequences and trade-offs, as at a whiteboard, and which gates it has passed. In a team, the facilitator picks who explains.
 
-> notes: C1 and C5 gate the case, C2 to C4 gate every PR: AndThen ties a `plan.json` and its FIS to a branch, so one PR is one plan. A case can give several PRs, but the first is open on day 2. Two layers (D26): gates are approved at the table in the team's own pace, and five presentations to the whole room (R1 to R5, next slide) sync everyone. In both, the facilitator picks at random who explains, so nobody can leave the understanding to a teammate. The facilitator approves each gate against the files, never against a claim: C1 against the artifacts, C2 against `plan.json` and one FIS, C3 by running the summary command, C4 by reading the PR text on GitHub, C5 against the six things on Slide 8 (D13). A team that is not green at a gate gets a facilitator at the table. Paths are AndThen's standard: `docs/specs/<slug>/` holds `prd.md`, `plan.json` and `s{NN}-<name>.md`; ADRs go in `docs/adrs/`.
+> notes: C1 and C5 gate the case, C2 to C4 gate every PR: AndThen ties a `plan.json` and its FIS to a branch, so one PR is one plan. A case can give several PRs, but the first is open on day 2. Two layers (D26): gates are approved at the table in the team's own pace, and five presentations to the whole room (R1 to R5, next slide) sync everyone. In both, the facilitator picks at random who explains in a team (a solo participant answers alone, D48), so nobody can leave the understanding to a teammate. The facilitator approves each gate against the files, never against a claim: C1 against the artifacts, C2 against `plan.json` and one FIS, C3 by running the summary command, C4 against the review report before `ship` (the PR text is read at R3, and the PR is merged with a merge commit before the next feature, D49), C5 against the six things on Slide 8 (D13). A team that is not green at a gate gets a facilitator at the table. Paths are AndThen's standard: `docs/specs/<slug>/` holds `prd.md`, `plan.json` and `s{NN}-<name>.md`; ADRs go in `docs/adrs/`.
 
 ---
 
@@ -90,10 +90,10 @@ The facilitator approves a gate **at your table** when you are ready. Five times
 | Day | Focus |
 |-----|-------|
 | **1** | Foundation: the loop for one feature, once |
-| **2** | **Case start**: your repo, `PRODUCT.md`, the MVP's PRD, the stack, a scaffold, **C1** · **R1** in the morning: the case framed · **C2** · **R2** midday: the plan and its decisions · **C3, C4** and the first PR · **R3** at the end of the day |
+| **2** | **Case start**: your repo, `PRODUCT.md`, the MVP's PRD, the stack, a scaffold, **C1** · **R1** in the morning: the case framed · **C2** · **R2** midday: the plan and its decisions · **C3, C4** and the first PR · **R3** at the end of the day, then merge |
 | **3** | Next PR through C2 to C4 · **R4** midday: what changed, what you learned, and the architecture check (`describe` on the merged MVP) · **C5** · catalog deepening if there is time · **R5**: final presentation and demo |
 
-> notes: This placement is a recommendation, not a timetable (D44: the foundation takes day 1, and the case start, `clarify`, C1 and R1 open day 2). The first plan is the MVP, sized by the brief's demo goal to two to four stories (D44): what does not fit one PR on day 2 becomes the next plan, not a bigger first plan. A team that finishes early takes the next feature from its backlog through the same gates, never polishing an approved story. Facilitator ratio: one per two or three teams, and the sizing log is read at C2 and C5.
+> notes: This placement is a recommendation, not a timetable (D44: the foundation takes day 1, and the case start, `clarify`, C1 and R1 open day 2). The first plan is the MVP, sized by the brief's demo goal to two to four stories (D44): what does not fit one PR on day 2 becomes the next plan, not a bigger first plan. A team that finishes early takes the next feature from its backlog through the same gates, never polishing an approved story. Facilitator ratio: one per two or three teams.
 
 ---
 
@@ -108,7 +108,7 @@ Goal: a **first PR**, opened through C2, C3 and C4.
 - The facilitator says **"show the artifact"**, not "show the app".
 - The day ends with R3 and an updated board.
 
-> notes: Day 2 is where teams are tempted to jump to code, so facilitation presses hardest here (D24). The day opens with the case start, `clarify` on the MVP, C1 and R1 (D44); the board shows each team where it stands and which gate is next. C2: the team presents the plan and its decisions; the facilitator opens `plan.json`, reads one FIS, asks the picked speaker which command proves a chosen scenario and whether the plan fits one PR today. A team that codes before C2 is stopped and does C2 first. C3: the facilitator runs the summary command on one story per team. C4: read the PR text on GitHub for purpose, proof per story and door type. Checkpoint talk starts in the files; the app opens last. A team with no PR names the gate that stopped it, and that is its first task on day 3.
+> notes: Day 2 is where teams are tempted to jump to code, so facilitation presses hardest here (D24). The day opens with the case start, `clarify` on the MVP, C1 and R1 (D44); the board shows each team where it stands and which gate is next. C2: the team presents the plan and its decisions; the facilitator opens `plan.json`, reads one FIS, asks the picked speaker which command proves a chosen scenario and whether the plan fits one PR today. A team that codes before C2 is stopped and does C2 first. C3: the facilitator runs the summary command on one story per team. C4: read the review report before `ship`; the PR text, with purpose, proof per story and door type, is read at R3. Checkpoint talk starts in the files; the app opens last. A team with no PR names the gate that stopped it, and that is its first task on day 3.
 
 ---
 
@@ -118,12 +118,12 @@ Goal: a **first PR**, opened through C2, C3 and C4.
 - **Every story is done on a quoted run.** `verified.summary`, built in a fresh session.
 - **The review caught something before the demo.** Fixed, or parked in Note on purpose.
 - **One friction line names a concrete change.** The next change to your harness.
-- **The sizing choice holds up.** At least one line says "too much" or "too little".
+- **The size was a choice.** You can say why the plan has its stories, and where it was too much or too little.
 - **Anyone on the team can explain it.** The picked speaker explains a decision, its consequences and trade-offs.
 
 No points, no form: we talk it through at R5. The shiniest screen wins nothing here, and neither does the feature count.
 
-> notes: Show this from kickoff and leave it up, so nobody aims at the wrong target (Caseathon D4 and R6). The six are the process in six lines, and each has an artifact or a person behind it: PRD and demo, `plan.json` rows, the review report, the friction log, the sizing log, and the speaker the facilitator picks (D26). No scores, on purpose (D24): you walk the six with the team at R5 and C5, and a gap is a question to ask, not a point lost. The glossy screen is deliberately not on the list.
+> notes: Show this from kickoff and leave it up, so nobody aims at the wrong target (Caseathon D4 and R6). The six are the process in six lines, and each has an artifact or a person behind it: PRD and demo, `plan.json` rows, the review report, the friction log, the plan's story count, and the speaker the facilitator picks (D26). No scores, on purpose (D24): you walk the six with the team at R5 and C5, and a gap is a question to ask, not a point lost. The glossy screen is deliberately not on the list.
 
 ---
 
@@ -154,7 +154,7 @@ Go deeper at the end of day 3 if there is time, or earlier when a trigger fires.
 4. **After the course.** One change per person in their own harness.
 5. **Landing.** `ship` has landed the Learnings. Take the case repo with its PRs and plan bundles.
 
-> notes: Route the friction lines down the table in PB §14: a sensor first, then a skill, a reusable prompt, a doc the rules file indexes, a rules-file line, and "nowhere" when it happened once and the cause is fixed. The sizing retrospective reads the sizing logs side by side. "After the course" is one concrete change per participant (PB §15 for a team rollout). Landing: the case repo on GitHub with all PRs is what the team keeps; whether the plan bundles are in `main` follows Slide 4 of F7 (kept by answering keep to `ship`'s question, or in history through a merge commit after a delete).
+> notes: Route the friction lines down the table in PB §14: a sensor first, then a skill, a reusable prompt, a doc the rules file indexes, a rules-file line, and "nowhere" when it happened once and the cause is fixed. The sizing retrospective is a round: each team names one place where the structure was too much or too little. "After the course" is one concrete change per participant (PB §15 for a team rollout). Landing: the case repo on GitHub with all PRs is what the team keeps; whether the plan bundles are in `main` follows Slide 4 of F7 (kept by answering keep to `ship`'s question, or in history through a merge commit after a delete).
 
 ---
 
@@ -163,10 +163,10 @@ Go deeper at the end of day 3 if there is time, or earlier when a trigger fires.
 
 ## Done when C5 is passed
 
-- [ ] C1 passed, and C2 to C4 for every PR, shown on the gate board
+- [ ] C1 passed, and C2 to C4 for every PR, each PR merged, shown on the gate board
 - [ ] The demo showed the six things from Slide 8, with the PRD as the yardstick
 - [ ] A friction line names a concrete change to your harness
-- [ ] The sizing log is complete, with at least one "too much" or "too little"
+- [ ] You can name one place where the structure was too much or too little
 - [ ] The case repo is on GitHub with its PRs, and you know your one change for after the course
 
 > notes: This is C5. The facilitator closes the gate board and checks the last row against Slide 8. Send-off: the workflow is the durable skill and the tool its current best implementation. AndThen will look different in six months, the loop and the habit of sizing it will not.

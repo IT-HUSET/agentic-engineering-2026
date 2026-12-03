@@ -308,7 +308,7 @@ None of these is part of the exercise. Pick one your team misses and build its s
 | A team, a handful of repos | One file of pointers in `team-home` | A plugin in a marketplace from the second repo that needs the same setup ([Extend Claude Code](https://code.claude.com/docs/en/features-overview)) |
 | Around 400 repos | One file per business area ([The Home Repo Pattern](https://www.aihero.dev/the-home-repo-pattern)) | Managed settings, when the plugin must reach every machine |
 
-Backstage has the wrong cost shape below roughly 30 to 50 engineers (this course's estimate, not a measured figure). Log one line in your sizing log: which level on each ladder, which facts (people, repos, hosts) justified it, and what it cost in `AGENTS.md` lines.
+Backstage has the wrong cost shape below roughly 30 to 50 engineers (this course's estimate, not a measured figure). Be ready to say which level you chose on each ladder, which facts (people, repos, hosts) justified it, and what it cost in `AGENTS.md` lines.
 
 ## References
 

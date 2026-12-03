@@ -294,7 +294,7 @@
       <div class="facts">
         <span class="pill"><b>2–3 h</b> förberedelsepass</span>
         <span class="pill"><b>3</b> dagar</span>
-        <span class="pill"><b>2–4</b> per team</span>
+        <span class="pill"><b>1–4</b> per case</span>
         <span class="pill"><b>C1–C5</b> gates vid bordet</span>
         <span class="pill"><b>R1–R5</b> redovisningar</span>
       </div>
@@ -319,7 +319,7 @@
     <div class="head">
       <div class="eyebrow">Kursen</div>
       <h2>En loop från idé till förvaltning, i den storlek arbetet kräver</h2>
-      <p class="lead">Ni lär er en loop, inte ett verktyg: rama in, förtydliga, designa, planera, implementera, verifiera, granska, åtgärda, shippa och förvalta. Efter kursen kan ni ta en verklig ändring från idé till shippad PR med plan, bevis, granskningsrapport och ett motiverat dimensioneringsval.</p>
+      <p class="lead">Ni lär er en loop, inte ett verktyg: rama in, förtydliga, designa, planera, implementera, verifiera, granska, åtgärda, shippa och förvalta. Efter kursen kan ni ta en verklig ändring från idé till shippad PR med plan, bevis, granskningsrapport och en storlek ni kan motivera.</p>
     </div>
     <ol class="rows" style="max-width:820px">
       <li><span class="idx">01</span><div><b>Alla lär sig processen själva</b><p>Var och en kör skills, läser artefakterna och godkänner dem. Rollerna roterar per story, så ingen blir den som bara tittar på.</p></div></li>
@@ -345,7 +345,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note" style="margin-top:16px;max-width:820px">Ingångstestet: kan ni inte lista tre acceptanskriterier börjar ni med <code>clarify</code>, annars med <code>plan</code>. Varje team för en dimensioneringslogg med en rad per arbete: storlek, väg och i efterhand rätt, för mycket eller för lite.</p>
+    <p class="note" style="margin-top:16px;max-width:820px">Ingångstestet: kan ni inte lista tre acceptanskriterier börjar ni med <code>clarify</code>, annars med <code>plan</code>. Storleken väljer ni själva, och vid C2 förklarar ni varför planen fick de stories den fick.</p>
   </div>
 </section>
 
@@ -504,12 +504,12 @@ installera AndThen · logga in · kör check</pre>
       <li>
         <div><span class="gid">C1</span><span class="gname">Caset inramat</span><span class="gmeta"><span>gäller caset</span><span class="rr">R1</span></span></div>
         <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med <code>docs/PRODUCT.md</code> och Proportionality-faktan, MVP:ns <code>docs/specs/&lt;slug&gt;/prd.md</code> och stack-ADR:erna i <code>docs/adrs/</code>.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, varje stack-ADR anger de vägda alternativen, kriteriet som avgjorde, en konsekvens och dörrtyp, testkommandot går igenom på en ren klon och dimensioneringsvalet är nedskrivet.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, varje stack-ADR anger de vägda alternativen, kriteriet som avgjorde, en konsekvens och dörrtyp, och testkommandot går igenom på en ren klon.</p></div>
       </li>
       <li>
         <div><span class="gid">C2</span><span class="gname">Planen godkänd</span><span class="gmeta"><span>per PR</span><span class="rr">R2</span><span class="rr">R4</span></span></div>
         <div><p class="lbl">Ska finnas</p><p><code>plan.json</code> och en FIS per story (<code>s{NN}-&lt;namn&gt;.md</code>) i plankatalogen, ADR:erna i <code>docs/adrs/</code>, och för ett case med UI wireframes i <code>docs/wireframes/&lt;feature&gt;/</code>.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Varje scenario har ett körbart bevis, inget <code>OVERSIZE:</code> är olöst, varje ny ADR uppfyller samma fyra punkter som vid C1 och varje skärm planen bygger har en wireframe. Första planen ryms i en PR på dag 2.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Varje scenario har ett körbart bevis, inget <code>OVERSIZE:</code> är olöst, ADR:er som tillkommit efter C1 anger också vägda alternativ, avgörande kriterium, konsekvens och dörrtyp, och varje skärm planen bygger har en wireframe. Första planen ryms i en PR på dag 2, och ni kan säga varför den fick de stories den fick.</p></div>
       </li>
       <li>
         <div><span class="gid">C3</span><span class="gname">Första storyn grön</span><span class="gmeta"><span>per PR</span><span class="rr">R3</span></span></div>
@@ -517,14 +517,14 @@ installera AndThen · logga in · kör check</pre>
         <div><p class="lbl">Godkänd när</p><p><code>verified.summary</code> citerar en körd kontroll (kommando, exitstatus, resultatrad) och nästa FIS är ändrad eller bekräftad. Facilitatorn kör kommandot själv.</p></div>
       </li>
       <li>
-        <div><span class="gid">C4</span><span class="gname">PR:en öppnad</span><span class="gmeta"><span>per PR</span><span class="rr">R3</span></span></div>
-        <div><p class="lbl">Ska finnas</p><p>Rapporten från <code>review --fix</code> i plankatalogen och en PR på GitHub som <code>ship</code> har öppnat.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Inga CRITICAL eller HIGH är öppna (DEFERRED räknas som öppet) och varje scenario går att spåra till ett kört bevis. PR-texten anger bevis per story och dörrtyp.</p></div>
+        <div><span class="gid">C4</span><span class="gname">Granskningen godkänd</span><span class="gmeta"><span>per PR</span><span class="rr">R3</span></span></div>
+        <div><p class="lbl">Ska finnas</p><p>Alla stories i <code>plan.json</code> markerade <code>done</code> och rapporten från <code>review --fix</code>, committad i plankatalogen.</p></div>
+        <div><p class="lbl">Godkänd när</p><p><code>PASS</code> på varje lins, inga CRITICAL eller HIGH är öppna (DEFERRED räknas som öppet) och varje scenario går att spåra till ett kört bevis. Godkänns före <code>ship</code>. Sedan öppnar <code>ship</code> PR:en, rummet läser PR-texten vid R3, och ni mergar med en merge-commit innan nästa feature.</p></div>
       </li>
       <li>
         <div><span class="gid">C5</span><span class="gname">Caset avslutat</span><span class="gmeta"><span>gäller caset</span><span class="rr">R5</span></span></div>
-        <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med alla PR:er, demon, friktionsloggen och dimensioneringsloggen.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Bedömningsformen är genomgången, en friktionsrad anger en konkret nästa ändring i harnessen och dimensioneringsloggen är komplett.</p></div>
+        <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med alla PR:er mergade, demon och friktionsloggen.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Bedömningsformen är genomgången och en friktionsrad anger en konkret nästa ändring i harnessen.</p></div>
       </li>
     </ol>
     <div class="rules">
@@ -541,9 +541,9 @@ installera AndThen · logga in · kör check</pre>
 <section class="block" id="teamen">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Teamen</div>
-      <h2>Två till fyra per team, rollerna roterar per story</h2>
-      <p class="lead">Ingen jobbar ensam på ett case. Rollerna Definer och Builder byter ägare vid varje story, så att alla har kört och godkänt något när det är dags att förklara.</p>
+      <div class="eyebrow">Ensam eller i team</div>
+      <h2>Ensam eller två till fyra per team</h2>
+      <p class="lead">Du kan göra caset ensam eller i ett team om två till fyra. ”Team” på den här sidan gäller också ett team om en. I ett team byter rollerna Definer och Builder ägare efter första storyn, så att alla har kört och godkänt något när det är dags att förklara.</p>
     </div>
     <div class="versus three">
       <div class="vs def">
@@ -559,12 +559,12 @@ installera AndThen · logga in · kör check</pre>
       <div class="vs all">
         <p class="k">Hela teamet</p>
         <h3>Alla kan förklara</h3>
-        <p>Facilitatorn slumpar vem som svarar, vid bordet och inför rummet. Den som inte byggde storyn ska också kunna förklara den.</p>
+        <p>I ett team slumpar facilitatorn vem som svarar, vid bordet och inför rummet. Den som inte byggde storyn ska också kunna förklara den. Den som jobbar ensam svarar själv.</p>
       </div>
     </div>
     <ol class="rows" style="max-width:820px;margin-top:48px">
       <li><span class="idx">01</span><div><b>Gate-tavlan</b><p>En rad per gate: artefaktens sökväg, vem som redovisade, vem som godkände och vad som saknades. Den visas så att rummet ser vem som står var.</p></div></li>
-      <li><span class="idx">02</span><div><b>Friktionsloggen och dimensioneringsloggen</b><p>En rad varje gång något skaver, och en rad per arbete om dimensioneringen. Loggarna är issues i case-repot och ligger alltså utanför arbetsträdet, eftersom allt i arbetsträdet hamnar i agentens kontext.</p></div></li>
+      <li><span class="idx">02</span><div><b>Friktionsloggen</b><p>En rad varje gång något skaver. Raderna är issues i case-repot och ligger alltså utanför arbetsträdet, eftersom allt i arbetsträdet hamnar i agentens kontext.</p></div></li>
       <li><span class="idx">03</span><div><b>Er harness</b><p>Claude Code, Codex CLI eller GitHub Copilot CLI. Skills anropas med <code>/andthen:&lt;namn&gt;</code> i Claude Code och Copilot, och med namn i Codex.</p></div></li>
     </ol>
   </div>
@@ -621,7 +621,7 @@ installera AndThen · logga in · kör check</pre>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Varje story är klarmarkerad utifrån ett citerat, kört bevis</b> (<code>verified.summary</code>) och byggd i en färsk session.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Granskningen hittade något</b> före demon, åtgärdat eller medvetet routat till Note.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>En friktionsrad</b> med en konkret nästa ändring i harnessen.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ett motiverat dimensioneringsval,</b> med minst en rad ”för mycket” eller ”för lite”.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Storleken var ett val:</b> ni kan säga varför planen fick sina stories, och var det blev för mycket eller för lite.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Den slumpade talaren förklarar ett beslut,</b> dess konsekvenser och trade-offs.</span></li>
       </ul>
     </div>
@@ -726,7 +726,7 @@ installera AndThen · logga in · kör check</pre>
     {name:'Förvalta',f:'F7',gate:'C5',
       desc:'Lämna över så att nästa session kan ta vid, och för in det som skavde i harnessen: ett test, en spec, en regelfil eller en skill.',
       skills:['handoff'],
-      course:'F7 och C5: handoff, friktionslogg och dimensioneringslogg.',
+      course:'F7 och C5: handoff och friktionslogg.',
       pb:[14]}
   ];
   var loopEl=document.getElementById('loop'),stepBtns=[];
@@ -760,10 +760,10 @@ installera AndThen · logga in · kör check</pre>
     {n:2,title:'Case-dagen',items:[
       {id:'d2-clarify',kind:'case',when:'Morgon',start:null,end:null,name:'Casestart och inramning',res:'C1: caset inramat',
         who:'Hela teamet.',out:'`PRODUCT.md`, MVP:ns PRD med minst tre acceptanskriterier, stack-ADR:er och ett grönt projektskelett på `main`, godkända vid bordet.',gates:['C1'],
-        steps:['Briefen delas ut. Skapa teamets repo, lägg briefen i `docs/case/` och kör `init`.','`clarify` i produktläge på briefen ger `docs/PRODUCT.md`. Skriv orden product scope i kommandot.','`clarify` i featureläge ger MVP:ns PRD: de måsten demomålet kräver.','`decide` på PRD-katalogen väger stacken mot kraven, sedan ett projektskelett med ett grönt test.','Skriv dimensioneringsvalen i dimensioneringsloggen, visa C1 vid bordet och för in den på gate-tavlan.']},
-      {id:'r1',kind:'r',when:'Morgonen dag 2',start:null,end:null,name:'R1',res:'MVP:n, stacken, dimensioneringen',
-        who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams MVP, tre acceptanskriterier, stackbeslut och dimensioneringsval.',gates:['C1'],
-        steps:['Vad ni bygger och åt vem, enligt `PRODUCT.md`.','Var MVP-gränsen går och tre acceptanskriterier.','Stackbeslutet: vilket kriterium avgjorde, och vilken dörrtyp.','Hur ni dimensionerade arbetet, och varför.','Har ni inte nått C1: var ni står och vad som hindrar er.']},
+        steps:['Briefen delas ut. Skapa teamets repo, lägg briefen i `docs/case/` och kör `init`.','`clarify` i produktläge på briefen ger `docs/PRODUCT.md`. Skriv orden product scope i kommandot.','`clarify` i featureläge ger MVP:ns PRD: de måsten demomålet kräver.','`decide` på PRD-katalogen väger stacken mot kraven, sedan ett projektskelett med ett grönt test.','Visa C1 vid bordet och för in den på gate-tavlan.']},
+      {id:'r1',kind:'r',when:'Morgonen dag 2',start:null,end:null,name:'R1',res:'MVP:n och stacken',
+        who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams MVP, tre acceptanskriterier och stackbeslut.',gates:['C1'],
+        steps:['Vad ni bygger och åt vem, enligt `PRODUCT.md`.','Var MVP-gränsen går och tre acceptanskriterier.','Stackbeslutet: vilket kriterium avgjorde, och vilken dörrtyp.','Har ni inte nått C1: var ni står och vad som hindrar er.']},
       {id:'d2-plan',kind:'case',when:'Före R2',start:null,end:null,name:'Plan och beslut',res:'C2: planen godkänd',
         who:'Hela teamet.',out:'`plan.json`, en FIS per story och ADR:erna med dörrtyp, godkända vid bordet.',gates:['C2'],
         steps:['Skapa grenen `feat/mvp`. Har caset ett UI: wireframes för MVP:ns skärmar med `ui-ux-design`, inget designsystem. Glossary om `clarify` föreslog en.','`plan` på PRD:n, två till fyra stories: varje scenario får ett körbart bevis, och inget `OVERSIZE:` lämnas olöst.','Dimensionera första planen så att den ryms i en PR i dag. Resten blir nästa plan.','Vid bordet öppnar facilitatorn `plan.json`, läser en FIS och frågar den slumpade talaren vilket kommando som bevisar ett utvalt scenario.']},
@@ -771,11 +771,11 @@ installera AndThen · logga in · kör check</pre>
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams plan och beslut.',gates:['C2'],
         steps:['Planen: vilka stories, och i vilken ordning.','ADR:erna och deras dörrtyp.','Vilka trade-offs ni gjorde och vad de kostar.','Har ni inte nått C2: var ni står och vad som hindrar er.']},
       {id:'d2-pr',kind:'case',when:'Efter R2',start:null,end:null,name:'Första storyn och PR:en',res:'C3 och C4',
-        who:'Hela teamet. Definer och Builder byter roll vid varje story.',out:'Första storyn klar, med ett kört bevis, granskningen gjord och PR:en öppnad av `ship`.',gates:['C3','C4'],
-        steps:['`exec-plan` på första FIS:en i en färsk session.','C3: raden i `plan.json` är `done` med `verified.summary` från en körd kontroll.','Reflektera, och ändra eller bekräfta nästa FIS innan nästa story körs.','Efter sista storyn: `review --fix` på `plan.json`, sedan `ship` när inga CRITICAL eller HIGH är öppna (C4).']},
+        who:'Hela teamet. Definer och Builder byter roll efter första storyn.',out:'Alla stories klara med kört bevis, granskningen godkänd och PR:en öppnad av `ship`.',gates:['C3','C4'],
+        steps:['`exec-plan` på första storyns FIS, i en färsk session.','C3: raden i `plan.json` är `done` med `verified.summary` från en körd kontroll.','Reflektera, och ändra eller bekräfta nästa FIS.','`exec-plan` på `plan.json` kör resten av stories. Gå vidare först när alla är `done`.','`review --fix` på `plan.json` och C4 vid bordet, sedan `ship`. Efter R3 mergar ni PR:en med en merge-commit.']},
       {id:'r3',kind:'r',when:'Slutet av dag 2',start:null,end:null,name:'R3',res:'Första storyn med bevis, första PR:en',
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har sett varje teams första story med bevis och första PR.',gates:['C3','C4'],
-        steps:['Första storyn och kontrollen som bevisar att den är klar.','Första PR:en: syfte, bevis per story och dörrtyp.','Ett team utan PR säger vilken gate som stoppade. Den blir morgondagens första uppgift.']}
+        steps:['Första storyn och kontrollen som bevisar att den är klar.','Första PR:en: syfte, bevis per story och dörrtyp.','Ett team utan PR säger vilken gate som stoppade. Den blir morgondagens första uppgift.','Efter R3: merga PR:en på GitHub med en merge-commit.']}
     ]},
     {n:3,title:'Nästa PR och slutredovisning',items:[
       {id:'d3-tavla',kind:'pass',when:'Morgon',start:null,end:null,name:'Gate-tavlan',res:'Nästa gate för varje team',
@@ -783,13 +783,13 @@ installera AndThen · logga in · kör check</pre>
         steps:['Morgonen öppnar vid gate-tavlan.','Ett team utan PR börjar med gaten som stoppade i går.']},
       {id:'d3-plan',kind:'case',when:'Före R4',start:null,end:null,name:'Nästa plan',res:'C2 för nästa PR',
         who:'Hela teamet.',out:'Planen för nästa PR, godkänd vid bordet.',gates:['C2'],
-        steps:['`plan` för nästa PR, med det ni lärde er av den första.','Det som inte fick plats i första PR:en blir nästa plan. Ett team som var klart tar nästa feature ur backloggen.','C2 vid bordet innan någon `exec-plan` körs.']},
+        steps:['På den mergade `main`: `clarify` i featureläge för nästa feature, sedan en ny gren och `plan`, med det ni lärde er av första PR:en.','Det som inte fick plats i första PR:en blir nästa plan. Ett team som var klart tar nästa feature ur backloggen.','C2 vid bordet innan någon `exec-plan` körs.']},
       {id:'r4',kind:'r',when:'Mitt på dag 3',start:null,end:null,name:'R4',res:'Nästa plan och lärdomarna',
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams plan för nästa PR och vad teamet lärde sig.',gates:['C2'],
         steps:['Planen för nästa PR.','Vad ni ändrade jämfört med första planen, och varför.','Arkitekturkollen: `describe` på den mergade MVP:n. Ett beslut koden fattade utan ADR, och vad ni gjorde med det.','Vad teamet lärde sig av första PR:en.']},
       {id:'d3-c5',kind:'case',when:'Efter R4',start:null,end:null,name:'Nästa PR och C5',res:'C3, C4 och C5',
         who:'Hela teamet.',out:'Nästa PR har passerat C3 och C4, och caset avslutat i C5.',gates:['C3','C4','C5'],
-        steps:['Stories genom C3, sedan `review --fix` och `ship` genom C4.','Gör friktionsloggen och dimensioneringsloggen kompletta.','C5 vid bordet: case-repot med alla PR:er, demon och loggarna.']},
+        steps:['Första storyn genom C3, sedan resten, `review --fix`, C4, `ship` och merge.','C5 vid bordet: case-repot med alla PR:er mergade, demon och friktionsloggen.']},
       {id:'d3-fordj',kind:'pass',when:'Om tid finns',start:null,end:null,name:'Fördjupning',res:'X1–X8, valfritt',
         who:'Teamet väljer själv.',out:'En fördjupning körd på ert case, eller mer tid till C5. Ingen gate kräver den.',gates:[],
         steps:['Välj en övning ur X1–X8 vars trigger syns i era artefakter, eller som ni är nyfikna på.','Kör den på ert case, inte på exempelappen.','Hinner ni inte är det inget som saknas. Fördjupningarna ingår inte i bedömningen.']},
