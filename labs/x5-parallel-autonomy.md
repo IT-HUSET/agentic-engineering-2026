@@ -38,7 +38,7 @@ Your team's plan after C3: `plan.json` with the first story `done` and at least 
 /andthen:exec-plan <feature-dir>
 ```
 
-You gave `exec-plan` a FIS in F5. Given a plan directory, it runs the plan: one fresh subagent per ready story, one at a time in the shared tree, because a shared tree shares one test run. Each story runs the fast check tier and its proofs; the plan run then runs the **full** tier once on the final tree. A story that fails is reported with a route out, its dependents are reported `skipped`, and other stories continue only when the failed changes are provably isolated. It closes with the aggregate report and one `Next (fresh session):` line: the plan-level review. Run this first, so you have a baseline to compare the parallel run against.
+You ran a plan with `exec-plan` in F5. That is this mode: one fresh subagent per ready story, one at a time in the shared tree, because a shared tree shares one test run. Each story runs the fast check tier and its proofs; the plan run then runs the **full** tier once on the final tree. A story that fails is reported with a route out, its dependents are reported `skipped`, and other stories continue only when the failed changes are provably isolated. It closes with the aggregate report and one `Next (fresh session):` line: the plan-level review. Run this first, so you have a baseline to compare the parallel run against.
 
 ### 3. Parallel with `--worktree`
 
@@ -124,7 +124,7 @@ The loop ends on the hand-off, never on a verdict or a severity count: a `Note` 
 
 ## Sizing check
 
-*Did the machinery match the parallelism and risk that actually existed?* A multi-story plan with independent stories earns `--worktree`. A single story is `exec-plan <FIS>`, as in F5. A fully sequential plan runs plainly, because there is nothing to parallelize and isolation is overhead. `--auto` earns its place when you can afford to read the assumptions afterwards, not when you cannot afford to be asked. The judgment is not "use the most powerful mode", it is to match the machinery to the work.
+*Did the machinery match the parallelism and risk that actually existed?* A multi-story plan with independent stories earns `--worktree`. A single story is `exec-plan <FIS>`. A fully sequential plan runs plainly, because there is nothing to parallelize and isolation is overhead. `--auto` earns its place when you can afford to read the assumptions afterwards, not when you cannot afford to be asked. The judgment is not "use the most powerful mode", it is to match the machinery to the work.
 
 ## Going further
 

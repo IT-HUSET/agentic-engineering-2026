@@ -10,9 +10,9 @@ Run on AndThen 1.4.1 (branch `feat/1.4.1`, commit `6763e735`, plus fixes made th
 | F3 | `f3-shared-lists-adr.md` | ADR-001: a share table behind one access function (a one-way door), three weighted options plus the floor |
 | F3 | `f3-shared-lists-adr-002.md` | ADR-002: a recipient's refused change gets 403, no access gets 404 (a two-way door). The PRD left this question to `decide` too, so the run wrote two ADRs |
 | F3 | `f3-shared-lists-glossary.md` | `docs/UBIQUITOUS_LANGUAGE.md` |
-| F4 | `f4-shared-lists-whole-prd/` | The first `plan` run, on the whole PRD: three stories from phase 1. S01 is the walking skeleton; S02 and S03 depend only on S01 and can run at the same time |
-| F4 | `f4-shared-lists-fis.md` + `f4-shared-lists-plan.json` | The one-story bundle from the second `plan` run, as it stood before F5: 10 scenarios, 9 tasks, `S01` `pending` |
-| F5 | `f5-shared-lists.diff` | The implementation of S01 with F6's fixes, `src/` and `tests/` (63 → 187 tests) |
+| F4 | `f4-shared-lists-whole-prd/` | The plan from `plan` on the PRD, as it stood before F5: three stories from phase 1, all `pending`. S01 is the walking skeleton; S02 and S03 depend only on S01 and can run at the same time |
+| F4 | `f4-shared-lists-fis.md` + `f4-shared-lists-plan.json` | The same slice forced into one story, from the lab's earlier wording: 10 scenarios, 9 tasks. F5–F7 below were built from it |
+| F5 | `f5-shared-lists.diff` | The implementation of the one-story bundle with F6's fixes, `src/` and `tests/` (63 → 187 tests) |
 | F6 | `f6-shared-lists-review.md` | The `review --fix` report: PASS, 0 CRITICAL, 0 HIGH, 2 MEDIUM, 7 LOW, with Remediation Status |
 | F6 | `f6-shared-lists-review-followup.md` | The follow-up review the `Next` line asked for: PASS, 3 LOW |
 | F7 | `f7-shared-lists-pr.md` | PR title and body from `ship`, with `## Decided without asking` and `## Ship summary` |
@@ -31,17 +31,16 @@ cp ../solutions/f2-shared-lists-prd.md $D/prd.md                                
 cp ../solutions/f3-shared-lists-adr.md docs/adrs/ADR-001-shared-list-access-model.md              # before F4
 cp ../solutions/f3-shared-lists-adr-002.md docs/adrs/ADR-002-recipient-refusal-status-codes.md    # before F4
 cp ../solutions/f3-shared-lists-glossary.md docs/UBIQUITOUS_LANGUAGE.md                            # before F4
-cp ../solutions/f4-shared-lists-fis.md $D/s01-view-only-list-sharing.md                            # before F5
-cp ../solutions/f4-shared-lists-plan.json $D/plan.json                                             # before F5
+cp ../solutions/f4-shared-lists-whole-prd/* $D/                                                    # before F5
 ```
 
-- **F5 needs the bundle, not a bare FIS.** `exec-plan` reads the FIS's `**Plan**:` and `**Story-ID**:` lines and the `plan.json` they point at, so copy both. The FIS also cites the PRD and both ADRs: copy those too if you have none.
-- **The paths assume your PRD is in `docs/specs/let-people-share-their-lists/`**, which `clarify` writes for the lab's request. If yours has another name, use your own directory and edit the FIS's `**Plan**:` line to match.
+- **F5 needs the bundle, not a bare FIS.** `exec-plan` reads each FIS's `**Plan**:` and `**Story-ID**:` lines and the `plan.json` they point at, so copy `plan.json` and every FIS together. The FIS files also cite the PRD and both ADRs: copy those too if you have none.
+- **The paths assume your PRD is in `docs/specs/let-people-share-their-lists/`**, which `clarify` writes for the lab's request. If yours has another name, use your own directory and edit each FIS's `**Plan**:` line and `plan.json`'s `prd` to match.
 - Commit what you copied before the next step, as the lab does with your own files.
 
 ## Known differences
 
 - The run wrote the bundle's document paths from the git root. They were changed afterwards to the project root `todo-app/`, which AndThen 1.4.1 requires. Finding 2 in the follow-up report is about those old paths and no longer applies.
-- The whole-PRD plan comes from an earlier wording of the lab. It is reading material and nothing else here depends on it.
+- F5–F7 come from the lab's earlier wording, which ran the PRD's plan only as reading and then forced the slice into one story (`f4-shared-lists-fis.md`). The slice is the same, so the code and the findings still compare, but the commits, story IDs and scenario numbers differ from a run of the three-story plan. A reference run of the three-story plan through F5–F7 is still to come.
 - The PR body was written in a repo where `main` held only the template's first commit, so the pull request also covered the F1–F3 commits.
 - X5's workload is a different, older run (five stories) and lives with its scripts in [`labs/x5-parallel-autonomy/workload/`](../labs/x5-parallel-autonomy/workload/).
