@@ -202,7 +202,7 @@ Verify:
 - The scaffold is the only code: a run command, a test command and one passing test, no features.
 - Everything C1 lists exists in the repo, and you can say it in one breath.
 
-### 6 – Branch, then wireframe the screens
+### 6 – Branch and wireframes
 
 - Tint: lav
 - Skills: ui-ux-design, domain --mode glossary
@@ -277,7 +277,7 @@ Verify:
 - Every story's row in `plan.json` is `done`.
 - `git log --oneline` shows one commit per story.
 
-### 9 – Review, ship and merge
+### 9 – Review, ship, merge
 
 - Tint: teal
 - Skills: review --fix, ship

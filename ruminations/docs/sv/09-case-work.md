@@ -202,7 +202,7 @@ Verify:
 - Skelettet är all kod som finns: ett kommando för att köra, ett testkommando och ett godkänt test, inga funktioner.
 - Allt som C1 listar finns i repot, och du kan säga det i ett enda andetag.
 
-### 6 – Branch, sedan wireframes för skärmarna
+### 6 – Branch och wireframes
 
 - Tint: lav
 - Skills: ui-ux-design, domain --mode glossary
@@ -277,7 +277,7 @@ Verify:
 - Varje storys rad i `plan.json` är `done`.
 - `git log --oneline` visar en commit per story.
 
-### 9 – Granska, leverera och slå ihop
+### 9 – Granska, leverera, merga
 
 - Tint: teal
 - Skills: review --fix, ship

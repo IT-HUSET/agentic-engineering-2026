@@ -1156,6 +1156,28 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+/* Case Work tab: gate tag on the rail, gate box on the card, tables and card lead */
+.gate-tag {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--ac);
+  border-radius: 9999px;
+  color: var(--ac);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.lab-gate { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }
+.lab-gate[hidden] { display: none; }
+.lab-gate .lab-label { margin: 0; }
+.lab-gate > div { display: grid; gap: 10px; }
+.lab-gate p { margin: 0; color: var(--fg-2); max-width: var(--measure); text-wrap: pretty; }
+.lab-gate p strong { color: var(--fg); font-weight: 600; }
+.lab-gate p.g-c strong { color: var(--ac); }
+.rules-lead { margin: 0; color: var(--fg-2); max-width: var(--measure); text-wrap: pretty; }
+.case-table td { vertical-align: top; }
+.case-table td:first-child { min-width: 240px; }
+.case-table td:not(:first-child) { color: var(--fg-2); font-size: 14px; }
 </style>
 
 <header class="wrap top">
@@ -1179,6 +1201,7 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
     <button type="button" role="tab" id="tab-loop" aria-controls="panel-loop" aria-selected="false" tabindex="-1">Core Loop</button>
     <button type="button" role="tab" id="tab-paths" aria-controls="panel-paths" aria-selected="false" tabindex="-1">Vägar</button>
     <button type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Foundation Lab</button>
+    <button type="button" role="tab" id="tab-case" aria-controls="panel-case" aria-selected="false" tabindex="-1">Casearbete</button>
     <button type="button" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1">Studio</button>
     <button type="button" role="tab" class="tab-side" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">Claudes minne</button>
   </div>
@@ -2472,6 +2495,215 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
     </dialog>
   </div>
 
+  <div class="panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case" hidden>
+    <section class="wrap hero" aria-labelledby="case-title">
+      <p class="eyebrow">Labb · Del 2</p>
+      <h1 id="case-title">Ta en brief hela vägen till en <span style="color: var(--accent)">mergad pull request</span></h1>
+      <p class="lead">Du får en brief på en sida och bygger den från ett tomt repo, ensam eller i ett team på två till fyra. ”Team” inkluderar ett team på en person. Nio steg tar dig från briefen till den första pull requesten, och varje gate kontrollerar filerna, inte den körande appen. Processen är produkten: du bedöms på artefaktspåret och de gates du har passerat, inte på hur snygg appen är.</p>
+      <ul class="lab-facts">
+        <li><span class="lab-fact-k">Utgångsläge:</span> en brief på en sida och ett tomt repo</li>
+        <li><span class="lab-fact-k">Branch:</span> <span class="k">main</span> till och med C1, sedan <span class="k">feat/mvp</span></li>
+        <li><span class="lab-fact-k">Dag 2 slutar med:</span> en första pull request som bygger MVP:n, genom gates C1 till C4, mergad före dag 3:s funktion</li>
+      </ul>
+      <div class="next-row">
+        <a class="primary" href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md" target="_blank" rel="noopener">Läs hela guiden på GitHub →</a>
+        <a class="ghost" href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/case-work.html" target="_blank" rel="noopener">Öppna bildspelet →</a>
+      </div>
+    </section>
+
+    <section class="wrap lab-before" aria-labelledby="case-team-title">
+      <h2 id="case-team-title">Så arbetar ni som team</h2>
+      <div class="lab-howto">
+        <div class="lh-row">
+          <p class="lh-k">I ett team</p>
+          <ul class="lh-items">
+            <li><p><strong>En klon styr varje steg.</strong> En person skriver, och de andra läser artefakten och svarar tillsammans på intervjun. Byt förare vid varje steg, så att alla har kört en skill innan facilitatorn väljer vem som förklarar.</p></li>
+            <li><p><strong>En Definer och en Builder.</strong> Från steg 7 säger Definer vad en story ska göra och när den är tillräckligt bra, och Builder kör den. Byt efter första storyn (steg 8).</p></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">I varje steg</p>
+          <ul class="lh-items">
+            <li><p><strong>En ny session per steg.</strong> Kör <span class="k">/clear</span> före varje skill. Varje skill läser filerna som den förra skrev, inte chatten.</p></li>
+            <li><p><strong>Guidens ordning går före en <span class="k">Next</span>-rad.</strong> Varje skill slutar med att skriva ut nästa kommando. Där den raden pekar åt ett annat håll säger steget det och ger skälet.</p></li>
+            <li><p><strong>Rekommendationen är din att ändra.</strong> Vid C2 frågar facilitatorn vilken rekommendation du ändrade och varför.</p></li>
+            <li><p><strong>Storleken är ett val som du kan förklara.</strong> Vid C2 frågar facilitatorn varför planen har de stories den har, och vid avslutningen var strukturen blev för stor eller för liten.</p></li>
+            <li><p><strong>Logga friktion när den uppstår.</strong> Varje gång du rättar agenten eller arbetsflödet står i vägen öppnar du en issue märkt <span class="k">friction</span>, som i grundpasset.</p></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">Brancher</p>
+          <ul class="lh-items">
+            <li><p><strong><span class="k">main</span> till och med C1, en branch efter det.</strong> Steg 1 till 5 ramar in hela produkten (briefen, <span class="k">PRODUCT.md</span>, MVP:ns PRD, stacken, skelettet) och går direkt till <span class="k">main</span>: C1 godkänner dem vid ert bord.</p><details class="ls-more"><summary>Mer</summary><p>Från steg 6 hamnar allt på en featurebranch och når <span class="k">main</span> genom en pull request, eftersom en plan och dess FIS-filer hör till en branch och en PR, och det är vad C2 till C4 kontrollerar.</p></details></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">Medan en skill körs</p>
+          <ul class="lh-items">
+            <li><p><strong>Medan en skill körs</strong> läser du den senaste artefakten eller förbereder nästa svar. Ingen ändrar en spårad fil eller pushar till den branch som körningen arbetar på.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap rules" aria-labelledby="case-size-title">
+      <div class="rules-head">
+        <p class="eyebrow">Steg 3</p>
+        <h2 id="case-size-title">Hur stor är den första funktionen?</h2>
+        <p class="rules-lead">Den första funktionen är MVP:n: den minsta releasen som fortfarande låter dig visa briefens demomål. Inte alla musts, och ingenting utöver dem.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="card-num">01</span><h3>Demomålet bestämmer storleken</h3><p>Vilka musts behöver demon på två minuter? De är MVP:n. De andra musts blir kvar i <span class="k">PRODUCT.md</span>:s Roadmap Themes och blir dag 3:s funktion.</p></div>
+        <div class="card"><span class="card-num">02</span><h3>Den ska rymmas i en pull request på dag 2</h3><p>I praktiken är det en plan på två till fyra stories: ett walking skeleton genom alla lager, sedan stories som fyller ut det. Fler än fyra är ett samtal med facilitatorn före C2.</p></div>
+        <div class="card"><span class="card-num">03</span><h3>För mycket syns som en stor PRD</h3><p>Har MVP:n fler än ungefär tio krav, eller två demor, är det två funktioner. Flytta ut en nu. En större första plan är det vanligaste sättet att sluta dag 2 utan en pull request.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="case-steps-title">
+      <h2 id="case-steps-title" class="lab-h2">De nio stegen (1–9)</h2>
+      <div class="lab-progress">
+        <p id="case-lab-count" aria-live="polite"></p>
+        <div class="lab-bar" aria-hidden="true"><span id="case-lab-bar-fill"></span></div>
+        <button type="button" class="ghost" id="case-lab-reset">Återställ</button>
+      </div>
+      <div class="rail-scroll">
+        <ol class="rail" id="case-lab-rail" aria-label="Casearbetets steg"></ol>
+      </div>
+      <article class="stage lab-stage" id="case-lab-stage" aria-live="polite">
+        <div class="stage-main">
+          <span class="stage-num" id="case-l-num"></span>
+          <div class="stage-head">
+            <p class="eyebrow" id="case-l-skills"></p>
+            <h2 id="case-l-title"></h2>
+          </div>
+          <dl class="facts">
+            <dt>Utgångsläge</dt><dd id="case-l-input"></dd>
+          </dl>
+          <div class="start-rule" aria-hidden="true"></div>
+          <div class="lab-pre" id="case-l-pre" hidden></div>
+          <div>
+            <p class="lab-label">Steg</p>
+            <ol class="lab-steps" id="case-l-steps"></ol>
+          </div>
+        </div>
+        <div class="stage-side">
+          <div class="result">
+            <span class="result-icon" id="case-l-art-icon" aria-hidden="true"></span>
+            <div class="result-text">
+              <p class="result-label">Resultat</p>
+              <p class="result-name" id="case-l-art-name"></p>
+              <p class="result-desc" id="case-l-art-desc"></p>
+            </div>
+          </div>
+          <div class="lab-verify" role="group" aria-labelledby="case-l-vlabel">
+            <p class="lab-label" id="case-l-vlabel">Verifiera <span id="case-l-vcount"></span></p>
+            <ul id="case-l-verify"></ul>
+          </div>
+          <div class="lab-gate" id="case-l-gate" hidden>
+            <p class="lab-label">Gate</p>
+            <div id="case-l-gates"></div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="ghost" id="case-l-prev">← Föregående</button>
+            <button type="button" class="ghost" id="case-l-next">Nästa →</button>
+          </div>
+        </div>
+      </article>
+      <p class="hint">Välj ett steg på raden, eller använd piltangenterna. Bocka av kontrollerna medan du arbetar. De sparas i den här webbläsaren.</p>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-d3-title">
+      <div class="setup-head">
+        <p class="eyebrow">Dag 3</p>
+        <h2 id="case-d3-title">Nästa pull request</h2>
+        <p>De musts som blev kvar i <span class="k">PRODUCT.md</span>:s Roadmap Themes blir nästa funktion, och den kör samma loop från den mergade <span class="k">main</span>.</p>
+      </div>
+      <ol class="steps">
+        <li class="step-card"><span class="card-num">01</span><div class="step-body"><h3>Ram in den på <span class="k">main</span></h3><p><span class="k">clarify</span> i featureläge, med en beskrivning av funktionen på en rad som indata, så att dess spec får en egen mapp under <span class="k">docs/specs/</span>. Sedan <span class="k">decide</span> om dess <span class="k">Next</span>-rad säger det. Committa och pusha.</p></div></li>
+        <li class="step-card"><span class="card-num">02</span><div class="step-body"><h3>Branch</h3><p>En ny branch för funktionen.</p><div class="cmd"><code>git switch -c feat/&lt;feature&gt;</code><button type="button" aria-label="Kopiera git switch -c feat/&lt;feature&gt;">Kopiera</button></div></div></li>
+        <li class="step-card"><span class="card-num">03</span><div class="step-body"><h3>Wireframes, plan och C2</h3><p>Wireframes för nya skärmar (steg 6), sedan <span class="k">plan</span> och C2 (steg 7).</p></div></li>
+        <li class="step-card"><span class="card-num">04</span><div class="step-body"><h3>Bygg</h3><p><span class="k">exec-plan</span> på första storyn, C3, sedan <span class="k">exec-plan</span> på planen för resten (steg 8).</p></div></li>
+        <li class="step-card"><span class="card-num">05</span><div class="step-body"><h3>Granska, leverera och slå ihop</h3><p><span class="k">review --fix</span>, C4, <span class="k">ship</span>, sedan merge (steg 9).</p></div></li>
+      </ol>
+      <div class="tipbox"><p class="eyebrow">Obs</p><p>R4 vid lunchtid presenterar den andra planen, vad du ändrade efter den första och arkitekturkontrollen nedan. Blir du klar tidigt tar du nästa must. Polera aldrig en godkänd story. Dagen slutar med C5 och R5: se <a href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md#2-case-work" target="_blank" rel="noopener">labböversikten</a> och bild 8 i bildspelet.</p></div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-arch-title">
+      <div class="setup-head">
+        <p class="eyebrow">Före R4</p>
+        <h2 id="case-arch-title">Arkitekturkontrollen</h2>
+        <p>ADR:erna säger vad ni tänkte bygga. Efter den första pull requesten säger koden vad ni byggde. <span class="k">describe</span> kartlägger kod som finns, så nu har den något att kartlägga.</p>
+      </div>
+      <ol class="steps">
+        <li class="step-card"><span class="card-num">01</span><div class="step-body"><h3>Kör <span class="k">describe</span> på den mergade <span class="k">main</span></h3><p>Den skriver <span class="k">docs/ARCHITECTURE.md</span> (hur delarna hänger ihop, ur koden) och <span class="k">docs/decisions-discovered.md</span>, de beslut som koden fattar och som inget dokument anger. Läs båda.</p><div class="cmd"><code>/andthen:describe</code><button type="button" aria-label="Kopiera /andthen:describe">Kopiera</button></div></div></li>
+        <li class="step-card"><span class="card-num">02</span><div class="step-body"><h3>Stämmer strukturen med ADR:erna?</h3><p>En modul, ett beroende eller ett datalager som ingen ADR nämner är ett beslut som någon fattade utan teamet.</p></div></li>
+        <li class="step-card"><span class="card-num">03</span><div class="step-body"><h3>Vilka upptäckta beslut spelar roll?</h3><p>Dess <span class="k">Next</span>-rad är <span class="k">decide</span> på <span class="k">docs/decisions-discovered.md</span>. Kör den för de beslut som binder längre än en story eller är dyra att ändra, och låt resten stå kvar som upptäckta.</p></div></li>
+        <li class="step-card"><span class="card-num">04</span><div class="step-body"><h3>Visa ett vid R4</h3><p>Ett upptäckt beslut och vad du gjorde med det: en ny ADR, en rättelse i nästa plan eller ett medvetet ”det står kvar”.</p></div></li>
+      </ol>
+      <div class="tipbox"><p class="eyebrow">Obs</p><p>Committa <span class="k">docs/ARCHITECTURE.md</span> och eventuella nya ADR:er före den andra planen, så att dess FIS-författare läser dem.</p></div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-live-title">
+      <div class="setup-head">
+        <h2 id="case-live-title">Var saker finns</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="skills-table case-table">
+          <thead><tr><th scope="col">Fil</th><th scope="col">Skrivs av</th><th scope="col">Vad det är</th></tr></thead>
+          <tbody>
+            <tr><td><span class="k">docs/case/&lt;case&gt;.md</span></td><td>Du, steg 1</td><td>Briefen, oförändrad</td></tr>
+            <tr><td><span class="k">CLAUDE.md</span></td><td><span class="k">init</span></td><td>Regelfilen och Document Index, läses varje tur</td></tr>
+            <tr><td><span class="k">docs/PRODUCT.md</span></td><td><span class="k">clarify</span> i produktläge</td><td>Visionen, användarna, icke-målen, begränsningarna och Proportionality</td></tr>
+            <tr><td><span class="k">docs/adrs/</span>, <span class="k">docs/DECISIONS.md</span></td><td><span class="k">decide</span></td><td>En ADR per beslut med sin dörrtyp, och registret</td></tr>
+            <tr><td><span class="k">docs/KEY_DEVELOPMENT_COMMANDS.md</span></td><td><span class="k">init</span>, efter skelettet</td><td>Kör- och testkommandona</td></tr>
+            <tr><td><span class="k">docs/ARCHITECTURE.md</span>, <span class="k">docs/decisions-discovered.md</span></td><td><span class="k">describe</span>, dag 3</td><td>Strukturen som den är byggd, och beslut som koden fattar och som ingen ADR anger</td></tr>
+            <tr><td><span class="k">docs/specs/&lt;case&gt;/prd.md</span></td><td><span class="k">clarify</span> i featureläge</td><td>MVP:ns krav. Den överlever branchen</td></tr>
+            <tr><td><span class="k">docs/wireframes/&lt;feature&gt;/</span></td><td><span class="k">ui-ux-design</span>, steg 6</td><td>En HTML-wireframe per skärm, <span class="k">page-inventory.md</span>, <span class="k">index.html</span></td></tr>
+            <tr><td><span class="k">docs/specs/&lt;case&gt;/plan.json</span>, <span class="k">s{NN}-&lt;name&gt;.md</span></td><td><span class="k">plan</span></td><td>Planen och en FIS per story</td></tr>
+            <tr><td>Issues märkta <span class="k">friction</span></td><td>Du</td><td>Friktionsloggen, utanför arbetskatalogen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-pit-title">
+      <div class="setup-head">
+        <h2 id="case-pit-title">Vanliga fallgropar</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="skills-table case-table">
+          <thead><tr><th scope="col">Fallgrop</th><th scope="col">Gör så här i stället</th></tr></thead>
+          <tbody>
+            <tr><td>Köra <span class="k">describe</span> på det tomma repot</td><td>Hoppa över den. Den kartlägger kod som du redan har.</td></tr>
+            <tr><td>Starta featurebranchen vid casestarten, eller arbeta planen på <span class="k">main</span></td><td><span class="k">main</span> till och med C1, sedan en branch. PR:en är planen, varken mer eller mindre.</td></tr>
+            <tr><td>En enda <span class="k">clarify</span>-körning rakt till en PRD för hela briefen</td><td>Först produktomfång för <span class="k">PRODUCT.md</span>, sedan featureomfång för MVP:n.</td></tr>
+            <tr><td>Redigera <span class="k">PRODUCT.md</span> för hand efter steg 2</td><td>Det går bra för ett stavfel. För innehåll kör du steg 2:s kommando igen med ändringen, så att den frågar och spelar upp.</td></tr>
+            <tr><td><span class="k">clarify</span> på briefen ger en PRD under <span class="k">docs/specs/</span> i steg 2</td><td>Den kördes i featureläge. Ta bort den mappen och kör steg 2:s kommando igen, med orden <em>product scope</em>.</td></tr>
+            <tr><td>Ta stacken som agenten rekommenderar utan ett eget skäl</td><td>Skriv ditt skäl i ADR:n. Den utsedda talaren får frågan om det vid R1.</td></tr>
+            <tr><td>Besluta stacken innan MVP:ns PRD finns</td><td>Avvägningen behöver krav att väga. Produkt, sedan MVP, sedan <span class="k">decide</span>.</td></tr>
+            <tr><td>Avgöra varje tekniskt val i steg 4</td><td>Stacken och de vägval som binder längre än en story. <span class="k">plan</span> avgör valen som bara gäller en story.</td></tr>
+            <tr><td>En MVP med alla musts</td><td>Demomålet bestämmer storleken. Det som inte ryms i en PR på dag 2 är dag 3:s funktion.</td></tr>
+            <tr><td>Kod före C2</td><td>Stanna och gör C2. Skelettet är den enda koden före den.</td></tr>
+            <tr><td>Hela planen i en körning</td><td>Första storyn ensam, C3, sedan resten. Första storyn är den som lär de andra.</td></tr>
+            <tr><td><span class="k">ship</span> med en story som inte är <span class="k">done</span></td><td>Svara nej när <span class="k">ship</span> frågar. Gör färdigt storyn i steg 8 först.</td></tr>
+            <tr><td>Dag 3:s funktion påbörjad innan MVP:ns PR är mergad</td><td>Merga först, med en merge commit, och hämta <span class="k">main</span>.</td></tr>
+            <tr><td>Planera ett UI-case utan wireframes</td><td>Steg 6 först. Då bygger <span class="k">plan</span> era skärmar, inte sådana som agenten hittar på.</td></tr>
+            <tr><td>Ett designsystem eller mockups på dag 2</td><td>Wireframes räcker för MVP:n. Resten är X2.</td></tr>
+            <tr><td>”Det fungerar, titta på appen”</td><td>Gaterna börjar i filerna. Appen öppnas sist.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap studio-end" aria-label="Vart du går härnäst">
+      <div class="next-row">
+        <button type="button" class="primary" data-goto="lab">Tillbaka till Foundation Lab</button>
+        <button type="button" class="ghost" data-goto="loop">Tillbaka till Core Loop</button>
+        <a class="ghost" href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md" target="_blank" rel="noopener">Läs labböversikten på GitHub</a>
+      </div>
+    </section>
+  </div>
+
   <div class="panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
     <section class="wrap hero" aria-labelledby="skills-title">
       <p class="eyebrow">Skills i AndThen · 1.4.1 eller senare</p>
@@ -3389,7 +3621,7 @@ var ARTS = {
   var NS = 'http://www.w3.org/2000/svg';
 
   /* Tabs */
-  var TABS = ['start', 'setup', 'init', 'skills', 'anatomy', 'loop', 'paths', 'lab', 'studio', 'memory'];
+  var TABS = ['start', 'setup', 'init', 'skills', 'anatomy', 'loop', 'paths', 'lab', 'case', 'studio', 'memory'];
   function showTab(name) {
     TABS.forEach(function (t) {
       var on = t === name;
@@ -4032,6 +4264,12 @@ var ARTS = {
     var code = row.querySelector('code'), btn = row.querySelector('button');
     btn.addEventListener('click', function () { copy(code.textContent, code, btn); });
   });
+  /* Copy buttons on the Case Work tab */
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-case .cmd'), function (row, i) {
+    row.parentNode.insertBefore(reveal(row, 'case-tab-' + i), row);
+    var code = row.querySelector('code'), btn = row.querySelector('button');
+    btn.addEventListener('click', function () { copy(code.textContent, code, btn); });
+  });
   $('opt-old').addEventListener('change', render);
   $('opt-ref').addEventListener('change', render);
   render();
@@ -4040,7 +4278,6 @@ var ARTS = {
 <script>
 /* Foundation Lab: step rail, step card and the Verify checklist (ticks kept in this browser) */
 (function () {
-  var $ = function (id) { return document.getElementById(id); };
   var LAB = [
     {
       "code": "F1",
@@ -4716,58 +4953,419 @@ var ARTS = {
       }
     }
   ];
-  var KEY = 'andthen-guide.lab.v1';
-  var ticks = {};
-  try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
-  var cur = 0;
-
+  var CASE = [
+    {
+      "code": "1",
+      "title": "Casestart",
+      "cmds": [
+        [
+          "gh repo create <case-repo> --private --clone",
+          "1. Skapa repot: nytt och tomt, ingen fork. Kör det i mappen där du vill ha det"
+        ],
+        [
+          "cd <case-repo>",
+          "1. Gå in i det"
+        ],
+        [
+          "mkdir -p docs/case",
+          "2. Gör plats för briefen och spara den sedan som docs/case/<case>.md"
+        ],
+        [
+          "mkdir -p .github && cp -R <course-repo>/.github/ISSUE_TEMPLATE .github/",
+          "3. Kopiera ärendemallen från kursrepot"
+        ],
+        [
+          "gh label create friction --description \"A row in the friction log\" --color D93F0B",
+          "3. Skapa etiketten"
+        ],
+        [
+          "/andthen:init",
+          "4. Starta claude i repot och kör sedan init"
+        ],
+        [
+          "git add docs .github .gitignore CLAUDE.md && git commit -m \"Case start: brief, friction log, init\" && git push -u origin main",
+          "6. Committa och pusha"
+        ]
+      ],
+      "steps": [
+        "**Skapa repot.** Ett repo per case, nytt och tomt, ingen fork. Det är ditt att behålla efter kursen.",
+        "**Lägg in briefen i repot, oförändrad.** Döp filen efter ditt case med en kort kebab-case-slug, till exempel `book-club`: sluggen blir namnet på din första spec-mapp. Spara briefen som `docs/case/<case>.md`. Den är indata till båda `clarify`-körningarna och förblir som den är: det du lär dig av den går in i `PRODUCT.md` och PRD:n, inte tillbaka i briefen.",
+        "**Sätt upp friktionsloggen.** Kopiera ärendemallen från kursrepot och skapa etiketten.",
+        "**Kör `init`.** I ett tomt repo ställer den en enda fråga: vad projektet är. Svara med en mening ur briefens sammanhang. Den väljer ingen stack och läser inte briefen. När den erbjuder extra dokument tar du inget just nu, och du kör inte `describe`: den kartlägger befintlig kod, och det finns ingen än.",
+        "**Låt granskningsrapporten bli committad.** Ta bort raden `*-andthen-*-review-*.md` ur `.gitignore`, eftersom C4-rapporten är en del av ditt spår.",
+        "**Committa och pusha.**"
+      ],
+      "verify": [
+        "Repot ligger på GitHub, och **New issue** erbjuder friktionsmallen.",
+        "`docs/case/<case>.md` innehåller briefen, oförändrad.",
+        "`CLAUDE.md` har Document Index, och `.gitignore` listar inte längre granskningsrapporterna."
+      ],
+      "gates": [],
+      "tint": "rust",
+      "skills": "init",
+      "input": "Briefen från din facilitator.",
+      "out": {
+        "icon": "folder",
+        "title": "Ditt case-repo",
+        "text": "Ditt repo på GitHub med briefen, CLAUDE.md och friktionsetiketten, redo för AndThen."
+      }
+    },
+    {
+      "code": "2",
+      "title": "Ramen för produkten",
+      "cmds": [
+        [
+          "/andthen:clarify product scope: the product vision for docs/case/<case>.md",
+          "1. Ange läget i kommandot: en brieffil tolkas som en funktion. I en ny session"
+        ],
+        {
+          "label": "2. Briefen besvarar det mesta av intervjun. Ditt jobb är luckorna: vilken användare MVP:n tjänar först, vad du inte ska bygga, stadiet (prototyp om inte briefen säger något annat) och vad demon på två minuter måste visa"
+        },
+        {
+          "label": "5. `Next`-raden: produktomfånget pekar på `domain --mode contexts`. Hoppa över den om inte briefen har flera tydligt åtskilda områden (X3). Gå till steg 3"
+        }
+      ],
+      "steps": [
+        "**Kör kommandot och kontrollera läget.** `clarify` väljer feature om inte något säger product, och den anger läget före sin första fråga. Den ska säga product. Säger den feature svarar du ”product scope” så byter den. Ingen `--brief`: den flaggan ignoreras i produktläge.",
+        "**Svara på intervjun.** De flesta svar finns redan i briefen, och luckorna i den är lämnade med avsikt. Låt de musts som briefen lämnade vaga vara öppna här: steg 3 avgör dem som rör MVP:n.",
+        "**Rätta den före skrivningen.** `clarify` spelar upp vad den har förstått och ber dig bekräfta. Rätta där, inte efteråt i filen.",
+        "**Läs `docs/PRODUCT.md`.** Icke-mål, begränsningar och Proportionality först: de raderna talar emot varje senare förslag, så se till att du håller med om dem. Vill du ändra något kör du samma kommando igen med det som ska ändras: `clarify` uppdaterar filen och börjar inte om.",
+        "**Committa och pusha.**"
+      ],
+      "verify": [
+        "`clarify` angav produktläge före sin första fråga, och det finns ännu ingen PRD under `docs/specs/`.",
+        "`docs/PRODUCT.md` har vision, användare, icke-mål, begränsningar och Proportionality (stadium, skala och de stående tekniska icke-målen).",
+        "Roadmap Themes innehåller musts som teman, inte funktioner.",
+        "Du håller med om icke-målen, begränsningarna och Proportionality."
+      ],
+      "gates": [],
+      "tint": "red",
+      "skills": "clarify",
+      "input": "Briefen.",
+      "out": {
+        "icon": "doc",
+        "title": "docs/PRODUCT.md",
+        "text": "Produktramen som varje senare skill läser: vision, användare, icke-mål, begränsningar och Proportionality-fakta."
+      }
+    },
+    {
+      "code": "3",
+      "title": "Ramen för MVP:n",
+      "cmds": [
+        [
+          "/andthen:clarify docs/case/<case>.md – feature scope: the MVP, the musts the demo goal needs. docs/PRODUCT.md is the product frame.",
+          "1. Samma brief, nu i featureläge, så att den inte följer ordet product i PRODUCT.md. I en ny session"
+        ],
+        {
+          "prompt": "Vad i den här PRD:n är du mest osäker på, och vad antog du?",
+          "label": "5. Fråga sessionen när du har läst PRD:n"
+        }
+      ],
+      "steps": [
+        "**Kör `clarify` på samma brief, nu i featureläge.** Säg det i kommandot. Kontrollera läget den anger: den ska säga feature.",
+        "**Svara på intervjun.** De musts som briefen lämnade vaga avgörs här, och kantfallen med dem. Skillen föreslår en MVP-gräns: kontrollera den mot demomålet och ändra den om den är för bred.",
+        "**Design före planering: ja, om MVP:n har skärmar.** När den frågar om design körs före planering svarar du ja för ett case med UI: steg 6 ritar dem.",
+        "**Lämna stacken öppen.** Frågar `clarify` om teknik svarar du att stacken avgörs härnäst, med `decide`. En begränsning som är ett verkligt krav, som ”fungerar offline” eller ”inga betaltjänster”, hör hemma i PRD:n.",
+        "**Läs PRD:n.** Börja med MVP Boundary, Out of Scope och acceptanskriterierna. Fråga sedan sessionen vad den är mest osäker på.",
+        "**Committa och pusha till `main`.**"
+      ],
+      "verify": [
+        "MVP:n är det demomålet behöver: inte alla musts, och ingenting utöver dem.",
+        "Högst ungefär tio krav och en demo. Fler är två funktioner: flytta ut en nu.",
+        "Minst tre acceptanskriterier (C1 kontrollerar det).",
+        "Stacken står inte i PRD:n. Bara en begränsning som är ett verkligt krav gör det."
+      ],
+      "gates": [],
+      "tint": "cream",
+      "skills": "clarify",
+      "input": "Briefen och `docs/PRODUCT.md`.",
+      "out": {
+        "icon": "doc",
+        "title": "prd.md",
+        "text": "docs/specs/<case>/prd.md, PRD:n för din första pull request."
+      }
+    },
+    {
+      "code": "4",
+      "title": "Besluta stacken",
+      "cmds": [
+        [
+          "/andthen:decide docs/specs/<case>/ – include the tech stack: language, framework, storage, test runner. Compare at most three options per contested decision. Constraints: what our team knows, runs locally, no paid services.",
+          "1. clarifys Next-rad är decide på din PRD-mapp. Lägg till stacken och dina begränsningar, så att den kommer med även om PRD:n inte nämner den"
+        ],
+        {
+          "label": "5. `Next`-raden: oftast `plan`. Guidens ordning gäller: skelettet först, så att C1 kan köra testkommandot"
+        }
+      ],
+      "steps": [
+        "**Kör `decide` på PRD-mappen.** Ingen AndThen-skill väljer en stack åt dig: stacken binder allt som kommer efter och är dyr att ändra, och det är vad `decide` är till för. Du beslutar den nu, inte före MVP:n, eftersom avvägningen nu väger verkliga krav.",
+        "**Kontrollera först dess lista över beslutspunkter.** Stacken och det övriga som PRD:n lämnar öppet, till exempel hur data lagras eller hur användare loggar in. Stryk eller slå ihop punkter som inte behöver en ADR, och lägg till dem den missade. Sedan frågar den ett beslut per fråga, vart och ett med en rekommendation.",
+        "**Väg avvägningen.** Ett omstritt beslut får en viktad jämförelse av alternativen, med det enklaste som kan fungera som ett av dem. Du bekräftar kriterierna och deras vikter innan den rekommenderar: ändra en vikt om den inte stämmer med dig, för det är den du får frågor om vid R1. Stacken du kan är ett starkt alternativ: ”det vi redan behärskar” hör hemma i avvägningen som ett kriterium med en vikt.",
+        "**Läs dörrtypen.** Varje beslut märks som en envägsdörr (dyr att ändra) eller en tvåvägsdörr. En envägsdörr får en andra bedömning av en ny subagent innan du bekräftar den. Språket och lagringen är oftast envägs, ett bibliotek tvåvägs.",
+        "**Läs varje ADR efter fyra saker, eftersom C1 kontrollerar alla fyra.** Alternatives Considered anger alternativen du vägde, Decision säger vilket kriterium som avgjorde, Consequences säger vad valet kostar dig och Reversal anger dörrtypen. Be sessionen fylla i en som saknas innan du committar. Committa ADR:erna tillsammans med `docs/DECISIONS.md` och pusha till `main`."
+      ],
+      "verify": [
+        "Varje ADR:s Alternatives Considered anger alternativen du vägde.",
+        "Varje Decision säger vilket kriterium som avgjorde.",
+        "Varje Consequences säger vad valet kostar dig.",
+        "Varje Reversal anger dörrtypen.",
+        "Du skrev in ett eget skäl för stacken i dess ADR, inte bara agentens rekommendation."
+      ],
+      "gates": [],
+      "tint": "green",
+      "skills": "decide",
+      "input": "PRD:n och `docs/PRODUCT.md`.",
+      "out": {
+        "icon": "seal",
+        "title": "ADR:er",
+        "text": "ADR:er i docs/adrs/, var och en med sin dörrtyp, registrerade i docs/DECISIONS.md."
+      }
+    },
+    {
+      "code": "5",
+      "title": "Skelettet",
+      "cmds": [
+        [
+          "/andthen:implement-fix \"Scaffold the project per the stack ADRs in docs/adrs/: a run command, a test command, and one passing test. No features.\"",
+          "1. Skapa skelettet"
+        ],
+        [
+          "/andthen:init",
+          "2. Kör init igen, så att den läser det nya manifestet och skriver kör- och testkommandona i docs/KEY_DEVELOPMENT_COMMANDS.md"
+        ],
+        {
+          "stop": "**Stanna vid C1.** Gå vidare först när din facilitator har godkänt: från steg 6 hamnar arbetet på en branch."
+        }
+      ],
+      "steps": [
+        "**Skapa skelettet med `implement-fix`.** Det är den minsta storleken i loopen: en mening arbete, inte en plan. Det är uppsättning, inte en funktion, så det bryter inte mot ”ingen `exec-plan` före C2”.",
+        "**Kör `init` igen.** Den läser det nya manifestet och skriver kör- och testkommandona i `docs/KEY_DEVELOPMENT_COMMANDS.md`.",
+        "**Committa och pusha till `main`.**",
+        "**Bevisa det i en ren klon.** Klona repot i en annan mapp och kör testkommandot från `docs/KEY_DEVELOPMENT_COMMANDS.md`. Det ska gå igenom där, utan uppsättning som bara din dator har. Det är kontrollen C1 kör.",
+        {
+          "stop": true
+        }
+      ],
+      "verify": [
+        "Testkommandot från `docs/KEY_DEVELOPMENT_COMMANDS.md` går igenom i en ren klon.",
+        "Skelettet är all kod som finns: ett kommando för att köra, ett testkommando och ett godkänt test, inga funktioner.",
+        "Allt som C1 listar finns i repot, och du kan säga det i ett enda andetag."
+      ],
+      "gates": [
+        {
+          "code": "C1",
+          "name": "Caset inramat",
+          "text": "Kalla på din facilitator när du har: repot på GitHub, `docs/PRODUCT.md` med sina Proportionality-fakta, `prd.md` med minst tre acceptanskriterier, stack-ADR:erna, var och en med alternativen den vägde, kriteriet som avgjorde, en konsekvens och sin dörrtyp, och testkommandot som går igenom i en ren klon."
+        },
+        {
+          "code": "R1",
+          "name": "Redovisning",
+          "text": "Du presenterar caset, MVP-gränsen och stackbeslutet med dess avvägningar."
+        }
+      ],
+      "tint": "teal",
+      "skills": "implement-fix, init",
+      "input": "Stack-ADR:erna.",
+      "out": {
+        "icon": "code",
+        "title": "Skelett och ett test",
+        "text": "Ett projekt som kör, med ett godkänt test och kommandona för att köra båda."
+      }
+    },
+    {
+      "code": "6",
+      "title": "Branch och wireframes",
+      "cmds": [
+        [
+          "git switch main && git pull && git switch -c feat/mvp",
+          "1. Starta branchen"
+        ],
+        [
+          "/andthen:ui-ux-design wireframes for docs/specs/<case>/",
+          "2. Wireframes, om ditt case har ett UI"
+        ],
+        [
+          "/andthen:domain --mode glossary",
+          "3. En ordlista, om clarify erbjöd en eller briefen använder två namn för samma sak"
+        ]
+      ],
+      "steps": [
+        "**Starta branchen.** Allt efter C1 hör till MVP:ns pull request: designen för dess skärmar, dess plan och dess kod. AndThen committar på den aktuella branchen och knyter en plan, dess FIS-filer och dess designmappar till den, så en plan är en branch och en PR.",
+        "**Wireframes, om ditt case har ett UI.** En skärm som ingen har ritat avgörs av agenten medan den bygger, och du möter dess val vid demon. Bara wireframes, inget designsystem: det och klickbara mockups hör till X2, inte till dag 2. Körningen listar varje skärm i `docs/wireframes/<feature>/page-inventory.md`, med tomma tillstånd, felvägar och laddningstillstånd, och skriver en gråskalig HTML-sida per skärm plus en `index.html` som länkar dem alla. Läs dem tillsammans: öppna `index.html`, gå igenom demomålet skärm för skärm och kontrollera varje acceptanskriterium mot skärmen där det sker. Ett tillstånd som saknas är billigare att rätta här än i en story. Committa dem: `plan` läser dem. Inget UI (ett API, ett CLI, ett bibliotek)? Hoppa över det här.",
+        "**En ordlista, om `clarify` erbjöd en** eller briefen använder två namn för samma sak. Ett namn per begrepp sparar en namnändring i varje story (X1 går djupare)."
+      ],
+      "verify": [
+        "Du står på `feat/mvp`, inte på `main`.",
+        "För ett case med UI: `index.html` länkar en wireframe för varje skärm, med tomma tillstånd, felvägar och laddningstillstånd, och de är committade.",
+        "Varje acceptanskriterium kan knytas till skärmen där det sker."
+      ],
+      "gates": [],
+      "tint": "lav",
+      "skills": "ui-ux-design, domain --mode glossary",
+      "input": "PRD:n, efter C1.",
+      "out": {
+        "icon": "wireframe",
+        "title": "Branch och wireframes",
+        "text": "Branchen feat/mvp, en wireframe för varje skärm som MVP:n lägger till, och en ordlista vid behov."
+      }
+    },
+    {
+      "code": "7",
+      "title": "Planera",
+      "cmds": [
+        [
+          "/andthen:plan docs/specs/<case>/",
+          "1. Planera PRD:n, i en ny session"
+        ],
+        {
+          "stop": "**Stanna vid C2.** Ingen `exec-plan` förrän din facilitator har godkänt planen."
+        }
+      ],
+      "steps": [
+        "**Kör `plan` på PRD-mappen.**",
+        "**Kontrollera antalet.** `plan` bestämmer hur många stories det blir, och med en MVP är den första ett walking skeleton. Räkna med två till fyra. Fler än så, eller en rad `OVERSIZE:`, betyder att MVP:n är för bred: smalna av PRD:ns MVP-gräns och planera om.",
+        "**Läs en FIS tillsammans.** Acceptansscenarierna och beviset för vart och ett. Varje scenario behöver ett kommando som bevisar det: `inspect:` är inget körbart bevis. För ett case med UI kontrollerar du att FIS:en bygger skärmarna i era wireframes.",
+        "**I ett team utser ni Definer och Builder** för första storyn.",
+        {
+          "stop": true
+        }
+      ],
+      "verify": [
+        "Två till fyra stories, och ingen obesvarad rad `OVERSIZE:`.",
+        "Varje acceptansscenario har ett kommando som bevisar det.",
+        "För ett case med UI: FIS:en bygger skärmarna i era wireframes.",
+        "Du kan säga varför planen har de stories den har, och vilken rekommendation du ändrade."
+      ],
+      "gates": [
+        {
+          "code": "C2",
+          "name": "Planen godkänd",
+          "text": "Facilitatorn öppnar `plan.json`, läser en FIS och frågar den utsedda talaren vilket kommando som bevisar ett scenario, varför planen har de stories den har, vilken dörrtyp ADR:n har och vilken rekommendation du ändrade. För ett case med UI öppnar facilitatorn också wireframes och frågar vilken skärm ett valt scenario sker på. En ADR som tillkommit sedan C1, genom `decide` eller `plan`, anger vägda alternativ, avgörande kriterium, en konsekvens och sin dörrtyp, som stack-ADR:erna. **Ingen `exec-plan` före C2.**"
+        },
+        {
+          "code": "R2",
+          "name": "Redovisning",
+          "text": "Planen och dess beslut, inför rummet."
+        }
+      ],
+      "tint": "rust",
+      "skills": "plan",
+      "input": "PRD:n och dess ADR:er.",
+      "out": {
+        "icon": "stack",
+        "title": "plan.json och en FIS per story",
+        "text": "plan.json och en FIS per story i funktionsmappen."
+      }
+    },
+    {
+      "code": "8",
+      "title": "Bygga",
+      "cmds": [
+        [
+          "/andthen:exec-plan docs/specs/<case>/s01-<name>.md",
+          "1. Bygg första storyn ensam: den är walking skeleton, och det den lär dig ändrar storyn efter den"
+        ],
+        [
+          "/andthen:exec-plan docs/specs/<case>/plan.json",
+          "3. Bygg resten"
+        ],
+        {
+          "stop": "**Stanna vid C3.** Bygg resten först när din facilitator har godkänt första storyn."
+        }
+      ],
+      "steps": [
+        "**Bygg första storyn, ensam.** Två körningar, inte en: första storyn är walking skeleton, och det den lär dig ändrar storyn efter den.",
+        {
+          "stop": true
+        },
+        "**Reflektera.** Vad lärde första storyn dig som nästa FIS inte vet? Ändra eller bekräfta nästa FIS. I ett team byter Definer och Builder plats.",
+        "**Bygg resten.** Den kör bara de stories som fortfarande är `pending`, en ny subagent för varje, och verifierar dem sedan tillsammans. En story som misslyckas stoppar de stories som beror på den, och rapporten visar vägen ut.",
+        "**Gå vidare till steg 9 först när varje storys rad är `done`.** `git log --oneline` visar en commit per story."
+      ],
+      "verify": [
+        "Första storyns rad är `done`, och `verified.summary` citerar kommandot, slutstatusen och resultatraden.",
+        "Du ändrade eller bekräftade nästa FIS efter första storyn.",
+        "Varje storys rad i `plan.json` är `done`.",
+        "`git log --oneline` visar en commit per story."
+      ],
+      "gates": [
+        {
+          "code": "C3",
+          "name": "Första storyn grön",
+          "text": "Storyns rad i `plan.json` är `done`, och `verified.summary` citerar en kontroll som kördes: kommandot, slutstatusen och resultatraden. ”Alla tester går igenom” räcker inte. Facilitatorn kör kommandot."
+        }
+      ],
+      "tint": "green",
+      "skills": "exec-plan",
+      "input": "Den godkända planen.",
+      "out": {
+        "icon": "code",
+        "title": "Kod och tester",
+        "text": "Varje story i plan.json done, var och en med ett citerat bevis."
+      }
+    },
+    {
+      "code": "9",
+      "title": "Granska, leverera, merga",
+      "cmds": [
+        [
+          "/andthen:review --fix docs/specs/<case>/plan.json",
+          "1. Granska hela funktionen"
+        ],
+        [
+          "/andthen:ship docs/specs/<case>/plan.json",
+          "3. Leverera. Den frågar en gång före pushen: svara push, och behåll plan-bundlen och eventuella designmappar"
+        ],
+        [
+          "git switch main && git pull",
+          "4. Efter mergen på GitHub uppdaterar du din klon"
+        ],
+        {
+          "stop": "**Stanna vid C4.** Leverera först när din facilitator har sett rapporten."
+        }
+      ],
+      "steps": [
+        "**Granska hela funktionen.** `review --fix` på `plan.json`.",
+        "**Committa granskningsrapporten.** Steg 1 gjorde det möjligt.",
+        {
+          "stop": true
+        },
+        "**Leverera.** Den frågar en gång före pushen. Svara **push** och **keep** för plan-bundlen och eventuella designmappar, eftersom spåret är produkten i casearbete, tvärtom mot grundpasset. Är en story inte `done` namnger `ship` den och frågar om den ska leverera ändå: svara nej och gör färdigt den i steg 8. Dag 2 slutar med R3.",
+        "**Slå ihop efter R3.** På GitHub mergar du PR:en med **Create a merge commit**, inte squash, så att varje storys commit blir kvar i `main`:s historik. Uppdatera sedan din klon. Merga före dag 3:s funktion startar: dess `clarify` och arkitekturkontrollen arbetar båda på den mergade `main`."
+      ],
+      "verify": [
+        "Granskningsrapporten är committad: `PASS` på varje lins (eller `FAIL` märkt `Remediated`), och inget CRITICAL- eller HIGH-fynd är öppet.",
+        "Du svarade push och keep vid `ship`, och varje story var `done`.",
+        "PR:en är mergad med en merge commit, inte squashad.",
+        "Din klon står på en aktuell `main`."
+      ],
+      "gates": [
+        {
+          "code": "C4",
+          "name": "Granskningen godkänd",
+          "text": "Visa facilitatorn rapporten innan du levererar: utlåtandet är `PASS` på varje lins (eller `FAIL` märkt `Remediated`, med alla fynd åtgärdade), och inget CRITICAL- eller HIGH-fynd är öppet."
+        },
+        {
+          "code": "R3",
+          "name": "Redovisning",
+          "text": "Din PR på GitHub, eller gaten som stoppade dig, vilket blir din första uppgift på dag 3."
+        }
+      ],
+      "tint": "teal",
+      "skills": "review --fix, ship",
+      "input": "Varje story `done`.",
+      "out": {
+        "icon": "pr",
+        "title": "En mergad pull request",
+        "text": "MVP:ns pull request, mergad med en merge commit, med granskningsrapporten och plan-spåret kvar."
+      }
+    }
+  ];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<span class="k">$1</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
-  function doneIn(s) { return s.verify.filter(function (v, j) { return ticks[s.code + '-' + j]; }).length; }
-
-  function renderProgress() {
-    var all = 0, done = 0;
-    LAB.forEach(function (s) { all += s.verify.length; done += doneIn(s); });
-    $('lab-count').textContent = done + ' av ' + all + ' kontroller avbockade';
-    $('lab-bar-fill').style.width = (all ? Math.round(done * 100 / all) : 0) + '%';
-    $('lab-reset').disabled = done === 0;
-  }
-
-  function renderRail() {
-    var rail = $('lab-rail');
-    rail.innerHTML = '';
-    LAB.forEach(function (s, i) {
-      if (i > 0) {
-        var conn = document.createElement('li');
-        conn.className = 'conn';
-        conn.setAttribute('aria-hidden', 'true');
-        conn.innerHTML = '<span>/clear</span>';
-        rail.appendChild(conn);
-      }
-      var li = document.createElement('li');
-      li.className = 'step tint-' + s.tint;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'node tint-' + s.tint;
-      b.id = 'lnode-' + s.code;
-      if (i === cur) b.setAttribute('aria-current', 'step');
-      var d = doneIn(s);
-      b.innerHTML = '<span class="num">' + s.code + '</span><span class="nm">' + esc(s.title) + '</span>' +
-        (d ? '<span class="done">' + d + '/' + s.verify.length + '</span>' : '');
-      b.addEventListener('click', function () { cur = i; render(); focusCurrent(); });
-      li.appendChild(b);
-      var tag = document.createElement('span');
-      tag.className = 'art-tag';
-      tag.innerHTML = icon(s.out.icon) + esc(s.out.title);
-      li.appendChild(tag);
-      rail.appendChild(li);
-    });
-  }
-
   /* Worked examples open in a dialog */
   function openEx(id) {
-    var d = $('ex-' + id);
+    var d = document.getElementById('ex-' + id);
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
   Array.prototype.forEach.call(document.querySelectorAll('.lab-dialog pre[data-copy]'), function (pre) {
@@ -4807,6 +5405,82 @@ var ARTS = {
     }
     return { first: t, rest: '' };
   }
+  function copy(text, codeEl, btn) {
+    var done = function () {
+      btn.textContent = 'Kopierat';
+      setTimeout(function () { btn.textContent = 'Kopiera'; }, 1600);
+    };
+    var fallback = function () {
+      var r = document.createRange();
+      r.selectNodeContents(codeEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      btn.textContent = 'Vald';
+      setTimeout(function () { btn.textContent = 'Kopiera'; }, 1600);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  /* One step rail and card per dataset: ns prefixes the element ids, kp the keys of open command boxes */
+  function mkLab(ns, kp, LAB, KEY) {
+  var $ = function (id) { return document.getElementById(ns + id); };
+  var ticks = {};
+  try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
+  var cur = 0;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
+  function doneIn(s) { return s.verify.filter(function (v, j) { return ticks[s.code + '-' + j]; }).length; }
+
+  function renderProgress() {
+    var all = 0, done = 0;
+    LAB.forEach(function (s) { all += s.verify.length; done += doneIn(s); });
+    $('lab-count').textContent = done + ' av ' + all + ' kontroller avbockade';
+    $('lab-bar-fill').style.width = (all ? Math.round(done * 100 / all) : 0) + '%';
+    $('lab-reset').disabled = done === 0;
+  }
+
+  function renderRail() {
+    var rail = $('lab-rail');
+    rail.innerHTML = '';
+    LAB.forEach(function (s, i) {
+      if (i > 0) {
+        var conn = document.createElement('li');
+        conn.className = 'conn';
+        conn.setAttribute('aria-hidden', 'true');
+        conn.innerHTML = '<span>/clear</span>';
+        rail.appendChild(conn);
+      }
+      var li = document.createElement('li');
+      li.className = 'step tint-' + s.tint;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node tint-' + s.tint;
+      b.id = ns + 'lnode-' + s.code;
+      if (i === cur) b.setAttribute('aria-current', 'step');
+      var d = doneIn(s);
+      b.innerHTML = '<span class="num">' + s.code + '</span><span class="nm">' + esc(s.title) + '</span>' +
+        (d ? '<span class="done">' + d + '/' + s.verify.length + '</span>' : '');
+      b.addEventListener('click', function () { cur = i; render(); focusCurrent(); });
+      li.appendChild(b);
+      var tag = document.createElement('span');
+      tag.className = 'art-tag';
+      tag.innerHTML = icon(s.out.icon) + esc(s.out.title);
+      li.appendChild(tag);
+      if (s.gates && s.gates.length) {
+        var gt = document.createElement('span');
+        gt.className = 'gate-tag';
+        gt.textContent = s.gates.map(function (g) { return g.code; }).join(' · ');
+        li.appendChild(gt);
+      }
+      rail.appendChild(li);
+    });
+  }
+
   function cmdBox(cmd, key) {
     var row = document.createElement('div');
     row.className = 'cmd';
@@ -4873,7 +5547,7 @@ var ARTS = {
     s.cmds.forEach(function (c, ci) {
       if (c.stop) { stops.push(c.stop); return; }
       var n = stepOf(Array.isArray(c) ? c[1] : (c.label || c.text));
-      (byStep[n] = byStep[n] || []).push(labItem(c, 'lab-' + s.code + '-' + ci));
+      (byStep[n] = byStep[n] || []).push(labItem(c, kp + s.code + '-' + ci));
     });
     var pre = $('l-pre');
     pre.innerHTML = '';
@@ -4915,16 +5589,15 @@ var ARTS = {
     });
 
     var sb = $('l-studio');
-    sb.hidden = !s.studio;
-    sb.innerHTML = '';
-    if (s.studio) {
+    if (sb) { sb.hidden = !s.studio; sb.innerHTML = ''; }
+    if (sb && s.studio) {
       sb.innerHTML = '<p class="ss-label"><span>I AndThen Studio · valfritt</span><button type="button" class="ss-link" data-goto="studio">Om Studio →</button></p>';
       if (s.studio.cmd) {
         var sl = document.createElement('p');
         sl.className = 'cmd-label';
         sl.textContent = s.studio.cmd[1];
         sb.appendChild(sl);
-        cmdBox(s.studio.cmd[0], 'lab-studio-' + s.code).forEach(function (el) { sb.appendChild(el); });
+        cmdBox(s.studio.cmd[0], kp + 'studio-' + s.code).forEach(function (el) { sb.appendChild(el); });
       }
       var stxt = document.createElement('p');
       stxt.innerHTML = md(s.studio.text);
@@ -4955,11 +5628,29 @@ var ARTS = {
       ul.appendChild(li);
     });
     renderCount();
-    $('l-dial').innerHTML = md(s.dial);
-    $('l-deeper-box').hidden = !s.deeper;
-    $('l-deeper').innerHTML = s.deeper ? md(s.deeper) : '';
+    if ($('l-dial')) {
+      $('l-dial').innerHTML = md(s.dial);
+      $('l-deeper-box').hidden = !s.deeper;
+      $('l-deeper').innerHTML = s.deeper ? md(s.deeper) : '';
+    }
+    renderGates(s);
     $('l-prev').disabled = cur === 0;
     $('l-next').disabled = cur === LAB.length - 1;
+  }
+
+  /* Gates and presentations a step ends in (the case card only) */
+  function renderGates(s) {
+    var box = $('l-gate');
+    if (!box) return;
+    var list = $('l-gates');
+    list.innerHTML = '';
+    (s.gates || []).forEach(function (g) {
+      var p = document.createElement('p');
+      p.className = 'g-' + g.code.charAt(0).toLowerCase();
+      p.innerHTML = '<strong>' + esc(g.code) + ' – ' + esc(g.name) + '.</strong> ' + md(g.text);
+      list.appendChild(p);
+    });
+    box.hidden = !(s.gates && s.gates.length);
   }
 
   function renderCount() {
@@ -4968,27 +5659,6 @@ var ARTS = {
   }
 
   function render() { renderProgress(); renderRail(); renderCard(); }
-
-  function copy(text, codeEl, btn) {
-    var done = function () {
-      btn.textContent = 'Kopierat';
-      setTimeout(function () { btn.textContent = 'Kopiera'; }, 1600);
-    };
-    var fallback = function () {
-      var r = document.createRange();
-      r.selectNodeContents(codeEl);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-      btn.textContent = 'Vald';
-      setTimeout(function () { btn.textContent = 'Kopiera'; }, 1600);
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
-    } catch (e) { fallback(); }
-  }
 
   function move(d) {
     var j = Math.min(LAB.length - 1, Math.max(0, cur + d));
@@ -5000,7 +5670,7 @@ var ARTS = {
   }
   function focusCurrent() { var el = $('lnode-' + LAB[cur].code); if (el) el.focus(); }
   /* Select a step from elsewhere on the page (the Studio tab's step chips) */
-  window.labGo = function (code) {
+  var go = function (code) {
     var i = LAB.map(function (s) { return s.code; }).indexOf(code);
     if (i >= 0) { cur = i; render(); }
   };
@@ -5012,8 +5682,13 @@ var ARTS = {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
   });
   $('lab-reset').addEventListener('click', function () { ticks = {}; save(); render(); });
-
   render();
+  return { go: go };
+  }
+
+  var lab = mkLab('', 'lab-', LAB, 'andthen-guide.lab.v1');
+  window.labGo = lab.go;
+  mkLab('case-', 'case-', CASE, 'andthen-guide.case.v1');
 })();
 </script>
 <script>

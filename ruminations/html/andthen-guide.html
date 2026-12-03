@@ -1156,6 +1156,28 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+/* Case Work tab: gate tag on the rail, gate box on the card, tables and card lead */
+.gate-tag {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--ac);
+  border-radius: 9999px;
+  color: var(--ac);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.lab-gate { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }
+.lab-gate[hidden] { display: none; }
+.lab-gate .lab-label { margin: 0; }
+.lab-gate > div { display: grid; gap: 10px; }
+.lab-gate p { margin: 0; color: var(--fg-2); max-width: var(--measure); text-wrap: pretty; }
+.lab-gate p strong { color: var(--fg); font-weight: 600; }
+.lab-gate p.g-c strong { color: var(--ac); }
+.rules-lead { margin: 0; color: var(--fg-2); max-width: var(--measure); text-wrap: pretty; }
+.case-table td { vertical-align: top; }
+.case-table td:first-child { min-width: 240px; }
+.case-table td:not(:first-child) { color: var(--fg-2); font-size: 14px; }
 </style>
 
 <header class="wrap top">
@@ -1179,6 +1201,7 @@ a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
     <button type="button" role="tab" id="tab-loop" aria-controls="panel-loop" aria-selected="false" tabindex="-1">Core Loop</button>
     <button type="button" role="tab" id="tab-paths" aria-controls="panel-paths" aria-selected="false" tabindex="-1">Paths</button>
     <button type="button" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Foundation Lab</button>
+    <button type="button" role="tab" id="tab-case" aria-controls="panel-case" aria-selected="false" tabindex="-1">Case Work</button>
     <button type="button" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1">Studio</button>
     <button type="button" role="tab" class="tab-side" id="tab-memory" aria-controls="panel-memory" aria-selected="false" tabindex="-1">Claude’s memory</button>
   </div>
@@ -2472,6 +2495,215 @@ Next (fresh session): /andthen:review docs/specs/let-people-share-their-lists/pl
     </dialog>
   </div>
 
+  <div class="panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case" hidden>
+    <section class="wrap hero" aria-labelledby="case-title">
+      <p class="eyebrow">Labs · Part 2</p>
+      <h1 id="case-title">Take a brief to a <span style="color: var(--accent)">merged pull request</span></h1>
+      <p class="lead">You get a one-page brief and build it from an empty repo, alone or in a team of two to four; "team" includes a team of one. Nine steps take you from the brief to the first pull request, and every gate checks the files, not the running app. The process is the product: you are judged on the artifact trail and the gates you passed, not on how polished the app is.</p>
+      <ul class="lab-facts">
+        <li><span class="lab-fact-k">Starts from:</span> a one-page brief and an empty repo</li>
+        <li><span class="lab-fact-k">Branch:</span> <span class="k">main</span> until C1, then <span class="k">feat/mvp</span></li>
+        <li><span class="lab-fact-k">Day 2 ends with:</span> a first pull request that builds the MVP, through gates C1 to C4, merged before Day 3's feature</li>
+      </ul>
+      <div class="next-row">
+        <a class="primary" href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md" target="_blank" rel="noopener">Read the full guide on GitHub →</a>
+        <a class="ghost" href="https://it-huset.github.io/agentic-engineering-2026/slides/decks/case-work.html" target="_blank" rel="noopener">Open the deck →</a>
+      </div>
+    </section>
+
+    <section class="wrap lab-before" aria-labelledby="case-team-title">
+      <h2 id="case-team-title">How to work as a team</h2>
+      <div class="lab-howto">
+        <div class="lh-row">
+          <p class="lh-k">In a team</p>
+          <ul class="lh-items">
+            <li><p><strong>One clone drives each step.</strong> One person types and the others read the artifact and answer the interview together. Change drivers at every step, so that everyone has run a skill before the facilitator picks who explains.</p></li>
+            <li><p><strong>A Definer and a Builder.</strong> From step 7 on, the Definer says what a story must do and when it is good enough, and the Builder runs it. Swap after the first story (step 8).</p></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">In every step</p>
+          <ul class="lh-items">
+            <li><p><strong>One fresh session per step.</strong> Run <span class="k">/clear</span> before each skill. Each skill reads the files the previous one wrote, not the chat.</p></li>
+            <li><p><strong>This guide's order wins over a <span class="k">Next</span> line.</strong> Each skill ends by printing the next command. Where that line points somewhere else, the step says so and gives the reason.</p></li>
+            <li><p><strong>The recommendation is yours to change.</strong> At C2 the facilitator asks which recommendation you changed and why.</p></li>
+            <li><p><strong>The size is a choice you can explain.</strong> At C2 the facilitator asks why the plan has the stories it has, and at the close where the structure was too much or too little.</p></li>
+            <li><p><strong>Log friction as it happens.</strong> Each time you correct the agent or the workflow gets in your way, open an issue labelled <span class="k">friction</span>, as in the foundation.</p></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">Branches</p>
+          <ul class="lh-items">
+            <li><p><strong><span class="k">main</span> until C1, a branch after it.</strong> Steps 1 to 5 frame the whole product (the brief, <span class="k">PRODUCT.md</span>, the MVP's PRD, the stack, the scaffold) and go straight to <span class="k">main</span>: C1 approves them at your table.</p><details class="ls-more"><summary>More</summary><p>From step 6 on, everything goes on a feature branch and reaches <span class="k">main</span> through a pull request, because a plan and its FIS files belong to one branch and one PR, which is what C2 to C4 check.</p></details></li>
+          </ul>
+        </div>
+        <div class="lh-row">
+          <p class="lh-k">While a skill runs</p>
+          <ul class="lh-items">
+            <li><p><strong>While a skill runs,</strong> read the last artifact or prepare the next answer. Nobody edits a tracked file or pushes to the branch the run is working on.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap rules" aria-labelledby="case-size-title">
+      <div class="rules-head">
+        <p class="eyebrow">Step 3</p>
+        <h2 id="case-size-title">How big is the first feature?</h2>
+        <p class="rules-lead">The first feature is the MVP: the smallest release that still lets you show the brief's demo goal. Not every must, and nothing beyond the musts.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="card-num">01</span><h3>The demo goal sets the size</h3><p>Which musts does the two-minute demo need? Those are the MVP. The other musts stay in <span class="k">PRODUCT.md</span>'s Roadmap Themes and become Day 3's feature.</p></div>
+        <div class="card"><span class="card-num">02</span><h3>It must fit one pull request on Day 2</h3><p>In practice that is a plan of two to four stories: a walking skeleton through every layer, then stories that thicken it. More than four is a conversation with your facilitator before C2.</p></div>
+        <div class="card"><span class="card-num">03</span><h3>Too much shows up as a big PRD</h3><p>If the MVP has more than about ten requirements, or two demos, it is two features. Move one out now. A bigger first plan is the most common way to end Day 2 without a pull request.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="case-steps-title">
+      <h2 id="case-steps-title" class="lab-h2">The nine steps (1–9)</h2>
+      <div class="lab-progress">
+        <p id="case-lab-count" aria-live="polite"></p>
+        <div class="lab-bar" aria-hidden="true"><span id="case-lab-bar-fill"></span></div>
+        <button type="button" class="ghost" id="case-lab-reset">Reset</button>
+      </div>
+      <div class="rail-scroll">
+        <ol class="rail" id="case-lab-rail" aria-label="Case steps"></ol>
+      </div>
+      <article class="stage lab-stage" id="case-lab-stage" aria-live="polite">
+        <div class="stage-main">
+          <span class="stage-num" id="case-l-num"></span>
+          <div class="stage-head">
+            <p class="eyebrow" id="case-l-skills"></p>
+            <h2 id="case-l-title"></h2>
+          </div>
+          <dl class="facts">
+            <dt>Input</dt><dd id="case-l-input"></dd>
+          </dl>
+          <div class="start-rule" aria-hidden="true"></div>
+          <div class="lab-pre" id="case-l-pre" hidden></div>
+          <div>
+            <p class="lab-label">Steps</p>
+            <ol class="lab-steps" id="case-l-steps"></ol>
+          </div>
+        </div>
+        <div class="stage-side">
+          <div class="result">
+            <span class="result-icon" id="case-l-art-icon" aria-hidden="true"></span>
+            <div class="result-text">
+              <p class="result-label">Result</p>
+              <p class="result-name" id="case-l-art-name"></p>
+              <p class="result-desc" id="case-l-art-desc"></p>
+            </div>
+          </div>
+          <div class="lab-verify" role="group" aria-labelledby="case-l-vlabel">
+            <p class="lab-label" id="case-l-vlabel">Verify <span id="case-l-vcount"></span></p>
+            <ul id="case-l-verify"></ul>
+          </div>
+          <div class="lab-gate" id="case-l-gate" hidden>
+            <p class="lab-label">Gate</p>
+            <div id="case-l-gates"></div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="ghost" id="case-l-prev">← Previous</button>
+            <button type="button" class="ghost" id="case-l-next">Next →</button>
+          </div>
+        </div>
+      </article>
+      <p class="hint">Pick a step on the rail, or use the arrow keys. Tick the checks as you go; they stay in this browser.</p>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-d3-title">
+      <div class="setup-head">
+        <p class="eyebrow">Day 3</p>
+        <h2 id="case-d3-title">The next pull request</h2>
+        <p>The musts left in <span class="k">PRODUCT.md</span>'s Roadmap Themes become the next feature, and it runs the same loop from the merged <span class="k">main</span>.</p>
+      </div>
+      <ol class="steps">
+        <li class="step-card"><span class="card-num">01</span><div class="step-body"><h3>Frame it on <span class="k">main</span></h3><p><span class="k">clarify</span> in feature mode, with a one-line description of the feature as the input, so its spec gets its own directory under <span class="k">docs/specs/</span>. Then <span class="k">decide</span> if its <span class="k">Next</span> line says so. Commit and push.</p></div></li>
+        <li class="step-card"><span class="card-num">02</span><div class="step-body"><h3>Branch</h3><p>A new branch for the feature.</p><div class="cmd"><code>git switch -c feat/&lt;feature&gt;</code><button type="button" aria-label="Copy git switch -c feat/&lt;feature&gt;">Copy</button></div></div></li>
+        <li class="step-card"><span class="card-num">03</span><div class="step-body"><h3>Wireframes, plan and C2</h3><p>Wireframes for new screens (step 6), then <span class="k">plan</span> and C2 (step 7).</p></div></li>
+        <li class="step-card"><span class="card-num">04</span><div class="step-body"><h3>Build</h3><p><span class="k">exec-plan</span> on the first story, C3, then <span class="k">exec-plan</span> on the plan for the rest (step 8).</p></div></li>
+        <li class="step-card"><span class="card-num">05</span><div class="step-body"><h3>Review, ship and merge</h3><p><span class="k">review --fix</span>, C4, <span class="k">ship</span>, then merge (step 9).</p></div></li>
+      </ol>
+      <div class="tipbox"><p class="eyebrow">Note</p><p>R4 at midday presents the second plan, what you changed after the first, and the architecture check below. If you finish early, take the next must. Never polish an approved story. The day closes with C5 and R5: see the <a href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md#2-case-work" target="_blank" rel="noopener">labs overview</a> and slide 8 of the deck.</p></div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-arch-title">
+      <div class="setup-head">
+        <p class="eyebrow">Before R4</p>
+        <h2 id="case-arch-title">The architecture check</h2>
+        <p>The ADRs say what you meant to build. After the first pull request, the code says what you built. <span class="k">describe</span> maps code that exists, so now it has something to map.</p>
+      </div>
+      <ol class="steps">
+        <li class="step-card"><span class="card-num">01</span><div class="step-body"><h3>Run <span class="k">describe</span> on the merged <span class="k">main</span></h3><p>It writes <span class="k">docs/ARCHITECTURE.md</span> (how the parts fit, from the code) and <span class="k">docs/decisions-discovered.md</span>, the decisions the code makes that no document records. Read both.</p><div class="cmd"><code>/andthen:describe</code><button type="button" aria-label="Copy /andthen:describe">Copy</button></div></div></li>
+        <li class="step-card"><span class="card-num">02</span><div class="step-body"><h3>Does the structure match the ADRs?</h3><p>A module, a dependency or a data store that no ADR mentions is a decision somebody made without the team.</p></div></li>
+        <li class="step-card"><span class="card-num">03</span><div class="step-body"><h3>Which discovered decisions matter?</h3><p>Its <span class="k">Next</span> line is <span class="k">decide</span> on <span class="k">docs/decisions-discovered.md</span>. Run it for the ones that bind beyond one story or are costly to reverse, and let the rest stand as discovered.</p></div></li>
+        <li class="step-card"><span class="card-num">04</span><div class="step-body"><h3>At R4, show one</h3><p>One discovered decision and what you did with it: a new ADR, a fix in the next plan, or a deliberate "it stands".</p></div></li>
+      </ol>
+      <div class="tipbox"><p class="eyebrow">Note</p><p>Commit <span class="k">docs/ARCHITECTURE.md</span> and any new ADRs before the second plan, so its FIS authors read them.</p></div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-live-title">
+      <div class="setup-head">
+        <h2 id="case-live-title">Where things live</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="skills-table case-table">
+          <thead><tr><th scope="col">File</th><th scope="col">Written by</th><th scope="col">What it is</th></tr></thead>
+          <tbody>
+            <tr><td><span class="k">docs/case/&lt;case&gt;.md</span></td><td>You, step 1</td><td>The brief, unchanged</td></tr>
+            <tr><td><span class="k">CLAUDE.md</span></td><td><span class="k">init</span></td><td>The rules file and the Document Index, read every turn</td></tr>
+            <tr><td><span class="k">docs/PRODUCT.md</span></td><td><span class="k">clarify</span> at product scope</td><td>The vision, users, non-goals, constraints and Proportionality</td></tr>
+            <tr><td><span class="k">docs/adrs/</span>, <span class="k">docs/DECISIONS.md</span></td><td><span class="k">decide</span></td><td>One ADR per decision with its door type, and the register</td></tr>
+            <tr><td><span class="k">docs/KEY_DEVELOPMENT_COMMANDS.md</span></td><td><span class="k">init</span>, after the scaffold</td><td>The run and test commands</td></tr>
+            <tr><td><span class="k">docs/ARCHITECTURE.md</span>, <span class="k">docs/decisions-discovered.md</span></td><td><span class="k">describe</span>, Day 3</td><td>The structure as built, and decisions the code makes that no ADR records</td></tr>
+            <tr><td><span class="k">docs/specs/&lt;case&gt;/prd.md</span></td><td><span class="k">clarify</span> at feature scope</td><td>The MVP's requirements. It outlives the branch</td></tr>
+            <tr><td><span class="k">docs/wireframes/&lt;feature&gt;/</span></td><td><span class="k">ui-ux-design</span>, step 6</td><td>One HTML wireframe per screen, <span class="k">page-inventory.md</span>, <span class="k">index.html</span></td></tr>
+            <tr><td><span class="k">docs/specs/&lt;case&gt;/plan.json</span>, <span class="k">s{NN}-&lt;name&gt;.md</span></td><td><span class="k">plan</span></td><td>The plan and a FIS per story</td></tr>
+            <tr><td>Issues labelled <span class="k">friction</span></td><td>You</td><td>The friction log, outside the working tree</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap st-section" aria-labelledby="case-pit-title">
+      <div class="setup-head">
+        <h2 id="case-pit-title">Common pitfalls</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="skills-table case-table">
+          <thead><tr><th scope="col">Pitfall</th><th scope="col">What to do instead</th></tr></thead>
+          <tbody>
+            <tr><td>Running <span class="k">describe</span> on the empty repo</td><td>Skip it. It maps code you already have.</td></tr>
+            <tr><td>Starting the feature branch at the case start, or working the plan on <span class="k">main</span></td><td><span class="k">main</span> until C1, then a branch. The PR is the plan, nothing more and nothing less.</td></tr>
+            <tr><td>One <span class="k">clarify</span> run straight to a PRD of the whole brief</td><td>First product scope for <span class="k">PRODUCT.md</span>, then feature scope for the MVP.</td></tr>
+            <tr><td>Editing <span class="k">PRODUCT.md</span> by hand after step 2</td><td>Fine for a typo. For content, run step 2's command again with the change, so it is asked and played back.</td></tr>
+            <tr><td><span class="k">clarify</span> on the brief comes back with a PRD under <span class="k">docs/specs/</span> in step 2</td><td>It ran in feature mode. Delete that directory and run step 2's command again, with the words <em>product scope</em>.</td></tr>
+            <tr><td>Taking the stack the agent recommends without a reason of your own</td><td>Write your reason into the ADR. The picked speaker will be asked for it at R1.</td></tr>
+            <tr><td>Deciding the stack before the MVP's PRD exists</td><td>The trade-off needs requirements to weigh. Product, then MVP, then <span class="k">decide</span>.</td></tr>
+            <tr><td>Settling every technical choice in step 4</td><td>The stack and the forks that bind beyond one story. <span class="k">plan</span> settles story-local choices.</td></tr>
+            <tr><td>An MVP with all the musts</td><td>The demo goal sets the size. What does not fit one PR on Day 2 is Day 3's feature.</td></tr>
+            <tr><td>Code before C2</td><td>Stop and do C2. The scaffold is the only code before it.</td></tr>
+            <tr><td>The whole plan in one run</td><td>The first story alone, C3, then the rest. The first story is the one that teaches the others.</td></tr>
+            <tr><td><span class="k">ship</span> with a story not <span class="k">done</span></td><td>Answer no when <span class="k">ship</span> asks. Finish the story in step 8 first.</td></tr>
+            <tr><td>Day 3's feature started before the MVP's PR is merged</td><td>Merge first, with a merge commit, and pull <span class="k">main</span>.</td></tr>
+            <tr><td>Planning a UI case without wireframes</td><td>Step 6 first. <span class="k">plan</span> then builds your screens, not ones the agent invents.</td></tr>
+            <tr><td>A design system or mockups on Day 2</td><td>Wireframes are enough for the MVP. The rest is X2.</td></tr>
+            <tr><td>"It works, look at the app"</td><td>The gates start in the files. The app opens last.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap studio-end" aria-label="Where to go next">
+      <div class="next-row">
+        <button type="button" class="primary" data-goto="lab">Back to the Foundation Lab</button>
+        <button type="button" class="ghost" data-goto="loop">Back to the Core Loop</button>
+        <a class="ghost" href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md" target="_blank" rel="noopener">Read the labs overview on GitHub</a>
+      </div>
+    </section>
+  </div>
+
   <div class="panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
     <section class="wrap hero" aria-labelledby="skills-title">
       <p class="eyebrow">AndThen skills · 1.4.1 or later</p>
@@ -3389,7 +3621,7 @@ var ARTS = {
   var NS = 'http://www.w3.org/2000/svg';
 
   /* Tabs */
-  var TABS = ['start', 'setup', 'init', 'skills', 'anatomy', 'loop', 'paths', 'lab', 'studio', 'memory'];
+  var TABS = ['start', 'setup', 'init', 'skills', 'anatomy', 'loop', 'paths', 'lab', 'case', 'studio', 'memory'];
   function showTab(name) {
     TABS.forEach(function (t) {
       var on = t === name;
@@ -4032,6 +4264,12 @@ var ARTS = {
     var code = row.querySelector('code'), btn = row.querySelector('button');
     btn.addEventListener('click', function () { copy(code.textContent, code, btn); });
   });
+  /* Copy buttons on the Case Work tab */
+  Array.prototype.forEach.call(document.querySelectorAll('#panel-case .cmd'), function (row, i) {
+    row.parentNode.insertBefore(reveal(row, 'case-tab-' + i), row);
+    var code = row.querySelector('code'), btn = row.querySelector('button');
+    btn.addEventListener('click', function () { copy(code.textContent, code, btn); });
+  });
   $('opt-old').addEventListener('change', render);
   $('opt-ref').addEventListener('change', render);
   render();
@@ -4040,7 +4278,6 @@ var ARTS = {
 <script>
 /* Foundation Lab: step rail, step card and the Verify checklist (ticks kept in this browser) */
 (function () {
-  var $ = function (id) { return document.getElementById(id); };
   var LAB = [
     {
       "code": "F1",
@@ -4716,58 +4953,419 @@ var ARTS = {
       }
     }
   ];
-  var KEY = 'andthen-guide.lab.v1';
-  var ticks = {};
-  try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
-  var cur = 0;
-
+  var CASE = [
+    {
+      "code": "1",
+      "title": "Case start",
+      "cmds": [
+        [
+          "gh repo create <case-repo> --private --clone",
+          "1. Create the repo: new and empty, not a fork. Run it in the folder where you want it"
+        ],
+        [
+          "cd <case-repo>",
+          "1. Go into it"
+        ],
+        [
+          "mkdir -p docs/case",
+          "2. Make room for the brief, then save it as docs/case/<case>.md"
+        ],
+        [
+          "mkdir -p .github && cp -R <course-repo>/.github/ISSUE_TEMPLATE .github/",
+          "3. Copy the issue template from your course repo"
+        ],
+        [
+          "gh label create friction --description \"A row in the friction log\" --color D93F0B",
+          "3. Create the label"
+        ],
+        [
+          "/andthen:init",
+          "4. Start claude in the repo, then run init"
+        ],
+        [
+          "git add docs .github .gitignore CLAUDE.md && git commit -m \"Case start: brief, friction log, init\" && git push -u origin main",
+          "6. Commit and push"
+        ]
+      ],
+      "steps": [
+        "**Create the repo.** One repo per case, new and empty, not a fork. It is yours to keep after the course.",
+        "**Put the brief in the repo, unchanged.** Name the file after your case in a short kebab-case slug, for example `book-club`: the slug becomes the name of your first spec directory. Save the brief as `docs/case/<case>.md`. It is the input for both `clarify` runs and stays as it is: what you learn from it goes into `PRODUCT.md` and the PRD, not back into the brief.",
+        "**Set up the friction log.** Copy the issue template from your course repo and create the label.",
+        "**Run `init`.** In an empty repo it asks one question: what the project is. Answer with one sentence from the brief's context. It does not choose a stack and does not read the brief. When it offers extra documents, take none for now, and do not run `describe`: it maps existing code, and there is none yet.",
+        "**Let the review report be committed.** Delete the line `*-andthen-*-review-*.md` from `.gitignore`, because the C4 report is part of your trail.",
+        "**Commit and push.**"
+      ],
+      "verify": [
+        "The repo is on GitHub, and **New issue** offers the friction template.",
+        "`docs/case/<case>.md` holds the brief, unchanged.",
+        "`CLAUDE.md` has the Document Index, and `.gitignore` no longer lists the review reports."
+      ],
+      "gates": [],
+      "tint": "rust",
+      "skills": "init",
+      "input": "The brief from your facilitator.",
+      "out": {
+        "icon": "folder",
+        "title": "Your case repo",
+        "text": "Your repo on GitHub with the brief, CLAUDE.md and the friction label, ready for AndThen."
+      }
+    },
+    {
+      "code": "2",
+      "title": "Frame the product",
+      "cmds": [
+        [
+          "/andthen:clarify product scope: the product vision for docs/case/<case>.md",
+          "1. Name the mode in the command: a brief file is taken as a feature. In a fresh session"
+        ],
+        {
+          "label": "2. The brief answers most of the interview. Your job is the gaps: which user the MVP serves first, what you will not build, the stage (prototype unless the brief says otherwise) and what the two-minute demo must show"
+        },
+        {
+          "label": "5. `Next` line: product scope points at `domain --mode contexts`. Skip it unless the brief has several clearly separate areas (X3). Go to step 3"
+        }
+      ],
+      "steps": [
+        "**Run the command and check the mode.** `clarify` picks feature unless something says product, and it states the mode before its first question. It must say product. If it says feature, answer \"product scope\" and it switches. No `--brief`: that flag is ignored in product mode.",
+        "**Answer the interview.** Most answers are already in the brief, and the gaps in it are left on purpose. Leave the musts the brief left vague open here: step 3 decides those that touch the MVP.",
+        "**Correct it before it writes.** `clarify` plays back what it understood and asks you to confirm. Correct it there, not afterwards in the file.",
+        "**Read `docs/PRODUCT.md`.** Non-goals, constraints and Proportionality first: these lines push back on every later proposal, so make sure you agree with them. To change something, run the same command again with what to change: `clarify` updates the file and does not start over.",
+        "**Commit and push.**"
+      ],
+      "verify": [
+        "`clarify` stated product mode before its first question, and there is no PRD under `docs/specs/` yet.",
+        "`docs/PRODUCT.md` has the vision, users, non-goals, constraints and Proportionality (stage, scale and the standing technical non-goals).",
+        "Roadmap Themes hold the musts as themes, not features.",
+        "You agree with the non-goals, the constraints and Proportionality."
+      ],
+      "gates": [],
+      "tint": "red",
+      "skills": "clarify",
+      "input": "The brief.",
+      "out": {
+        "icon": "doc",
+        "title": "docs/PRODUCT.md",
+        "text": "The product-level frame that every later skill reads: vision, users, non-goals, constraints and the Proportionality facts."
+      }
+    },
+    {
+      "code": "3",
+      "title": "Frame the MVP",
+      "cmds": [
+        [
+          "/andthen:clarify docs/case/<case>.md – feature scope: the MVP, the musts the demo goal needs. docs/PRODUCT.md is the product frame.",
+          "1. Same brief, now in feature mode, so it does not follow the word product in PRODUCT.md. In a fresh session"
+        ],
+        {
+          "prompt": "What in this PRD are you least sure of, and what did you assume?",
+          "label": "5. Ask the session after you have read the PRD"
+        }
+      ],
+      "steps": [
+        "**Run `clarify` on the same brief, now in feature mode.** Say so in the command. Check the mode it states: it must say feature.",
+        "**Answer the interview.** The musts the brief left vague are decided here, and the edge cases with them. The skill proposes an MVP boundary: check it against the demo goal and change it if it is too wide.",
+        "**Design before planning: yes, if the MVP has screens.** When it asks whether design runs before planning, answer yes for a case with a UI: step 6 draws them.",
+        "**Leave the stack open.** If `clarify` asks about technology, answer that the stack is decided next, with `decide`. A constraint that is a real requirement, such as \"runs offline\" or \"no paid services\", belongs in the PRD.",
+        "**Read the PRD.** Start with MVP Boundary, Out of Scope and the acceptance criteria. Then ask the session what it is least sure of.",
+        "**Commit and push to `main`.**"
+      ],
+      "verify": [
+        "The MVP is what the demo goal needs: not every must, and nothing beyond the musts.",
+        "At most about ten requirements and one demo. More is two features: move one out now.",
+        "At least three acceptance criteria (C1 checks).",
+        "The stack is not in the PRD. Only a constraint that is a real requirement is."
+      ],
+      "gates": [],
+      "tint": "cream",
+      "skills": "clarify",
+      "input": "The brief and `docs/PRODUCT.md`.",
+      "out": {
+        "icon": "doc",
+        "title": "prd.md",
+        "text": "docs/specs/<case>/prd.md, the PRD for your first pull request."
+      }
+    },
+    {
+      "code": "4",
+      "title": "Decide the stack",
+      "cmds": [
+        [
+          "/andthen:decide docs/specs/<case>/ – include the tech stack: language, framework, storage, test runner. Compare at most three options per contested decision. Constraints: what our team knows, runs locally, no paid services.",
+          "1. clarify's Next line is decide on your PRD directory. Add the stack and your constraints, so it is on the list even if the PRD does not name it"
+        ],
+        {
+          "label": "5. `Next` line: usually `plan`. This guide's order wins: scaffold first, so C1 can run the test command"
+        }
+      ],
+      "steps": [
+        "**Run `decide` on the PRD directory.** No AndThen skill picks a stack for you: the stack binds everything after it and is costly to reverse, which is what `decide` is for. You decide it now, and not before the MVP, because now the trade-off weighs real requirements.",
+        "**Check its list of decision points first.** The stack and whatever else the PRD leaves open, such as how data is stored or how users sign in. Drop or merge the points that do not need an ADR, and add any it missed. Then it asks one decision per question, each with a recommendation.",
+        "**Weigh the trade-off.** A contested decision gets a weighted comparison of the options, including the simplest thing that could work. You confirm the criteria and their weights before it recommends: change a weight if it does not match you, because that is what you will be asked about at R1. The stack you know is a strong option: \"what we already master\" belongs in the trade-off as a criterion with a weight.",
+        "**Read the door type.** Each decision is labelled a one-way door (costly to reverse) or a two-way door. A one-way door gets a second opinion from a fresh subagent before you confirm it. The language and the storage are usually one-way, a library two-way.",
+        "**Read each ADR for four things, because C1 checks all four.** Alternatives Considered names the options you weighed, Decision says which criterion decided, Consequences says what the choice costs you, and Reversal gives the door type. Ask the session to fill in a missing one before you commit. Commit the ADRs with `docs/DECISIONS.md` and push to `main`."
+      ],
+      "verify": [
+        "Every ADR's Alternatives Considered names the options you weighed.",
+        "Every Decision says which criterion decided.",
+        "Every Consequences says what the choice costs you.",
+        "Every Reversal gives the door type.",
+        "You wrote a reason of your own for the stack into its ADR, not only the agent's recommendation."
+      ],
+      "gates": [],
+      "tint": "green",
+      "skills": "decide",
+      "input": "The PRD and `docs/PRODUCT.md`.",
+      "out": {
+        "icon": "seal",
+        "title": "ADRs",
+        "text": "ADRs in docs/adrs/, each with its door type, registered in docs/DECISIONS.md."
+      }
+    },
+    {
+      "code": "5",
+      "title": "Scaffold",
+      "cmds": [
+        [
+          "/andthen:implement-fix \"Scaffold the project per the stack ADRs in docs/adrs/: a run command, a test command, and one passing test. No features.\"",
+          "1. Scaffold"
+        ],
+        [
+          "/andthen:init",
+          "2. Run init again, so it reads the new manifest and writes the run and test commands into docs/KEY_DEVELOPMENT_COMMANDS.md"
+        ],
+        {
+          "stop": "**Stop at C1.** Go on only when your facilitator has approved it: from step 6 on, the work goes on a branch."
+        }
+      ],
+      "steps": [
+        "**Scaffold with `implement-fix`.** This is the smallest size in the loop: one sentence of work, not a plan. It is setup, not a feature, so it does not break \"no `exec-plan` before C2\".",
+        "**Run `init` again.** It reads the new manifest and writes the run and test commands into `docs/KEY_DEVELOPMENT_COMMANDS.md`.",
+        "**Commit and push to `main`.**",
+        "**Prove it on a clean clone.** In another folder, clone the repo and run the test command from `docs/KEY_DEVELOPMENT_COMMANDS.md`. It must pass there, with no setup only your machine has. This is the check C1 runs.",
+        {
+          "stop": true
+        }
+      ],
+      "verify": [
+        "The test command from `docs/KEY_DEVELOPMENT_COMMANDS.md` passes on a clean clone.",
+        "The scaffold is the only code: a run command, a test command and one passing test, no features.",
+        "Everything C1 lists exists in the repo, and you can say it in one breath."
+      ],
+      "gates": [
+        {
+          "code": "C1",
+          "name": "Case framed",
+          "text": "Call your facilitator when you have: the repo on GitHub, `docs/PRODUCT.md` with its Proportionality facts, `prd.md` with at least three acceptance criteria, the stack ADRs, each naming the alternatives it weighed, the criterion that decided, a consequence and its door type, and the test command passing on a clean clone."
+        },
+        {
+          "code": "R1",
+          "name": "Presentation",
+          "text": "You present the case, the MVP boundary, and the stack decision with its trade-offs."
+        }
+      ],
+      "tint": "teal",
+      "skills": "implement-fix, init",
+      "input": "The stack ADRs.",
+      "out": {
+        "icon": "code",
+        "title": "Scaffold and one test",
+        "text": "A project that runs, with one passing test and the commands to run both."
+      }
+    },
+    {
+      "code": "6",
+      "title": "Branch and wireframes",
+      "cmds": [
+        [
+          "git switch main && git pull && git switch -c feat/mvp",
+          "1. Start the branch"
+        ],
+        [
+          "/andthen:ui-ux-design wireframes for docs/specs/<case>/",
+          "2. Wireframes, if your case has a UI"
+        ],
+        [
+          "/andthen:domain --mode glossary",
+          "3. A glossary, if clarify offered one or the brief uses two names for one thing"
+        ]
+      ],
+      "steps": [
+        "**Start the branch.** Everything after C1 belongs to the MVP's pull request: the design for its screens, its plan and its code. AndThen commits to the current branch and ties a plan, its FIS files and its design folders to that branch, so one plan is one branch and one PR.",
+        "**Wireframes, if your case has a UI.** A screen nobody has drawn gets decided by the agent while it builds, and you meet its choices at the demo. Wireframes only, no design system: that and clickable mockups belong to X2, not to Day 2. The run lists every screen in `docs/wireframes/<feature>/page-inventory.md`, including empty, error and loading states, and writes one grayscale HTML page per screen plus an `index.html` that links them all. Read them together: open `index.html`, walk the demo goal through the screens, and check each acceptance criterion against the screen it happens on. A missing state is cheaper to fix here than in a story. Commit them: `plan` reads them. No UI (an API, a CLI, a library)? Skip this.",
+        "**A glossary, if `clarify` offered one** or the brief uses two names for one thing. One name per concept saves a rename in every story (X1 goes deeper)."
+      ],
+      "verify": [
+        "You are on `feat/mvp`, not on `main`.",
+        "For a case with a UI: `index.html` links a wireframe for every screen, including empty, error and loading states, and they are committed.",
+        "Each acceptance criterion maps to the screen it happens on."
+      ],
+      "gates": [],
+      "tint": "lav",
+      "skills": "ui-ux-design, domain --mode glossary",
+      "input": "The PRD, after C1.",
+      "out": {
+        "icon": "wireframe",
+        "title": "Branch and wireframes",
+        "text": "The branch feat/mvp, a wireframe for every screen the MVP adds, and a glossary if needed."
+      }
+    },
+    {
+      "code": "7",
+      "title": "Plan",
+      "cmds": [
+        [
+          "/andthen:plan docs/specs/<case>/",
+          "1. Plan the PRD, in a fresh session"
+        ],
+        {
+          "stop": "**Stop at C2.** No `exec-plan` before your facilitator has approved the plan."
+        }
+      ],
+      "steps": [
+        "**Run `plan` on the PRD directory.**",
+        "**Check the count.** `plan` decides how many stories there are, and with an MVP the first is the walking skeleton. Expect two to four. More than that, or an `OVERSIZE:` line, means the MVP is too wide: narrow the PRD's MVP boundary, and plan again.",
+        "**Read one FIS together.** The acceptance scenarios and the proof for each. Every scenario needs a command that proves it: `inspect:` is not runnable proof. For a case with a UI, check that the FIS builds the screens in your wireframes.",
+        "**In a team, pick the Definer and the Builder** for the first story.",
+        {
+          "stop": true
+        }
+      ],
+      "verify": [
+        "Two to four stories, and no unanswered `OVERSIZE:` line.",
+        "Every acceptance scenario has a command that proves it.",
+        "For a case with a UI: the FIS builds the screens in your wireframes.",
+        "You can say why the plan has the stories it has, and which recommendation you changed."
+      ],
+      "gates": [
+        {
+          "code": "C2",
+          "name": "Plan approved",
+          "text": "The facilitator opens `plan.json`, reads one FIS, and asks the picked speaker which command proves a scenario, why the plan has the stories it has, what door type the ADR has, and which recommendation you changed. For a case with a UI, the facilitator also opens the wireframes and asks which screen a chosen scenario happens on. An ADR added since C1, by `decide` or `plan`, names the alternatives weighed, the criterion that decided, a consequence and its door type, like the stack ADRs. **No `exec-plan` before C2.**"
+        },
+        {
+          "code": "R2",
+          "name": "Presentation",
+          "text": "The plan and its decisions, to the room."
+        }
+      ],
+      "tint": "rust",
+      "skills": "plan",
+      "input": "The PRD and its ADRs.",
+      "out": {
+        "icon": "stack",
+        "title": "plan.json and a FIS per story",
+        "text": "plan.json and one FIS per story in the feature directory."
+      }
+    },
+    {
+      "code": "8",
+      "title": "Build",
+      "cmds": [
+        [
+          "/andthen:exec-plan docs/specs/<case>/s01-<name>.md",
+          "1. Build the first story alone: it is the walking skeleton, and what it teaches changes the stories after it"
+        ],
+        [
+          "/andthen:exec-plan docs/specs/<case>/plan.json",
+          "3. Build the rest"
+        ],
+        {
+          "stop": "**Stop at C3.** Build the rest only when your facilitator has approved the first story."
+        }
+      ],
+      "steps": [
+        "**Build the first story, alone.** Two runs, not one: the first story is the walking skeleton, and what it teaches changes the stories after it.",
+        {
+          "stop": true
+        },
+        "**Reflect.** What did the first story teach that the next FIS does not know? Change or confirm the next FIS. In a team, swap Definer and Builder.",
+        "**Build the rest.** It runs only the stories still `pending`, one fresh subagent each, then verifies them together. A failed story stops the stories that depend on it, and the report gives the way out.",
+        "**Go on to step 9 only when every story's row is `done`.** `git log --oneline` shows one commit per story."
+      ],
+      "verify": [
+        "The first story's row is `done`, and `verified.summary` quotes the command, the exit status and the result line.",
+        "You changed or confirmed the next FIS after the first story.",
+        "Every story's row in `plan.json` is `done`.",
+        "`git log --oneline` shows one commit per story."
+      ],
+      "gates": [
+        {
+          "code": "C3",
+          "name": "First story green",
+          "text": "The story's row in `plan.json` is `done`, and `verified.summary` quotes a check that ran: the command, the exit status and the result line. \"All tests pass\" alone does not count. The facilitator runs the command."
+        }
+      ],
+      "tint": "green",
+      "skills": "exec-plan",
+      "input": "The approved plan.",
+      "out": {
+        "icon": "code",
+        "title": "Code and tests",
+        "text": "Every story in plan.json done, each with a quoted proof."
+      }
+    },
+    {
+      "code": "9",
+      "title": "Review, ship, merge",
+      "cmds": [
+        [
+          "/andthen:review --fix docs/specs/<case>/plan.json",
+          "1. Review the whole feature"
+        ],
+        [
+          "/andthen:ship docs/specs/<case>/plan.json",
+          "3. Ship. It asks once before the push: answer push, and keep the plan bundle and any design folders"
+        ],
+        [
+          "git switch main && git pull",
+          "4. After the merge on GitHub, update your clone"
+        ],
+        {
+          "stop": "**Stop at C4.** Ship only when your facilitator has seen the report."
+        }
+      ],
+      "steps": [
+        "**Review the whole feature.** `review --fix` on `plan.json`.",
+        "**Commit the review report.** Step 1 made that possible.",
+        {
+          "stop": true
+        },
+        "**Ship.** It asks once before the push. Answer **push** and **keep** the plan bundle and any design folders, because in case work the trail is the product, the opposite of the foundation. If a story is not `done`, `ship` names it and asks whether to ship anyway: answer no, and finish it in step 8. Day 2 ends with R3.",
+        "**Merge after R3.** On GitHub, merge the PR with **Create a merge commit**, not squash, so each story's commit stays in `main`'s history. Then update your clone. Merge before Day 3's feature starts: its `clarify` and the architecture check both work on the merged `main`."
+      ],
+      "verify": [
+        "The review report is committed: `PASS` on every lens (or `FAIL` marked `Remediated`), and no CRITICAL or HIGH finding open.",
+        "You answered push and keep at `ship`, and every story was `done`.",
+        "The PR is merged with a merge commit, not squashed.",
+        "Your clone is on an up-to-date `main`."
+      ],
+      "gates": [
+        {
+          "code": "C4",
+          "name": "Review passed",
+          "text": "Show the facilitator the report before you ship: the verdict is `PASS` on every lens (or `FAIL` marked `Remediated`, with its findings resolved), and no CRITICAL or HIGH finding is open."
+        },
+        {
+          "code": "R3",
+          "name": "Presentation",
+          "text": "Your PR on GitHub, or the gate that stopped you, which is your first task on Day 3."
+        }
+      ],
+      "tint": "teal",
+      "skills": "review --fix, ship",
+      "input": "Every story `done`.",
+      "out": {
+        "icon": "pr",
+        "title": "A merged pull request",
+        "text": "The MVP's pull request, merged with a merge commit, with the review report and the plan trail kept."
+      }
+    }
+  ];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function md(s) { return esc(s).replace(/`([^`]+)`/g, '<span class="k">$1</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
-  function doneIn(s) { return s.verify.filter(function (v, j) { return ticks[s.code + '-' + j]; }).length; }
-
-  function renderProgress() {
-    var all = 0, done = 0;
-    LAB.forEach(function (s) { all += s.verify.length; done += doneIn(s); });
-    $('lab-count').textContent = done + ' of ' + all + ' checks ticked';
-    $('lab-bar-fill').style.width = (all ? Math.round(done * 100 / all) : 0) + '%';
-    $('lab-reset').disabled = done === 0;
-  }
-
-  function renderRail() {
-    var rail = $('lab-rail');
-    rail.innerHTML = '';
-    LAB.forEach(function (s, i) {
-      if (i > 0) {
-        var conn = document.createElement('li');
-        conn.className = 'conn';
-        conn.setAttribute('aria-hidden', 'true');
-        conn.innerHTML = '<span>/clear</span>';
-        rail.appendChild(conn);
-      }
-      var li = document.createElement('li');
-      li.className = 'step tint-' + s.tint;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'node tint-' + s.tint;
-      b.id = 'lnode-' + s.code;
-      if (i === cur) b.setAttribute('aria-current', 'step');
-      var d = doneIn(s);
-      b.innerHTML = '<span class="num">' + s.code + '</span><span class="nm">' + esc(s.title) + '</span>' +
-        (d ? '<span class="done">' + d + '/' + s.verify.length + '</span>' : '');
-      b.addEventListener('click', function () { cur = i; render(); focusCurrent(); });
-      li.appendChild(b);
-      var tag = document.createElement('span');
-      tag.className = 'art-tag';
-      tag.innerHTML = icon(s.out.icon) + esc(s.out.title);
-      li.appendChild(tag);
-      rail.appendChild(li);
-    });
-  }
-
   /* Worked examples open in a dialog */
   function openEx(id) {
-    var d = $('ex-' + id);
+    var d = document.getElementById('ex-' + id);
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
   Array.prototype.forEach.call(document.querySelectorAll('.lab-dialog pre[data-copy]'), function (pre) {
@@ -4807,6 +5405,82 @@ var ARTS = {
     }
     return { first: t, rest: '' };
   }
+  function copy(text, codeEl, btn) {
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    var fallback = function () {
+      var r = document.createRange();
+      r.selectNodeContents(codeEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  /* One step rail and card per dataset: ns prefixes the element ids, kp the keys of open command boxes */
+  function mkLab(ns, kp, LAB, KEY) {
+  var $ = function (id) { return document.getElementById(ns + id); };
+  var ticks = {};
+  try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
+  var cur = 0;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
+  function doneIn(s) { return s.verify.filter(function (v, j) { return ticks[s.code + '-' + j]; }).length; }
+
+  function renderProgress() {
+    var all = 0, done = 0;
+    LAB.forEach(function (s) { all += s.verify.length; done += doneIn(s); });
+    $('lab-count').textContent = done + ' of ' + all + ' checks ticked';
+    $('lab-bar-fill').style.width = (all ? Math.round(done * 100 / all) : 0) + '%';
+    $('lab-reset').disabled = done === 0;
+  }
+
+  function renderRail() {
+    var rail = $('lab-rail');
+    rail.innerHTML = '';
+    LAB.forEach(function (s, i) {
+      if (i > 0) {
+        var conn = document.createElement('li');
+        conn.className = 'conn';
+        conn.setAttribute('aria-hidden', 'true');
+        conn.innerHTML = '<span>/clear</span>';
+        rail.appendChild(conn);
+      }
+      var li = document.createElement('li');
+      li.className = 'step tint-' + s.tint;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node tint-' + s.tint;
+      b.id = ns + 'lnode-' + s.code;
+      if (i === cur) b.setAttribute('aria-current', 'step');
+      var d = doneIn(s);
+      b.innerHTML = '<span class="num">' + s.code + '</span><span class="nm">' + esc(s.title) + '</span>' +
+        (d ? '<span class="done">' + d + '/' + s.verify.length + '</span>' : '');
+      b.addEventListener('click', function () { cur = i; render(); focusCurrent(); });
+      li.appendChild(b);
+      var tag = document.createElement('span');
+      tag.className = 'art-tag';
+      tag.innerHTML = icon(s.out.icon) + esc(s.out.title);
+      li.appendChild(tag);
+      if (s.gates && s.gates.length) {
+        var gt = document.createElement('span');
+        gt.className = 'gate-tag';
+        gt.textContent = s.gates.map(function (g) { return g.code; }).join(' · ');
+        li.appendChild(gt);
+      }
+      rail.appendChild(li);
+    });
+  }
+
   function cmdBox(cmd, key) {
     var row = document.createElement('div');
     row.className = 'cmd';
@@ -4873,7 +5547,7 @@ var ARTS = {
     s.cmds.forEach(function (c, ci) {
       if (c.stop) { stops.push(c.stop); return; }
       var n = stepOf(Array.isArray(c) ? c[1] : (c.label || c.text));
-      (byStep[n] = byStep[n] || []).push(labItem(c, 'lab-' + s.code + '-' + ci));
+      (byStep[n] = byStep[n] || []).push(labItem(c, kp + s.code + '-' + ci));
     });
     var pre = $('l-pre');
     pre.innerHTML = '';
@@ -4915,16 +5589,15 @@ var ARTS = {
     });
 
     var sb = $('l-studio');
-    sb.hidden = !s.studio;
-    sb.innerHTML = '';
-    if (s.studio) {
+    if (sb) { sb.hidden = !s.studio; sb.innerHTML = ''; }
+    if (sb && s.studio) {
       sb.innerHTML = '<p class="ss-label"><span>In AndThen Studio · optional</span><button type="button" class="ss-link" data-goto="studio">About Studio →</button></p>';
       if (s.studio.cmd) {
         var sl = document.createElement('p');
         sl.className = 'cmd-label';
         sl.textContent = s.studio.cmd[1];
         sb.appendChild(sl);
-        cmdBox(s.studio.cmd[0], 'lab-studio-' + s.code).forEach(function (el) { sb.appendChild(el); });
+        cmdBox(s.studio.cmd[0], kp + 'studio-' + s.code).forEach(function (el) { sb.appendChild(el); });
       }
       var stxt = document.createElement('p');
       stxt.innerHTML = md(s.studio.text);
@@ -4955,11 +5628,29 @@ var ARTS = {
       ul.appendChild(li);
     });
     renderCount();
-    $('l-dial').innerHTML = md(s.dial);
-    $('l-deeper-box').hidden = !s.deeper;
-    $('l-deeper').innerHTML = s.deeper ? md(s.deeper) : '';
+    if ($('l-dial')) {
+      $('l-dial').innerHTML = md(s.dial);
+      $('l-deeper-box').hidden = !s.deeper;
+      $('l-deeper').innerHTML = s.deeper ? md(s.deeper) : '';
+    }
+    renderGates(s);
     $('l-prev').disabled = cur === 0;
     $('l-next').disabled = cur === LAB.length - 1;
+  }
+
+  /* Gates and presentations a step ends in (the case card only) */
+  function renderGates(s) {
+    var box = $('l-gate');
+    if (!box) return;
+    var list = $('l-gates');
+    list.innerHTML = '';
+    (s.gates || []).forEach(function (g) {
+      var p = document.createElement('p');
+      p.className = 'g-' + g.code.charAt(0).toLowerCase();
+      p.innerHTML = '<strong>' + esc(g.code) + ' – ' + esc(g.name) + '.</strong> ' + md(g.text);
+      list.appendChild(p);
+    });
+    box.hidden = !(s.gates && s.gates.length);
   }
 
   function renderCount() {
@@ -4968,27 +5659,6 @@ var ARTS = {
   }
 
   function render() { renderProgress(); renderRail(); renderCard(); }
-
-  function copy(text, codeEl, btn) {
-    var done = function () {
-      btn.textContent = 'Copied';
-      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
-    };
-    var fallback = function () {
-      var r = document.createRange();
-      r.selectNodeContents(codeEl);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-      btn.textContent = 'Selected';
-      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
-    } catch (e) { fallback(); }
-  }
 
   function move(d) {
     var j = Math.min(LAB.length - 1, Math.max(0, cur + d));
@@ -5000,7 +5670,7 @@ var ARTS = {
   }
   function focusCurrent() { var el = $('lnode-' + LAB[cur].code); if (el) el.focus(); }
   /* Select a step from elsewhere on the page (the Studio tab's step chips) */
-  window.labGo = function (code) {
+  var go = function (code) {
     var i = LAB.map(function (s) { return s.code; }).indexOf(code);
     if (i >= 0) { cur = i; render(); }
   };
@@ -5012,8 +5682,13 @@ var ARTS = {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
   });
   $('lab-reset').addEventListener('click', function () { ticks = {}; save(); render(); });
-
   render();
+  return { go: go };
+  }
+
+  var lab = mkLab('', 'lab-', LAB, 'andthen-guide.lab.v1');
+  window.labGo = lab.go;
+  mkLab('case-', 'case-', CASE, 'andthen-guide.case.v1');
 })();
 </script>
 <script>
