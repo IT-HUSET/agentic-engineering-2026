@@ -5,7 +5,7 @@ Three parts, in order. The loop is the same everywhere: `[clarify →] plan → 
 | Part | What | Where |
 |------|------|-------|
 | **1. Foundation** | The loop for one feature, once, on `todo-app/` (shared lists), ending in a pull request and a handoff | [`foundation.md`](foundation.md) |
-| **2. Case work** | The loop on a case, gated by C1–C5 | below, plus `case-kit/` |
+| **2. Case work** | The loop on a case, gated by C1–C5 | [`case-work.md`](case-work.md), from brief to first PR; gates below |
 | **3. Exercise catalog** | Optional deepening: end of Day 3 if there is time, or when your case calls for one | [below](#3-exercise-catalog) |
 
 In the foundation, paths are relative to `todo-app/`, where you start Claude Code. In case work they are relative to your case repo's root. Start every step in a fresh session (`/clear`), because each AndThen skill ends by printing the next command to paste.
@@ -19,8 +19,8 @@ In the foundation, paths are relative to `todo-app/`, where you start Claude Cod
 | [F1 – Orientation and set up](foundation.md#f1--orientation-and-set-up) | `now-what`, `init`, `describe` | A project AndThen can navigate |
 | [F2 – Clarify](foundation.md#f2--clarify) | `clarify` | `prd.md` |
 | [F3 – Decide](foundation.md#f3--decide) | `decide`, `domain --mode glossary` | An ADR and a glossary |
-| [F4 – Plan](foundation.md#f4--plan) | `plan` | `plan.json` and a FIS |
-| [F5 – Implement](foundation.md#f5--implement) | `exec-plan <FIS>` | Committed code, proven |
+| [F4 – Plan](foundation.md#f4--plan) | `plan`, `visualize` | `plan.json` and a FIS per story |
+| [F5 – Implement](foundation.md#f5--implement) | `exec-plan <plan.json>` | Committed code, proven, story by story |
 | [F6 – Verify and review](foundation.md#f6--verify-and-review) | `review --fix` | A review report, findings fixed |
 | [F7 – Ship and hand off](foundation.md#f7--ship-and-hand-off) | `ship`, `handoff` | A pull request and a handoff |
 
@@ -32,13 +32,13 @@ Five gates, each approved by your facilitator against the **files**, not the run
 
 | Gate | Passed when |
 |------|-------------|
-| **C1 – Case framed** | Your team's own case repo is on GitHub (one repo per team, not a fork) with `check` green (your facilitator provides the `check` script), and `docs/specs/<slug>/prd.md` (or `intent.md`) holds at least three acceptance criteria and the Proportionality facts, the test command runs, and your sizing choice is written down. |
+| **C1 – Case framed** | Your team's own case repo is on GitHub (one repo per team, not a fork) with `docs/PRODUCT.md` and its Proportionality facts, `docs/specs/<slug>/prd.md` for the MVP with at least three acceptance criteria, the stack decided in ADRs that state their door type, the test command passing on a clean clone, and your sizing choice written down. |
 | **C2 – Plan approved** | `plan.json` and a FIS per story exist, every scenario has a runnable proof, no `OVERSIZE:` is unresolved, each ADR in `docs/adrs/` states its door type, and the plan fits one pull request. **No `exec-plan` before C2.** |
 | **C3 – First story green** | The story's `plan.json` row is `done` with a `verified.summary` quoting a check that was run (command, exit status, result line), the report has its `Reviewed:` line, and you reflected on whether the next FIS needs to change. |
 | **C4 – PR opened** | `review --fix` came back `PASS` on every lens (or `FAIL` marked `**Remediated**:` with every finding behind it resolved), with no open CRITICAL or HIGH finding, every scenario traces to a run proof, and `ship` opened a PR whose text gives the proof per story and the door type. |
 | **C5 – Closed** | The case repo has all its PRs, your demo has shown the six things your facilitator looks for, your friction log names one concrete next change to your harness, and your sizing log is complete. |
 
-Day 1 ends with the case start: your team creates its case repo and repeats F1 there, so `check` is green. Day 2 is the case day. It opens with `clarify` on the brief, C1 and the first presentation, then aims for a first pull request through C2 to C4. From the first morning your facilitator shows the six things they look for in your final demo. No points, no grades: it is a conversation, so nobody aims at the wrong target. 
+Day 2 is the case day. It opens with the case start: your team creates its repo, frames the product and the MVP with `clarify`, decides the stack with `decide` and scaffolds it, then passes C1 and gives the first presentation. Then it aims for a first pull request that builds the MVP, through C2 to C4. **[`case-work.md`](case-work.md) walks you through it, step by step.** From the first morning your facilitator shows the six things they look for in your final demo. No points, no grades: it is a conversation, so nobody aims at the wrong target. 
 
 **Friction and sizing logs are GitHub issues in your case repo**, one issue per row, so they stay out of the working tree and out of the agent's context. Copy [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) from this repo into your case repo and create the two labels once:
 
@@ -49,7 +49,7 @@ gh label create sizing --description "A row in the sizing log" --color 0E8A16
 
 A friction row is written the moment you correct the agent or the workflow gets in your way, as in the foundation. A sizing row is one per piece of work: the size you chose, and afterwards whether it was right, too much or too little. At every presentation your team reads one friction row aloud and says where its fix belongs.
 
-The rest of the case kit (the brief template, setup checklist for your team's repo and gate board) is coming in `case-kit/`.
+The rest of the case kit (the brief template and the gate board) is coming in `case-kit/`.
 
 ## 3. Exercise catalog
 

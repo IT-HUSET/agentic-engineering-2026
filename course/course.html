@@ -407,22 +407,22 @@ installera AndThen · logga in · kör check</pre>
         <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="l-closed">Vad du behöver</span><span class="l-open">Stäng</span></span>
       </article>
       <article class="card xp" tabindex="0" role="button" aria-expanded="false">
-        <div class="top"><span class="num">03</span><span class="when">Grundpass + casestart</span></div>
+        <div class="top"><span class="num">03</span><span class="when">Grundpass</span></div>
         <h3>Dag 1</h3>
-        <code class="file">PR · handoff · casestart</code>
-        <p class="teaser">Större delen av dagen går ni hela loopen en gång på exempelappen. Sist startar ni ert case.</p>
+        <code class="file">PR · handoff</code>
+        <p class="teaser">Hela dagen går ni loopen en gång på exempelappen.</p>
         <div class="more"><div class="more-in">
-          <p>Grundpasset tar en feature, delade listor i <code>todo-app</code>, genom stegen F1–F7 och slutar i en PR och en <code>handoff</code>. Korta inslag under dagen tar upp ämnen som att jobba som arkitekt, och inslaget om arkitektrollen ligger före F3. Sedan får ni case-briefen, skapar teamets repo och kör F1 där, så att repot är grönt när dag 2 börjar.</p>
+          <p>Grundpasset tar en feature, delade listor i <code>todo-app</code>, genom stegen F1–F7 och slutar i en PR och en <code>handoff</code>. Korta inslag under dagen tar upp ämnen som att jobba som arkitekt, och inslaget om arkitektrollen ligger före F3.</p>
         </div></div>
         <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="l-closed">Vad som ingår</span><span class="l-open">Stäng</span></span>
       </article>
       <article class="card xp" tabindex="0" role="button" aria-expanded="false">
         <div class="top"><span class="num">04</span><span class="when">Case-dagen</span></div>
         <h3>Dag 2</h3>
-        <code class="file">C1–C4 · R1–R3</code>
+        <code class="file">casestart · C1–C4 · R1–R3</code>
         <p class="teaser">Målet är en första PR som har passerat C2–C4. Det är dagen då frestelsen att hoppa direkt till kod är störst.</p>
         <div class="more"><div class="more-in">
-          <p>Morgonen börjar med <code>clarify</code> på briefen, C1 vid bordet och R1 inför rummet. Sedan styr gate-tavlan dagen. Ingen <code>exec-plan</code> före godkänd C2 och ingen <code>ship</code> utan C4. Facilitatorn säger ”visa artefakten”, inte ”visa appen”.</p>
+          <p>Morgonen börjar med casestarten: ni får briefen, skapar teamets repo, kör <code>clarify</code> i produktläge för <code>PRODUCT.md</code> och i featureläge för MVP:n, beslutar stacken med <code>decide</code> och sätter upp ett projektskelett. Sedan C1 vid bordet och R1 inför rummet. Steg för steg: <a href="https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md">labs/case-work.md</a>. Därefter styr gate-tavlan dagen. Ingen <code>exec-plan</code> före godkänd C2 och ingen <code>ship</code> utan C4. Facilitatorn säger ”visa artefakten”, inte ”visa appen”.</p>
         </div></div>
         <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="l-closed">Vad som ingår</span><span class="l-open">Stäng</span></span>
       </article>
@@ -503,8 +503,8 @@ installera AndThen · logga in · kör check</pre>
     <ol class="gates">
       <li>
         <div><span class="gid">C1</span><span class="gname">Caset inramat</span><span class="gmeta"><span>gäller caset</span><span class="rr">R1</span></span></div>
-        <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med grönt <code>check</code>, <code>docs/specs/&lt;slug&gt;/prd.md</code> (eller <code>intent.md</code>) och Proportionality-faktan.</p></div>
-        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, testkommandot körs och dimensioneringsvalet är nedskrivet.</p></div>
+        <div><p class="lbl">Ska finnas</p><p>Case-repot på GitHub med <code>docs/PRODUCT.md</code> och Proportionality-faktan, MVP:ns <code>docs/specs/&lt;slug&gt;/prd.md</code> och stack-ADR:erna i <code>docs/adrs/</code>.</p></div>
+        <div><p class="lbl">Godkänd när</p><p>Det finns minst tre acceptanskriterier, stack-ADR:erna anger dörrtyp, testkommandot går igenom på en ren klon och dimensioneringsvalet är nedskrivet.</p></div>
       </li>
       <li>
         <div><span class="gid">C2</span><span class="gname">Planen godkänd</span><span class="gmeta"><span>per PR</span><span class="rr">R2</span><span class="rr">R4</span></span></div>
@@ -564,7 +564,7 @@ installera AndThen · logga in · kör check</pre>
     </div>
     <ol class="rows" style="max-width:820px;margin-top:48px">
       <li><span class="idx">01</span><div><b>Gate-tavlan</b><p>En rad per gate: artefaktens sökväg, vem som redovisade, vem som godkände och vad som saknades. Den visas så att rummet ser vem som står var.</p></div></li>
-      <li><span class="idx">02</span><div><b>Friktionsloggen och dimensioneringsloggen</b><p>En rad varje gång något skaver, och en rad per arbete om dimensioneringen. Loggarna ligger utanför case-repot, eftersom allt i arbetsträdet hamnar i agentens kontext.</p></div></li>
+      <li><span class="idx">02</span><div><b>Friktionsloggen och dimensioneringsloggen</b><p>En rad varje gång något skaver, och en rad per arbete om dimensioneringen. Loggarna är issues i case-repot och ligger alltså utanför arbetsträdet, eftersom allt i arbetsträdet hamnar i agentens kontext.</p></div></li>
       <li><span class="idx">03</span><div><b>Er harness</b><p>Claude Code, Codex CLI eller GitHub Copilot CLI. Skills anropas med <code>/andthen:&lt;namn&gt;</code> i Claude Code och Copilot, och med namn i Codex.</p></div></li>
     </ol>
   </div>
@@ -575,7 +575,7 @@ installera AndThen · logga in · kör check</pre>
     <div class="head">
       <div class="eyebrow">Caset</div>
       <h2>Ett case per team, ett nytt repo, en brief på en sida</h2>
-      <p class="lead">Casen är förberedda i förväg och ingår inte i kursmaterialet. Ni får briefen när grundpasset är slut, skapar ett nytt GitHub-repo för caset och bygger det från noll. Ingen tar med en befintlig kodbas.</p>
+      <p class="lead">Casen är förberedda i förväg och ingår inte i kursmaterialet. Ni får briefen vid casestarten på morgonen dag 2, skapar ett nytt GitHub-repo för caset och bygger det från noll. Ingen tar med en befintlig kodbas.</p>
     </div>
     <div class="two">
       <div>
@@ -594,10 +594,10 @@ installera AndThen · logga in · kör check</pre>
         <ul class="checklist">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ett nytt GitHub-repo</b> för teamet. Det är ert, och ni behåller det efter kursen.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>AndThen installerat,</b> senaste release.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b><code>init</code> körd</b> och testkommandot grönt på en ren checkout.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>En <code>describe</code>-baslinje,</b> behörighetsbaslinjen och PR-målet på plats.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Briefen i <code>docs/case/</code>,</b> oförändrad, och <code>init</code> körd. Ingen <code>describe</code>: repot är tomt.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Issue-mallarna och etiketterna</b> <code>friction</code> och <code>sizing</code> för de två loggarna.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Raden <code>*-andthen-*-review-*.md</code> borttagen</b> ur <code>.gitignore</code>, så att granskningsrapporten kan committas.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Grönt <code>check</code>,</b> inklusive <code>gh auth status</code>, så att push och PR fungerar.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#C46326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ett projektskelett</b> efter stackbeslutet, med testkommandot grönt på en ren klon.</span></li>
         </ul>
       </div>
     </div>
@@ -612,8 +612,8 @@ installera AndThen · logga in · kör check</pre>
   <div class="wrap two">
     <div>
       <div class="eyebrow">Bedömningen</div>
-      <h2 style="margin-bottom:16px">Sex kriterier, noll till tre poäng var</h2>
-      <p class="lead">Formen gäller slutredovisningen R5 och syns på skärmen från kursstart, så att ingen optimerar mot fel mål. Hur polerad appen är och hur många features den har står medvetet inte på listan.</p>
+      <h2 style="margin-bottom:16px">Sex saker vi spanar efter, utan poäng</h2>
+      <p class="lead">Facilitatorn går igenom dem med er vid R5 och C5, och en lucka blir en fråga, inte ett poängavdrag. Listan syns på skärmen från kursstart, så att ingen optimerar mot fel mål. Hur polerad appen är och hur många features den har står medvetet inte på listan.</p>
     </div>
     <div>
       <ul class="checklist" style="font-size:16px;gap:14px">
@@ -681,7 +681,7 @@ installera AndThen · logga in · kör check</pre>
     {name:'Rama in',f:'F1',gate:'C1',
       desc:'Bestäm vad arbetet är och hur mycket struktur det förtjänar. Sätt upp repot så att agenten hittar dokumenten och kommandona.',
       skills:['now-what','init','describe'],
-      course:'F1 på `todo-app`, sedan samma setup på case-repot i C1: `init`, `describe`, testkommandot och dimensioneringsvalet.',
+      course:'F1 på `todo-app`. På case-repot dag 2 bara `init`, eftersom repot är tomt och `describe` inte har något att kartlägga.',
       pb:[10,6]},
     {name:'Förtydliga',f:'F2',gate:'C1',
       desc:'Agenten intervjuar er tills ni har en gemensam bild, och skriver sedan PRD:n. Proportionality-faktan, alltså stadium, skala och tekniska icke-mål, begränsar vad som föreslås.',
@@ -696,7 +696,7 @@ installera AndThen · logga in · kör check</pre>
     {name:'Planera',f:'F4',gate:'C2',
       desc:'Dela arbetet i vertical slices med en spec, en FIS, per story. Varje scenario får ett körbart bevis.',
       skills:['plan'],
-      course:'F4 kör `plan` två gånger. På caset kräver C2 `plan.json`, en FIS per story och inget olöst `OVERSIZE:`.',
+      course:'F4 kör `plan` på PRD:n och behåller planen. På caset kräver C2 `plan.json`, en FIS per story och inget olöst `OVERSIZE:`.',
       pb:[6,7]},
     {name:'Implementera',f:'F5',gate:'C3',
       desc:'En story i taget, i en färsk session. Mellan stories reflekterar ni och ändrar eller bekräftar nästa FIS innan den körs.',
@@ -752,24 +752,21 @@ installera AndThen · logga in · kör check</pre>
   // ---- the days (D26). Order and placement are fixed; clock times are not set yet.
   // To add them later: set start/end ('HH:MM') on an item and the label switches from `when` to the clock.
   var DAYS=[
-    {n:1,title:'Grundpass och casestart',items:[
+    {n:1,title:'Grundpass',items:[
       {id:'d1-grund',kind:'pass',when:'Dagen öppnar',start:null,end:null,name:'Grundpasset',res:'PR och handoff på todo-app',
         who:'Kursledaren leder, alla kör själva.',out:'En feature genom hela loopen, från PRD till öppnad PR, och en handoff.',gates:[],
-        steps:['Kursstart: processen är produkten, och bedömningsformen visas redan nu.','F1–F2: `now-what`, `init` och `describe` på `todo-app`, sedan tre acceptanskriterier för hand och `clarify`.','Ett kort inslag om att jobba som arkitekt, före F3.','F3–F4: en ADR om delningsmodellen och en glossary, sedan `plan` på hela PRD:n och på läsbara slicen som en story.','F5–F7: `exec-plan`, buggjakt för hand och `review`, sedan `ship` och `handoff`.','Passet slutar med att case-briefen delas ut.']},
-      {id:'d1-case',kind:'case',when:'Resten av dagen',start:null,end:null,name:'Casestart',res:'Case-repot grönt',
-        who:'Hela teamet.',out:'Case-repot på GitHub med grönt `check`, setup-checklistan avbockad och F1 körd på repot.',gates:[],
-        steps:['Skapa ett nytt GitHub-repo för caset och gå igenom setup-checklistan.','Upprepa F1 på case-repot: `init`, `describe`, testkommandot och behörighetsbaslinjen.','Läs briefen tillsammans. `clarify` på den gör ni i morgon.']}
+        steps:['Kursstart: processen är produkten, och bedömningsformen visas redan nu.','F1–F2: `now-what`, `init` och `describe` på `todo-app`, sedan tre acceptanskriterier för hand och `clarify`.','Ett kort inslag om att jobba som arkitekt, före F3.','F3–F4: en ADR om delningsmodellen och en glossary, sedan `plan` på PRD:n.','F5–F7: `exec-plan` på hela planen, buggjakt för hand och `review`, sedan `ship` och `handoff`.','Dagen slutar med PR och handoff.']}
     ]},
     {n:2,title:'Case-dagen',items:[
-      {id:'d2-clarify',kind:'case',when:'Morgon',start:null,end:null,name:'Förtydliga caset',res:'C1: caset inramat',
-        who:'Hela teamet.',out:'PRD:n med minst tre acceptanskriterier och dimensioneringsvalet nedskrivet, godkända vid bordet.',gates:['C1'],
-        steps:['Ett team vars case-repo inte blev grönt i går börjar där.','Kör `clarify` på briefen.','Skriv dimensioneringsvalet i dimensioneringsloggen och visa C1 vid bordet.','För in C1 på gate-tavlan.']},
-      {id:'r1',kind:'r',when:'Morgonen dag 2',start:null,end:null,name:'R1',res:'PRD:n, acceptanskriterierna, dimensioneringen',
-        who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams PRD, tre acceptanskriterier och dimensioneringsval.',gates:['C1'],
-        steps:['Vad ni bygger och åt vem, enligt PRD:n.','Tre acceptanskriterier.','Hur ni dimensionerade arbetet, och varför.','Har ni inte nått C1: var ni står och vad som hindrar er.']},
+      {id:'d2-clarify',kind:'case',when:'Morgon',start:null,end:null,name:'Casestart och inramning',res:'C1: caset inramat',
+        who:'Hela teamet.',out:'`PRODUCT.md`, MVP:ns PRD med minst tre acceptanskriterier, stack-ADR:er och ett grönt projektskelett på `main`, godkända vid bordet.',gates:['C1'],
+        steps:['Briefen delas ut. Skapa teamets repo, lägg briefen i `docs/case/` och kör `init`.','`clarify` i produktläge på briefen ger `docs/PRODUCT.md`. Skriv orden product scope i kommandot.','`clarify` i featureläge ger MVP:ns PRD: de måsten demomålet kräver.','`decide` på PRD-katalogen väger stacken mot kraven, sedan ett projektskelett med ett grönt test.','Skriv dimensioneringsvalen i dimensioneringsloggen, visa C1 vid bordet och för in den på gate-tavlan.']},
+      {id:'r1',kind:'r',when:'Morgonen dag 2',start:null,end:null,name:'R1',res:'MVP:n, stacken, dimensioneringen',
+        who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams MVP, tre acceptanskriterier, stackbeslut och dimensioneringsval.',gates:['C1'],
+        steps:['Vad ni bygger och åt vem, enligt `PRODUCT.md`.','Var MVP-gränsen går och tre acceptanskriterier.','Stackbeslutet: vilket kriterium avgjorde, och vilken dörrtyp.','Hur ni dimensionerade arbetet, och varför.','Har ni inte nått C1: var ni står och vad som hindrar er.']},
       {id:'d2-plan',kind:'case',when:'Före R2',start:null,end:null,name:'Plan och beslut',res:'C2: planen godkänd',
         who:'Hela teamet.',out:'`plan.json`, en FIS per story och ADR:erna med dörrtyp, godkända vid bordet.',gates:['C2'],
-        steps:['`decide` på de vägval som binder mer än en story.','`plan` på PRD:n: varje scenario får ett körbart bevis, och inget `OVERSIZE:` lämnas olöst.','Dimensionera första planen så att den ryms i en PR i dag. Resten blir nästa plan.','Vid bordet öppnar facilitatorn `plan.json`, läser en FIS och frågar den slumpade talaren vilket kommando som bevisar ett utvalt scenario.']},
+        steps:['Skapa grenen `feat/mvp`. Glossary eller wireframes bara om `clarify` föreslog dem.','`plan` på PRD:n, två till fyra stories: varje scenario får ett körbart bevis, och inget `OVERSIZE:` lämnas olöst.','Dimensionera första planen så att den ryms i en PR i dag. Resten blir nästa plan.','Vid bordet öppnar facilitatorn `plan.json`, läser en FIS och frågar den slumpade talaren vilket kommando som bevisar ett utvalt scenario.']},
       {id:'r2',kind:'r',when:'Mitt på dag 2',start:null,end:null,name:'R2',res:'Planen, ADR:erna, trade-offs',
         who:'Alla team inför rummet. Facilitatorn slumpar talaren.',out:'Rummet har hört varje teams plan och beslut.',gates:['C2'],
         steps:['Planen: vilka stories, och i vilken ordning.','ADR:erna och deras dörrtyp.','Vilka trade-offs ni gjorde och vad de kostar.','Har ni inte nått C2: var ni står och vad som hindrar er.']},
