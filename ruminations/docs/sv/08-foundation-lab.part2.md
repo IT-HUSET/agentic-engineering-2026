@@ -324,11 +324,12 @@ Varje rad pekar på något som körningen lämnade efter sig:
 
 ## Härnäst
 
-Component: en avslutande rad, ett kort stycke om var en issue tracker passar in och sedan en rad knappar. Den första är fylld, den andra har bara kontur.
+Component: en avslutande rad, ett kort stycke om var en issue tracker passar in och sedan en rad knappar. Den första är fylld, de andra har bara kontur.
 
 Nu har du kört hela Core Loop en gång. I casearbetet kör du samma loop på ett riktigt case, med en kontrollpunkt vid varje artefakt.
 
 **Var en issue tracker passar in.** Du körde loopen utan issue tracker, och det fungerar. När ditt team har en ansluter den på tre ställen: en issue kan vara startpunkten (ge `clarify` eller `plan` issuens URL i stället för en mening), `tracker publish` gör en PRD och dess plan till en överordnad issue och en underordnad issue per story (X4), och `tracker triage` märker inkommande issues och styr var och en mot implementation eller ett mänskligt beslut (X8). Filerna förblir sanningskällan, och issue trackern är en vy av dem.
 
+- Vidare till casearbetet → (case)
 - Tillbaka till Core Loop → (loop)
 - Läs labböversikten på GitHub → (https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md)

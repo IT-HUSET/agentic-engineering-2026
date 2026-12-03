@@ -741,11 +741,12 @@ Each line points at something the run left behind:
 
 ## What's next
 
-Component: a closing line, a short paragraph on where an issue tracker fits, then a row of buttons. The first is filled, the second is outlined.
+Component: a closing line, a short paragraph on where an issue tracker fits, then a row of buttons. The first is filled, the others are outlined.
 
 You have run the whole Core Loop once. The case work runs the same loop on a real case, with a gate at each artifact.
 
 **Where an issue tracker fits.** You ran the loop without a tracker, and that works. When your team has one, it connects at three points: a tracker item can be the starting point (give `clarify` or `plan` the issue URL instead of a sentence), `tracker publish` projects a PRD and its plan into a parent issue and one child issue per story (X4), and `tracker triage` labels incoming items and routes each one toward implementation or a human decision (X8). The files stay the source of truth, and the tracker is a view of them.
 
+- On to the case work → (case)
 - Back to the Core Loop → (loop)
 - Read the labs overview on GitHub → (https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/README.md)
