@@ -1,13 +1,29 @@
-# Case work – The process is the product (slide source)
-
-> **Loop step:** the whole loop on a case · **AndThen skill:** the loop's skills, routed by `now-what` · **Worked feature:** the team's case (a prepared case, built in the team's new repo)
-> **Shape:** kickoff deck, not a Principle → Verify step. Shown at the start of the case days, and what we look for (Slide 8) stays on screen from then on.
-
-Format: one `---` per slide. Speaker notes in `> notes:`. Sparse on-slide text.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case work – The process is the product · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Case work · The process is the product">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">C</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · Case work</p><h1>The process is the product<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> the whole loop on a case<span class="sep">·</span><span class="k">AndThen</span> the loop&rsquo;s skills, routed by <code>now-what</code></p></div>
 
 ---
 
-## Slide 1 – Where we are: the loop, again, on your case
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">C</div><div class="mark-label">Case work</div></div>
+
+
+## Where we are: the loop, again, on your case
 
 `clarify` → [`decide`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
@@ -17,7 +33,8 @@ The foundation ran the loop once, on a feature we chose. Now you run it on a **c
 
 ---
 
-## Slide 2 – The one idea
+<!-- .slide: class="ith forest s-quote" data-background-color="#11251A" -->
+<p class="eyebrow">The one idea</p>
 
 > **The process is the product.**
 >
@@ -27,12 +44,12 @@ The foundation ran the loop once, on a feature we chose. Now you run it on a **c
 
 ---
 
-## Slide 3 – The case loop
+## The case loop
 
 `clarify` → [`decide` · `domain` · `ui-ux-design`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
 - The brackets are the **design step**, sized to the work: `decide` when a choice is contested (C2 reads its ADRs), **wireframes with `ui-ux-design` for every case with a UI**, before `plan`, and `domain` when the brief's design hooks fire (X1, X3).
-- **Day 2 starts the product, on `main`.** `clarify` in product mode writes `PRODUCT.md` (say *product scope* in the command, or it picks feature), `clarify` in feature mode frames the MVP, `decide` weighs the stack against it, `implement-fix` scaffolds it. After C1, a branch for the MVP's plan: [`labs/case-work.md`](../labs/case-work.md).
+- **Day 2 starts the product, on `main`.** `clarify` in product mode writes `PRODUCT.md` (say *product scope* in the command, or it picks feature), `clarify` in feature mode frames the MVP, `decide` weighs the stack against it, `implement-fix` scaffolds it. After C1, a branch for the MVP's plan: [`labs/case-work.md`](https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md).
 - Each story runs in a **fresh session** once its FIS is approved. Between stories you reflect (F5).
 - After the last story: `review --fix` over `plan.json`, then `ship`.
 - **Size first.** A sentence is `implement-fix`, one feature is `plan` with one story, several features are `plan` with several. Small things take the smallest size.
@@ -41,7 +58,7 @@ The foundation ran the loop once, on a feature we chose. Now you run it on a **c
 
 ---
 
-## Slide 4 – Two logs, as GitHub issues
+## Two logs, as GitHub issues
 
 - **Friction log.** One issue per row, labelled `friction`, the way you kept it in the foundation. Written when you correct the agent: what happened, what should have happened, where the fix belongs.
 - **Sizing log.** One issue per piece of work, labelled `sizing`: its size, the path you chose, and afterwards **right, too much or too little**.
@@ -52,7 +69,7 @@ Both are read at C2 and C5. At **every presentation** your team reads one fricti
 
 ---
 
-## Slide 5 – Five gates, each with an artifact
+## Five gates, each with an artifact
 
 | Gate | Artifact | Approved when |
 |------|----------|---------------|
@@ -68,7 +85,7 @@ The facilitator approves a gate **at your table** when you are ready. Five times
 
 ---
 
-## Slide 6 – Day by day
+## Day by day
 
 | Day | Focus |
 |-----|-------|
@@ -80,7 +97,7 @@ The facilitator approves a gate **at your table** when you are ready. Five times
 
 ---
 
-## Slide 7 – Day 2 is the case day
+## Day 2 is the case day
 
 Goal: a **first PR**, opened through C2, C3 and C4.
 
@@ -95,7 +112,7 @@ Goal: a **first PR**, opened through C2, C3 and C4.
 
 ---
 
-## Slide 8 – What we look for
+## What we look for
 
 - **The demo does what the PRD promised.** The musts, no bonus features.
 - **Every story is done on a quoted run.** `verified.summary`, built in a fresh session.
@@ -110,7 +127,7 @@ No points, no form: we talk it through at R5. The shiniest screen wins nothing h
 
 ---
 
-## Slide 9 – Pull from the catalog when a trigger fires
+## Pull from the catalog when a trigger fires
 
 | Exercise | Pull it when |
 |----------|--------------|
@@ -129,7 +146,7 @@ Go deeper at the end of day 3 if there is time, or earlier when a trigger fires.
 
 ---
 
-## Slide 10 – The close
+## The close
 
 1. **Demo.** Show the six things from Slide 8.
 2. **Harvest the friction log.** Route each line to a test, a spec, a rules file or a skill.
@@ -141,7 +158,10 @@ Go deeper at the end of day 3 if there is time, or earlier when a trigger fires.
 
 ---
 
-## Slide 11 – Done when C5 is passed
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when C5 is passed
 
 - [ ] C1 passed, and C2 to C4 for every PR, shown on the gate board
 - [ ] The demo showed the six things from Slide 8, with the PRD as the yardstick
@@ -150,3 +170,41 @@ Go deeper at the end of day 3 if there is time, or earlier when a trigger fires.
 - [ ] The case repo is on GitHub with its PRs, and you know your one change for after the course
 
 > notes: This is C5. The facilitator closes the gate board and checks the last row against Slide 8. Send-off: the workflow is the durable skill and the tool its current best implementation. AndThen will look different in six months, the loop and the habit of sizing it will not.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/case-work.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

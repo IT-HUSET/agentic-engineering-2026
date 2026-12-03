@@ -3,7 +3,7 @@
 > **The loop, on your case:** `clarify` (product) → `clarify` (MVP) → `decide` (stack and the MVP's forks) → scaffold → `ui-ux-design` (wireframes, if there is a UI) → `plan` → `exec-plan` → `review --fix` → `ship`
 > **You'll produce on Day 2:** a case repo on GitHub with `docs/PRODUCT.md`, the stack as ADRs, a project whose test command passes, and a first pull request that builds the MVP, through gates C1 to C4.
 
-Your team gets a one-page brief and builds it from an empty repo. This page takes you from the brief to the first pull request, step by step, and says what each gate checks. The gates themselves are in [`README.md`](README.md#2-case-work), and the deck is [`slides/case-work.md`](../slides/case-work.md).
+Your team gets a one-page brief and builds it from an empty repo. This page takes you from the brief to the first pull request, step by step, and says what each gate checks. The gates themselves are in [`README.md`](README.md#2-case-work), and the deck is [on the course site](https://it-huset.github.io/agentic-engineering-2026/slides/decks/case-work.html).
 
 **The process is the product.** You are judged on the artifact trail and the gates you passed, not on how polished the app is.
 

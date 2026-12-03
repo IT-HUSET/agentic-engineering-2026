@@ -1,0 +1,234 @@
+/* Course deck recipes, on top of ith-deck.css (vendored verbatim from the
+   Agentic Engineering Playbook – edit there, re-copy here). Adds what the
+   course's plain-markdown slides need and the playbook decks don't:
+
+   - .ith-prose   running text, lists, checklists, tables, code and callouts
+                  at slide scale (s-text, s-tool, s-close, the chapter column)
+   - s-text       eyebrow + headline + prose on cream (the default slide)
+   - s-tool       s-text on the deck's chapter tint ("With AndThen")
+   - s-close      forest closing (Bridge / Done when)
+   - s-chapter    the s-ghost chapter intro with a markdown right column
+   - .loop-strip  the loop as step pills, current step lit
+   - --fit        body-text scale deck.js lowers until a slide fits 1080px;
+                  headlines never shrink (design system: trim body, not head)
+
+   Classes are assigned by layouts/decks/single.html (roles) and
+   assets/js/deck.js (everything content-driven). Px values are authored on
+   the 1920×1080 canvas. */
+
+/* ---- Chapter tints: the four IT-HUSET soft tints with their paired deep
+   accent and ghost shade (s-ghost reads --tint-accent / --tint-ghost) ---- */
+.ith.tint-sage     { --tint-accent: var(--itg-green-500);     --tint-ghost: var(--itg-ink-400); }
+.ith.tint-peach    { --tint-accent: var(--itg-rust-500);      --tint-ghost: var(--itg-rust-300); }
+.ith.tint-teal     { --tint-accent: var(--itg-teal-deep);     --tint-ghost: #AECACB; }
+.ith.tint-lavender { --tint-accent: var(--itg-lavender-deep); --tint-ghost: #C2BCDE; }
+
+/* deck.js lays every slide out once to fit it; mirror the .present display */
+.reveal .slides > section.ith.measuring          { display: flex !important; flex-direction: column; }
+.reveal .slides > section.ith.s-ghost.measuring  { display: grid !important; }
+
+/* ============================================================
+   PROSE – slide-scale running text. Sizes are em of the container's
+   font-size, which carries the --fit scale.
+   ============================================================ */
+.ith-prose { font-family: var(--font-body); font-size: calc(30px * var(--fit, 1));
+             line-height: 1.45; color: var(--itg-ink-600); }
+/* ith-deck.css colours every recipe section ink at (0,3,1); match it */
+.reveal .slides > section.ith-prose { color: var(--itg-ink-600); }
+.ith-prose > p { margin: 0 0 0.7em; max-width: 1560px; text-wrap: pretty; }
+.ith-prose strong { color: var(--itg-ink); font-weight: 600; }
+.ith-prose em { font-style: italic; }
+.ith-prose a { color: var(--itg-green-700); text-decoration: underline;
+               text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+.ith-prose > h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2em;
+                  line-height: 1.15; color: var(--itg-ink); margin: 0.4em 0 0.4em; }
+
+/* lists – rust dot / mono leading-zero digits, no browser markers */
+.ith-prose :is(ul, ol) { list-style: none; margin: 0 0 0.7em; padding: 0; }
+.ith-prose li { position: relative; margin: 0 0 0.4em; padding-left: 1.15em; }
+.ith-prose li > :is(ul, ol) { margin: 0.35em 0 0; }
+.ith-prose li > p { margin: 0; }
+.ith-prose ul > li::before {
+  content: ''; position: absolute; left: 0.15em; top: 0.6em;
+  width: 0.3em; height: 0.3em; border-radius: 50%; background: var(--itg-rust-500); }
+.ith-prose ol { counter-reset: li; }
+.ith-prose ol > li { counter-increment: li; padding-left: 1.75em; }
+.ith-prose ol > li::before {
+  content: counter(li, decimal-leading-zero); position: absolute; left: 0; top: 0.14em;
+  font-family: var(--font-mono); font-size: 0.8em; font-weight: 500;
+  letter-spacing: 0.04em; color: var(--itg-rust-500); }
+
+/* checklists – a rust-outlined box replaces the dot */
+.ith-prose li:has(> input[type="checkbox"]) { padding-left: 1.55em; }
+.ith-prose ul > li:has(> input[type="checkbox"])::before { content: none; }
+.ith-prose li > input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; font: inherit; position: absolute; left: 0; top: 0.22em;
+  width: 0.92em; height: 0.92em; margin: 0; border: 3px solid var(--itg-rust-500);
+  border-radius: 6px; background: #FFFFFF; }
+.ith-prose li > input[type="checkbox"]:checked { background: var(--itg-rust-500); }
+
+/* inline code and code cards (highlight.js classes, on-brand) */
+.ith-prose :not(pre) > code {
+  font-family: var(--font-mono); font-size: 0.84em; color: var(--itg-green-700);
+  background: var(--itg-cream-100); padding: 0.06em 0.32em; border-radius: 8px;
+  white-space: nowrap; }
+.ith-prose > pre { margin: 0.2em 0 0.8em; width: auto; box-shadow: none; }
+.ith-prose > pre > code {
+  display: block; background: var(--itg-green-950); color: var(--itg-cream-50);
+  border-radius: 20px; padding: 0.95em 1.3em; font-family: var(--font-mono);
+  font-size: 0.78em; line-height: 1.6; white-space: pre; overflow: hidden; max-height: none; }
+.ith-prose .hljs-comment, .ith-prose .hljs-meta { color: rgba(251, 248, 243, 0.5); }
+.ith-prose .hljs-string, .ith-prose .hljs-symbol { color: var(--itg-rust-300); }
+.ith-prose .hljs-built_in, .ith-prose .hljs-keyword { color: var(--itg-cream-50); }
+
+/* callout */
+.ith-prose > blockquote {
+  margin: 0.2em 0 0.8em; padding: 0.55em 0.9em; background: var(--itg-rust-50);
+  border-left: 6px solid var(--itg-rust-500); border-radius: 0 16px 16px 0;
+  font-size: 0.95em; color: var(--itg-ink); box-shadow: none; width: auto; }
+.ith-prose > blockquote p { margin: 0; }
+.ith-prose > blockquote p + p { margin-top: 0.4em; }
+
+/* tables – the white card instrument: cream header strip, hairline rows */
+.ith-prose > table {
+  width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.2em 0 0.8em;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  font-size: 0.86em; line-height: 1.4; }
+.ith-prose th, .ith-prose td { text-align: left; vertical-align: top; padding: 0.55em 0.9em; }
+.ith-prose thead th {
+  font-family: var(--font-display); font-weight: 600; color: var(--itg-ink);
+  background: var(--itg-cream-100); border-bottom: 1px solid var(--line-strong); }
+.ith-prose tbody td { border-top: 1px solid var(--line); color: var(--itg-ink-600); }
+.ith-prose tbody tr:first-child td { border-top: 0; }
+
+/* ============================================================
+   S-TEXT – the default slide: eyebrow + headline + prose, top-anchored
+   under the wordmark
+   ============================================================ */
+.ith.s-text > .eyebrow { margin: 0 0 20px; }
+.ith.s-text > h2, .ith.s-cards > h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 76px; line-height: 1.07;
+  letter-spacing: -0.025em; color: var(--itg-ink); margin: 0 0 44px;
+  max-width: 1600px; text-wrap: balance; }
+.ith h2 .h-aside { font-weight: 400; color: var(--itg-ink-400); }
+
+/* s-tool: the AndThen slides sit on the deck's chapter tint */
+.ith.s-tool > .eyebrow { color: var(--tint-accent); }
+.ith.s-tool :not(pre) > code { background: rgba(255, 255, 255, 0.72); }
+.ith.s-tool > h2 code { background: none; padding: 0; color: var(--itg-ink); font-size: 0.8em; letter-spacing: -0.03em; }
+.ith.s-tool ul > li::before { background: var(--tint-accent); }
+.ith.s-tool ol > li::before { color: var(--tint-accent); }
+.ith.s-tool > blockquote { background: rgba(255, 255, 255, 0.6); border-left-color: var(--tint-accent); }
+
+/* ============================================================
+   S-CARDS (auto-applied by deck.js) – fit scale on the body sizes, and a
+   paragraph after the grid reads as a footnote
+   ============================================================ */
+.ith.s-cards > p:not(.eyebrow) { font-size: calc(26px * var(--fit, 1)); margin-bottom: calc(48px * var(--fit, 1)); }
+.ith.s-cards > :is(ol, ul) > li { font-size: calc(23px * var(--fit, 1)); }
+.ith.s-cards.large > :is(ol, ul) > li { font-size: calc(26px * var(--fit, 1)); }
+.ith.s-cards > :is(ol, ul) > li > strong:first-of-type { font-size: calc(32px * var(--fit, 1)); }
+.ith.s-cards.large > :is(ol, ul) > li > strong:first-of-type { font-size: calc(40px * var(--fit, 1)); }
+.ith.s-cards > :is(ol, ul) + p:not(.eyebrow) { margin: calc(40px * var(--fit, 1)) 0 0; }
+.ith.s-cards li :not(pre) > code { background: rgba(255, 255, 255, 0.7); padding: 0.04em 0.3em; border-radius: 6px; white-space: nowrap; }
+
+/* ============================================================
+   S-CHAPTER – the s-ghost recipe; deck.js moves the markdown into .right
+   ============================================================ */
+.ith.s-chapter .right { max-width: 1180px; padding-top: 40px; }
+/* all seven steps fit the 936px column on one line */
+.reveal .ith.s-chapter .loop-strip > li { font-size: 19px; padding: 8px 13px; }
+.reveal .ith.s-chapter .loop-strip > li + li { margin-left: 34px; }
+.reveal .ith.s-chapter .loop-strip > li + li::before { left: -26px; font-size: 22px; }
+.ith.s-chapter .right > h2 { font-size: 80px; margin: 0 0 36px; }
+.ith.s-chapter .right.ith-prose { font-size: calc(30px * var(--fit, 1)); color: var(--itg-ink-600); }
+.ith.s-chapter .right :not(pre) > code { background: rgba(255, 255, 255, 0.72); }
+.ith.s-chapter .right ul > li::before { background: var(--tint-accent); }
+
+/* ============================================================
+   S-TITLE additions – ghost numeral beside the hero, loop step + skill
+   as the subtitle row
+   ============================================================ */
+.ith.s-title .hero { position: relative; z-index: 1; max-width: 1100px; }
+.ith.s-title .title-numeral {
+  position: absolute; right: 144px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-display); font-weight: 700; font-size: 380px; line-height: 0.8;
+  letter-spacing: -0.04em; color: var(--itg-rust-300); opacity: 0.2; pointer-events: none; }
+.ith.s-title .subtitle { max-width: 1240px; }
+.ith.s-title .subtitle .k {
+  font-family: var(--font-mono); font-size: 18px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--itg-rust-300); margin-right: 10px; }
+.ith.s-title .subtitle .sep { margin: 0 22px; opacity: 0.45; }
+.ith.s-title .subtitle code {
+  font-family: var(--font-mono); font-size: 0.86em; color: var(--itg-cream-50);
+  background: rgba(251, 248, 243, 0.1); padding: 0.06em 0.36em; border-radius: 8px;
+  white-space: nowrap; }
+
+/* ============================================================
+   S-QUOTE additions – a second quote paragraph reads as the gloss
+   ============================================================ */
+.ith.s-quote > blockquote p { margin: 0; }
+.ith.s-quote > blockquote p + p {
+  margin-top: 36px; font-family: var(--font-body); font-weight: 400; font-size: 36px;
+  line-height: 1.4; letter-spacing: 0; color: rgba(251, 248, 243, 0.78); }
+.ith.s-quote > blockquote strong { color: inherit; font-weight: inherit; }
+
+/* ============================================================
+   S-CLOSE – forest closing: eyebrow + headline + prose, centred
+   ============================================================ */
+.ith.s-close { justify-content: center; }
+.ith.s-close > .eyebrow { margin: 0 0 24px; }
+.ith.s-close > h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 88px; line-height: 1.05;
+  letter-spacing: -0.025em; color: var(--itg-cream-50); margin: 0 0 44px;
+  max-width: 1500px; text-wrap: balance; }
+.ith.s-close > h2 .h-aside { color: var(--itg-rust-300); }
+.reveal .slides > section.ith.s-close { color: rgba(251, 248, 243, 0.82); }
+.ith.s-close strong { color: var(--itg-cream-50); }
+.ith.s-close > p { max-width: 1400px; }
+.ith.s-close :not(pre) > code { color: var(--itg-cream-50); background: rgba(251, 248, 243, 0.12); }
+.ith.s-close > pre > code { background: rgba(251, 248, 243, 0.08); border: 1px solid var(--line-on-dark); }
+.ith.s-close ul > li::before { background: var(--itg-rust-300); }
+.ith.s-close ol > li::before { color: var(--itg-rust-300); }
+.ith.s-close a { color: var(--itg-rust-300); }
+
+/* ============================================================
+   LOOP STRIP – a paragraph of `step → step` code spans, as pills
+   ============================================================ */
+.reveal .ith .loop-strip {
+  list-style: none; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 16px 0; margin: 0 0 0.9em; padding: 0; }
+.reveal .ith .loop-strip > li {
+  margin: 0; padding: 12px 26px; font-family: var(--font-mono); font-size: 24px;
+  font-weight: 500; line-height: 1.2; color: var(--itg-ink-500); background: #FFFFFF;
+  border: 1px solid var(--line-strong); border-radius: 9999px; position: relative; }
+.reveal .ith .loop-strip > li::before { content: none; }
+.reveal .ith .loop-strip > li + li { margin-left: 56px; }
+.reveal .ith .loop-strip > li + li::before {
+  content: '→'; position: absolute; left: -42px; top: 50%; transform: translateY(-52%);
+  width: auto; height: auto; background: none; border-radius: 0;
+  font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--itg-rust-500); }
+.reveal .ith .loop-strip > li.is-current {
+  background: var(--itg-green-900); border-color: var(--itg-green-900);
+  color: var(--itg-cream-50); font-weight: 600; }
+.reveal .ith .loop-strip > li.is-faint { color: var(--itg-ink-400); background: none; border-style: dashed; }
+
+/* ============================================================
+   VIEWPORT CHROME – progress bar, language switch
+   ============================================================ */
+.reveal .progress { color: var(--itg-rust-500); height: 3px; }
+.deck-lang { position: fixed; top: 18px; right: 22px; z-index: 50; opacity: 0.85; transition: opacity 160ms ease; }
+.deck-lang:hover { opacity: 1; }
+.deck-lang .lang-switch {
+  display: inline-flex; gap: 2px; padding: 2px; border-radius: 9999px;
+  background: rgba(26, 20, 14, 0.06); }
+.deck-lang .lang-opt {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  line-height: 1; padding: 6px 10px; border-radius: 9999px; color: var(--itg-ink-500);
+  text-decoration: none; }
+.deck-lang a.lang-opt:hover { background: rgba(26, 20, 14, 0.08); }
+.deck-lang .lang-opt.is-active { background: var(--itg-green-900); color: var(--itg-cream-50); }
+.reveal.has-dark-background ~ .deck-lang .lang-switch { background: rgba(251, 248, 243, 0.14); }
+.reveal.has-dark-background ~ .deck-lang .lang-opt { color: var(--itg-cream-100); }
+.reveal.has-dark-background ~ .deck-lang .lang-opt.is-active { background: var(--itg-cream-50); color: var(--itg-green-900); }
+.reveal.overview ~ .deck-lang { opacity: 0; pointer-events: none; }

@@ -1,9 +1,11 @@
 # Slides
 
-The course decks you need while you work, as Markdown. Your facilitator shows them rendered; the content is the same.
+The course decks you need during the case work, rendered as HTML and published on the course site:
 
-| Deck | What it covers |
-|------|----------------|
-| [`case-work.md`](case-work.md) · [svenska](case-work.sv.md) | Case work: the case loop, the two logs, gates C1–C5, day by day, what we look for, the close. How to start: [`labs/case-work.md`](../labs/case-work.md) |
+| Deck | English | Svenska |
+|------|---------|---------|
+| Case work | [case-work.html](https://it-huset.github.io/agentic-engineering-2026/slides/decks/case-work.html) | [case-work.html](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/case-work.html) |
 
-Each slide starts at a `---`. A `> notes:` line is what the facilitator says on that slide. English is the source; the `.sv.md` twin says the same in Swedish.
+How to start the case: [`labs/case-work.md`](../labs/case-work.md).
+
+This folder is generated: the sources are in the instructor repo, and its `tools/publish-decks.sh` replaces everything here except this file. Do not edit it by hand.

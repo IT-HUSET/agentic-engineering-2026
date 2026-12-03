@@ -1,16 +1,29 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casearbete – Processen är produkten · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Casearbete · Processen är produkten">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">C</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · Casearbete</p><h1>Processen är produkten<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> hela loopen på ett case<span class="sep">·</span><span class="k">AndThen</span> loopens skills, routade av <code>now-what</code></p></div>
+
 ---
-source_sha: "67fafef69af589d58ccb64bacf16655c44208106"
----
-# Casearbete – Processen är produkten (bildkälla)
 
-> **Loopsteg:** hela loopen på ett case · **AndThen-skill:** loopens skills, routade av `now-what` · **Exempelfeature:** teamets case (ett förberett case, byggt i teamets nya repo)
-> **Form:** kickoffbildspel, inte ett steg i formen Princip → Verifiera. Visas vid starten av casedagarna, och det vi spanar efter (Bild 8) ligger kvar på skärmen därefter.
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">C</div><div class="mark-label">Casearbete</div></div>
 
-Format: ett `---` per bild. Talaranteckningar i `> notes:`. Sparsam text på bilden.
 
----
-
-## Bild 1 – Var vi är: loopen, igen, på ditt case
+## Var vi är: loopen, igen, på ditt case
 
 `clarify` → [`decide`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
@@ -20,7 +33,8 @@ Grundpasset körde loopen en gång, på en feature vi valde. Nu kör du den på 
 
 ---
 
-## Bild 2 – Kärnidén
+<!-- .slide: class="ith forest s-quote" data-background-color="#11251A" -->
+<p class="eyebrow">Kärnidén</p>
 
 > **Processen är produkten.**
 >
@@ -30,12 +44,12 @@ Grundpasset körde loopen en gång, på en feature vi valde. Nu kör du den på 
 
 ---
 
-## Bild 3 – Caseloopen
+## Caseloopen
 
 `clarify` → [`decide` · `domain` · `ui-ux-design`] → `plan` → `exec-plan` → `review --fix` → `ship`
 
 - Hakparenteserna är **designsteget**, dimensionerat efter arbetet: `decide` när ett vägval är omstritt (C2 läser ADR:erna), **wireframes med `ui-ux-design` för varje case med UI**, före `plan`, och `domain` när **designkrokarna** i din brief slår till (X1, X3).
-- **Dag 2 startar produkten, på `main`.** `clarify` i produktläge skriver `PRODUCT.md` (skriv *product scope* i kommandot, annars väljer den featureläge), `clarify` i featureläge ramar in MVP:n, `decide` väger stacken mot den, `implement-fix` sätter upp projektet. Efter C1 en gren för MVP:ns plan: [`labs/case-work.md`](../labs/case-work.md).
+- **Dag 2 startar produkten, på `main`.** `clarify` i produktläge skriver `PRODUCT.md` (skriv *product scope* i kommandot, annars väljer den featureläge), `clarify` i featureläge ramar in MVP:n, `decide` väger stacken mot den, `implement-fix` sätter upp projektet. Efter C1 en gren för MVP:ns plan: [`labs/case-work.md`](https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/case-work.md).
 - Varje story körs i en **färsk session** när dess FIS är godkänd. Mellan stories reflekterar du (F5).
 - Efter sista storyn: `review --fix` över `plan.json`, sedan `ship`.
 - **Dimensionera först.** En mening är `implement-fix`, en feature är `plan` med en story, flera features är `plan` med flera. Småsaker tar lägsta nivån.
@@ -44,7 +58,7 @@ Grundpasset körde loopen en gång, på en feature vi valde. Nu kör du den på 
 
 ---
 
-## Bild 4 – Två loggar, som GitHub-issues
+## Två loggar, som GitHub-issues
 
 - **Friktionslogg.** En issue per rad, märkt `friction`, på samma sätt som du förde den i grundpasset. Du skriver raden när du rättar agenten: vad som hände, vad som borde ha hänt, var åtgärden hör hemma.
 - **Dimensioneringslogg.** En issue per arbete, märkt `sizing`: arbetets storlek, vägen du valde och efteråt **rätt, för mycket eller för lite**.
@@ -55,7 +69,7 @@ Båda läses vid C2 och C5. Vid **varje redovisning** läser teamet upp en frikt
 
 ---
 
-## Bild 5 – Fem gates, var och en med en artefakt
+## Fem gates, var och en med en artefakt
 
 | Gate | Artefakt | Godkänd när |
 |------|----------|-------------|
@@ -71,7 +85,7 @@ Facilitatorn godkänner en gate **vid ert bord** när ni är redo. Fem gånger u
 
 ---
 
-## Bild 6 – Dag för dag
+## Dag för dag
 
 | Dag | Fokus |
 |-----|-------|
@@ -83,7 +97,7 @@ Facilitatorn godkänner en gate **vid ert bord** när ni är redo. Fem gånger u
 
 ---
 
-## Bild 7 – Dag 2 är case-dagen
+## Dag 2 är case-dagen
 
 Mål: en **första PR**, öppnad genom C2, C3 och C4.
 
@@ -98,7 +112,7 @@ Mål: en **första PR**, öppnad genom C2, C3 och C4.
 
 ---
 
-## Bild 8 – Det vi spanar efter
+## Det vi spanar efter
 
 - **Demon gör det PRD:n lovade.** Måstena, inga bonusfeatures.
 - **Varje story är klar på en citerad körning.** `verified.summary`, byggd i en färsk session.
@@ -113,7 +127,7 @@ Inga poäng, ingen mall: vi pratar igenom det vid R5. Den snyggaste skärmen vin
 
 ---
 
-## Bild 9 – Dra ur katalogen när en trigger slår till
+## Dra ur katalogen när en trigger slår till
 
 | Övning | Dra den när |
 |--------|-------------|
@@ -132,7 +146,7 @@ Fördjupa er i slutet av dag 3 om tid finns, eller tidigare när en trigger slå
 
 ---
 
-## Bild 10 – Avslutningen
+## Avslutningen
 
 1. **Demo.** Visa de sex sakerna från Bild 8.
 2. **Skörda friktionsloggen.** Routa varje rad till ett test, en spec, en regelfil eller en skill.
@@ -144,7 +158,10 @@ Fördjupa er i slutet av dag 3 om tid finns, eller tidigare när en trigger slå
 
 ---
 
-## Bild 11 – Klart när C5 är passerad
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när C5 är passerad
 
 - [ ] C1 passerad, och C2 till C4 för varje PR, synligt på gate-tavlan
 - [ ] Demon visade de sex sakerna från Bild 8, med PRD:n som måttstock
@@ -153,3 +170,41 @@ Fördjupa er i slutet av dag 3 om tid finns, eller tidigare när en trigger slå
 - [ ] Case-repot ligger på GitHub med sina PR:er, och du vet din ena ändring efter kursen
 
 > notes: Det här är C5. Facilitatorn stänger gate-tavlan och kontrollerar sista raden mot Bild 8. Avslutande ord: arbetsflödet är den bestående färdigheten och verktyget dess bästa nuvarande implementation. AndThen kommer att se annorlunda ut om ett halvår. Loopen och vanan att dimensionera den gör det inte.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/case-work.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

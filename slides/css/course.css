@@ -1,0 +1,66 @@
+/* Course-site additions on top of editorial.css (vendored verbatim from the
+   Agentic Engineering Playbook – edit there, re-copy here). Only what the
+   playbook has no pattern for: two-link deck cards, the key legend, the lab
+   note's slides link. Tokens come from editorial.css. */
+
+.home-title .title-dot { color: var(--brand-dot); }
+
+/* ---- Deck cards: the playbook doc-card, but an <article> with two links
+   (slides + lab note). The title link stretches over the whole card; the
+   lab-note link sits above it. ---- */
+.deck-card { cursor: pointer; }
+.deck-card:focus-within { border-color: var(--line-strong); box-shadow: var(--shadow-3); }
+.deck-card .card-title { padding-right: 72px; }
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.card-ghost {
+  position: absolute; top: 20px; right: 26px;
+  font-family: var(--font-display); font-weight: 700; font-size: 4.5rem; line-height: 1;
+  letter-spacing: -0.04em; color: currentColor; opacity: 0.14; pointer-events: none;
+}
+.deck-card.tint-rust .card-ghost { color: var(--itg-rust-600); }
+.deck-card.tint-teal .card-ghost { color: var(--teal-deep); }
+.deck-card.tint-sage .card-ghost { color: var(--sage-deep); }
+.deck-card.tint-lavender .card-ghost { color: var(--lavender-deep); }
+.deck-card .card-blurb code {
+  font-family: var(--font-mono); font-size: 0.82em; color: var(--itg-green-700);
+  background: rgba(255, 255, 255, 0.7); padding: 0.1em 0.4em; border-radius: 6px;
+}
+.card-meta-k {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); margin-right: 4px;
+}
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.card-note {
+  position: relative; z-index: 2;
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none; color: var(--fg-2);
+  padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.6); transition: color 150ms ease, border-color 150ms ease;
+}
+.card-note:hover { color: var(--accent); border-color: var(--accent); }
+.deck-card:hover .card-arrow { transform: translateX(4px); }
+
+/* ---- Presenting: key legend under the grid ---- */
+.home-present { padding: 0 32px 96px; }
+.keys { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.keys li { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; color: var(--fg-2); }
+.keys li span { margin-left: 4px; }
+.keys kbd {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--fg-1);
+  background: var(--bg-2); border: 1px solid var(--line-strong); border-bottom-width: 2px;
+  border-radius: 6px; padding: 3px 8px;
+}
+
+/* ---- Lab note hero: link to the module's slides beside the reading time ---- */
+.doc-meta .doc-slides { color: var(--itg-rust-300); text-decoration: none; }
+.doc-meta .doc-slides:hover { color: var(--fg-on-dark-1); }
+
+@media (max-width: 640px) {
+  .home-present { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Portal groups (foundation, case work, catalog): space each group's eyebrow
+   from the grid above it. */
+.home-docs .card-grid + .eyebrow { margin-top: 64px; }
