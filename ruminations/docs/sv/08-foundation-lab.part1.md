@@ -73,7 +73,7 @@ Hint under the card: Välj ett steg på raden, eller använd piltangenterna. Boc
 - Command: `git switch -c feat/shared-lists` (1. Skapa en branch)
 - Command: `uv run pytest` (2. Kontrollera att arbetskatalogen är i gott skick)
 - Command: `./run.sh` (2. Starta appen i en egen terminal och stoppa den med Ctrl-C)
-- Command: `bash run.sh` (2. Eller det här, om ./run.sh inte startar, till exempel på Windows)
+- Command: `bash run.sh` (2. Eller det här, om ./run.sh svarar Permission denied)
 - Prompt: Bygg ut modulens docstring (kommentar) i filen `src/app/utils.py` så att den säger vad varje hjälpfunktion är till för. (3. Fråga Claude Code. Det här är en prompt, inte ett skalkommando)
 - Command: `git diff --stat` (3. Se hur stor ändringen är)
 - Command: `git diff src/app/utils.py` (3. Läs diffen)
@@ -103,7 +103,7 @@ Steps:
    Stop line: stegets Stop-text står här, mellan stegen.
 
 4. **Låt `now-what` peka ut vägen i ett repo utan AndThen.** Kör `/andthen:now-what` i Claude Code, startat i `todo-app/`. Den skriver ut Core Loop och erbjuder `init`: svara ja. Startade du i repots rot i stället? Starta om i `todo-app/`, annars skriver `init` indexet i rotens `CLAUDE.md`.
-5. **`init`.** Den frågar ingenting här. Den lägger till Project Document Index i `CLAUDE.md`, skriver dokumentet Key Dev Commands och lägger till två rader i `.gitignore`. Strunta så länge i de extra erbjudandena i sammanfattningen, och tacka nej till att byta namn på `CLAUDE.md` till `AGENTS.md`: labbet hänvisar till `CLAUDE.md`.
+5. **`init`.** Den frågar ingenting här. Den lägger till Project Document Index och några korta avsnitt i `CLAUDE.md` och behåller det som redan står där, skriver dokumentet Key Dev Commands och lägger till två rader i `.gitignore`. Strunta så länge i de extra erbjudandena i sammanfattningen, och tacka nej till att byta namn på `CLAUDE.md` till `AGENTS.md`: labbet hänvisar till `CLAUDE.md`.
 6. **`describe`: läs kartan över koden.** Kör den inte här. Läs det förberedda resultatet i `docs/` medan kursledaren kör den på skärmen. Saknas `todo-app/docs/`, eller är mappen tom, säger du till kursledaren innan du går vidare.
 7. **Lär dig välja rätt storlek.** Lär dig de tre storlekarna och ingångstestet: kan du inte räkna upp tre acceptanskriterier börjar du med `clarify`, annars med `plan`.
 8. **Committa installationen.** Stagea per sökväg, aldrig `git add -A`: `git add CLAUDE.md .gitignore docs`, sedan `git commit -m "Set up AndThen"`.
@@ -112,7 +112,7 @@ Verify:
 
 - `uv run pytest` går igenom i en ren arbetskatalog.
 - `CLAUDE.md` har ett Project Document Index, och dess sökvägar finns.
-- `docs/KEY_DEVELOPMENT_COMMANDS.md` anger ett testkommando, och du har kört det för hand.
+- `docs/KEY_DEVELOPMENT_COMMANDS.md` anger ett testkommando, och du har kört det för hand och det gick igenom.
 - `.gitignore` innehåller `.agent_temp/`.
 - Du har valt ett upptäckt krav som du skulle bekräfta och ett som du skulle ifrågasätta.
 - Du kan formulera ingångstestet och de tre storlekarna.
@@ -134,12 +134,11 @@ Going deeper: Starta en ny session i `todo-app/` och kör `/context` innan du sk
 - Command: `/andthen:clarify "let people share their lists"` (3. Kör intervjun, i en ny session)
 - Command: `/andthen:clarify "let people share their lists. Only the owner can share a list, and a recipient can read it but never change it"` (3. Eller, om du är den i paret som lägger till två egna begränsningar: till exempel så här)
 - Text: 3. Omfång: be om hela delningsriktningen i etapper, med bara läsrätt som första skiva. Lämna hur åtkomsten modelleras till F3
+- Text: 3. Frågar den efter fas, skala och tekniska icke-mål: en prototyp, en handfull användare, en SQLite-fil, inga externa tjänster. Frågar den om design ska köras före planeringen: nej
 - Command: `ls docs/specs/` (4. Hitta din <feature-dir>)
 - Example: 4. Genomarbetat exempel: var PRD:n hamnar → (prd)
 - Text: 5. Kontrollera icke-målet i docs/PRODUCT.md, be agenten rätta varje annan rad som fortfarande håller listor privata, och lägga till en rad i Decisions Log som ersätter den gamla
-- Command: `git add docs CLAUDE.md` (6. Valfritt: committa PRD:n nu. Stagea per sökväg. CLAUDE.md ligger utanför docs/)
-- Command: `git commit -m "Add shared-lists PRD"` (6. Valfritt: committa PRD:n, PRODUCT.md och de nya raderna i indexet)
-- Studio: Reader: öppna `prd.md` under Requirements. Hoppa med avsnittslistan till Out of Scope och Open Questions inför steg 6. Fäst en anteckning på ett avsnitt som du tvivlar på. Kopiera dina anteckningar som markdown till jämförelsen, eller skicka dem och låt `clarify` revidera PRD:n. Committa i så fall PRD:n igen.
+- Studio: Reader: öppna `prd.md` under Requirements. Hoppa med avsnittslistan till Out of Scope och Open Questions inför steg 6. Fäst en anteckning på ett avsnitt som du tvivlar på. Kopiera dina anteckningar som markdown till jämförelsen, eller skicka dem och låt `clarify` revidera PRD:n.
 
 Steps:
 
@@ -215,7 +214,7 @@ Going deeper: Två uppgifter. **Vänd på din egen ADR**, utan någon skill: skr
 - Tint: green
 - Skills: plan, visualize
 - Input: PRD:n, ADR:en och ordlistan. plan hittar dem via indexet, så du klistrar inte in något.
-- Output: stack · plan.json + FIS per story · plan.json och en FIS per story bredvid den, varje story pending, plus eventuell ändring i PRD:n committad. En story är en vertikal skiva: en tunn bit av funktionen genom alla lager (data, routes, UI, tester) som du kan demonstrera för sig.
+- Output: stack · plan.json + FIS per story · plan.json och en FIS per story bredvid den, varje story pending, plus eventuell ändring i PRD:n committad. En story är en vertikal skiva: en tunn bit av funktionen genom alla lager (data, routes, UI, tester) som du kan demonstrera för sig. plan avslutar med en Next-rad för exec-plan på FIS:en för story S01, men du kör den inte: F5 kör hela planen.
 - Text: 1. Din facilitator går igenom en FIS på skärmen: första storyn i referensplanen, solutions/f4-shared-lists-whole-prd/s01-share-a-list-and-read-it-as-its-recipient.md
 - Command: `/andthen:plan docs/specs/let-people-share-their-lists` (2. /andthen:plan <feature-dir>: planera PRD:n, i en ny session. Dagens längsta körning: läs varje fråga, ändra minst en rekommendation och kör inte exec-plan än)
 - Text: 3. Läs plan.json: hur många stories, varje storys scope och dependsOn, eventuell OVERSIZE:-rad och om S01 är ett gående skelett
@@ -223,8 +222,8 @@ Going deeper: Två uppgifter. **Vänd på din egen ADR**, utan någon skill: skr
 - Text: 4. Läs FIS:en för story S01, <feature-dir>/s01-<name>.md, mot dina egna svar på de två kantfallen från steg 1
 - Prompt: Vilket scenario i den här planen är svagast bevisat, och vad antog du om koden? (4. Fråga i samma session innan du kör /clear. Nämner svaret en verklig lucka säger du åt den att ändra FIS:en nu)
 - Command: `/andthen:visualize docs/specs/let-people-share-their-lists/plan.json "story dependencies, and which stories could run at the same time"` (5. /andthen:visualize <feature-dir>/plan.json "…": se planen som en bild, i en ny session. Den skriver .agent_temp/visualize/plan.html)
-- Command: `git diff docs/specs/let-people-share-their-lists/prd.md` (6. Före F5, hoppa inte över det här: ändrade något svar PRD:n, till exempel vilket avslag en begäran får?)
-- Command: `git commit -m "Amend shared-lists PRD from planning" -- docs/specs/let-people-share-their-lists/prd.md` (6. Har den ändrats och håller du med, committa PRD:n per sökväg)
+- Command: `git diff` (6. Före F5, hoppa inte över det här: ändrade något svar PRD:n eller docs/PRODUCT.md, till exempel vilket avslag en begäran får?)
+- Command: `git commit -m "Amend shared-lists PRD from planning" -- docs/specs/let-people-share-their-lists/prd.md docs/PRODUCT.md` (6. Har den ändrats och håller du med, committa PRD:n, och PRODUCT.md om den har ändrats, per sökväg)
 - Command: `git status --short` (6. Kontrollera arbetskatalogen: bara plan.json och FIS-filerna är ocommittade. exec-plan committar dem med storyna)
 - Studio: Plan board: efter steg 2 visar planen sina stories som kolumner med sina dependsOn-kanter, samma plan som du läste i steg 3. Öppna en story för att läsa dess FIS. I F5 följer tavlan körningen story för story.
 
@@ -280,7 +279,7 @@ Steps:
 
    Stop line: stegets Stop-text står här, mellan stegen.
 
-3. **Kör hela planen.** I en ny session. Den kör storyna en i taget i `dependsOn`-ordning, var och en i en ny subagent: uppgifterna i FIS-ordning, var och en klarar sin `Verify`, sedan en ny granskare, sedan en commit per story. Den frågar inget mer, men behörighetsfrågor stoppar den, så titta till den. En röd grind är arbete att göra klart, och rapporten ger vägen ut. Läs listan `Decided without asking:` i rapporten: varje rad är ett val som du inte gjorde. Medan den arbetar skriver du i `.agent_temp/f5-predictions.md` filen som du skulle läsa noggrannast och raden i FIS:en som du tror att körningen måste gissa på. När story S01 blir `done` läser du dess Implementation Observations och sedan FIS:en för story S02, och pekar ut en rad som du skulle ändra och en som du kan bekräfta. Ändra ingenting. Jämför dina förutsägelser med rapporten innan du kör `/clear`.
+3. **Kör hela planen.** I en ny session. Frågar den om branchen stannar du på `feat/shared-lists`. Den kör storyna en i taget i `dependsOn`-ordning, var och en i en ny subagent: uppgifterna i FIS-ordning, var och en klarar sin `Verify`, sedan en ny granskare, sedan en commit per story. Den frågar inget mer, men behörighetsfrågor stoppar den, så titta till den. En röd grind är arbete att göra klart, och rapporten ger vägen ut. Läs listan `Decided without asking:` i rapporten: varje rad är ett val som du inte gjorde. Medan den arbetar skriver du i `.agent_temp/f5-predictions.md` filen som du skulle läsa noggrannast och raden i FIS:en som du tror att körningen måste gissa på. När story S01 blir `done` läser du dess Implementation Observations och sedan FIS:en för story S02, och pekar ut en rad som du skulle ändra och en som du kan bekräfta. Ändra ingenting. Jämför dina förutsägelser med rapporten innan du kör `/clear`.
 4. **Läs vad den lärde sig.** `## Implementation Observations` längst ned i varje FIS listar granskningens rättelser, varje `#### DRIFT`-rad där koden medvetet avviker från specen och `NOTICED BUT NOT TOUCHING`-punkter. Bestäm för var och en: godta den, ta den till F6 eller lämna den till senare. I F7 gör `ship` de verkliga fällorna till lärdomar.
 5. **Kontrollera den själv i en webbläsare.** Gröna tester är inte samma sak som att se den fungera. Starta appen från `todo-app/` med `./run.sh`. Logga in som `demo@example.com` / `demo123` och registrera en andra användare i ett privat fönster, med en `@example.com`-adress. Dela som demoanvändaren en lista från dess inställningar (pennan). Ladda om det andra fönstret: listan ligger under ”Shared with me”, utan kontroller för att ändra. Återkalla, ladda om, och den är borta. Delningar som du inte har gjort kommer från körningens visuella kontroller: bry dig inte om dem.
 
@@ -290,7 +289,7 @@ Verify:
 - I plan.json är varje story done, och dess verified.summary citerar en kontroll som kördes: kommando, slutstatus, resultatrad.
 - Du har kört ett av de kommandona själv och fått samma resultat.
 - `git log --oneline` visar en story-commit per story med trailerraderna `Story-ID:` och `Plan:`, `refactor`-commits där en förenklingsrunda ändrade något och en `chore`-commit för varje omgång upptäckter som fördes vidare, och `git status` är ren.
-- Varje storys `completedTaskIds` i plan.json listar varje uppgift i dess FIS, var och en med en godkänd bevisrad i rapporten.
+- Varje storys `completedTaskIds` i plan.json listar varje uppgift i dess FIS, och varje FIS har bara ändrats i sina två sista avsnitt, Discovered Requirements och Implementation Observations.
 - I webbläsaren kan mottagaren läsa den delade listan men inte ändra den, och förlorar den efter en återkallelse.
 - Varje storys `Reviewed:`-rad säger att en ny granskare har tittat, och du vet vad den lämnade öppet.
 - Du loggade en rad i friktionsloggen för det här steget eller kan säga att det inte fanns någon. En körning som stannade, eller en kontroll som du fick göra om för hand, är en rad.
@@ -351,7 +350,8 @@ Going deeper: Falsifiera ett andra test, när ingen körning arbetar. Välj ett 
 - Skills: ship, handoff
 - Input: En granskad branch: plan.json med varje story done, en ren senaste granskning och Next-raden som den skrev ut, för ship, eller för en decide som du parkerar (steg 2 har ship-kommandot i båda fallen). Pull requesten går till ditt eget repo.
 - Output: pr · Pull request + överlämning · En mergad pull request, nya lärdomar, en överlämning som en ny session kan fortsätta från och en friktionslogg där två rader har en utpekad rättelse.
-- Command: `git status --short` (1. Från todo-app/: vad är ocommittat? Oftast ingenting: review --fix committade sina rättelser)
+- Command: `git remote -v` (1. Från todo-app/: origin ska vara ditt eget repo, <your-account>/agentic-engineering-2026, eftersom det är dit ship pushar och öppnar pull requesten)
+- Command: `git status --short` (1. Vad är ocommittat? Oftast ingenting: review --fix committade sina rättelser)
 - Command: `git log --oneline main..HEAD` (1. De commits som kommer att lämna din dator)
 - Command: `git ls-files docs/specs/let-people-share-their-lists` (1. git ls-files <feature-dir>: spårade är prd.md, plan.json och FIS-filerna. Granskningsrapporten är gitignorerad)
 - Stop: **Stopp.** Gå inte vidare förrän steg 1 ser rätt ut: `ship` committar det som är kvar och frågar sedan en gång innan den pushar och tar bort `plan.json` och FIS-filerna.
@@ -359,7 +359,7 @@ Going deeper: Falsifiera ett andra test, när ingen körning arbetar. Välj ett 
 - Command: `/andthen:ship docs/specs/let-people-share-their-lists/plan.json` (2. /andthen:ship <feature-dir>/plan.json: klistra in Next-raden från F6:s senaste körning, från todo-app/, eller skriv det här om raden var en decide som du parkerar)
 - Text: 3. Nämner den öppet arbete? Svara nej och gå tillbaka till F6, om det inte är ett fynd som F6 parkerade för en decide. Läs annars vilka lärdomar den skriver och vad den bara rekommenderar
 - Text: 4. Läs PR-texten innan du säger ja: syfte, utfall, bevis för vart och ett, envägsdörr eller tvåvägsdörr, var granskaren ska läsa noga, vad som är öppet och Ship summary
-- Text: 4. Är ditt eget repo målet? Godta den rekommenderade borttagningen och säg ja. En klon av kursens repo? Säg nej: den skriver ut titeln, brödtexten och kommandona. Ingen remote? Svara keep
+- Text: 4. Är ditt eget repo målet? Godta den rekommenderade borttagningen och säg ja. Är origin kursens repo eller en fork av det? Säg nej: den skriver ut titeln, brödtexten och kommandona. Ingen remote? Svara keep
 - Text: 4. Pushade du inte? Kopiera titeln och brödtexten till .agent_temp/f7-pr.md nu: PR-texten finns bara i den här sessionen
 - Command: `git ls-files docs/specs/let-people-share-their-lists` (5. git ls-files <feature-dir>: bara prd.md finns kvar, med en Shipped-rad överst)
 - Command: `git log --oneline --stat -3` (5. Committen med lärdomarna och borttagningen av plan.json och FIS-filerna)
@@ -381,14 +381,14 @@ Going deeper: Falsifiera ett andra test, när ingen körning arbetar. Välj ett 
 
 Steps:
 
-1. **Titta innan du levererar.** Kör `git status --short`, `git log --oneline main..HEAD` och `git ls-files <feature-dir>` från `todo-app/`. Arbetskatalogen ska vara ren, och loggen är det som lämnar din dator. `plan.json` och FIS-filerna är spårade, och granskningsrapporten är gitignorerad.
+1. **Titta innan du levererar.** Kör `git remote -v`, `git status --short`, `git log --oneline main..HEAD` och `git ls-files <feature-dir>` från `todo-app/`. `origin` ska vara ditt eget repo, `<your-account>/agentic-engineering-2026`: det är dit `ship` pushar och öppnar pull requesten. Arbetskatalogen ska vara ren, och loggen är det som lämnar din dator. `plan.json` och FIS-filerna är spårade, och granskningsrapporten är gitignorerad.
 
    Stop line: stegets Stop-text står här, mellan stegen.
 
 2. **Kör `ship` i en ny session.** Skriv `/clear` (eller öppna en ny session) och klistra in raden `Next (fresh session):` från F6:s senaste körning, från `todo-app/`. Var raden en `decide` som du parkerar skriver du `/andthen:ship <feature-dir>/plan.json` i stället.
-3. **Läs vad den gör innan den frågar.** Den kontrollerar först om det finns öppet arbete: en story som inte är done, eller ett öppet CRITICAL- eller HIGH-fynd, även ett uppskjutet. Nämner den något svarar du nej och går tillbaka till F6, om det inte är ett fynd som du parkerade för en `decide`. Sedan skriver den de verkliga fällorna i Implementation Observations som punkter i `docs/LEARNINGS.md`, committar och frågar en gång innan något lämnar datorn: basbranchen, commits, titeln, brödtexten och om `plan.json` och FIS-filerna ska tas bort. Ett ja tar bara bort dem: `prd.md`, ADR:erna, ordlistan, koden och lärdomarna ligger kvar på `main`. I det här labbet tar du bort och squash-mergar, i casearbetet svarar du keep.
-4. **Läs PR-texten innan du säger ja.** När FIS-filerna är borttagna är det PR:en som bär syftet. Inleder den med vad ändringen är till för, utfallen och beviset för vart och ett, dörrtypen och vad som är öppet? Antalet tester i den kommer från före F6:s rättelser: säger texten inte det, låt en rad läggas till. Svara sedan: ditt eget repo som mål, godta borttagningen och säg ja; en klon av kursens repo, säg nej; ingen remote, svara keep. Pushade du inte? Kopiera titeln och brödtexten till `.agent_temp/f7-pr.md` nu.
-5. **Kontrollera vad den lämnade.** Sa du ja visar `git ls-files <feature-dir>` bara `prd.md`, nu med en rad `> **Shipped**:`, och loggen visar committen med lärdomarna och borttagningen. Svarade du keep ligger bundeln kvar med en `shipped`-markering. Läs de nya punkterna i `docs/LEARNINGS.md`, ofta bara en, och be Claude visa de borttagna FIS-filernas observationer ur git-historiken bredvid dem: varje punkt ska gå att spåra till en.
+3. **Läs vad den gör innan den frågar.** Den kontrollerar först om det finns öppet arbete: en story som inte är done, ett öppet CRITICAL- eller HIGH-fynd (även ett uppskjutet) eller en bärande kontroll som fallerade i granskningen. Nämner den något svarar du nej och går tillbaka till F6, om det inte är ett fynd som du parkerade för en `decide`. Sedan skriver den de verkliga fällorna i Implementation Observations som punkter i `docs/LEARNINGS.md`, committar och frågar en gång innan något lämnar datorn: basbranchen, commits, titeln, brödtexten och om `plan.json` och FIS-filerna ska tas bort. Ett ja tar bara bort dem: `prd.md`, ADR:erna, ordlistan, koden och lärdomarna ligger kvar på `main`. Den erbjuder också skärmbilder, som labbet inte behöver. I det här labbet tar du bort och squash-mergar, i casearbetet svarar du keep.
+4. **Läs PR-texten innan du säger ja.** När FIS-filerna är borttagna är det PR:en som bär syftet. Inleder den med vad ändringen är till för, utfallen och beviset för vart och ett, dörrtypen och vad som är öppet? Antalet tester i den kommer från före F6:s rättelser: säger texten inte det, låt en rad läggas till. Svara sedan: ditt eget repo som mål, godta borttagningen och säg ja; är `origin` kursens repo eller en fork av det, säg nej; ingen remote, svara keep. Pushade du inte? Kopiera titeln och brödtexten till `.agent_temp/f7-pr.md` nu.
+5. **Kontrollera vad den lämnade.** Sa du ja visar `git ls-files <feature-dir>` bara `prd.md`, nu med en rad `> **Shipped**:`, och loggen visar committen med lärdomarna och borttagningen. Svarade du keep ligger bundeln kvar med en `shipped`-markering. Sa du nej tas ingenting bort och ingenting stämplas. Läs de nya punkterna i `docs/LEARNINGS.md`, ofta bara en, och be Claude visa de borttagna FIS-filernas observationer ur git-historiken bredvid dem: varje punkt ska gå att spåra till en.
 
    Stop line: stegets Stop-text står här, mellan stegen.
 

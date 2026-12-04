@@ -34,7 +34,7 @@ Dra X5 när C3 är grön och caset visar något av det här:
 - **Ingångskontroll** – öppna `plan.json` och peka på två oberoende stories. Utan dem blir det ingen `--worktree`: en beroendekedja körs ändå en story i taget
 - **Förutsättning** – planen och FIS-filerna är committade på ett rent spårat träd
 
-> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Ingångskontrollen är bildens poäng: säg ”visa mig två stories utan beroendeväg mellan dem” innan någon skriver en flagga. Båda behöver inte ha tom `dependsOn`: två stories som bara väntar på S02 räknas. Ett team som inte kan visa två får en lektion om beroenden i stället för en parallell körning, och det är ett bra utfall. Dimensionering: `--worktree` och `--auto` är växlar, inte nivåer, så de höjer aldrig nivån. Fallgrop: att vänta sig Agent Teams. `--team`, `--max-parallel` och `merge-resolve` finns inte i AndThen 1.0, så posten använder AndThens `permissions/` och `hooks/` och bygger inga egna verktyg. Playbook: PB §10, PB §11, PB §12.
+> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Ingångskontrollen är bildens poäng: säg ”visa mig två stories utan beroendeväg mellan dem” innan någon skriver en flagga. Båda behöver inte ha tom `dependsOn`: två stories som bara väntar på S02 räknas. Ett team som inte kan visa två får en lektion om beroenden i stället för en parallell körning, och det är ett bra utfall. Dimensionering: `--worktree` och `--auto` är växlar, inte nivåer, så de höjer aldrig nivån. Fallgrop: att vänta sig Agent Teams. `--team`, `--max-parallel` och `merge-resolve` finns inte i AndThen 1.0, så posten använder AndThens `extras/permissions/` och `extras/hooks/` och bygger inga egna verktyg. Playbook: PB §10, PB §11, PB §12.
 
 ---
 
@@ -59,8 +59,8 @@ Börja överst. Gå nedåt först när planen och stängslet motiverar det.
 
 ```bash
 git status --short                                  # tracked tree clean, bundle committed
-/andthen:exec-plan docs/specs/<slug>/               # sequential: one fresh subagent per story
-/andthen:exec-plan --worktree docs/specs/<slug>/    # independent stories in parallel
+/andthen:exec-plan docs/specs/<slug>/s01-<name>.md  # baseline: one story in the shared tree
+/andthen:exec-plan --worktree docs/specs/<slug>/    # the rest, independent stories in parallel
 ```
 
 - Redo stories körs i omgångar om ca fem, var och en på `story/<id>` i en egen worktree
@@ -68,7 +68,7 @@ git status --short                                  # tracked tree clean, bundle
 - En misslyckad story behåller sin gren och worktree, och en omkörning återupptar där. De stories som beror på den rapporteras som `skipped` i körrapporten, medan deras `plan.json`-rader är oförändrade
 - En mergekonflikt gör att storyn misslyckas, utom för rader som båda sidor lagt till i changeloggen eller `Learnings`
 
-> notes: **Demomoment.** Kör första storyn sekventiellt så att rummet ser baslinjen, kör sedan `--worktree` på de oberoende och öppna `git worktree list` medan omgången pågår. Avslöjandet är att ingen agent löser en konflikt åt dig: en konflikt får storyn att misslyckas och dess worktree blir kvar, och löser du konflikten blint kan en grön merge leverera en storys krav i trasigt skick. Fallgropar: `--worktree` stannar vid ett smutsigt spårat träd och på en bundle som är ospårad eller gitignorerad, så committa `plan.json` och FIS-filerna först. Den mergar in i grenen du står på, så börja från en feature-gren.
+> notes: **Demomoment.** Kör första storyn sekventiellt så att rummet ser baslinjen, kör sedan `--worktree` på de oberoende och öppna `git worktree list` medan omgången pågår. Avslöjandet är att ingen agent löser en konflikt åt dig: en konflikt får storyn att misslyckas och dess worktree blir kvar, och löser du konflikten blint kan en grön merge leverera en storys krav i trasigt skick. Fallgropar: `--worktree` stannar vid ett smutsigt spårat träd och på en bundle som är ospårad eller gitignorerad, så committa `plan.json` och FIS-filerna först. Den mergar in i grenen du står på, så börja från en feature-gren. En plankörning tar varje story den når, så samma stories räcker inte till både `--worktree` och `--auto`: labben låter teamet prova `--worktree` på en slänggren och behålla storyna som `pending`, eller köra den på riktigt och spara `--auto` till nästa plan.
 
 ---
 
@@ -82,12 +82,12 @@ git status --short                                  # tracked tree clean, bundle
 /andthen:review --auto --fix docs/specs/<slug>/plan.json    # the Next (fresh session): line the run printed
 ```
 
-- **Stängslet först** – sandboxen (eller dev containern) håller vad kommandona rör, auto mode granskar varje åtgärd, deny-regler håller `.env` utanför. Kopiera sandbox och regler från AndThens `permissions/`, lägg till kommandospärren i `hooks/` som golv, bygg inget själv
+- **Stängslet först** – sandboxen (eller dev containern) håller vad kommandona rör, auto mode granskar varje åtgärd, deny-regler håller `.env` utanför. Kopiera sandbox och regler från AndThens `extras/permissions/`, lägg till kommandospärren i `extras/hooks/` som golv, bygg inget själv
 - **Roller** – `init` erbjuder `oracle`, `implementer`, `reviewer`, `worker`: en story går till en färsk `implementer`, dess review till en `reviewer`
 - **Koordinerande loop** – en session delegerar varje review- och fixrunda till en färsk `--auto`-subagent och stannar när en fix kräver ett beslut
 - **Läs efteråt** – varje `ASSUMPTION:`-rad och varje `BLOCKED:`-stopp innan du litar på resultatet
 
-> notes: `--auto` tar bort frågor, inte behörigheter, så det är stängslet som gör det säkert. Kör en headless-kedja med `claude -p … --permission-mode auto` och utan tillåtregler: en bred `Bash`-regel stryks i auto mode ändå, så klassificeraren ser varje shellkommando, och i `claude -p` körs en nekad åtgärd inte medan körningen går vidare. Klassificeraren är en bedömning, ingen gräns, så sandboxen eller containern ligger kvar under den. Säg lagren högt: godkännande är en fråga, regler är mönster, bara OS-sandboxen håller ett kommando i schack, och hooks och MCP-servrar körs utanför sandboxen. AndThens exempel håller `git push` bakom en fråga. En plankörning granskar aldrig sig själv, så den utskrivna `Next (fresh session):`-raden måste startas av en person eller av en koordinerande loop. `clarify` har ingen obevakad form, så en obevakad kedja börjar vid `plan`. Rollagenterna gäller från nästa session. Fallgrop: en obevakad körning stannar på grenen den står på och erbjuder ingen feature-gren.
+> notes: `--auto` tar bort frågor, inte behörigheter, så det är stängslet som gör det säkert. Kör en headless-kedja med `claude -p … --permission-mode auto` och utan tillåtregler: en bred `Bash`-regel stryks i auto mode ändå, så klassificeraren ser varje shellkommando, och i `claude -p` körs en nekad åtgärd inte medan körningen går vidare. Klassificeraren är en bedömning, ingen gräns, så sandboxen eller containern ligger kvar under den. Säg lagren högt: godkännande är en fråga, regler är mönster, bara OS-sandboxen håller ett kommando i schack, och hooks och MCP-servrar körs utanför sandboxen. AndThens exempel stoppar inte publicering: `git push`, `gh pr` och `gh issue` körs utanför sandboxen och granskas bara av klassificeraren, och `ship --auto` pushar och öppnar PR:en. Hooken nekar fortfarande force push. En plankörning granskar aldrig sig själv, så den utskrivna `Next (fresh session):`-raden måste startas av en person eller av en koordinerande loop. `clarify` har ingen obevakad form, så en obevakad kedja börjar vid `plan`. Rollagenterna gäller från nästa session. Fallgrop: en obevakad körning stannar på grenen den står på och erbjuder ingen feature-gren.
 
 ---
 

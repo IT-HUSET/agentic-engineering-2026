@@ -22,7 +22,7 @@ Verified through Azure management on 2026-11-15. The facilitator rechecks this t
 
 ## 1. Open PowerShell or Terminal
 
-The four temporary VMs use the same course password. Password hint: **The teacher's favorite country**. Ask the teacher if you need it. Enter it only at the SSH password prompt; nothing appears while you type. Do not put the password in a command or an agent prompt.
+The four temporary VMs use the same course password. Password hint: **The teacher's favorite country**. Ask the teacher if you need it. Enter it only at the SSH password prompt; nothing appears while you type. Do not put the password in a command or an agent prompt. Because the password is shared, anyone who has it can sign in to your VM from the venue network: use only your own row, and sign out when you finish (end of §3).
 
 ## 2. Paste your connection command
 
@@ -74,6 +74,7 @@ claude auth status
 (umask 077; cat > "$HOME/.x11-gh-token")   # paste the token, then press Ctrl-D
 gh auth login --with-token < "$HOME/.x11-gh-token"
 rm -f "$HOME/.x11-gh-token"
+gh auth setup-git   # lets git push use the same token
 gh auth status
 uv run check.py
 ```
@@ -93,6 +94,8 @@ git switch -c x11-work
 
 If a work branch already exists, inspect it and continue there instead of rerunning branch creation. Multiple sessions on your own VM are allowed; coordinate their files or use worktrees for concurrent work. Continue with the [X11 lab](../x11-remote-environment.md).
 
+When you finish, after saving your work: run `claude auth logout` and `gh auth logout` in the container, and delete the token on github.com.
+
 ## Troubleshooting
 
 | Symptom | Action |
@@ -104,6 +107,6 @@ If a work branch already exists, inspect it and continue there instead of rerunn
 | Container is missing or repo commit differs | Ask the facilitator to check the prepared environment. Do not recreate it until any existing work is saved. |
 | `check.py` is RED | Read each FAIL, check personal model/git sign-ins and missing tools. Container startup alone is not proof setup succeeded. |
 | A job disappeared after shutdown | VM shutdown/reboot ends processes. tmux survives a client disconnect, not a VM stop. Resume from saved code and logs. |
-| Cannot push | Check `gh auth status`, that the token covers this repo with Contents write, `git remote -v` and your git identity inside the container. |
+| Cannot push, or git asks for a username | Run `gh auth setup-git`. Check `gh auth status`, that the token covers this repo with Contents write, `git remote -v` and your git identity inside the container. |
 
 Save code and proof outside the VM before final cleanup.

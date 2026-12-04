@@ -116,8 +116,8 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
 ## How the course runs
 
 - **Foundation (Day 1).** The loop for one feature, once, on `todo-app/`: [`labs/foundation.md`](labs/foundation.md).
-- **Case work (Days 2–3).** The same loop on a case, with the amount of structure you choose written down and a gate at each artifact: [`labs/case-work.md`](labs/case-work.md).
-- **Exercise catalog.** Optional deepening (X1–X13): at the end of Day 3 if there is time, or earlier when your case calls for one. X9, X10 and X12 are for teams that already run Claude Code and AndThen daily. X11 is individual, on a remote VM your facilitator prepares. Details in [`labs/README.md`](labs/README.md#3-exercise-catalog).
+- **Case work (Days 2–3).** The same loop on a case, with the amount of structure you choose and a gate at each artifact: [`labs/case-work.md`](labs/case-work.md).
+- **Exercise catalog.** Optional deepening (X1–X13): at the end of Day 3 if there is time, or earlier when your case calls for one. X9, X10 and X12 are for people who already run Claude Code and AndThen daily. X11 is individual, on a remote VM your facilitator prepares, and X12 builds on it. Details in [`labs/README.md`](labs/README.md#3-exercise-catalog).
 
 ## Getting updates from the course repo
 

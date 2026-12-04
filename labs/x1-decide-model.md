@@ -8,7 +8,7 @@
 
 **Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x1-decide-model.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x1-decide-model.html)
 
-> **Skills:** `decide`, `domain --mode glossary`, `spike` · You apply what F3 and the Day 1 architect-role talk covered. This exercise does not re-teach the theory.
+> **Skills:** `decide`, `domain --mode glossary`, `spike` · F3 and case step 4 already ran `decide`, and this exercise does not repeat them. It adds what they left out: sorting the forks yourself first, spikes, two-way doors and *Still Current* lines, and tending the glossary as the case grows.
 
 ## When to pull it
 
@@ -22,7 +22,7 @@ Pull X1 when one of these is true for your case:
 
 ## Input
 
-Your team's `<feature-dir>/prd.md`, plus `docs/DECISIONS.md` and `docs/UBIQUITOUS_LANGUAGE.md` if they exist. If your case has no fork yet, use the shared-lists PRD, ADRs and glossary in [`solutions/`](../solutions/README.md).
+Your case repo: the PRD of the feature you are on (`<feature-dir>/prd.md`, where `<feature-dir>` is its directory under `docs/specs/`), `docs/DECISIONS.md` with your stack ADRs, and `docs/UBIQUITOUS_LANGUAGE.md` if case step 6 wrote one. If your case has no fork yet, practise in your Day 1 repo on the shared-lists PRD instead (reference copies in [`solutions/`](../solutions/README.md)).
 
 ## Output
 
@@ -38,22 +38,21 @@ Your team's `<feature-dir>/prd.md`, plus `docs/DECISIONS.md` and `docs/UBIQUITOU
    ```text
    /andthen:decide <feature-dir>
    ```
-   It opens with its own sorted list; add, drop or move points. It asks one decision per question, recommendation first.
-   - A **contested** decision (no option stands out, or the evidence is missing) runs a weighted trade-off. Confirm the options, criteria and weights **before** it researches: wrong weights waste the research. Name a count if you want fewer than five ("compare three options").
-   - Close options on a **two-way door** are not contested and skip the weighted trade-off. A decision with real alternatives still gets an ADR. A load-bearing choice with no real alternative ("SQLite stays the store") gets a *Still Current* line, and a choice local to one story is left to `plan`.
-   - A decision it labels **one-way** (costly to reverse) deserves the slowest read. Check the *Reversal* line says what reversing would take.
-   - You choose `Accepted` or `Proposed` when it plays the settled set back. Choose `Proposed` when someone else must sign off.
+   It runs as in F3. Compare its opening sorted list with yours, and add, drop or move points. Then watch for what F3 did not show:
+   - Close options on a **two-way door** are not contested: no weighted trade-off, but still an ADR. A load-bearing choice with no real alternative ("SQLite stays the store") gets a *Still Current* line in `docs/DECISIONS.md`, no ADR.
+   - A **one-way** door deserves the slowest read: check the *Reversal* line says what reversing would take.
+   - At the playback, choose `Proposed` instead of `Accepted` when someone outside the team must sign off.
 3. **When running code is the only answer: spike.** `decide` normally hands such a question to `spike` itself and folds the verdict back in as evidence. Outside `decide`, or when you hit the question yourself, run:
    ```text
    /andthen:spike "does the SQLite query for 'lists shared with me' stay fast with 10k shares?"
    ```
    Then run `/andthen:decide <feature-dir>` again with the Spike Verdict. Invoked directly, `spike` confirms the question with you. It builds throwaway code in its own worktree under `.agent_temp/spike/` and reports a verdict: the answer, the evidence, and what the spike did **not** cover. The code stays on a `spike/<slug>` branch as evidence and is never merged or reused.
-4. **Curate the glossary.** The foundation produced a first glossary. Here you tend it on your case:
+4. **Curate the glossary.** In a fresh session:
    ```text
    /andthen:domain --mode glossary <focus area>
    ```
-   It merges into the existing document (new rows marked `(new)`, changes `(updated)`) and does not regenerate curated terms. Then read the **Avoid** column and the **Overloaded Terms** table with your PRD open: does a banned synonym still appear in the PRD or FIS files? If a term needs a bounded-context qualifier, you have found a boundary. That is a signal for X3.
-5. **Carry it forward.** If a plan already exists, `decide` closes on `plan` for the stories the decision changes: `/andthen:plan "story S02 of <feature-dir>/plan.json – <what the ADR now says>; revise its FIS"`. `plan` has no revise mode, so the prompt carries the change.
+   With no glossary yet, it writes `docs/UBIQUITOUS_LANGUAGE.md`. With one, it merges: new rows marked `(new)`, changed ones `(updated)`, curated terms kept. Then read the **Avoid** column and the **Overloaded Terms** table with your PRD open: does a banned synonym still appear in the PRD or FIS files? If a term needs a bounded-context qualifier, you have found a boundary. That is a signal for X3.
+5. **Carry it forward.** No plan yet: `decide`'s `Next` line is usually `plan` on the feature (or `clarify`, when a requirement surfaced), so the FIS files start from the ADRs. A plan already exists: re-plan each story the decision changes, `/andthen:plan "story S02 of <feature-dir>/plan.json – <what the ADR now says>; revise its FIS"`. `plan` has no revise mode, so the prompt carries the change. (`decide` prints this line itself only when you pointed it at the plan or a FIS.)
 
 ## Verify
 

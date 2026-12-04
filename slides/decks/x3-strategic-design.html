@@ -68,7 +68,7 @@ Three no's: no map. The Domain Map is never required.
 - **Pivotal events** – the ones that change pace, ownership or an invariant. They are the candidate subdomain boundaries
 - **Two records** – a report under `reviews/` in the Agent Temp location, and a board at `docs/models/event-storms/<slug>.json`. A later run on the same scope resumes the board
 
-> notes: **Demo moment (the one to nail).** Run it and stop at the event-harvest gate: a generic "design my architecture" prompt jumps to a diagram, this one makes you confirm the timeline first. Seed the room with the shared-lists events and let them argue which are pivotal: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Then show a hotspot: "can a Viewer be assigned a todo?" is a found requirement. It goes to `clarify`, not into a guess. On a brownfield case drive from observed behaviour and the `describe` outputs from C1. Big Picture ends with subdomain candidates and a next step: `--mode subdomains`.
+> notes: **Demo moment (the one to nail).** Run it and stop at the event-harvest gate: a generic "design my architecture" prompt jumps to a diagram, this one makes you confirm the timeline first. Seed the room with the shared-lists events and let them argue which are pivotal: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Then show a hotspot: "can a Viewer be assigned a todo?" is a found requirement. It goes to `clarify`, not into a guess. On a brownfield case drive from observed behaviour and the `describe` outputs from the Day 3 architecture check. Big Picture ends with subdomain candidates and a next step: `--mode subdomains`.
 
 ---
 
@@ -119,7 +119,7 @@ You can point to a written answer to "does this deserve a Domain Map?", and, if 
 - A new domain: event storming first
 - One contested boundary: `architecture --mode decompose`, not the whole domain
 
-> notes: Close on the sizing and log the row. Carving contexts for one feature is architecture astronautics, so most cases answer the first question with a no, and that is a good outcome of X3. If the team did build a map, the next step is `plan`, whose stories now follow the contexts. Run `domain --mode glossary` again so the glossary clusters by the map's bounded contexts.
+> notes: Close on the sizing. Carving contexts for one feature is architecture astronautics, so most cases answer the first question with a no, and that is a good outcome of X3. If the team did build a map, the next step is `plan`, whose stories now follow the contexts. Run `domain --mode glossary` again so the glossary clusters by the map's bounded contexts.
 
 </script>
     </section>

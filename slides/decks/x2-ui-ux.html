@@ -27,14 +27,14 @@
 
 `clarify` → **`ui-ux-design`** → `plan` → `exec-plan` → `review`
 
-Ask one question first: **does the case have a UI surface?** Pull X2 when:
+Ask one question first: **does the case have a UI surface?** The MVP's wireframes are case-work step 6, not X2. Pull X2 when the case needs more:
 
-- **Screens in the PRD** – the requirements name pages, dialogs or states that no wireframe covers
-- **Design first** – the PRD's Decisions Log puts design before planning, and `clarify` closes by pointing at `ui-ux-design`, asking for a design system first. For one or two screens, edit that line to a wireframes request
-- **UI stories coming** – `plan` will cut stories that change screens, and `exec-plan` will validate them visually
+- **A broad surface** – many screens that should share one look: a design system, then clickable mockups
+- **A built screen to check** – a UI story is built, and nobody has held it against its wireframe or mockup
+- **New screens outside case work** – the PRD names pages, dialogs or states that no wireframe covers
 - **Not for** – an API, a script or a logic change. Skip the whole entry. That gate is the lesson
 
-> notes: This is the one catalog entry with a gate that comes before the trigger. Most of knowing it is knowing when to skip it. A team with an API-only case should hear "skip X2" and feel fine about it. The shared-lists feature qualifies: a share dialog, a member list, permission badges, toasts, all Shoelace components in `todo-app`. Observable facts: screens named in `prd.md`, no `docs/wireframes/<feature>/` for them, or the "design first" line from `clarify`. That line asks for the design-system mode first wherever the project has none, which is over-sizing for one dialog: edit the pasted line to a wireframes request when the surface is one or two screens. When those facts show up, the facilitator can point the team at X2 (D17). Playbook: PB §8.
+> notes: This is the one catalog entry with a gate that comes before the trigger. Most of knowing it is knowing when to skip it. A team with an API-only case should hear "skip X2" and feel fine about it. Since D45 every UI case wireframes its MVP screens in case-work step 6, before C2, so X2 starts where that stops: a design system and mockups, and `visual-validation` on what was built. Observable facts: a case with many screens and no `docs/design-system/`, a built UI story with no `docs/VISUAL-VALIDATION.md` or no validation run, or screens in a PRD that no `docs/wireframes/<feature>/` covers. When those facts show up, the facilitator can point the team at X2 (D17). The shared-lists feature is the fallback for practice: a share dialog, a member list, permission badges, toasts, all Shoelace components in `todo-app`. Playbook: PB §8.
 
 ---
 
@@ -68,7 +68,7 @@ A UI left implicit drifts. The agent invents a layout, names one control three w
 - **A chain runs in the order you name** – research feeds the design system, whose tokens the mockups are built from
 - **Next step** – `plan` on the PRD, which carries the screens into the stories
 
-> notes: **Demo moment.** Run the wireframes request on the share dialog next to a hand sketch the room made first. Show `page-inventory.md`: every page and every state has its own row, and the skill must cover all of them (100 % page coverage). Open `index.html`, the navigation hub. Then say what it does not do: it does not write code, and a skill-made wireframe is a layout, not a verdict on which Shoelace component fits, so ask that question yourself. Validation of the wireframes needs browser automation. Without it the skill reports validation as not run and says why. A manually opened browser does not count. Pitfall: pixel-perfect wireframes. Lo-fi is the point. The hi-fi step is the mockups mode, and it needs the design system first.
+> notes: No live run on this slide: the teams ran wireframes themselves in case-work step 6 (D45). Open one team's `page-inventory.md` instead: every page and every state has its own row, and the skill must cover all of them (100 % page coverage). Open its `index.html`, the navigation hub. Then say what the skill does not do: it does not write code, and a skill-made wireframe is a layout, not a verdict on which Shoelace component fits, so ask that question yourself. Validation of the wireframes needs browser automation. Without it the skill reports validation as not run and says why. A manually opened browser does not count. Pitfall: pixel-perfect wireframes. Lo-fi is the point. The hi-fi step is the mockups mode, and it needs the design system first.
 
 ---
 
@@ -82,12 +82,12 @@ A UI left implicit drifts. The agent invents a layout, names one control three w
 /andthen:visual-validation "share dialog, empty and error states, mobile and desktop" docs/wireframes/shared-lists/
 ```
 
-- **Setup once** – serves the app, proves one capture, writes `docs/VISUAL-VALIDATION.md`: serve command, capture tooling, routes and states, breakpoints, references. Only what ran is written down
+- **Setup once** – serves the app, proves each capture path, writes `docs/VISUAL-VALIDATION.md`: serve command, capture commands, routes and states, breakpoints, references. Only proven commands go in, and a view it could not capture is listed as a gap
 - **Differences before verdict** – per region it lists every visible difference from the reference, then classifies P1, P2 or P3
-- **P1 and P2 block**, P3 is reported. An image it cannot read is `not judged`, never passed
+- **P1 and P2 fail it**, P3 is reported. A view with no usable capture is `not judged`, and the verdict is incomplete, never pass
 - **`exec-plan` runs it for UI stories** – a fresh reviewer captures the screens the story touched. X2 is the by-hand version
 
-> notes: Show a built screen against its own feature's mockup, else its wireframe, and let the room read the differences list before they see the verdict. The mechanism: a vision model downsamples what it gets, so each image shows one region at viewport size, and reference and build are separate images. A clipped edge in a composite reads as fine. That is why the skill captures per region and records `not judged` instead of passing. Setup is also offered by `init` when it finds a served UI, so teams that ran `init` at C1 may already have the document. Without the document each run works out the capture itself and says so, and results are less comparable between runs.
+> notes: **Demo moment.** Run it on a screen one team has built in its case, against that team's wireframe from step 6, and let the room read the differences list before they see the verdict. The skill compares a screen with its own feature's mockup, else its wireframe. Reserve when no team has a built screen: run slide 3's wireframes request on the lab app's share dialog next to a hand sketch the room made first. The mechanism: a vision model downsamples what it gets, so each image shows one region at viewport size, and reference and build are separate images. A clipped edge in a composite reads as fine. That is why the skill captures per region and records `not judged` instead of passing. Setup is also offered by `init` when it finds a served UI, so teams that ran `init` at C1 may already have the document. Without the document each run works out the capture itself and says so, and results are less comparable between runs.
 
 ---
 
@@ -109,7 +109,7 @@ A UI left implicit drifts. The agent invents a layout, names one control three w
 
 ## Done when the screens are designed and the build matches
 
-You have wireframes for every screen in scope, and a visual-validation report with no open P1 or P2 for the built UI.
+You have the design the surface earned beyond the MVP's wireframes, if any, and a visual-validation report with no open P1 or P2 for the built UI.
 
 **Sizing check**
 - No UI surface: none of this runs
@@ -118,7 +118,7 @@ You have wireframes for every screen in scope, and a visual-validation report wi
 - Screens to approve in the product's look: mockups, after the design system
 - Never as a phase after the code
 
-> notes: Close on the sizing and log the row: right, too much or too little. A design system for one dialog is the UI version of an ADR for a typo. The opposite miss is also common: no wireframe, then the agent invents the empty state. Design belongs before the code, ahead of C2, not after the first story.
+> notes: Close on the sizing as a question: right, too much or too little? No log row (D47). A design system for one dialog is the UI version of an ADR for a typo. The opposite miss is also common: no wireframe, then the agent invents the empty state. Design belongs before the code, ahead of C2, not after the first story.
 
 </script>
     </section>

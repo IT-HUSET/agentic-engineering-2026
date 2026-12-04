@@ -23,18 +23,19 @@ Pull X3 when one of these is true for your case:
 
 ## Input
 
-The domain-heavy case your team works on: its PRD, and `docs/UBIQUITOUS_LANGUAGE.md` if you have one. A todo app is a modest domain for this, so the stronger input is your team's own case. If you have none, your facilitator has the shared-lists collaboration direction (sharing, invites, permissions, assignment, notifications) and a prepared strategic-design report to compare against.
+Your case repo: `docs/PRODUCT.md` (its Roadmap Themes and Proportionality facts), the PRDs under `docs/specs/`, `docs/UBIQUITOUS_LANGUAGE.md` if you have one, and `docs/ARCHITECTURE.md` if you ran the Day 3 architecture check (it gives `contexts` the code's current shape). If step 1 says your case does not deserve a map but you still want the practice, run it in your Day 1 repo on the shared-lists collaboration direction (sharing, invites, permissions, assignment, notifications). A todo app is a modest domain, so say so in step 1; your facilitator has a prepared report to compare against.
 
 ## Output
 
-- An event-storm board under `docs/models/event-storms/` and a report under `.agent_temp/reviews/` (`<scope>-domain-<agent>-<date>.md`).
+- An event-storm board at `docs/models/event-storms/<slug>.json`.
+- A report per `event-storming` run and per `subdomains,contexts` run, under `.agent_temp/reviews/` (`<scope>-domain-<agent>-<date>.md`).
 - `docs/DOMAIN-MAP.md`: classified subdomains with a rationale each, bounded contexts with their owning team, and an integration pattern per channel between contexts that exchange data (current and target when the code exists).
 - An HTML page of the map from `visualize`, in `.agent_temp/visualize/`.
 
 ## Steps
 
-1. **Decide whether to model, in writing.** One line in `.agent_temp/x3-decision.md`: "This deserves / does not deserve a Domain Map because ____." If the answer is no, the exercise ends here, and that is a good result.
-2. **Manual: storm it on paper.** List the domain events in past tense, in order, and circle the **pivotal** ones (the events that change pace or ownership). For shared lists:
+1. **Decide whether to model, in writing.** One line in `.agent_temp/x3-decision.md`: "This deserves / does not deserve a Domain Map because ____." Answer from the checks under *When to pull it* and the Proportionality facts in `docs/PRODUCT.md`, not from curiosity. A case whose musts all sit in one part of the business is usually a no. If the answer is no, the exercise ends here, and that is a good result.
+2. **Manual: storm it on paper.** List your case's domain events in past tense, in order, and circle the **pivotal** ones (the events that change pace or ownership). An example from shared lists:
    `ListCreated` → `TodoAdded` → **`ListShared`** → **`InviteAccepted`** → **`TodoAssigned`** → **`ReminderSent`** → `ShareRevoked`.
    Cluster the pivotal events into subdomains and classify each as core, supporting or generic. Note one **hotspot**: a question the events raise that you cannot answer yet (*can a viewer be assigned a todo?*). When two subdomains are both plausibly core, the honest move is to record that as a hotspot, not to force a verdict.
 3. **Event storming.** In a fresh session:
@@ -64,7 +65,7 @@ The domain-heavy case your team works on: its PRD, and `docs/UBIQUITOUS_LANGUAGE
 - [ ] Every subdomain is classified (core, supporting or generic) with a one-line rationale, not just a name.
 - [ ] Each bounded context is sized so you could name one team to own it, with no catch-all context.
 - [ ] Each pair of contexts that exchange data has a **named integration pattern**, one row per channel, not a bare arrow. That is the difference between a diagram and a design.
-- [ ] A contested call (the two-cores tension) is recorded in the map's Open Questions or as a hotspot, not forced.
+- [ ] A contested call (such as two subdomains that both look core) is recorded in the map's Open Questions or as a hotspot, not forced.
 - [ ] Terms that mean two things across contexts are in the glossary's **Overloaded Terms**, spelled exactly as the map spells the context.
 - [ ] The map holds no glossary terms (the glossary holds each term once), and the story boundaries in `plan.json` follow the context boundaries.
 

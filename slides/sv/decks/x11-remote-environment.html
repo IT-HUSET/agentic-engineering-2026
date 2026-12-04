@@ -87,10 +87,10 @@ Bruten anslutning, stoppad VM och raderad VM är tre olika händelser.
 ## Återskapa: en andra maskin
 
 - Behåll den första tills ersättaren klarar kontrollerna
-- Skapa din egen `x11-pNN-rebuild` från den sparade konfigurationen, med tillfällig lösenordsåtkomst
+- Facilitatorn skapar din `x11-pNN-rebuild` från den sparade konfigurationen, med tillfällig lösenordsåtkomst
 - Checka ut samma commit och bygg samma devcontainer
 - Logga in på nytt och kör samma kontroller
-- Notera versioner och resultat, ta sedan bort gamla resurser
+- Notera versioner och resultat; sedan raderas återskapande-VM:n
 
 > notes: Facilitatorn återskapar en deltagare i taget och raderar den VM:n innan nästa startar, vilket ryms i den regionala kvoten (fyra VM:er plus en för återskapande). En omstart är inget återskapande. Spara bevis i git eller deltagarens externa logg, aldrig bara på VM:n. Dagens image-taggar och installerare flyter: notera upplösta versioner och image-ID:n; exakt binär reproduktion kräver låsta versioner eller image-digest. Återanvänd aldrig en snapshot med inloggningar. Avallokering i Azure stoppar beräkningskostnaden men lämnar disk- och vissa nätkostnader. Efter kursen och kontroll av sparat arbete raderar facilitatorn hela kursens resursgrupp, inklusive diskar och IP-adresser.
 
@@ -105,7 +105,7 @@ Visa gröna tester, åtkomstkontrollerna, en överlevande session och ett åters
 
 **Dimensioneringskoll:** en VM per deltagare, befintlig devcontainer, en bootstrap. Bygg en image-pipeline först när upprepade byggen motiverar den.
 
-> notes: Spara konfigurationen, repo-commit, versioner och bevis i deltagarens logg. X5 är nästa övning när frågan blir vilka uppgifter som får köra obevakat. Materialet och mallarna behöver en levande torrkörning i kursens prenumeration före användning; dokumentation och lokal validering bevisar ingen driftsättning. Deltagarlabb: `labs/x11-remote-environment.md` i deltagarrepot.
+> notes: Spara konfigurationen, repo-commit, versioner och bevis i deltagarens logg. X5 är nästa övning när frågan blir vilka uppgifter som får köra obevakat. Azure-piloten och de fyra förberedda VM:erna är torrkörningen (förberedelseprotokollet i paketets README); Hetzner har inte provkörts. Innan VM:n lämnas tillbaka loggar deltagaren ut ur Claude och GitHub och raderar sin token, eftersom kurslösenordet är gemensamt. Deltagarlabb: `labs/x11-remote-environment.md` i deltagarrepot.
 
 </script>
     </section>

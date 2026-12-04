@@ -34,7 +34,7 @@ Pull X7 when the case shows one of these:
 - **Thin proof** – a story went `done` on a `verified.summary` that quotes no real check
 - **Entry check** – pick one test and break the code it protects. If it stays green, the trigger is real
 
-> notes: Pulled by the team, at the end of day 3 or when the trigger shows in `plan.json` or the PRD (D17). The entry check is a mutation by hand: revert the fix or delete a branch of the code and run the suite. Green means the suite is not evidence, and everything on the next slides follows from that. Fallback input: S03's direct-request test from F6. It gives a failing test only if F5 built the guard wrong. If F5 built it right, the exercise is to remove the server-side check and show that the test falls. Sizing: a one-line fix with an obvious cause is `implement-fix`, not this. Playbook: PB §11.
+> notes: Pulled by the team, at the end of day 3 or when the trigger shows in `plan.json` or the PRD (D17). The entry check is a mutation by hand: revert the fix or delete a branch of the code and run the suite. Green means the suite is not evidence, and everything on the next slides follows from that. Fallback input: the `bug-hunt` branch in the team's copy of the course repo (D28: four planted bugs, two with red tests), or F6's direct-request test (scenario S05 in the reference FIS). The F6 test gives a failing test only if F5 built the guard wrong. If F5 built it right, the exercise is to remove the server-side check and show that the test falls. Sizing: a one-line fix with an obvious cause is `implement-fix`, not this. Playbook: PB §11.
 
 ---
 
@@ -49,7 +49,7 @@ Pull X7 when the case shows one of these:
 
 Coverage says a line ran, not that anything checked the result. PB *Review and checks*.
 
-> notes: The four rows are the catalog's triggers, one per row. The unifying idea is falsifiability: remove the protected behavior and the owning test must fail. Name the three ways it does not: the expected value comes from the code under test, the assertion never runs or checks nothing a bug would change, and a mock that only succeeds so error paths never run. F6 tie-in: S03's test clicked the UI and never asked the server. Green and wrong.
+> notes: The four rows are the catalog's triggers, one per row. The unifying idea is falsifiability: remove the protected behavior and the owning test must fail. Name the three ways it does not: the expected value comes from the code under test, the assertion never runs or checks nothing a bug would change, and a mock that only succeeds so error paths never run. F6 tie-in: a direct-request scenario whose test only clicks the UI never asks the server. Green and wrong.
 
 ---
 
@@ -88,7 +88,7 @@ Coverage says a line ran, not that anything checked the result. PB *Review and c
 - **`strategy`** – writes `docs/TESTING-STRATEGY.md` sized to the product and asks what code cannot answer. It writes no tests
 - **Never** delete, skip or weaken a test to get green. A flaky test is reported, and a person decides on quarantine
 
-> notes: Run `prove-it` live on the team's bug, or on S03 (remove the server check first if F5 built it right), and quote the pre-fix failure output: "it failed" does not count, the exact message does. Then break the implementation and watch every new test go red, which is the falsifiability step the skill requires before it calls coverage done. Level follows trust boundaries: crossing none is a unit test, one is integration, several is E2E. An "E2E" that never leaves the backend is a unit test. A mutation tool the project already runs makes the break-it step mechanical. Pitfall: asking for test-first and getting the implementation first. Read the test-file diff before the code diff.
+> notes: Run `prove-it` live on the team's bug, or on F6's direct-request scenario (remove the server check first if F5 built it right), and quote the pre-fix failure output: "it failed" does not count, the exact message does. Then break the implementation and watch every new test go red, which is the falsifiability step the skill requires before it calls coverage done. Level follows trust boundaries: crossing none is a unit test, one is integration, several is E2E. An "E2E" that never leaves the backend is a unit test. A mutation tool the project already runs makes the break-it step mechanical. Pitfall: asking for test-first and getting the implementation first. Read the test-file diff before the code diff.
 
 ---
 

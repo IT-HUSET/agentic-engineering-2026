@@ -158,7 +158,7 @@ class Pipeline:
         plugin_dir = Path(self.config["plugin_dir"]).resolve()
         if not init or not any(p.get("name") == "andthen" and Path(p["path"]).resolve() == plugin_dir
                                for p in init.get("plugins", [])):
-            raise Stopped(f"{stage}: the pinned AndThen plugin did not load")
+            raise Stopped(f"{stage}: the AndThen plugin did not load from plugin_dir")
         result = next((e for e in events if e.get("type") == "result"), None)
         if not result or result.get("is_error") or result.get("subtype") != "success":
             raise Stopped(f"{stage}: agent did not finish successfully")

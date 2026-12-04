@@ -17,13 +17,13 @@ Pull X11 when one of these is true for you:
 - **A useful run depends on your laptop staying connected.**
 - **Nobody can say what the agent can reach:** which host files and credentials it sees.
 
-**Status:** four individual VMs are built, tested and deallocated ([preparation record](x11-remote-environment/README.md#public-preparation-record)). There is no automatic daily stop. Hetzner is untested.
+**Status:** four individual Azure VMs (`p01`–`p04`) are prepared and tested ([preparation record](x11-remote-environment/README.md#public-preparation-record)). Hetzner is untested.
 
 ## Input
 
 - A repo and branch you may run in the chosen cloud. Start with the course repo if your own stack is not ready.
 - The repo's `.devcontainer/`, including `devcontainer.json`, `Dockerfile` and `setup.sh`; copy the course folder to a case repo and adapt its dependency step if needed.
-- Your assigned ID, the temporary course password and your row in [participant access](x11-remote-environment/access.md). On the main path you need no Azure account, RBAC role or Entra invitation: the facilitator deploys one VM per participant in the shared `agentic-engineering-2026` course resource group. SSH is restricted to an approved public source address: initially the facilitator's network, then the venue's network for the course.
+- Your assigned ID, the temporary course password and your row in [participant access](x11-remote-environment/access.md). You need no Azure account: the facilitator runs one VM per participant, and SSH is open only from the venue's network.
 - Your own Claude sign-in (IT-HUSET team seat or your own plan, D11) and a fine-grained GitHub token for the one course repo. Azure pays only for the VMs; model usage counts against your plan limits.
 - A small agent task with a concrete result and a real test command. For example, one already-approved story from your case, or a documentation correction plus the unchanged `todo-app` tests.
 - The [preparation kit](x11-remote-environment/README.md), including `azure.bicep` and `cloud-init.yaml`.
@@ -48,17 +48,17 @@ Write down whether the agent should be able to read `/opt/x11-host-only.txt` on 
 
 The host marker and `/var/run/docker.sock` are not mounted into the container. There is no Azure CLI login or VM managed identity. The agent can still read everything mounted into its container, including its own authenticated tools, and this template does not restrict outbound traffic. The NSG restricts incoming connections; it is not an egress policy. A successful host-file probe does not prove protection against every container escape.
 
-You can administer your own VM and Docker through its `course` account, outside the agent container. The identical username on another participant's VM is a separate account. Each participant gets an individual VM, container and model sign-in. The four temporary VMs share one course password. Multiple sessions on your own VM are allowed; coordinate their branches/worktrees and files if they edit concurrently.
+You can administer your own VM and Docker through its `course` account, outside the agent container. The four VMs share one course password, so anyone who has it can sign in to any course VM from the venue network, yours included, and reach the Claude sign-in and GitHub token in its container. Separation between participants rests on each using their own VM. That is why the GitHub token covers one repo and expires soon, and why you sign out in step 7. Multiple sessions on your own VM are allowed; coordinate their branches/worktrees and files if they edit concurrently.
 
 </details>
 
 ### 2. Connect
 
-Your facilitator has provisioned and prebuilt your VM ([kit steps 1–3](x11-remote-environment/README.md#1-set-the-temporary-course-password); the Bicep template and preparation record show how). Follow [participant access §1–2](x11-remote-environment/access.md#1-open-powershell-or-terminal): paste your plain SSH command in PowerShell or Terminal and enter the course password. Password hint: **The teacher's favorite country**. Do not log in to Azure from the VM or paste cloud-management credentials into an agent session.
+Your facilitator has provisioned and prebuilt your VM. Follow [participant access §1–2](x11-remote-environment/access.md#1-open-powershell-or-terminal): paste your plain SSH command in PowerShell or Terminal and enter the course password. Password hint: **The teacher's favorite country**. Do not log in to Azure from the VM or paste cloud-management credentials into an agent session.
 
 ### 3. Start the same development environment
 
-**Prepared environment:** the access guide opens the container directly. For the host checks in this exercise, use its collapsed “Open the VM host” instructions to start a separate host connection. **VM host:** enter the prepared repo path, check the recorded commit and inspect the existing container:
+Step 2 left you in the container. Open a second terminal and connect to the **VM host** with the collapsed “Open the VM host” command in [access.md](x11-remote-environment/access.md#2-paste-your-connection-command). **VM host:** enter the prepared repo, check the recorded commit and inspect the existing container:
 
 ```bash
 cd ~/course-repo
@@ -69,7 +69,7 @@ devcontainer --version
 docker ps
 ```
 
-Continue below with the mount inspection and your personal sign-ins. Do not clone into an existing `course-repo` or blindly recreate the prepared container. If it is missing or the recorded commit differs, ask the facilitator to resolve that before continuing.
+Do not clone into an existing `course-repo` or blindly recreate the prepared container. If it is missing or the recorded commit differs, ask the facilitator to resolve that before continuing.
 
 <details>
 <summary>Building from scratch or on the rebuild VM</summary>
@@ -91,9 +91,9 @@ devcontainer up --workspace-folder "$PWD"
 
 </details>
 
-Use the whole configuration. A plain `docker build .devcontainer` would omit the Features and `postCreateCommand`. The course setup script warns and continues when an install fails, so read its output; `up` succeeding is not the final gate.
+When you build, use the whole configuration. A plain `docker build .devcontainer` would omit the Features and `postCreateCommand`. The course setup script warns and continues when an install fails, so read its output; `up` succeeding is not the final gate.
 
-Before signing in, exit the container shell if needed and inspect the running container from the **VM host**. For the prepared environment, run `docker ps` on the VM host and identify your repo's running container; a fresh build also returns its ID in the successful `up` output:
+**VM host:** take your repo's container ID from `docker ps` (a fresh build also prints it in the `up` output) and inspect it:
 
 ```bash
 docker inspect <container-id> --format '{{.HostConfig.Privileged}} {{json .Mounts}}'
@@ -101,19 +101,7 @@ docker inspect <container-id> --format '{{.HostConfig.Privileged}} {{json .Mount
 
 Expect `false`, the workspace mount and the declared Claude configuration volume. Investigate unexpected mounts. Do not accept host `~/.ssh`, cloud credentials, the Docker socket or a privileged container. The CLI path does not require VS Code's automatic git-credential or SSH-agent forwarding.
 
-Enter the container, then keep all following agent commands there:
-
-```bash
-devcontainer exec --workspace-folder "$PWD" bash
-```
-
-**Container:** sign in as yourself to your chosen agent inside your own container. For Claude Code use `claude auth login`. Sign in to GitHub with a **fine-grained token for the one course repo** (Contents and Pull requests read/write), as in [access.md §3](x11-remote-environment/access.md#3-sign-in-inside-your-own-container), not a plain `gh auth login`, which grants `repo`, `read:org` and `gist` over all your repositories. Keep the token out of shell history, tracked files, a Dockerfile and cloud-init. Verify `gh auth status`, the agent's sign-in and the AndThen installation. Then run:
-
-```bash
-uv run check.py
-```
-
-A case repo uses its own setup check and real build/test commands. In the course repo, `check.py` must end `GREEN`; repair missing tools or authentication first. Before changing files, create your work branch from the prepared `x11-course` checkout: `git switch -c x11-work`.
+**Container** (your terminal from step 2; from the host, `devcontainer exec --workspace-folder "$PWD" bash` enters it): do everything in [access.md §3](x11-remote-environment/access.md#3-sign-in-inside-your-own-container) – git identity, `claude auth login`, a **fine-grained GitHub token for the one course repo** (not a plain `gh auth login`, which grants `repo`, `read:org` and `gist` over all your repositories), your own `origin` and the `x11-work` branch. Keep the token out of shell history, tracked files, a Dockerfile and cloud-init. In the course repo, `uv run check.py` must end `GREEN`; a case repo uses its own setup check and real build/test commands. Keep all following agent commands in the container.
 
 <details>
 <summary>Do we need another image?</summary>
@@ -138,10 +126,10 @@ uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
 docker inspect <container-id> --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
 ```
 
-**Your own computer:** copy that address into the forwarding target below. The example uses p01; use your own VM IP from the access guide:
+**Your own computer:** fill in that address and your VM's public IP from the [connection table](x11-remote-environment/access.md#connection-table):
 
 ```bash
-ssh -o StrictHostKeyChecking=accept-new -o ForwardAgent=no -N -L "127.0.0.1:8000:<container-private-ip>:8000" course@135.225.54.185
+ssh -o StrictHostKeyChecking=accept-new -o ForwardAgent=no -N -L "127.0.0.1:8000:<container-private-ip>:8000" course@<your-vm-ip>
 ```
 
 Open `http://localhost:8000` locally. Leave the tunnel open while using the app. No public app port or Docker port publication is needed. After a rebuild, resolve the new container address again. The app command is for `todo-app`; a case uses its own server and port.
@@ -222,7 +210,7 @@ A fresh host plus the recorded repo/configuration and explicit sign-ins produces
 
 ### 7. Close the resources
 
-Save code and proof outside the VMs and tell the facilitator that no job is active. Deallocation, group deletion and the Hetzner equivalent are in the kit's [operate](x11-remote-environment/README.md#4-operate-during-the-course) and [cleanup](x11-remote-environment/README.md#5-rebuild-proof-and-final-cleanup) sections.
+Save code and proof outside the VMs. **Container:** run `claude auth logout` and `gh auth logout`, then delete your fine-grained token on github.com (Settings → Developer settings → Personal access tokens). Tell the facilitator that no job is active. Deallocation, group deletion and the Hetzner equivalent are in the kit's [operate](x11-remote-environment/README.md#4-operate-during-the-course) and [cleanup](x11-remote-environment/README.md#5-rebuild-proof-and-final-cleanup) sections.
 
 ## Verify
 
@@ -233,10 +221,10 @@ Save code and proof outside the VMs and tell the facilitator that no job is acti
 - [ ] The deterministic check completes after disconnect with a retained log and exit `0`; the bounded agent task also survives closing SSH, and its returned result is checked.
 - [ ] Your own rebuild VM (`x11-pNN-rebuild`) reaches the same functional checks without copying hidden state from the first.
 - [ ] You use your assigned VM and its plain SSH password prompt; your model sign-in is inside your own container.
-- [ ] Work is saved outside the machines, billing ownership is known, and the facilitator confirms removal of the shared course resources after the course.
+- [ ] Work is saved outside the machines, you signed out and deleted your token, billing ownership is known, and the facilitator confirms removal of the shared course resources after the course.
 
 ## Sizing check
 
-Did a remote VM solve a real dependency on a laptop or a missing execution boundary? A supervised task that already runs comfortably in the local dev container may need no remote infrastructure. A short-lived course setup may be covered by Codespaces. Build a custom host image or platform only after this small environment shows a concrete bottleneck. Record one sizing-log line and, if appropriate, continue with [X5's unattended runs](x5-parallel-autonomy.md#going-further). After X5, [X12](x12-plan-to-pr.md) prepares a remote plan-to-PR job for AndThen ≥1.2.0, with its own release check and live rehearsal.
+Did a remote VM solve a real dependency on a laptop or a missing execution boundary? A supervised task that already runs comfortably in the local dev container may need no remote infrastructure. A short-lived course setup may be covered by Codespaces. Build a custom host image or platform only after this small environment shows a concrete bottleneck. If it did, continue with [X5's unattended runs](x5-parallel-autonomy.md#going-further). After X5, [X12](x12-plan-to-pr.md) turns a pushed plan into a PR on this VM; it is offered once its live rehearsal has passed.
 
 <sub>Stuck? Describe the symptom: “the container starts, but `check.py` reports missing tools” or “the job disappears after disconnect”. Keep the failing command and exit status.</sub>

@@ -32,7 +32,7 @@ Dra X10 när teamet arbetar i flera repon och agenten hela tiden frågar om det 
 - **Vad som gäller överallt** – en regel teamet har som inget repos `CLAUDE.md` bär
 - **Behövs** – två eller tre av era repon utpekade, åtkomst för alla, och klart besked om vad som får lämna arbetsgivarens nät
 
-> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Den bygger på X9: skillen och hookarna teamet skrev där är det pluginet bär. Ett team som hoppade över X9 kan använda exemplen i `labs/x9-harness-workshop/examples/`. PB §15 kallar harnesset ”a team asset, not a personal stash”. Förutsättningskollen kommer först: utan åtkomst till riktiga repon blir övningen en demo, inget bygge. Playbook: PB §13, PB §14, PB §15.
+> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Den bygger på X9: skillen och hookarna teamet skrev där är det pluginet bär. Ett team som hoppade över X9 kan använda exemplen i `labs/x9-harness-workshop/examples/`. PB §15 kallar harnesset ”a team asset, not a personal stash”. Förutsättningskollen kommer först: utan åtkomst till riktiga repon blir övningen en demo, inget bygge. På kursen räcker case-repot och deltagarrepot, med `team-home` på en teammedlems GitHub-konto. Playbook: PB §13, PB §14, PB §15.
 
 ---
 
@@ -62,7 +62,7 @@ personligt hem → `clarify` → `decide` → **`plan`** → `exec-plan` → `re
 | `plan` | S01 pekare och katalog, en färsk session hittar ett barnrepo. S02 ett plugin i en marketplace, installerat i ett barnrepo |
 | Pröva | Tre frågor i tre armar: `team-home`, ett personligt hem, inget av dem |
 
-> notes: Det personliga hemmet är steg 0, utan loop: agenten listar repona och gör ett utkast till tabellen, och var och en bestämmer raderna. När hemmen läggs sida vid sida får `clarify` sina första kandidater till regler, så teamet hittar inte på dem i intervjun. Strukturen är ett exempel: teamet bestämmer den i `decide`. AndThen lägger ADR:er i `docs/adrs/` som standard, så en `decisions/`-mapp kräver en rad i Project Document Index. Märk spridningsbeslutets dörrtyp: att byta när tio repon beror på det är dyrt. Pröva-steget jämför svaren och hur många filer agenten öppnade. Det avslöjande paret är `team-home` mot det personliga hemmet: teamregeln är det som skiljer dem. v2 (ett mallrepo, sessionsanteckningsflödet, den större mätningen) hör till casedagarna.
+> notes: Det personliga hemmet är steg 0, utan loop: agenten listar repona och gör ett utkast till tabellen, och var och en bestämmer raderna. När hemmen läggs sida vid sida får `clarify` sina första kandidater till regler, så teamet hittar inte på dem i intervjun. Strukturen är ett exempel: teamet bestämmer den i `decide`. AndThen lägger ADR:er i `docs/adrs/` som standard, så en `decisions/`-mapp kräver en rad i Project Document Index. Märk spridningsbeslutets dörrtyp: att byta när tio repon beror på det är dyrt. Pröva-steget kör en session per arm och jämför svaren och om agenten behövde leta. Det avslöjande paret är `team-home` mot det personliga hemmet: teamregeln är det som skiljer dem. v2 (ett mallrepo, sessionsanteckningsflödet, den större mätningen) hör till casedagarna.
 
 ---
 
@@ -82,7 +82,7 @@ personligt hem → `clarify` → `decide` → **`plan`** → `exec-plan` → `re
 - [ ] Var och ens hem laddas i ett barnrepo (`/context all`) och svarar på var ett annat repo ligger, utan att leta
 - [ ] En färsk session startad i `team-home` svarar på de tre frågorna utan att leta utanför `catalog/`: ingen Read, och ingen Bash `find`, `grep`, `rg`, `ls` eller `cat`
 - [ ] Pluginet är installerat i ett barnrepo: skillen körs, och en hook slår till
-- [ ] `AGENTS.md` är under 200 rader, och varje rad klarar provet i PB *Lär av felen*: inget annat kunde bära den, och den har dykt upp tre gånger
+- [ ] `AGENTS.md` är under 200 rader, och fem slumpvisa rader klarar provet i PB *Lär av felen*: inget annat kunde bära den, och den har dykt upp tre gånger
 - [ ] Varje ADR anger sin dörrtyp
 
 > notes: Facilitatorn ber om första punkten live. På macOS, Linux och WSL saknar Claude verktygen Grep och Glob som standard och söker via Bash, så sök- och listningsanrop i Bash räknas som att leta. En session som letar för att svara betyder att katalogen saknar det den behövde, och det är fyndet, inget misslyckande. Jämför med de två sessionerna startade utanför `team-home`, med och utan det personliga hemmet: skillnaderna är vad vart och ett gav.

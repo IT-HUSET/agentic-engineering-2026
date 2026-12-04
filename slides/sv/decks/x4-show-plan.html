@@ -33,7 +33,7 @@ Plocka in X4 när en godkänd `plan.json` ska nå någon som inte var med i sess
 - **En tracker** – teamet arbetar utifrån issues, så stories ska bli issues
 - **Inte för** – en ensam utvecklare som läser sin egen plan. `plan.json` och FIS-filerna räcker
 
-> notes: Triggern är en person eller ett system, inte en känsla: någon säger ”skicka mig planen”, eller teamets tavla ligger i issues på GitHub. Kör efter C2, när planen är godkänd, och före eller vid sidan av `exec-plan`. Under `Record: tracker` i `Issue Tracker`-dokumentet kör `ship` själv `tracker publish --dry-run` före pull requesten, så X4 är handversionen av det `ship` gör senare. Demon av flerstoryplanering (storlek, `plan.json`, `dependsOn`, `OVERSIZE:`) hör till F4. Upprepa den inte här. Playbook: PB §6.
+> notes: Triggern är en person eller ett system, inte en känsla: någon säger ”skicka mig planen”, eller teamets tavla ligger i issues på GitHub. Kör efter C2, när planen är godkänd, och före eller vid sidan av `exec-plan`. För en publicerad plan, eller under `Record: tracker` i `Issue Tracker`-dokumentet, kör `ship` själv `tracker publish --dry-run` före pull requesten, så X4 är handversionen av det `ship` gör senare. Demon av flerstoryplanering (storlek, `plan.json`, `dependsOn`, `OVERSIZE:`) hör till F4. Upprepa den inte här. Playbook: PB §6.
 
 ---
 
@@ -77,12 +77,12 @@ Plocka in X4 när en godkänd `plan.json` ska nå någon som inte var med i sess
 ```
 
 - **Den tar reda på trackern först** – läser `docs/ISSUE-TRACKER.md`. På GitHub behövs inget dokument: den går via `gh`, och `setup` är för en annan backend eller `Record: tracker`
-- **En överordnad issue och en underordnad per story** – den överordnade håller PRD:n och en `## Stories`-checklista. Varje underordnad heter `shared-lists S03 - <namn>` och har scope, intent, utfall, scenarier och `Blocked by:`
-- **`--dry-run` skriver ingenting** – den skriver ut varje issue som skulle skapas och vad varje uppdatering skulle ändra
+- **En överordnad issue och en underordnad per story** – den överordnade håller PRD:n och en `## Stories`-checklista. Varje underordnad heter `shared-lists S03 - <namn>` och har scope, intent, utfall, scenarier och `Blocked by:`, och länkas som sub-issue
+- **`--dry-run` skriver ingenting** – den skriver ut varje issue som skulle skapas, vad varje uppdatering skulle ändra och länkarna den skulle lägga till
 - **Den skarpa körningen frågar en gång** före den första skrivningen, och en omkörning uppdaterar samma issues
-- **Inga filsökvägar eller commits i någon issuetext** – båda är borta efter mergen
+- **Inga filsökvägar eller commits i den synliga texten** – båda är borta efter mergen
 
-> notes: **Demomoment (det som måste sitta).** Kör dry-run och läs upp en underordnad issue: scope, intent, utfall, scenarier utan Proof-rader och `Blocked by:` som stämmer med `dependsOn`. Peka sedan på det som med flit saknas: inga filsökvägar, inga commit-hashar, eftersom issuetexten måste överleva grenen. Gå skarpt i teamets eget case-repo, efter dry-run (D11). Den skarpa körningen frågar en gång eftersom den ersätter varje ändring som gjorts i trackern sedan förra publiceringen. Fallgrop: ingen `gh`-inloggning.
+> notes: **Demomoment (det som måste sitta).** Kör dry-run och läs upp en underordnad issue: scope, intent, utfall, scenarier utan Proof-rader och `Blocked by:` som stämmer med `dependsOn`. Peka sedan på det som med flit saknas: inga filsökvägar, inga commit-hashar, eftersom issuetexten måste överleva grenen. Gå skarpt i teamets eget case-repo, efter dry-run (D11). Den skarpa körningen frågar en gång eftersom den ersätter varje ändring som gjorts i trackern sedan förra publiceringen. Säg sidoeffekten rakt ut: ett ja skapar riktiga issues, och det finns ingen avpublicering, bara `gh issue close` eller, för en repoadmin, `gh issue delete`. Fallgrop: ingen `gh`-inloggning.
 
 ---
 
@@ -91,10 +91,10 @@ Plocka in X4 när en godkänd `plan.json` ska nå någon som inte var med i sess
 - [ ] Sidan ritar **varje story och varje `dependsOn`-kant** i `plan.json`. Räkna båda
 - [ ] Statusarna på sidan stämmer med `plan.json`, och sidan visar sin sökväg och sitt datum eller sin revision
 - [ ] Dry-run-förhandsvisningen har **en överordnad issue och en underordnad per story**, och varje `Blocked by:` stämmer med `dependsOn`
-- [ ] **Ingen filsökväg, commit eller kodsnutt** i någon issuetext
-- [ ] Skarp körning, bara i teamets case-repo: den överordnade issuens checklista länkar varje underordnad issue, och en andra körning ändrar ingenting
+- [ ] **Ingen filsökväg, commit eller kodsnutt** i den synliga texten i någon issue
+- [ ] Skarp körning, bara i teamets case-repo: den överordnade issuens checklista länkar varje underordnad issue, och en andra `--dry-run` föreslår ingen ändring
 
-> notes: Läs artefakterna, inte chatten. Att räkna är poängen: tio stories i `plan.json` och nio noder på sidan är en visualisering som ljuger. Dry-run är det billigaste stället att fånga ett felaktigt `Blocked by:` innan det blir offentligt. Kontrollen av omkörningen: kör det skarpa kommandot två gånger och räkna med ”found unchanged” för varje issue andra gången.
+> notes: Läs artefakterna, inte chatten. Att räkna är poängen: tio stories i `plan.json` och nio noder på sidan är en visualisering som ljuger. Dry-run är det billigaste stället att fånga ett felaktigt `Blocked by:` innan det blir offentligt. Den enda sökvägen i en issuetext är den dolda `andthen-projection`-raden, som en omkörning använder för att hitta issuen. Kontrollen av omkörningen: en andra `--dry-run` efter den skarpa körningen ska inte föreslå något att skapa eller ändra.
 
 ---
 
@@ -111,7 +111,7 @@ Du kan peka på en sida som stämmer med `plan.json` och, om teamet arbetar utif
 - Ett team som arbetar utifrån issues: `tracker publish`, dry-run först
 - Redigera aldrig trackern för att ändra planen
 
-> notes: Stäng på dimensioneringen och logga raden. Sidan är billig och ofta värd det för nästa läsare. En tracker är bara värd det när teamet arbetar utifrån issues, annars är den ett ställe till att hålla synkroniserat med planen, och synkningen går bara åt ett håll. Vidare: tillbaka in i caseloopen med `exec-plan`, en story i taget.
+> notes: Stäng på dimensioneringen som en fråga, utan loggrad (D47). Sidan är billig och ofta värd det för nästa läsare. En tracker är bara värd det när teamet arbetar utifrån issues, annars är den ett ställe till att hålla synkroniserat med planen, och synkningen går bara åt ett håll. Vidare: tillbaka in i caseloopen med `exec-plan`, en story i taget.
 
 </script>
     </section>

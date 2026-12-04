@@ -68,7 +68,7 @@ Tre nej: ingen karta. Domain Map är aldrig obligatorisk.
 - **Pivotala händelser** – de som ändrar tempo, ägarskap eller en invariant. De är kandidater till subdomängränser
 - **Två artefakter** – en rapport under `reviews/` i Agent Temp-platsen, och en board i `docs/models/event-storms/<slug>.json`. En senare körning på samma scope återupptar boarden
 
-> notes: **Demomoment (det som måste sitta).** Kör den och stanna vid gaten för event harvest. En generisk ”designa min arkitektur”-prompt hoppar till ett diagram, men här måste du bekräfta tidslinjen först. Mata rummet med delade listors händelser och låt dem diskutera vilka som är pivotala: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Visa sedan en hotspot: ”kan en Viewer tilldelas en todo?” är ett krav ni hittat. Det går till `clarify`, inte in i en gissning. På ett brownfieldcase utgår du från observerat beteende och `describe`-utdata från C1. Big Picture slutar med subdomänkandidater och ett nästa steg: `--mode subdomains`.
+> notes: **Demomoment (det som måste sitta).** Kör den och stanna vid gaten för event harvest. En generisk ”designa min arkitektur”-prompt hoppar till ett diagram, men här måste du bekräfta tidslinjen först. Mata rummet med delade listors händelser och låt dem diskutera vilka som är pivotala: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Visa sedan en hotspot: ”kan en Viewer tilldelas en todo?” är ett krav ni hittat. Det går till `clarify`, inte in i en gissning. På ett brownfieldcase utgår du från observerat beteende och `describe`-utdata från arkitekturkollen på dag 3. Big Picture slutar med subdomänkandidater och ett nästa steg: `--mode subdomains`.
 
 ---
 
@@ -119,7 +119,7 @@ Du kan peka på ett skriftligt svar på ”förtjänar detta en Domain Map?” o
 - En ny domän: event storming först
 - En omstridd gräns: `architecture --mode decompose`, inte hela domänen
 
-> notes: Stäng på dimensioneringen och logga raden. Att skära contexts för en feature är överarkitektur, så de flesta case besvarar första frågan med nej, och det är ett bra utfall av X3. Byggde teamet en karta är nästa steg `plan`, vars stories nu följer contexten. Kör `domain --mode glossary` igen så att ordlistan grupperas efter kartans bounded contexts.
+> notes: Stäng på dimensioneringen. Att skära contexts för en feature är överarkitektur, så de flesta case besvarar första frågan med nej, och det är ett bra utfall av X3. Byggde teamet en karta är nästa steg `plan`, vars stories nu följer contexten. Kör `domain --mode glossary` igen så att ordlistan grupperas efter kartans bounded contexts.
 
 </script>
     </section>

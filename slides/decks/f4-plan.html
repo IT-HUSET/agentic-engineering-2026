@@ -116,7 +116,7 @@ A spec you cannot verify against is not a contract. Check that:
 |---|---|
 | **Purpose** | Write the FIS contract an executor can run without asking |
 | **Reads** | A PRD directory, file, tracker item or request; `Product`, `Decisions`, the glossary |
-| **Writes** | `s01-<name>.md` per story and `plan.json` in the spec directory |
+| **Writes** | A FIS per story (`s01-<name>.md`, `s02-<name>.md`, …) and `plan.json` in the PRD's directory |
 | **Asks you** | A requirements round, then one Preflight question per decision still open; slice or keep on `OVERSIZE:` |
 | **Your call** | The story cut, each scenario's proof, the Preflight answers you ratify, the `Assumed:` readings you let stand |
 | **Ends with** | The stories, `Decided:`, `Assumed:`, then one `Next (fresh session):` line |
@@ -132,7 +132,7 @@ A spec you cannot verify against is not a contract. Check that:
 
 You have a verified contract. Next, in a fresh session: **`exec-plan <plan.json>`** implements every story against it and completes each only on proof that actually ran.
 
-> notes: One-line handoff. "Will the agent do the right thing?" was answered here, in the plan: implementation is now a checked, bounded activity. `plan` ends on an `exec-plan` command for a fresh session; where it names one story's FIS, the lab's order wins and F5 runs the whole plan (D42). Lab: `labs/foundation.md`, section F4.
+> notes: One-line handoff. "Will the agent do the right thing?" was answered here, in the plan: implementation is now a checked, bounded activity. `plan` ends on an `exec-plan` command for a fresh session, on story S01's FIS; the lab's order wins and F5 runs the whole plan (D42). Lab: `labs/foundation.md`, section F4.
 
 </script>
     </section>

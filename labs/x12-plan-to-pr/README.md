@@ -2,17 +2,17 @@
 
 ## Status
 
-**2026-11-16, not offered.** AndThen 1.2.0 is tagged `v1.2.0` (`cee221357d7fce0468581eba6974d9559dab4dda`, 2026-11-15) and exists on `origin/develop` only. `origin/main` is still 1.1.0, so participants who install the latest release get 1.1.0 until 1.2.0 is merged there (D9). The runner does not depend on that: it loads its own pinned checkout and rejects anything below 1.2.0.
+**2026-12-04, not offered.** No AndThen version is pinned. The runner does not use the participant's install: it loads its own checkout of the latest AndThen release (section 2), and the controller rejects anything below 1.2.0, the first release where `ship --auto` publishes.
 
-The `ship` skill at `v1.2.0` states that `--auto` authorises pushing the branch and opening the PR, and that incomplete publication ends `BLOCKED:`. That is a source check. The offline tests use fake tools; no model, PR, Actions runner or remote container has been exercised.
+Source checks at `v1.4.1`, the release on that date: the `ship` skill states that `--auto` authorises pushing the branch and opening the PR, and that incomplete publication ends `BLOCKED:`. The review report's finding headings, `## Remediation Status` bullets and the `Next (fresh session):` follow-up condition are the ones `run.py` parses. The offline tests use fake tools; no model, PR, Actions runner or remote container has been exercised.
 
-**Offer condition (D33):** the pinned `v1.2.0` is verified in the remote container, and the full-chain rehearsal in the [activation checklist](#activation-checklist-with-v120) has passed.
+**Offer condition (D33):** the full-chain rehearsal in the [activation checklist](#activation-checklist) has passed in the remote container, on the release the runner has installed. A later AndThen release can change what `ship` and the review report print, so after updating the checkout, repeat the publish-off run before publishing again.
 
 ## Whose runner
 
 **Decided 2026-11-16 (D33):** X12 is individual, like X11. Each participant runs it on their own X11 VM, in their own repo, with their own token from `claude setup-token`. Model use counts against the participant's own plan (IT-HUSET team seat or own plan, D11). There is no shared runner, shared token or team seat. A token is tied to the person who ran `setup-token` ([authentication](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token)); keep it a secret of that one repo and never share it. Anthropic points shared secrets to API keys, which is why a shared runner is out of scope.
 
-The facilitator may prepare the host paths and the pinned AndThen checkout in section 2 before the course. The participant then registers the runner and stores the two secrets.
+The facilitator may prepare the host paths and the runner's AndThen checkout in section 2 before the course. The participant then registers the runner and stores the two secrets.
 
 ## What it does
 
@@ -50,7 +50,7 @@ Before `ship` the controller requires the remote branch to still sit at the appr
 python3 -B -m unittest discover -s labs/x12-plan-to-pr -p 'test_*.py' -v
 ```
 
-Read the tests as the job contract. Find the case where the agent exits 0 but reports `BLOCKED`, and the case where a real check exits non-zero: neither may reach `ship`. The suite writes fixtures under `.agent_temp/x12-tests/`, cleans only its own, and uses neither model credentials nor the network. Its simulated 1.2.0 manifest is a fixture. It proves the controller's branching, not an agent's ability to implement or review a feature.
+Read the tests as the job contract. Find the case where the agent exits 0 but reports `BLOCKED`, and the case where a real check exits non-zero: neither may reach `ship`. The suite writes fixtures under `.agent_temp/x12-tests/`, cleans only its own, and uses neither model credentials nor the network. Its simulated 1.2.0 manifest is a fixture at the controller's minimum. It proves the controller's branching, not an agent's ability to implement or review a feature.
 
 ## 1. Prepare the trusted course repository
 
@@ -77,13 +77,14 @@ sudo install -d -o "$x12_runner_user" -g "$x12_runner_user" /var/lib/x12/state /
 sudo install -d -m 0755 /etc/x12
 ```
 
-Install AndThen at the pinned tag and record what resolved:
+Install the latest AndThen release, which is what the `main` branch holds, and record what resolved:
 
 ```bash
-git clone https://github.com/IT-HUSET/andthen.git /opt/x12/andthen
-git -C /opt/x12/andthen checkout --detach v1.2.0
-git -C /opt/x12/andthen rev-parse HEAD   # expect cee221357d7fce0468581eba6974d9559dab4dda
+git clone --branch main https://github.com/IT-HUSET/andthen.git /opt/x12/andthen
+git -C /opt/x12/andthen describe --tags   # the release tag, for example v1.4.1
 ```
+
+To move to a newer release later, run `git -C /opt/x12/andthen pull --ff-only` between jobs, never during one.
 
 The plugin is at `/opt/x12/andthen/plugin`; record its manifest version and the Claude Code version. Do not edit the checkout from a workload run. The container receives it read-only at `/opt/andthen`, and `--plugin-dir` selects it explicitly. The controller rejects a manifest older than 1.2.0 before any agent call, and each stage checks that the AndThen plugin loaded from that path. CLI-local plugins replace same-name marketplace plugins, but managed `enabledPlugins` policy can prevent an override; check the startup metadata in the rehearsal.
 
@@ -133,7 +134,7 @@ Every stage starts with `--permission-mode auto` ([permission modes](https://cod
 - **Availability.** Auto mode needs a supported model and plan, and an organisation can disable it. When unavailable, the session starts in Manual mode, where unlisted calls are denied, so the first stage stops on a denial instead of running unreviewed. Confirm in the rehearsal that `auto` is active.
 - The classifier is a second model, not a guarantee. The dedicated VM/container and your own repo remain the boundary. Never use the kit in a container with unrelated personal or cloud credentials.
 
-**Open hardening item.** Without `--bare`, `claude -p` runs the hooks in the workload's committed `.claude/settings.json` and connects its `.mcp.json` servers, even in a folder it never trusted ([permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder)). `--setting-sources user --strict-mcp-config` would skip both. They are not added, because the docs do not say that the fence passed through `--settings` still applies under `--setting-sources user`, or that project skills and the role agents installed by `init` keep loading (their frontmatter hooks still run). The pinned AndThen plugin ships no hooks or MCP servers, so it would not be affected. To close this item, rehearse the flags on a copy of a stage's argv and check that `system/init` still shows the one pinned plugin and that a deny rule from `settings.example.json` still denies.
+**Open hardening item.** Without `--bare`, `claude -p` runs the hooks in the workload's committed `.claude/settings.json` and connects its `.mcp.json` servers, even in a folder it never trusted ([permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder)). `--setting-sources user --strict-mcp-config` would skip both. They are not added, because the docs do not say that the fence passed through `--settings` still applies under `--setting-sources user`, or that project skills and the role agents installed by `init` keep loading (their frontmatter hooks still run). The AndThen plugin ships no hooks or MCP servers, so it would not be affected. To close this item, rehearse the flags on a copy of a stage's argv and check that `system/init` still shows the one AndThen plugin from `plugin_dir` and that a deny rule from `settings.example.json` still denies.
 
 ## 4. Dispatch and inspect
 
@@ -156,7 +157,7 @@ The wrapper schema in `run.py` asks the agent to project the skill's result into
 
 The confirmation review is a delta review: it covers the work since the fix round's revision and the findings still open, not the whole plan again.
 
-The `ship` prompt says to keep the plan bundle and design folders, and the job stops if `plan.json` is gone afterwards. `ship --auto` may take its own recommendation to delete a ready plan's bundle (`v1.2.0` ship, step 5), so observe in the rehearsal whether the instruction holds.
+The `ship` prompt says to keep the plan bundle and design folders, and the job stops if `plan.json` is gone afterwards. `ship --auto` may take its own recommendation to delete a ready plan's bundle (`ship`, step 5), so observe in the rehearsal whether the instruction holds.
 
 ## 5. Failure and retention
 
@@ -167,13 +168,13 @@ The `ship` prompt says to keep the plan bundle and design folders, and the job s
 - A failure during or after `ship` can leave a pushed branch or PR while the job reports `blocked`. Inspect GitHub before retrying. The controller marks `published` only after one open PR into the base at the final head SHA, a present `plan.json`, a clean tree and passing post-ship checks.
 - Archive the owned work and proof before the operator removes that job's container, workspace and volumes. Remove only resources named in the job directory. Do not sweep the VM while another job is using it. X11's provider cleanup still applies.
 
-## Activation checklist with v1.2.0
+## Activation checklist
 
 - [ ] You have your own runner on your own X11 VM, your own repo and your own `setup-token` token ([Whose runner](#whose-runner)).
-- [ ] Install `v1.2.0` at `/opt/x12/andthen` as in section 2. Confirm `rev-parse HEAD` is `cee221357d7fce0468581eba6974d9559dab4dda`, read its `ship` skill and plugin README, and record the manifest and Claude Code versions.
+- [ ] Install the latest AndThen release at `/opt/x12/andthen` as in section 2. Read that release's `ship` skill and plugin README, and record the release tag, the manifest version and the Claude Code version.
 - [ ] Re-run the offline suite. Validate the copied workflow with actionlint and ShellCheck, including the `x12` label. Pin reviewed action revisions per the organisation's policy.
 - [ ] Rehearse the real VM service account, full devcontainer build, mounts, state UID, plugin `system/init` metadata, that auto mode is active and nothing is denied (`permission_denials` empty), `claude auth status` with only the subscription token set, the Git helper and every application check.
-- [ ] Run one bounded plan with publish off. Compare each structured projection with its native reports. Confirm the loop ended on a hand-off, all three lenses ran and the report parser matches 1.2.0.
+- [ ] Run one bounded plan with publish off. Compare each structured projection with its native reports. Confirm the loop ended on a hand-off, all three lenses ran and the report parser matches the installed release.
 - [ ] On a disposable branch, tick publish. Confirm `ship --auto` opens the expected PR, note whether it kept or deleted the bundle, and check the PR reports real checks. The facilitator reads C4 on GitHub; merging stays human.
 - [ ] Run a red check, a semantic `BLOCKED`, an unavailable lens or plugin, an exhausted loop, a CRITICAL/HIGH finding left `DEFERRED`, a duplicate dispatch and a remote advance. None may reach `ship`; inspect any partial publication.
 - [ ] Disconnect the client during a live job: the runner finishes and keeps its result. A disconnected client differs from a stopped VM.
@@ -186,4 +187,4 @@ The `ship` prompt says to keep the plan bundle and design folders, and the job s
 - [CLI reference](https://code.claude.com/docs/en/cli-reference), [permission modes](https://code.claude.com/docs/en/permission-modes), [plugin name conflicts](https://code.claude.com/docs/en/plugins/loading#name-conflicts): `--plugin-dir`, `--json-schema`, `--max-budget-usd`, `auto`, managed plugin precedence.
 - [Dev Container CLI](https://github.com/devcontainers/cli), [CLI source](https://github.com/devcontainers/cli/blob/main/src/spec-node/devContainersSpecCLI.ts), [configuration source](https://github.com/devcontainers/cli/blob/main/src/spec-node/configContainer.ts): `up`, `--override-config`, original config-path resolution. The CLI `--mount` takes no `readonly`; the template uses Docker `runArgs` mounts.
 - [Manual workflow dispatch](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), [self-hosted runner communication](https://docs.github.com/en/actions/reference/runners/self-hosted-runners), [GitHub token behaviour](https://docs.github.com/en/actions/concepts/security/github_token).
-- AndThen at `v1.2.0`: [plugin README](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/README.md), [plan schema](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/references/plan-schema.md), [review report template](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/skills/review/references/report-template.md), [COOKBOOK: review and fix until clean](https://github.com/IT-HUSET/andthen/blob/v1.2.0/COOKBOOK.md#review-and-fix-until-clean-from-a-coordinating-session). The 1.1.0 contracts informed the review parsing; the activation checks must still exercise 1.2.0.
+- AndThen, latest release: [plugin README](https://github.com/IT-HUSET/andthen/blob/main/plugin/README.md), [plan schema](https://github.com/IT-HUSET/andthen/blob/main/plugin/references/plan-schema.md), [review report template](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/review/references/report-template.md), [COOKBOOK: review and fix until clean](https://github.com/IT-HUSET/andthen/blob/main/COOKBOOK.md#review-and-fix-until-clean-from-a-coordinating-session). The activation checks must exercise the release the runner has installed.

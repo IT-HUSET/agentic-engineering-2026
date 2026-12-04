@@ -27,14 +27,14 @@
 
 `clarify` → **`ui-ux-design`** → `plan` → `exec-plan` → `review`
 
-Ställ en fråga först: **har caset en UI-yta?** Plocka in X2 när:
+Ställ en fråga först: **har caset en UI-yta?** MVP:ns wireframes görs i casearbetets steg 6, inte i X2. Plocka in X2 när caset behöver mer:
 
-- **Skärmar i PRD:n** – kraven nämner sidor, dialoger eller tillstånd som ingen wireframe täcker
-- **Design först** – PRD:ns Decisions Log lägger design före planeringen, och `clarify` avslutar med att peka på `ui-ux-design` och be om ett designsystem först. För en eller två skärmar: ändra raden till en wireframebegäran
-- **UI-stories på väg** – `plan` kommer att skära stories som ändrar skärmar, och `exec-plan` validerar dem visuellt
+- **En bred yta** – många skärmar som ska dela ett utseende: ett designsystem, sedan klickbara mockups
+- **En byggd skärm att kontrollera** – en UI-story är byggd, och ingen har jämfört den med sin wireframe eller mockup
+- **Nya skärmar utanför casearbetet** – PRD:n nämner sidor, dialoger eller tillstånd som ingen wireframe täcker
 - **Inte för** – ett API, ett skript eller en logikändring. Hoppa över hela posten. Gaten är lektionen
 
-> notes: Det här är katalogposten med en gate som kommer före triggern. Att kunna den handlar mest om att veta när man hoppar över den. Ett team med ett rent API-case ska höra ”hoppa över X2” och känna sig bekväma med det. Delade listor passar: en delningsdialog, en medlemslista, behörighetsbadges och toasts, allt Shoelacekomponenter i `todo-app`. Observerbara fakta: skärmar nämnda i `prd.md`, ingen `docs/wireframes/<feature>/` för dem, eller raden ”design först” från `clarify`. Den raden ber om designsystemsläget först där projektet saknar ett, vilket är överdimensionerat för en dialog: ändra den inklistrade raden till en wireframebegäran när ytan är en eller två skärmar. När dessa fakta finns kan facilitatorn tipsa teamet om X2 (D17). Playbook: PB §8.
+> notes: Det här är katalogposten med en gate som kommer före triggern. Att kunna den handlar mest om att veta när man hoppar över den. Ett team med ett rent API-case ska höra ”hoppa över X2” och känna sig bekväma med det. Sedan D45 gör varje UI-case wireframes för MVP:ns skärmar i casearbetets steg 6, före C2, så X2 börjar där det steget slutar: designsystem och mockups, och `visual-validation` på det som byggts. Observerbara fakta: ett case med många skärmar och ingen `docs/design-system/`, en byggd UI-story utan `docs/VISUAL-VALIDATION.md` eller utan valideringskörning, eller skärmar i en PRD som ingen `docs/wireframes/<feature>/` täcker. När dessa fakta finns kan facilitatorn tipsa teamet om X2 (D17). Delade listor är reserven för den som vill öva: en delningsdialog, en medlemslista, behörighetsbadges och toasts, allt Shoelacekomponenter i `todo-app`. Playbook: PB §8.
 
 ---
 
@@ -68,7 +68,7 @@ Ett implicit UI glider iväg. Agenten hittar på en layout, döper en kontroll p
 - **En kedja körs i den ordning du anger** – research matar designsystemet, vars tokens mockuperna byggs av
 - **Nästa steg** – `plan` på PRD:n, som för in skärmarna i planens stories
 
-> notes: **Demomoment.** Kör wireframeprompten för delningsdialogen bredvid en handskiss som rummet gjort först. Visa `page-inventory.md`: varje sida och varje tillstånd har en egen rad, och skillen måste täcka alla (100 % sidtäckning). Öppna `index.html`, navigeringssidan. Säg sedan vad den inte gör. Den skriver ingen kod, och en wireframe från skillen är en layout och inget utlåtande om vilken Shoelacekomponent som passar. Ställ den frågan själv. Validering av wireframes kräver webbläsarautomation. Saknas den rapporterar skillen valideringen som inte körd och säger varför. En manuellt öppnad webbläsare räknas inte. Fallgrop: pixelperfekta wireframes. Lo-fi är poängen. Hi-fi-steget är mockupläget, och det kräver designsystemet först.
+> notes: Ingen livekörning på den här bilden: teamen körde wireframes själva i casearbetets steg 6 (D45). Öppna i stället ett teams `page-inventory.md`: varje sida och varje tillstånd har en egen rad, och skillen måste täcka alla (100 % sidtäckning). Öppna teamets `index.html`, navigeringssidan. Säg sedan vad skillen inte gör. Den skriver ingen kod, och en wireframe från skillen är en layout och inget utlåtande om vilken Shoelacekomponent som passar. Ställ den frågan själv. Validering av wireframes kräver webbläsarautomation. Saknas den rapporterar skillen valideringen som inte körd och säger varför. En manuellt öppnad webbläsare räknas inte. Fallgrop: pixelperfekta wireframes. Lo-fi är poängen. Hi-fi-steget är mockupläget, och det kräver designsystemet först.
 
 ---
 
@@ -82,12 +82,12 @@ Ett implicit UI glider iväg. Agenten hittar på en layout, döper en kontroll p
 /andthen:visual-validation "share dialog, empty and error states, mobile and desktop" docs/wireframes/shared-lists/
 ```
 
-- **Setup en gång** – skillen startar appen, visar att en capture fungerar och skriver `docs/VISUAL-VALIDATION.md`: startkommando, captureverktyg, rutter och tillstånd, brytpunkter, referenser. Bara det som körts skrivs ner
+- **Setup en gång** – skillen startar appen, provar varje sätt att ta skärmbilder och skriver `docs/VISUAL-VALIDATION.md`: startkommando, capturekommandon, rutter och tillstånd, brytpunkter, referenser. Bara beprövade kommandon skrivs in, och en vy den inte kunde fånga listas som en lucka
 - **Skillnader före dom** – per region listar skillen varje synlig skillnad mot referensen och klassificerar sedan P1, P2 eller P3
-- **P1 och P2 blockerar**, P3 rapporteras. En bild skillen inte kan läsa blir `not judged`, aldrig godkänd
+- **P1 och P2 fäller den**, P3 rapporteras. En vy utan användbar skärmbild blir `not judged`, och domen blir ofullständig, aldrig godkänd
 - **`exec-plan` kör den för UI-stories** – en granskare med färsk kontext tar skärmbilder av de skärmar storyn rörde. X2 är handversionen
 
-> notes: Visa en byggd skärm mot sin egen features mockup, annars dess wireframe, och låt rummet läsa skillnadslistan innan de ser domen. Mekaniken: en visionmodell sänker upplösningen på det den får, så varje bild visar en region i viewportstorlek, och referens och bygge är separata bilder. En klippt kant i en sammansatt bild ser fin ut. Därför tar skillen skärmbilder per region och skriver `not judged` i stället för att godkänna. Setup erbjuds också av `init` när den hittar ett UI som går att starta, så team som körde `init` i C1 kan redan ha dokumentet. Utan dokumentet räknar varje körning själv ut hur skärmbilderna ska tas och säger det, och resultaten blir mindre jämförbara mellan körningar.
+> notes: **Demomoment.** Kör den på en skärm som ett team har byggt i sitt case, mot teamets wireframe från steg 6, och låt rummet läsa skillnadslistan innan de ser domen. Skillen jämför en skärm med sin egen features mockup, annars dess wireframe. Reserv om inget team har en byggd skärm: kör wireframeprompten från bild 3 för labbappens delningsdialog, bredvid en handskiss som rummet gjort först. Mekaniken: en visionmodell sänker upplösningen på det den får, så varje bild visar en region i viewportstorlek, och referens och bygge är separata bilder. En klippt kant i en sammansatt bild ser fin ut. Därför tar skillen skärmbilder per region och skriver `not judged` i stället för att godkänna. Setup erbjuds också av `init` när den hittar ett UI som går att starta, så team som körde `init` i C1 kan redan ha dokumentet. Utan dokumentet räknar varje körning själv ut hur skärmbilderna ska tas och säger det, och resultaten blir mindre jämförbara mellan körningar.
 
 ---
 
@@ -109,7 +109,7 @@ Ett implicit UI glider iväg. Agenten hittar på en layout, döper en kontroll p
 
 ## Klart när skärmarna är designade och bygget stämmer
 
-Du har wireframes för varje skärm i scope och en visual-validation-rapport utan öppna P1 eller P2 för det byggda UI:t.
+Du har den design ytan förtjänade utöver MVP:ns wireframes, om någon, och en visual-validation-rapport utan öppna P1 eller P2 för det byggda UI:t.
 
 **Dimensioneringskoll**
 - Ingen UI-yta: inget av det här körs
@@ -118,7 +118,7 @@ Du har wireframes för varje skärm i scope och en visual-validation-rapport uta
 - Skärmar som ska godkännas i produktens utseende: mockups, efter designsystemet
 - Aldrig som en fas efter koden
 
-> notes: Stäng på dialen och logga raden: rätt, för mycket eller för lite. Ett designsystem för en dialog är UI-versionen av en ADR för ett stavfel. Det omvända felet är lika vanligt: ingen wireframe, sedan hittar agenten på det tomma tillståndet. Design hör hemma före koden, innan C2, inte efter den första storyn.
+> notes: Stäng på dimensioneringen som en fråga: rätt, för mycket eller för lite? Ingen loggrad (D47). Ett designsystem för en dialog är UI-versionen av en ADR för ett stavfel. Det omvända felet är lika vanligt: ingen wireframe, sedan hittar agenten på det tomma tillståndet. Design hör hemma före koden, innan C2, inte efter den första storyn.
 
 </script>
     </section>

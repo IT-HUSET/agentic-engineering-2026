@@ -32,7 +32,7 @@ Pull X10 when your team works across several repos and the agent keeps asking wh
 - **What applies everywhere** – a rule the team holds that no repo's `CLAUDE.md` carries
 - **Needs** – two or three of your repos named, access for everyone, and a clear answer on what may leave your employer's network
 
-> notes: Pulled by the team, never assigned (D17). It builds on X9: the skill and hooks the team wrote there are what the plugin carries. A team that skipped X9 can use the examples in `labs/x9-harness-workshop/examples/`. PB §15 calls the harness "a team asset, not a personal stash". The prerequisite check comes first: without access to real repos, the exercise is a demo, not a build. Playbook: PB §13, PB §14, PB §15.
+> notes: Pulled by the team, never assigned (D17). It builds on X9: the skill and hooks the team wrote there are what the plugin carries. A team that skipped X9 can use the examples in `labs/x9-harness-workshop/examples/`. PB §15 calls the harness "a team asset, not a personal stash". The prerequisite check comes first: without access to real repos, the exercise is a demo, not a build. At the course, the case repo and the participant repo are enough, with `team-home` on a teammate's GitHub account. Playbook: PB §13, PB §14, PB §15.
 
 ---
 
@@ -62,7 +62,7 @@ personal home → `clarify` → `decide` → **`plan`** → `exec-plan` → `rev
 | `plan` | S01 pointers and catalog, a fresh session finds a child repo. S02 a plugin in a marketplace, installed in a child repo |
 | Try it | Three questions in three arms: `team-home`, a personal home, neither |
 
-> notes: The personal home is step 0, without the loop: the agent lists the repos and drafts the table, and each person decides the lines. Putting the homes side by side gives `clarify` its first candidate rules, so the team does not invent them in the interview. The structure is an example: the team decides it in `decide`. AndThen puts ADRs in `docs/adrs/` by default, so a `decisions/` folder needs a row in the Project Document Index. Mark the spreading decision's door type: changing it once ten repos depend on it is expensive. The try-it step compares the answers and how many files the agent opened. The telling pair is `team-home` against the personal home: the team rule is what separates them. v2 (a golden-path template repo, the session-note flow, the larger measurement) belongs to the case days.
+> notes: The personal home is step 0, without the loop: the agent lists the repos and drafts the table, and each person decides the lines. Putting the homes side by side gives `clarify` its first candidate rules, so the team does not invent them in the interview. The structure is an example: the team decides it in `decide`. AndThen puts ADRs in `docs/adrs/` by default, so a `decisions/` folder needs a row in the Project Document Index. Mark the spreading decision's door type: changing it once ten repos depend on it is expensive. The try-it step runs one session per arm and compares the answers and whether the agent had to go looking. The telling pair is `team-home` against the personal home: the team rule is what separates them. v2 (a golden-path template repo, the session-note flow, the larger measurement) belongs to the case days.
 
 ---
 
@@ -82,7 +82,7 @@ personal home → `clarify` → `decide` → **`plan`** → `exec-plan` → `rev
 - [ ] Each person's home loads in a child repo (`/context all`) and answers where another repo is, without searching
 - [ ] A fresh session started in `team-home` answers the three questions with no exploration outside `catalog/`: no Read, and no Bash `find`, `grep`, `rg`, `ls` or `cat`
 - [ ] The plugin is installed in a child repo: the skill runs, and a hook fires
-- [ ] `AGENTS.md` is under 200 lines, and every line passes the test in PB *Learn from errors*: nothing else could carry it, and it came up three times
+- [ ] `AGENTS.md` is under 200 lines, and five random lines pass the test in PB *Learn from errors*: nothing else could carry it, and it came up three times
 - [ ] Each ADR states its door type
 
 > notes: The facilitator asks for the first item live. On macOS, Linux and WSL Claude has no Grep or Glob tool by default and searches through Bash, so Bash search and listing calls count as exploring. A session that explores to answer means the catalog is missing what it needed, and that is the finding, not a failure. Compare with the two sessions started outside `team-home`, with and without the personal home: the differences are what each one bought.

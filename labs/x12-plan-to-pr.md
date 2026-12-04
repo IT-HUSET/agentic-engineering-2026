@@ -37,8 +37,9 @@ Once, on your VM and repo:
 
 - Register a self-hosted runner for your repo with the label `x12`.
 - Run `claude setup-token` yourself and store its output as the repo secret `X12_CLAUDE_CODE_OAUTH_TOKEN`. Store your fine-grained GitHub token, limited to this repo, as `X12_GITHUB_TOKEN`. Never put a token in a file or a prompt.
+- Add the repo variables `X12_REPOSITORY` (your `owner/repo`), `X12_GIT_NAME` and `X12_GIT_EMAIL`. Without `X12_REPOSITORY` the job is skipped.
 - Put your repo, base branch and the commands that prove your app in `/etc/x12/config.json`.
-- Commit the workflow template to your default branch.
+- Commit the workflow template to your default branch as `.github/workflows/x12-plan-to-pr.yml`.
 
 ### 2. Push an approved plan
 
@@ -50,7 +51,7 @@ In your repo, open Actions, choose **X12 plan to PR** and **Run workflow** with 
 
 ### 4. Read the run record
 
-When the job ends, download its `x12-…` artifact and open `status.json` under `evidence/`. Read `status`, `reason`, the stage list, `reviewed_sha` and `pr_url`, then the review report next to it. Answer: where did it stop or finish, and is that what you predicted?
+When the job ends, download its `x12-…` artifact and open `status.json` at its top level. Read `status`, `reason`, the stage list, `reviewed_sha` and `pr_url`, then the review reports in the `fix-NN/` and `review-NN/` folders beside it. Answer: where did it stop or finish, and is that what you predicted?
 
 ### 5. Try one failure path
 
@@ -59,18 +60,18 @@ Pick one on a throwaway branch. Note what happened and where the evidence is.
 | Probe | Expected |
 |---|---|
 | Dispatch the same branch, SHA and plan again after the PR exists | A stop before any agent call. No second PR |
-| Dispatch an earlier commit of your branch, not its tip | Stops before `ship`; nothing is overwritten |
+| Dispatch an earlier commit of your branch, not its tip | A stop before any agent call; nothing is overwritten |
 | Cancel the job while it runs | The container stops, your work stays on the VM and `status.json` stays `running` |
 
 ### 6. Review the result as a person
 
-Open the PR. Rerun one story's proof command for C3. For C4, trace the outcomes to executed proof and read the review and the PR's intent, risks and door type. A green job and an open PR approve nothing. Record one change to your unattended-run policy, then clean up as X11 describes.
+Open the PR. Here it exists before C4, the reverse of case work, where C4 comes before `ship`. Rerun one story's proof command for C3. For C4, trace the outcomes to executed proof and read the review and the PR's intent, risks and door type. A green job and an open PR approve nothing. Record one change to your unattended-run policy, then clean up as X11 describes.
 
 ## Verify
 
 - [ ] The approved SHA, plan path and target branch were recorded before you started.
 - [ ] You can name the stage and the reason from `status.json` alone.
-- [ ] The PR keeps the plan and review evidence, and every story has executed proof.
+- [ ] The PR keeps the plan bundle and states each story's executed proof; the review reports are in the run artifact.
 - [ ] Your failure probe stopped before `ship` or left no duplicate.
 - [ ] You decided on C3, C4 and merge yourself.
 
@@ -86,4 +87,4 @@ Add a push trigger or a webhook only after the manual path passes. Decide what s
 
 - [GitHub: manually running a workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), [self-hosted runners](https://docs.github.com/en/actions/reference/runners/self-hosted-runners).
 - [Claude Code: headless](https://code.claude.com/docs/en/headless), [permission modes](https://code.claude.com/docs/en/permission-modes), [authentication](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token).
-- AndThen at `v1.2.0`: [`exec-plan`](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/skills/exec-plan/SKILL.md), [`review`](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/skills/review/SKILL.md), [`ship`](https://github.com/IT-HUSET/andthen/blob/v1.2.0/plugin/skills/ship/SKILL.md).
+- AndThen, latest release: [`exec-plan`](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/exec-plan/SKILL.md), [`review`](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/review/SKILL.md), [`ship`](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/ship/SKILL.md).

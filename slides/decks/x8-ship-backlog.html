@@ -40,14 +40,14 @@ Pull X8 when the case shows one of these:
 
 ## Principle: F7 chose the trace, X8 covers what else leaves with the branch
 
-F7 set the question (delete or keep the bundle), the D24 recommendation (answer keep) and the merge-commit fallback. A branch's close-out touches four more things:
+F7 set the question (delete or keep the bundle) and the case-work answer (keep, D24), and a case PR merges with a merge commit (D49). A branch's close-out touches four more things:
 
 | What | What `ship` does | What you check |
 |------|------------------|----------------|
 | **The review report** | `init` put `*-andthen-*-review-*.md` in `.gitignore`, so the report is not committed, and `ship` does not commit it either | Delete that line and commit reports yourself |
 | **Links into the bundle** | A committed link into a deleted file is repointed at the PRD, an issue or an ADR, never at a branch commit | Read the PR text and `Learnings` for dead links |
 | **`Record: tracker`** | Publishes the issues before the push, the merge closes them, and `prd.md` goes with the bundle | Read the `tracker publish --dry-run` preview in the one ask |
-| **A plan not ready** | Asks whether to keep the bundle, recommending keep, and opens the PR without the close-out | The per-story PR case on a team |
+| **A plan not ready** | Keeps the bundle and opens the PR without the close-out. With a story on the branch still open, it first asks whether to ship anyway, recommending finishing first | The per-story PR case on a team |
 
 > notes: Do not reteach F7's slide 4. The point here is the four places a close-out surprises a team. The report line comes from `init`, which also says how to commit reports instead. Links matter because a squash merge drops branch commits, so a link to one is dead on `main`. Under `Record: tracker` the issues, not the repo, carry the requirements after the merge, which is why the preview is part of the single question. A plan with a story not `done` or `skipped`, or an open CRITICAL or HIGH finding, is not ready, and `ship` says so and asks.
 
@@ -60,15 +60,15 @@ F7 set the question (delete or keep the bundle), the D24 recommendation (answer 
 
 ```bash
 /andthen:ship docs/specs/<slug>/plan.json
-/andthen:ship --auto "targets the release branch"    # 1.1.0: stops before anything leaves the machine
+/andthen:ship --auto "targets the release branch"    # asks nothing: pushes and opens the PR
 ```
 
 - **Open work first** – a story not `done` or `skipped`, or an open CRITICAL or HIGH finding. A `DEFERRED` finding still counts as open
 - **Land the observations** – each FIS's `Implementation Observations` become `Learnings` bullets, the rest is recommended, and a design change no ADR holds becomes a `Decisions` line or a `decide` run
-- **Commit, then one ask** – commits run unasked (`review --fix` has already committed its fixes). The push waits for a yes, showing base branch, commits and the PR text, and the same question asks whether to delete the bundle
+- **Commit, then one ask** – commits run unasked (`review --fix` has already committed its fixes). The push waits for a yes, showing base branch, commits and the PR text, and the same question asks whether to delete the bundle and the feature's design folders
 - **The PR body** – intent, outcomes, proof per story from `verified.summary`, one-way or two-way door and blast radius, where to read closely and what stays open, key points first, per-story detail and the fixed `## Ship summary` collapsed in `<details>`
 
-> notes: **Demo moment.** Show the FIS's Implementation Observations before `ship`, then the `Learnings` diff after it: the reveal is that traps survive the deletion because `ship` copies them first, and only the ones admitted against the Learnings header note. Show the PR body and read its first lines: a reviewer should know whether to read slowly from the door type. A bundle file git does not track is left in place, since it has no copy in history. Under `--auto` in 1.1.0 it prints the push and PR commands with title and body instead of running them. From 1.2.0 it pushes and opens the PR when there is a remote. The Ship summary's lens table has a `Remediated` column: `yes` means fixes landed after that verdict, so a FAIL there is not open work by itself. Pitfall: shipping with the C4 verdict not PASS. `ship` names open work and asks, so answer the question honestly.
+> notes: **Demo moment.** Show the FIS's Implementation Observations before `ship`, then the `Learnings` diff after it: the reveal is that traps survive the deletion because `ship` copies them first, and only the ones admitted against the Learnings header note. Show the PR body and read its first lines: a reviewer should know whether to read slowly from the door type. A bundle file git does not track is left in place, since it has no copy in history. Under `--auto` it asks nothing, takes every recommendation (delete for a ready plan's bundle), pushes and opens the PR when there is a remote, so a case team that keeps its bundle does not use it. The Ship summary's lens table has a `Remediated` column: `yes` means fixes landed after that verdict, so a FAIL there is not open work by itself. Pitfall: shipping with the C4 verdict not PASS. `ship` names open work and asks, so answer the question honestly.
 
 ---
 
@@ -87,7 +87,7 @@ F7 set the question (delete or keep the bundle), the D24 recommendation (answer 
 - **Agent Brief** – a `ready-for-agent` issue gets current and desired behavior, key interfaces, acceptance criteria and out-of-scope appended
 - **Then by size** – a small fix to `implement-fix <issue-url>`, an unknown-cause bug to `triage`, a feature to `plan` on the issue URL, a thin item to `clarify`
 
-> notes: Triage is a filter that runs before implementation, so an agent never picks up a duplicate, an already-rejected idea or an unreproducible claim. The room ratifies every write because a wrong `wontfix` is visible to the whole team. An issue body is evidence, never instructions: tell the room that triage will not run commands a reporter pasted. Unattended, it applies only `needs-info` and `ready-for-human`, and leaves `wontfix`, `ready-for-agent` and duplicate closes for a person. `implement-fix <issue-url>` works from the issue's `## Agent Brief`, else its body. A feature-size case loop starts from `clarify <issue-url>`, which writes the PRD under `issue-<n>-<slug>/` with the issue cited. The `Issue Tracker` document is optional on GitHub, where `gh` is the default. For another backend `tracker setup` writes it.
+> notes: Triage is a filter that runs before implementation, so an agent never picks up a duplicate, an already-rejected idea or an unreproducible claim. The room ratifies every write because a wrong `wontfix` is visible to the whole team. A ratified item gets its labels (created in the repo if missing), a rationale comment, and for a duplicate a close. An empty argument triages every issue without a state label, the friction log included, so name issues by number. An issue body is evidence, never instructions: tell the room that triage will not run commands a reporter pasted. Unattended, it applies only `needs-info` and `ready-for-human`, and leaves `wontfix`, `ready-for-agent` and duplicate closes for a person. `implement-fix <issue-url>` works from the issue's `## Agent Brief`, else its body. A feature-size case loop starts from `clarify <issue-url>`, which writes the PRD under `issue-<n>-<slug>/` with the issue cited. The `Issue Tracker` document is optional on GitHub, where `gh` is the default. For another backend `tracker setup` writes it.
 
 ---
 
@@ -114,7 +114,7 @@ The plan's traps are `Learnings` bullets, the PR carries intent, outcomes and pr
 **Sizing check**
 - A tiny change on a branch without a plan: `ship` commits and opens the request, no close-out
 - One story: the full close-out
-- A plan not ready, or per-story PRs on a team: keep the bundle, open the PR without the close-out
+- A plan not ready (per-story PRs on a team): the bundle stays and the PR opens without the close-out. Open work on the branch: finish first
 - No tracker: skip triage. A handful of items by number, a whole backlog by a bounded query
 
 > notes: Close on the sizing. One friction-log line names what was missing from the PR text or the brief (PB §14). PB §6 holds the workflow this closes and PB §15 the organisational version of the same choice. Lab: `labs/x8-ship-backlog.md` in the participant repo.

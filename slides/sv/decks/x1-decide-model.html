@@ -32,7 +32,7 @@ Plocka in X1 när PRD:n eller intervjuerna visar något av det här:
 - **Ett vägval** – ett tekniskt val som binder längre än en story eller är dyrt att ångra, och som fortfarande är öppet i PRD:n
 - **Två namn** – ett begrepp har två ord (”share” och ”grant”, ”member” och ”recipient”)
 - **En fråga bara kod kan svara på** – ”håller det vid 10 000 listor?” går inte att avgöra genom att läsa
-- **En föråldrad ordlista** – ordlistan från F3 stämmer inte längre med vad caset säger
+- **En ordlista som glidit** – casets ordlista stämmer inte längre med vad dess PRD:er säger
 
 > notes: Triggern är ett faktum i teamets artefakter, inte en känsla: en öppen rad i PRD:ns Decisions Log, eller samma begrepp stavat på två sätt i intervjuanteckningarna. När något av det här finns i `plan.json` eller PRD:n kan facilitatorn tipsa teamet om X1 (D17). F3 körde redan `decide` och ordlistan en gång på delningsmodellen för delade listor. X1 börjar där F3 slutade: spike, tvåvägsdörrar, ordredigering. Utan vägval och utan synonym för samma begrepp blir det ingen X1.
 
@@ -66,7 +66,7 @@ F3 lärde ut sorteringen, en ADR och en första ordlista. X1 börjar där F3 slu
 - **Inget verkligt alternativ** – ”SQLite förblir lagringen” är bärande men saknar konkurrent, så `docs/DECISIONS.md` får en Still Current-rad och ingen ADR
 - **Ett vägval med verkliga alternativ** – en ADR i `docs/adrs/`, i den form F3 lärde ut, med viktad trade-off bara när det är omstritt, som citerar Verdictet som bevis
 
-> notes: **Demomoment.** Ta ett vägval ur teamets egen PRD som ingen kan avgöra genom att läsa. Kör `decide` och låt den skicka frågan vidare. Pausen där den lämnar över till `spike` är det deltagarna ska se. Kör spiken. Den öppnar en egen worktree, så din checkout förblir orörd, och Verdictet måste innehålla en siffra eller en konkret vägg. Visa att grenen finns och inte är mergad. Spikekod är bevis, och den riktiga implementationen går via `plan`. Tillbaka i `decide`: Verdictet citeras i ADR:n, och ”SQLite förblir lagringen” får en Still Current-rad. Upprepa inte F3:s moment (sorteringen, vikt-gaten). Om teamet saknar vägval: använd delningsmodellens vägval från F3 (`solutions/f3-shared-lists-adr.md`), vars öppna fråga ”håller åtkomstuppslaget per request?” går att besvara med en spike.
+> notes: **Demomoment.** Ta ett vägval ur teamets egen PRD som ingen kan avgöra genom att läsa. Kör `decide` och låt den skicka frågan vidare. Pausen där den lämnar över till `spike` är det deltagarna ska se. Kör spiken. Den öppnar en egen worktree, så din checkout förblir orörd, och Verdictet måste innehålla en siffra eller en konkret vägg. Visa att grenen finns och inte är mergad. Spikekod är bevis, och den riktiga implementationen går via `plan`. Tillbaka i `decide`: Verdictet citeras i ADR:n, och ”SQLite förblir lagringen” får en Still Current-rad. Upprepa inte F3:s moment (sorteringen, vikt-gaten). Om teamet saknar vägval: använd delningsmodellen från F3 (`solutions/f3-shared-lists-adr.md`) i repot från dag 1. Ställ en fråga som ADR:n lämnar åt bevis, till exempel ”håller den enda åtkomstfunktionen farten med 10 000 delningar?”, och kör en spike på den.
 
 ---
 
@@ -79,7 +79,7 @@ F3 lärde ut sorteringen, en ADR och en första ordlista. X1 börjar där F3 slu
 /andthen:domain --mode glossary "sharing"
 ```
 
-- **Slå ihop, generera inte om** – den bygger ut `docs/UBIQUITOUS_LANGUAGE.md` från F3. En full omskrivning bara när du ber om den
+- **Slå ihop, generera inte om** – den bygger ut casets `docs/UBIQUITOUS_LANGUAGE.md`, eller skriver den om den saknas. En full omskrivning bara när du ber om den
 - **En term per begrepp** – synonymkluster får en kanonisk term och en Avoid-kolumn. Överlastade ord får kontextangivelser under Overloaded Terms
 - **Märkta ändringar** – tillägg får `(new)`, ändringar `(updated)`. Redigeringen består i att granska märkena
 - **Ordlista och inget annat** – en term får en rad när ett fel namn orsakar en defekt. En mening per rad

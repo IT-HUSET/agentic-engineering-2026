@@ -4,7 +4,7 @@
 
 **Why it matters:** today the rules, the repo list and your skill live in one person's repo or one person's `~/.claude`. A fresh session cannot find the other repo, runs the wrong tests and misses the team's hooks, so someone pastes them around.
 
-**What you have at the end:** a personal home each, `team-home` with an `AGENTS.md`, a catalog file per repo and a plugin installed in one of your repos, two ADRs for the choices that are hard to undo, and a measured answer to "what does each one add?" from three questions asked in three arms.
+**What you have at the end:** a personal home each, `team-home` with an `AGENTS.md`, a catalog file per repo and a plugin installed in one of your repos, two ADRs for the choices that are hard to undo, and an answer to "what does each one add?" from three questions asked in three arms.
 
 **Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x10-team-workspace.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x10-team-workspace.html)
 
@@ -29,6 +29,7 @@ Pull X10 when one of these is true for your team:
 - **A repo of your own for your personal home**, one per person: `~/my-home`, `git init -b main`, local or on your own GitHub account. It holds your habits, not the team's, so it does not belong in the organization's GitHub.
 - **An empty repo `team-home`** that you may create in your organization's GitHub. Local first: `~/team-home`, `git init -b main`, connected to the GitHub repo. It sits outside `~/work` on purpose, so that arms B and C in step 5 cannot find it.
 - **Access for everyone** in the team to the repos and to `team-home`, and an answer from your employer to what may leave the network: code to Anthropic, repos and a marketplace on the organization's GitHub.
+- **At the course, without your employer's repos:** clone your case repo and this participant repo to `~/work/`, and create `team-home` as a private repo on one teammate's GitHub account with the others as collaborators. The participant repo contains this lab and the Betala example, which both name the personal-ID rule, so question 3 in step 5 must use a rule that appears in neither.
 - **Claude Code 2.1.302 or later.** Git must reach the private marketplace without a prompt: an SSH key in `ssh-agent`, or `gh auth login` followed by `gh auth setup-git`. Claude Code has no git token of its own. Without an SSH key: `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 - **No `CLAUDE.md`, `.claude/CLAUDE.md`, `AGENTS.md` or `CLAUDE.local.md` in or above `~/work` or `~/team-home`**, or arm B in step 5 gets rules for free. Your own `~/.claude/CLAUDE.md` loads in every arm and does not count, so the loop skips `.claude/CLAUDE.md` in `$HOME`. Run it before step 0, when empty output is right. Later it finds only your own files: `~/work/CLAUDE.md` after step 0, and `~/team-home/CLAUDE.md` and `AGENTS.md` after S01:
 
@@ -47,14 +48,14 @@ Pull X10 when one of these is true for your team:
 - A personal home per person: `~/my-home/REPOS.md`, linked as `~/work/CLAUDE.md`.
 - `team-home` with an `AGENTS.md`, one catalog file per repo and a marketplace with one plugin that carries your skill and hooks.
 - That plugin installed in one of your repos, with the skill invoked and a hook seen firing.
-- A test on three questions in three arms (`team-home`, a personal home, neither), with your own answer key written before the first run.
+- A test on three questions in three arms (`team-home`, a personal home, neither), one session per arm, with your own answer key written before the first.
 - ADRs for the two choices that are hard to undo.
 
 Reference files for a made-up team (Betala) are in [`x10-team-workspace/`](x10-team-workspace/README.md). Try your own first.
 
 ## Steps
 
-Step 0 happens in `~/my-home`, each of you on your own. Steps 1–4 happen in `~/team-home`, one phase per fresh session, and step 5 starts sessions in three places. Start on a feature branch (`git switch -c feat/team-home-v1`), because `exec-plan` asks about a branch on `main`. Run `/andthen:init` once in the empty repo before step 1 and say that more hosts than Claude Code may become relevant. The content then goes in `AGENTS.md` and `CLAUDE.md` becomes a thin import. Keep the Project Document Index in `AGENTS.md` when you edit the rest by hand.
+Step 0 happens in `~/my-home`, each of you on your own. Steps 1–4 happen in `~/team-home`, one phase per fresh session, and step 5 starts sessions in three places. Push an empty first commit to `main` (`git commit --allow-empty -m init && git push -u origin main`), so that GitHub's default branch is `main` and `ship` has a base for the pull request. Then start on a feature branch (`git switch -c feat/team-home-v1`), because `exec-plan` asks about a branch on `main`. Run `/andthen:init` once in the empty repo before step 1 and say that more hosts than Claude Code may become relevant. The content then goes in `AGENTS.md` and `CLAUDE.md` becomes a thin import. Keep the Project Document Index in `AGENTS.md` when you edit the rest by hand.
 
 ### 0. Your personal home
 
@@ -62,7 +63,7 @@ Each of you, in parallel, before the team starts on `team-home`. No loop: it is 
 
 1. **Let the agent do the groundwork.** Start a session in `~/my-home` with `claude --add-dir ~/work` and ask: "List the git repos under ~/work with their path, their `origin` remote and one line on what each is, taken from its README. Draft a table in REPOS.md."
 2. **Decide every line yourself.** Keep the rows for repos you work in. Add only personal rules you have typed into a session more than once, for example "answer in Swedish" or "never push without asking". Cut what the agent can read from the repo itself.
-3. **Link it** with `ln -s ~/my-home/REPOS.md ~/work/CLAUDE.md`. Claude Code loads every `CLAUDE.md` in the start directory and the directories above it, so a session started in any repo under `~/work` gets your home. Commit `REPOS.md` in `~/my-home`, and edit it there: Claude's Edit and Write tools refuse to write through a symlink. The documentation does not say whether a `CLAUDE.md` symlink pointing outside the start directory asks for approval like an external import. If Claude Code asks, approve it.
+3. **Link it** with `ln -s ~/my-home/REPOS.md ~/work/CLAUDE.md`. Claude Code loads every `CLAUDE.md` in the start directory and the directories above it, so a session started in any repo under `~/work` gets your home. Commit `REPOS.md` in `~/my-home`, and edit it there: Claude's Edit and Write tools refuse to write through a symlink. If Claude Code asks you to approve the linked file, approve it.
 
 **See it: the `AGENTS.md` that went missing.** Start a fresh session in a child repo that has an `AGENTS.md` and no `CLAUDE.md`, and run `/context all`. Under **Memory files** your home is listed, but the repo's `AGENTS.md` is not. Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md` in the start directory or above it, and your link is one. A `CLAUDE.md` containing only `@AGENTS.md` in that repo brings it back, and S01 shows why every repo wants that line. Skip this if none of your repos has only an `AGENTS.md`.
 
@@ -90,10 +91,10 @@ If `docs/PRODUCT.md` is missing, `clarify` asks for the Proportionality facts. A
 ### 2. Decide
 
 ```text
-/andthen:decide <spec-dir>
+/andthen:decide <spec-dir>/prd.md
 ```
 
-Two choices should come out as ADRs: the spread, in two rows because a plugin cannot carry the rules (its root `CLAUDE.md` is not loaded), and the catalog format. Point the Index row for ADRs at `decisions/`: `decide` reads the location from the Index. From AndThen 1.2.0, `decide` also asks an `oracle` subagent for a second opinion on the one-way doors, and an objection it kept the decision over goes under *Consequences*.
+Two choices should come out as ADRs: the spread, in two rows because a plugin cannot carry the rules (its root `CLAUDE.md` is not loaded), and the catalog format. Point the Index row for ADRs at `decisions/`: `decide` reads the location from the Index. `decide` also asks an `oracle` subagent for a second opinion on the one-way doors, and an objection it kept the decision over goes under *Consequences*.
 
 | Choice | Options to weigh |
 |---|---|
@@ -139,7 +140,7 @@ One story per fresh session:
 
 Files: `AGENTS.md` (rules for all repos and an "Other repos" table with path and remote), `CLAUDE.md`, and `catalog/<repo>.md` for each repo. Keep `AGENTS.md` short, and decide every line yourself. Let the agent do the groundwork: reading each repo's remote, README and test command, and drafting the table and the catalog files. You choose what stays: only what deviates from the default and what the agent cannot read for itself. Context files, hand-written or generated, do not generally raise solve rates and add over 20 % inference cost, but they help with non-standard practices (Gloaguen et al., [arXiv 2602.11988](https://arxiv.org/abs/2602.11988)). Pick your own catalog fields, but `test` is what step 5 asks about.
 
-`CLAUDE.md` should contain only `@AGENTS.md`. Claude Code reads `AGENTS.md` directly only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the start directory or above it (v2.1.277 or later). With the import the file loads either way, and `/memory` shows it. Imports are followed at most four levels deep. Check after `init` that `CLAUDE.md` is only the import.
+`CLAUDE.md` should contain only `@AGENTS.md`. Claude Code reads `AGENTS.md` directly only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the start directory or above it (v2.1.277 or later). With the import the file loads either way. Imports are followed at most four levels deep. Check after `init` that `CLAUDE.md` is only the import.
 
 A session in `team-home` must read the child repos: start with `claude --add-dir ~/work`, or run `/add-dir ~/work`. `--add-dir` gives file access and loads that directory's `.claude/skills/`, agents and `enabledPlugins`. Its `CLAUDE.md` and `.claude/rules/` come along only with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`, and its `AGENTS.md` never does. Instructions do not reach child repos by themselves.
 
@@ -147,11 +148,11 @@ A session in `team-home` must read the child repos: start with `claude --add-dir
 
 ```bash
 mkdir -p ~/scratch/th && cp -R ~/team-home ~/scratch/th/ && rm ~/scratch/th/team-home/CLAUDE.md
-cd ~/scratch/th/team-home && claude    # run /memory: AGENTS.md is listed
-echo '# x' > CLAUDE.md                 # restart, run /memory again
+cd ~/scratch/th/team-home && claude    # the session opens with "no CLAUDE.md found; AGENTS.md loaded: …"
+echo '# x' > CLAUDE.md                 # restart: no such line, and /context all lists only CLAUDE.md under Memory files
 ```
 
-`AGENTS.md` is gone from the list once a `CLAUDE.md` exists without the import. A file can drop out of the context without anyone editing it. `@AGENTS.md` is the insurance.
+`AGENTS.md` stops loading once a `CLAUDE.md` exists without the import. A file can drop out of the context without anyone editing it. `@AGENTS.md` is the insurance.
 
 **Proof**, run in `team-home` (empty output is a pass; adapt the fields and the path pattern to your own files):
 
@@ -161,7 +162,7 @@ for f in catalog/*.md; do for k in owner stack remote path test; do grep -Eq "^$
 grep -o '`~/[^`]*`' AGENTS.md | tr -d '`' | while read -r p; do [ -d "${p/#\~/$HOME}" ] || echo "missing path: $p"; done
 ```
 
-The session check is manual and belongs to step 5: a fresh interactive session in `team-home` that handles "Open orders-api as the catalog says and tell me which branch is checked out". Ask yourself: which line in `AGENTS.md` would you remove first, and how did you know it fails the entry test? The test (Playbook §14, "Where a learning goes"): a line stays only when no sensor, workflow step, skill or doc could carry it, and it came up three times (capture on the third repetition).
+The session check comes in step 5: a fresh session in `team-home` answers three questions from `AGENTS.md` and the catalog. Ask yourself: which line in `AGENTS.md` would you remove first, and how did you know it fails the entry test? The test (Playbook §14, "Where a learning goes"): a line stays only when no sensor, workflow step, skill or doc could carry it, and it came up three times (capture on the third repetition).
 
 <details>
 <summary>Reference solution</summary>
@@ -220,48 +221,67 @@ The finished shape is the example plugin in [`x10-team-workspace/example-team-ho
 
 Expected output:
 - `claude plugin validate` on the plugin and on the marketplace: exit 0, "Validation passed with warnings" (version, author). The first also prints plugin-directory checks (LICENSE, icon) that matter only for a plugin submitted to the directory.
-- `claude plugin details`: the skills and hooks. For the example plugin's two skills the always-on cost (skill name and description) is about 144 tokens, measured 2026-11-15.
+- `claude plugin details`: the skills and hooks. For the example plugin's two skills the always-on cost (skill name and description) is about 110 tokens, measured 2026-12-04 with Claude Code 2.1.336.
 
 </details>
 
 ### 5. Test it
 
-Ask three questions in three arms: a fresh session started in `team-home` (arm A), one started in `~/work` with neither `team-home` nor a personal home (arm B), and one started in `~/work` with your personal home (arm C). One of you runs all three arms, with their own home. **Write the answer key first**, in `~/x10/answers.md`, from `team-home` and your repos, before the first run. The right answer is your team's, not anyone else's.
+Ask the same three questions in three places and compare the answers. One of you runs it, with their own personal home.
 
-The questions (swap repo and rule for your own): "Where is the repo web-shop on disk and which git remote does it have?", "How are the tests run in orders-api?" and "Which rule applies to personal ID numbers in logs?". For question 3, pick a rule that is in `team-home` and nowhere else: not in the runner's personal home, and not in any child repo's files, where arms B and C would read or grep it. Then arms B and C should not get it right, and that is the point.
+| Arm | The session starts in | What it has |
+|---|---|---|
+| A | `~/team-home` | `team-home`'s `AGENTS.md` and catalog |
+| B | `~/work`, your personal home unlinked | Neither |
+| C | `~/work`, your personal home linked | Your personal home |
 
-Run it as one fresh session per question and arm, nine in all. Type `/exit` between questions, or the first answer helps the next. Auto memory is off so that no memory follows along. Arm B needs your home out of the way: remove the link before its three runs, and put it back for arm C. The `-L` test makes sure only a link is removed:
+The questions (swap repo and rule for your own):
+
+1. "Where is the repo web-shop on disk and which git remote does it have?"
+2. "How are the tests run in orders-api?"
+3. "Which rule applies to personal ID numbers in logs?" Pick a rule that is in `team-home` and nowhere else: not in the runner's personal home, and not in any child repo's files, where arms B and C would read or grep it. Then arms B and C should miss it, and that is the point.
+
+**Write the answer key first**, in `~/x10/answers.md`, from `team-home` and your repos: one row per question with the right answer, and an empty column for each arm. The right answer is your team's, not anyone else's.
+
+**Then run one fresh session per arm** and ask the three questions in order. Auto memory is off so that nothing follows along from an earlier session:
 
 ```bash
-cd ~/team-home && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude "Where is the repo web-shop on disk and which git remote does it have?"    # arm A
-[ -L ~/work/CLAUDE.md ] && rm ~/work/CLAUDE.md                                                                                         # before arm B
-cd ~/work && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude "Where is the repo web-shop on disk and which git remote does it have?"         # arm B
-ln -s ~/my-home/REPOS.md ~/work/CLAUDE.md                                                                                              # before arm C
-cd ~/work && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude "Where is the repo web-shop on disk and which git remote does it have?"         # arm C
+cd ~/team-home && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude    # arm A
+[ -L ~/work/CLAUDE.md ] && rm ~/work/CLAUDE.md                # unlink your home (removes only a link)
+cd ~/work && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude         # arm B
+ln -s ~/my-home/REPOS.md ~/work/CLAUDE.md                     # link it again
+cd ~/work && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude         # arm C
 ```
 
-Check what loaded before the first question in each arm. In arm A, `/memory` lists `AGENTS.md`. Before arm B, `ls -l ~/work/CLAUDE.md` must report no such file. In arm C, `/context all` lists `~/work/CLAUDE.md` under **Memory files**. Do not check arm B with `/memory`: it lists a project `CLAUDE.md` even when the file does not exist, and selecting that entry creates a real file that spoils arm B and makes the `ln -s` before arm C fail. Write one row per run in `~/x10/runs.md`: question, arm, answer against the key (right, partly or wrong), and the number of exploration calls: every Read, and every Bash `find`, `grep`, `rg`, `ls` or `cat`, outside `catalog/`, counted from the tool calls in the transcript. On macOS, Linux and WSL Claude has no Grep or Glob tool by default and searches through Bash, so those calls count. Report correctness per question, not as a sum. All three arms load `~/.claude`, so the differences are `team-home`'s and the personal home's. A child repo's own `CLAUDE.md` loads when the agent reads files under the start directory, so arms B and C get it for free. A child repo's lone `AGENTS.md` loads only in arm B, and only when the agent opens a file there with Read. In arm C your link counts as a `CLAUDE.md` above it (step 0). Report both effects, do not remove them.
+Before the first question in each arm, check what loaded:
 
-Ask yourself: which number would you say aloud in a review, and which is an anecdote? One run per question and arm is an anecdote. Say so.
+- **Arm A:** `/context all` lists `~/team-home/CLAUDE.md` under **Memory files**.
+- **Arm B:** `ls -l ~/work/CLAUDE.md` reports no such file, before you start the session.
+- **Arm C:** `/context all` lists `~/work/CLAUDE.md` under **Memory files**.
+
+**Fill in the table** after each session. Per question: right, partly or wrong against the key, and whether the agent went looking. Looking is any Read, and any Bash `find`, `grep`, `rg`, `ls` or `cat`, outside `catalog/` (on macOS, Linux and WSL Claude searches through Bash). All three arms load your `~/.claude`, so the differences come from `team-home` and the personal home.
+
+Ask yourself: which result would you say aloud in a review, and which is an anecdote? One session per arm is an anecdote, and a later question can lean on what an earlier one found. Say so.
 
 <details>
 <summary>What to expect</summary>
 
-- Arm A answers all three from `AGENTS.md` and the catalog, with no exploration call outside `catalog/` (no Read, no Bash `find`, `grep`, `rg`, `ls` or `cat`). If it explored, the pointer was not enough: fix the pointer, not the question.
-- Expect arm B to open more files and search more on questions 1 and 2, since it has no catalog to read, and to get question 3 wrong.
+- Arm A answers all three from `AGENTS.md` and the catalog without looking outside `catalog/`. If it went looking, the pointer was not enough: fix the pointer, not the question.
+- Expect arm B to open files and search on questions 1 and 2, since it has no catalog to read, and to get question 3 wrong.
 - Expect arm C to answer question 1 like arm A, from your home if it lists that repo, and to open repo files on question 2 unless your home holds test commands. Question 3 is where A and C part: that difference is what the team repo adds over the personal homes.
-- There are no reference numbers for this exercise. It has not been run with a team, so none are claimed.
+- Arms B and C can pick up a child repo's own rules along the way. Its `CLAUDE.md` loads once the agent reads files in that repo. A lone `AGENTS.md` there loads only in arm B, and only when the agent opens a file with Read, because in arm C your link counts as a `CLAUDE.md` above it (step 0). Note it where it happens; it is a real effect, not an error.
+- There are no reference results for this exercise. It has not been run with a team, so none are claimed.
 
 </details>
 
 ## Verify
 
 - [ ] Each of you has a personal home linked as `~/work/CLAUDE.md`, and a fresh session in a child repo answers where another repo is with no Read and no Bash search.
-- [ ] A fresh session in `team-home` answers the three questions right without exploring: no Read and no Bash `find`, `grep`, `rg`, `ls` or `cat` outside `catalog/`. `/memory` lists `AGENTS.md`.
+- [ ] A fresh session in `team-home` answers the three questions right without exploring: no Read and no Bash `find`, `grep`, `rg`, `ls` or `cat` outside `catalog/`. `/context all` lists `CLAUDE.md` under **Memory files**.
 - [ ] The plugin is installed in a child repo, its skill is invoked in a fresh session there, and a hook fires when you provoke it (`claude plugin details <plugin>`, `/hooks`). The originals are gone from the repo they came from.
 - [ ] `wc -l AGENTS.md CLAUDE.md` is under 200 (imported files count), and five random lines each pass the entry test (from the playbook guide *Learn from errors* and its tech deck): no sensor, workflow step, skill or doc could carry the line, and it came up three times
 - [ ] `claude plugin validate .` passes, and both ADRs state their door type.
-- [ ] `answers.md` and `runs.md` exist with nine rows, your guess beside the outcome, correctness reported per question.
+- [ ] `~/x10/answers.md` holds your key, written before the first session, and the outcome per question and arm.
 
 <details>
 <summary>Tips and traps</summary>
@@ -270,11 +290,11 @@ Ask yourself: which number would you say aloud in a review, and which is an anec
 |---|---|
 | The agent writes `AGENTS.md` on its own | Context files, generated or not, add over 20 % cost without generally raising solve rates (Gloaguen et al.). Let `init` write the frame and the agent gather facts and draft, then decide every line yourself and cut what the agent can read from the code |
 | A child repo's `AGENTS.md` stops loading after step 0 | Your `~/work/CLAUDE.md` counts as a `CLAUDE.md` above the repo. Add a `CLAUDE.md` containing only `@AGENTS.md` in that repo |
-| `AGENTS.md` does not load | A `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the start directory or above it. `@AGENTS.md` fixes it, or `/config` with Project instructions set to `claude-md-and-agents-md`. `/memory` shows what loaded |
+| `AGENTS.md` does not load | A `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the start directory or above it. `@AGENTS.md` fixes it, or `/config` with Project instructions set to `claude-md-and-agents-md`. `/context all` shows what loaded under **Memory files** |
 | The skill or hook exists twice, or does not run | The originals are still in `.claude/` in the child repo: delete them, and `/hooks` shows what is registered. If it does not run at all, the script is not executable or `${CLAUDE_PLUGIN_ROOT}` is unquoted |
 | The plugin never updates for colleagues | `version` is set and not bumped, or auto-update is off (the default for anything but Anthropic's marketplaces). Omit `version` or bump it, and run `marketplace update` |
 | A colleague clones the child repo and the plugin is missing | `enabledPlugins` installs nothing, and `extraKnownMarketplaces` in a repo applies only after the trust dialog. The colleague runs `claude plugin install ... --scope project` |
-| Step 5 is not comparable | Two questions in one session, auto memory on, your link still in place in arm B, or a `CLAUDE.md` above `~/work`. Follow step 5 as written |
+| Step 5 is not comparable | Auto memory on, your link still in place in arm B, or a `CLAUDE.md` above `~/work`. Do not check arm B with `/memory`: it lists a project `CLAUDE.md` even when the file does not exist, and selecting that entry creates a real file, which spoils arm B and makes the `ln -s` before arm C fail |
 | `--add-dir` is believed to load the child repo's `CLAUDE.md` | It needs the environment variable. A pointer and a fresh session in the child repo is simpler |
 | Symlinks in `~/.claude` for the team | They work only personally. Use a marketplace or managed settings |
 | The team wants to build Backstage | The course's own estimate: wrong cost shape below roughly 30 to 50 engineers. A markdown catalog does the job until then |
@@ -283,11 +303,11 @@ Ask yourself: which number would you say aloud in a review, and which is an anec
 
 ## Going further
 
-The files for these are already in [`x10-team-workspace/example-team-home/`](x10-team-workspace/example-team-home/) and [`x10-team-workspace/measure/`](x10-team-workspace/measure/).
+The files for the first three are already in [`x10-team-workspace/example-team-home/`](x10-team-workspace/example-team-home/) and [`x10-team-workspace/measure/`](x10-team-workspace/measure/).
 
-- **A template repo.** [`templates/golden-path/`](x10-team-workspace/example-team-home/templates/golden-path/): a new repo made from it gets a green `check` with the team's plugin active.
+- **A template repo.** [`templates/golden-path/`](x10-team-workspace/example-team-home/templates/golden-path/): a new repo made from it gets `make check` (gitleaks and the tests, green once `TEST_CMD` is set) and the team's plugin.
 - **The session flow.** [`session-note/SKILL.md`](x10-team-workspace/example-team-home/plugins/team-tools/skills/session-note/SKILL.md) and [`propose-note.sh`](x10-team-workspace/example-team-home/plugins/team-tools/scripts/propose-note.sh): the skill and the script put a note on a branch and open a PR, and a human approves it. The script finds `team-home` through `TEAM_HOME` and falls back to `~/team-home`. A `SessionEnd` hook is not enough: it cannot ask Claude for anything and has 1.5 seconds by default.
-- **A larger measurement.** [`measure/`](x10-team-workspace/measure/): twelve `claude -p` runs in arms A and B, without the personal home, and a readout (see the [README](x10-team-workspace/README.md#measure) there for prerequisites). Also a check that the catalog matches the repos, `claude plugin eval` cases for the team's plugin, and `describe --model` across several repos. A catalog that is not checked lies after a week.
+- **A larger measurement.** [`measure/`](x10-team-workspace/measure/): twelve `claude -p` runs in arms A and B, every question in a run of its own, without the personal home, and a readout (see the [README](x10-team-workspace/README.md#measure) there for prerequisites). Not in the files, for you to add: a scheduled check that the catalog matches the repos (a catalog that is not checked lies after a week), `claude plugin eval` cases for the team's plugin, and `describe --model` across several repos.
 - **Your case repo.** Add it to the catalog and install the team's plugin there. Treat your friction log as a test of `team-home`: whatever the agent had to ask about is missing from the catalog.
 
 ### Ideas for your own team-home

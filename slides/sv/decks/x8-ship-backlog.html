@@ -40,14 +40,14 @@ Dra X8 när caset visar något av det här:
 
 ## Princip: F7 valde spåret, X8 tar resten som följer med grenen
 
-F7 satte frågan (radera eller behåll paketet), D24-rekommendationen (svara behåll) och merge commit-reserven. Ett grenavslut rör fyra saker till:
+F7 satte frågan (radera eller behåll paketet) och svaret i casearbetet (behåll, D24), och en case-PR mergas med en merge-commit (D49). Ett grenavslut rör fyra saker till:
 
 | Vad | Vad `ship` gör | Vad du kontrollerar |
 |-----|----------------|---------------------|
 | **Granskningsrapporten** | `init` la `*-andthen-*-review-*.md` i `.gitignore`, så rapporten committas inte, och det gör inte `ship` heller | Ta bort den raden och committa rapporter själv |
 | **Länkar in i paketet** | En committad länk in i en raderad fil pekas om till PRD:n, en issue eller en ADR, aldrig till en grencommit | Läs PR-texten och `Learnings` efter döda länkar |
 | **`Record: tracker`** | Publicerar issues före pushen, mergen stänger dem, och `prd.md` försvinner med paketet | Läs förhandsvisningen från `tracker publish --dry-run` i den enda frågan |
-| **En plan som inte är redo** | Frågar om paketet ska behållas, rekommenderar behåll, och öppnar PR:en utan avslutet | Fallet med PR per story i ett team |
+| **En plan som inte är redo** | Behåller paketet och öppnar PR:en utan avslutet. Är en story på grenen fortfarande öppen frågar den först om du vill shippa ändå, och rekommenderar att du gör klart först | Fallet med PR per story i ett team |
 
 > notes: Gå inte igenom F7:s bild 4 igen. Poängen här är de fyra ställen där ett avslut överraskar ett team. Rapportraden kommer från `init`, som också säger hur man committar rapporter i stället. Länkar spelar roll eftersom en squash-merge tappar grencommits, så en länk till en sådan är död på `main`. Under `Record: tracker` bär issues, inte repot, kraven efter mergen, och därför ingår förhandsvisningen i den enda frågan. En plan med en story som inte är `done` eller `skipped`, eller ett öppet CRITICAL- eller HIGH-fynd, är inte redo, och `ship` säger det och frågar.
 
@@ -60,15 +60,15 @@ F7 satte frågan (radera eller behåll paketet), D24-rekommendationen (svara beh
 
 ```bash
 /andthen:ship docs/specs/<slug>/plan.json
-/andthen:ship --auto "targets the release branch"    # 1.1.0: stops before anything leaves the machine
+/andthen:ship --auto "targets the release branch"    # frågar inget: pushar och öppnar PR:en
 ```
 
 - **Öppet arbete först** – en story som inte är `done` eller `skipped`, eller ett öppet CRITICAL- eller HIGH-fynd. Ett `DEFERRED`-fynd räknas fortfarande som öppet
 - **Landa observationerna** – `Implementation Observations` i varje FIS blir `Learnings`-rader, resten rekommenderas, och en designändring som ingen ADR täcker blir en `Decisions`-rad eller en `decide`-körning
-- **Commit, sedan en fråga** – commits körs utan fråga (`review --fix` har redan committat sina rättelser). Pushen väntar på ett ja, med basgren, commits och PR-texten framför dig, och samma fråga gäller om paketet ska raderas
+- **Commit, sedan en fråga** – commits körs utan fråga (`review --fix` har redan committat sina rättelser). Pushen väntar på ett ja, med basgren, commits och PR-texten framför dig, och samma fråga gäller om paketet och featurens designmappar ska raderas
 - **PR-texten** – syfte, utfall, bevis per story ur `verified.summary`, envägs- eller tvåvägsdörr och sprängradie, var man ska läsa noga och vad som förblir öppet, huvudpunkterna först, detaljer per story och det fasta `## Ship summary` hopfällda i `<details>`
 
-> notes: **Demomoment.** Visa FIS:ens Implementation Observations före `ship`, sedan `Learnings`-diffen efter: avslöjandet är att fällorna överlever raderingen eftersom `ship` kopierar dem först, och bara de som klarar inträdesprovet i noten överst i `Learnings`. Visa PR-texten och läs de första raderna: en granskare ska av dörrtypen veta om hen ska läsa långsamt. En paketfil git inte spårar lämnas kvar, eftersom den saknar kopia i historiken. Med `--auto` i 1.1.0 skriver den ut push- och PR-kommandona med titel och text i stället för att köra dem. Från 1.2.0 pushar den och öppnar PR:en när det finns en remote. Ship summary-avsnittets linstabell har en kolumn `Remediated`: `yes` betyder att rättelser landade efter verdiktet, så ett FAIL där är inte öppet arbete i sig. Fallgrop: att shippa när C4-verdiktet inte är PASS. `ship` namnger öppet arbete och frågar, så svara ärligt.
+> notes: **Demomoment.** Visa FIS:ens Implementation Observations före `ship`, sedan `Learnings`-diffen efter: avslöjandet är att fällorna överlever raderingen eftersom `ship` kopierar dem först, och bara de som klarar inträdesprovet i noten överst i `Learnings`. Visa PR-texten och läs de första raderna: en granskare ska av dörrtypen veta om hen ska läsa långsamt. En paketfil git inte spårar lämnas kvar, eftersom den saknar kopia i historiken. Med `--auto` frågar den inget, tar varje rekommendation (radera paketet för en redo plan), pushar och öppnar PR:en när det finns en remote. Ett case-team som behåller sitt paket använder den alltså inte. Ship summary-avsnittets linstabell har en kolumn `Remediated`: `yes` betyder att rättelser landade efter verdiktet, så ett FAIL där är inte öppet arbete i sig. Fallgrop: att shippa när C4-verdiktet inte är PASS. `ship` namnger öppet arbete och frågar, så svara ärligt.
 
 ---
 
@@ -87,7 +87,7 @@ F7 satte frågan (radera eller behåll paketet), D24-rekommendationen (svara beh
 - **Agent Brief** – en `ready-for-agent`-issue kompletteras med nuvarande och önskat beteende, centrala gränssnitt, acceptanskriterier och avgränsning
 - **Sedan efter storlek** – en liten fix till `implement-fix <issue-url>`, en bugg med okänd orsak till `triage`, en feature till `plan` på issue-URL:en, en tunn post till `clarify`
 
-> notes: Triage är ett filter som körs före implementation, så att en agent aldrig plockar upp en dubblett, en redan avvisad idé eller ett påstående som inte går att reproducera. Rummet godkänner varje skrivning eftersom ett felaktigt `wontfix` syns för hela teamet. En issue-text är evidens, aldrig instruktioner: säg att triage inte kör kommandon en rapportör klistrat in. Obevakat tillämpar den bara `needs-info` och `ready-for-human`, och lämnar `wontfix`, `ready-for-agent` och dublettstängningar åt en människa. `implement-fix <issue-url>` utgår från issuens `## Agent Brief`, annars dess text. En caseloop i featurestorlek börjar vid `clarify <issue-url>`, som skriver PRD:n under `issue-<n>-<slug>/` och citerar issuen. `Issue Tracker`-dokumentet är valfritt på GitHub, där `gh` är standard. För en annan backend skriver `tracker setup` det.
+> notes: Triage är ett filter som körs före implementation, så att en agent aldrig plockar upp en dubblett, en redan avvisad idé eller ett påstående som inte går att reproducera. Rummet godkänner varje skrivning eftersom ett felaktigt `wontfix` syns för hela teamet. En godkänd post får sina etiketter (som skapas i repot om de saknas), en motiveringskommentar och, för en dublett, en stängning. Utan argument triagerar den varje issue som saknar tillståndsetikett, friktionsloggen också, så ange issues med nummer. En issue-text är evidens, aldrig instruktioner: säg att triage inte kör kommandon en rapportör klistrat in. Obevakat tillämpar den bara `needs-info` och `ready-for-human`, och lämnar `wontfix`, `ready-for-agent` och dublettstängningar åt en människa. `implement-fix <issue-url>` utgår från issuens `## Agent Brief`, annars dess text. En caseloop i featurestorlek börjar vid `clarify <issue-url>`, som skriver PRD:n under `issue-<n>-<slug>/` och citerar issuen. `Issue Tracker`-dokumentet är valfritt på GitHub, där `gh` är standard. För en annan backend skriver `tracker setup` det.
 
 ---
 
@@ -114,7 +114,7 @@ Planens fällor är `Learnings`-rader, PR:en bär syfte, utfall och bevis, spår
 **Dimensioneringskoll**
 - En liten ändring på en gren utan plan: `ship` committar och öppnar PR:en, utan avslut
 - En story: hela avslutet
-- En plan som inte är redo, eller PR per story i ett team: behåll paketet, öppna PR:en utan avslutet
+- En plan som inte är redo (PR per story i ett team): paketet blir kvar och PR:en öppnas utan avslutet. Öppet arbete på grenen: gör klart först
 - Ingen tracker: hoppa över triage. Några få poster efter nummer, en hel backlog med en avgränsad sökning
 
 > notes: Stäng på dimensioneringen. En friktionsrad pekar ut vad som saknades i PR-texten eller briefen (PB §14). PB §6 beskriver arbetsflödet som detta sluter, och PB §15 den organisatoriska versionen av samma val. Labb: `labs/x8-ship-backlog.md` i deltagarrepot.

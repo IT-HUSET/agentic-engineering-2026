@@ -33,7 +33,7 @@ Pull X4 when an approved `plan.json` has to reach someone who was not in the ses
 - **A tracker** – the team works from issues, so the stories should be issues
 - **Not for** – a solo developer reading their own plan. `plan.json` and the FIS files are enough
 
-> notes: The trigger is a person or a system, not a feeling: someone says "send me the plan", or the team's board lives in GitHub issues. Run it after C2, when the plan is approved, and before or alongside `exec-plan`. Under `Record: tracker` in the `Issue Tracker` document, `ship` runs `tracker publish --dry-run` itself before the pull request, so X4 is the by-hand version of what `ship` does later. The multi-story planning demo (size, `plan.json`, `dependsOn`, `OVERSIZE:`) is F4. Do not repeat it here. Playbook: PB §6.
+> notes: The trigger is a person or a system, not a feeling: someone says "send me the plan", or the team's board lives in GitHub issues. Run it after C2, when the plan is approved, and before or alongside `exec-plan`. For a published plan, or under `Record: tracker` in the `Issue Tracker` document, `ship` runs `tracker publish --dry-run` itself before the pull request, so X4 is the by-hand version of what `ship` does later. The multi-story planning demo (size, `plan.json`, `dependsOn`, `OVERSIZE:`) is F4. Do not repeat it here. Playbook: PB §6.
 
 ---
 
@@ -77,12 +77,12 @@ Pull X4 when an approved `plan.json` has to reach someone who was not in the ses
 ```
 
 - **Resolves the tracker first** – reads `docs/ISSUE-TRACKER.md`. On GitHub no document is needed: it runs through `gh`, and `setup` is for another backend or `Record: tracker`
-- **A parent and a child per story** – the parent holds the PRD and a `## Stories` checklist. Each child is titled `shared-lists S03 - <name>`, with scope, intent, outcomes, scenarios and `Blocked by:`
-- **`--dry-run` writes nothing** – it prints each issue to create and what each update would change
+- **A parent and a child per story** – the parent holds the PRD and a `## Stories` checklist. Each child is titled `shared-lists S03 - <name>`, with scope, intent, outcomes, scenarios and `Blocked by:`, and linked as a sub-issue
+- **`--dry-run` writes nothing** – it prints each issue to create, what each update would change and the links to add
 - **The live run asks once** before the first write, and a re-run updates the same issues
-- **No file paths or commits in a body** – both are gone after the merge
+- **No file paths or commits in the visible text** – both are gone after the merge
 
-> notes: **Demo moment (the one to nail).** Run the dry-run and read one child issue aloud: scope, intent, outcomes, scenarios without their Proof lines, and `Blocked by:` matching `dependsOn`. Then point at what is missing on purpose: no file paths, no commit hashes, because the body has to outlive the branch. Go live in the team's own case repo, after the dry-run (D11). The live run asks once because it replaces any edit made in the tracker since the last publish. Pitfall: no `gh` login.
+> notes: **Demo moment (the one to nail).** Run the dry-run and read one child issue aloud: scope, intent, outcomes, scenarios without their Proof lines, and `Blocked by:` matching `dependsOn`. Then point at what is missing on purpose: no file paths, no commit hashes, because the body has to outlive the branch. Go live in the team's own case repo, after the dry-run (D11). The live run asks once because it replaces any edit made in the tracker since the last publish. Say the side effect plainly: a yes creates real issues, and there is no unpublish, only `gh issue close` or, for a repo admin, `gh issue delete`. Pitfall: no `gh` login.
 
 ---
 
@@ -91,10 +91,10 @@ Pull X4 when an approved `plan.json` has to reach someone who was not in the ses
 - [ ] The page draws **every story and every `dependsOn` edge** in `plan.json`. Count both
 - [ ] Statuses on the page match `plan.json`, and the page shows its path and date or revision
 - [ ] The dry-run preview has **one parent and one child per story**, and each `Blocked by:` matches `dependsOn`
-- [ ] **No file path, commit or code snippet** in any issue body
-- [ ] Live run, in the team's case repo only: the parent's checklist links every child, and a second run changes nothing
+- [ ] **No file path, commit or code snippet** in the visible text of any issue
+- [ ] Live run, in the team's case repo only: the parent's checklist links every child, and a second `--dry-run` proposes no change
 
-> notes: Read the artifacts, not the chat. Counting is the point: ten stories in `plan.json` and nine nodes on the page is a visualisation that lies. The dry-run is the cheapest place to catch a wrong `Blocked by:` before it is public. For the re-run check, run the live command twice and expect "found unchanged" for every issue the second time.
+> notes: Read the artifacts, not the chat. Counting is the point: ten stories in `plan.json` and nine nodes on the page is a visualisation that lies. The dry-run is the cheapest place to catch a wrong `Blocked by:` before it is public. The only path in a body is the hidden `andthen-projection` line, which a re-run uses to find the issue. For the re-run check, a second `--dry-run` after the live run should propose nothing to create or change.
 
 ---
 
@@ -111,7 +111,7 @@ You can point to a page that matches `plan.json`, and, if the team works from is
 - A team working from issues: `tracker publish`, dry-run first
 - Never edit the tracker to change the plan
 
-> notes: Close on the sizing and log the row. The page is cheap and often worth it for the next reader. A tracker is only worth it when the team actually works from issues, otherwise it is a second place to keep the plan in sync, and the sync only goes one way. Next: back into the case loop with `exec-plan`, one story at a time.
+> notes: Close on the sizing as a question, with no log row (D47). The page is cheap and often worth it for the next reader. A tracker is only worth it when the team actually works from issues, otherwise it is a second place to keep the plan in sync, and the sync only goes one way. Next: back into the case loop with `exec-plan`, one story at a time.
 
 </script>
     </section>

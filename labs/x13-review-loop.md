@@ -39,6 +39,7 @@ Your team's built `plan.json`, after its last story is `done`. If you have none,
    decision. Finish with the final verdict, the report paths, and the remaining Note and
    DEFERRED findings.
    ```
+   On `bug-hunt` (`git switch bug-hunt`), which has no plan, replace `the implementation of docs/specs/<feature>/plan.json` with the two file paths and `on that plan` with `on those files`.
    A loop takes a while. Start it, then work on something else.
 3. **Read why it stopped.** Open the reports in order. Each follow-up has a `**Follows**:` line naming the one before it. Check three things:
    - **Why did it stop?** It should name one of the recipe's stop conditions, never a verdict or a severity count.
@@ -50,7 +51,7 @@ Your team's built `plan.json`, after its last story is `done`. If you have none,
 <details>
 <summary>Answer: why "until PASS" is the wrong stop condition</summary>
 
-A `Note` finding is one no fix round may apply without you. One open `Note` can keep the verdict at FAIL forever, so "until PASS" may never end. The other way round, a coordinator told to reach PASS can talk itself there. The loop ends on the hand-off: the fix round's `Next` line asks for another review only after it fixed a CRITICAL or HIGH finding or left a fix partial. A blocked CRITICAL or HIGH fix is deferred and escalated, which is the "needs a decision" stop. A MEDIUM or LOW finding moved to the Tech Debt Backlog is handled, not a stop.
+A `Note` finding is routed to a person, not to the fix round. Under `--auto` some Notes get a disposition (applied, deferred or closed), but one that no fix round may apply can keep the verdict at FAIL forever, so "until PASS" may never end. The other way round, a coordinator told to reach PASS can talk itself there. The loop ends on the hand-off: the fix round's `Next` line asks for another review only after it fixed a CRITICAL or HIGH finding or left a fix partial. A blocked CRITICAL or HIGH fix is deferred and escalated, which is the "needs a decision" stop. A MEDIUM or LOW finding moved to the Tech Debt Backlog is handled, not a stop.
 
 </details>
 

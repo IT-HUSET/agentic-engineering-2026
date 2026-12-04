@@ -116,7 +116,7 @@ En spec du inte kan verifiera mot är inget kontrakt. Kontrollera att:
 |---|---|
 | **Syfte** | Skriva FIS-kontraktet som en agent kan köra utan att fråga |
 | **Läser** | En PRD-katalog, fil, trackerpost eller förfrågan; `Product`, `Decisions`, ordlistan |
-| **Skriver** | `s01-<name>.md` per story och `plan.json` i spec-katalogen |
+| **Skriver** | En FIS per story (`s01-<name>.md`, `s02-<name>.md`, …) och `plan.json` i PRD:ns katalog |
 | **Frågar dig** | En kravomgång, sedan en Preflight-fråga per beslut som fortfarande är öppet; dela eller behåll vid `OVERSIZE:` |
 | **Ditt avgörande** | Uppdelningen i stories, varje scenarios bevis, de Preflight-svar du godkänner, de `Assumed:`-tolkningar du låter stå |
 | **Slutar med** | Stories, `Decided:`, `Assumed:`, sedan en `Next (fresh session):`-rad |
@@ -132,7 +132,7 @@ En spec du inte kan verifiera mot är inget kontrakt. Kontrollera att:
 
 Du har ett verifierat kontrakt. Härnäst, i en färsk session: **`exec-plan <plan.json>`** implementerar varje story mot det och slutför var och en bara på bevis som faktiskt körts.
 
-> notes: Enradig överlämning. ”Gör agenten rätt sak?” besvarades här, i planen: implementation är nu en kontrollerad, avgränsad aktivitet. `plan` slutar med ett `exec-plan`-kommando för en färsk session. Nämner det en enda storys FIS gäller labbets ordning, och F5 kör hela planen (D42). Labb: `labs/foundation.md`, avsnitt F4.
+> notes: Enradig överlämning. ”Gör agenten rätt sak?” besvarades här, i planen: implementation är nu en kontrollerad, avgränsad aktivitet. `plan` slutar med ett `exec-plan`-kommando för en färsk session, på story S01:s FIS. Labbets ordning gäller, och F5 kör hela planen (D42). Labb: `labs/foundation.md`, avsnitt F4.
 
 </script>
     </section>

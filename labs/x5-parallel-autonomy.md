@@ -1,6 +1,6 @@
 # X5 – Parallelize, run unattended
 
-**What you do:** run your plan with less of you in it, in three steps where each earns the next. First **sequential** (one fresh subagent per story), then **parallel** (`--worktree`), then **unattended** (`--auto`) inside a sandbox, with a coordinating review loop on top.
+**What you do:** run your plan with less of you in it, in three steps where each earns the next. First **sequential** (one fresh subagent per story, the run you already know), then **parallel** (`--worktree`), then **unattended** (`--auto`) inside a sandbox, with a review loop on top.
 
 **Why it matters:** a plan with independent stories waits on you for no reason, and a run nobody watches is only safe behind a fence you have seen hold. You find out where that line goes for your own case.
 
@@ -8,7 +8,7 @@
 
 **Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x5-parallel-autonomy.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x5-parallel-autonomy.html)
 
-> **Skills:** `exec-plan --worktree`, `exec-plan --auto`, the four role agents from `init`, and AndThen's `permissions/` and `hooks/` examples · Your choice: this exercise is pulled after C3, never assigned.
+> **Skills:** `exec-plan --worktree`, `exec-plan --auto`, the four role agents from `init`, and AndThen's `extras/permissions/` and `extras/hooks/` examples · Your choice: this exercise is pulled after C3, never assigned.
 
 ## When to pull it
 
@@ -19,7 +19,12 @@ Pull X5 when one of these is true for your plan:
 
 ## Input
 
-Your team's plan after C3: `plan.json` with the first story `done` and at least two stories left. If your plan has no independent stories, use the workload from [Going further](#going-further) instead: build it with `setup.sh work`, run S01 and S02 one after the other (`/andthen:exec-plan <FIS>` each, in a fresh session), and continue at step 3 with S03–S05. S03 and S04 are independent once S02 is done, but they share files, so a merge conflict is a likely outcome. The Verify list covers a failed story.
+Your team's plan after C3: `plan.json` with the first story `done` and at least two stories left. A plan run executes every story it can reach, so the same pending stories cannot feed both step 3 and step 6. Choose one:
+
+- **Try both on the same stories.** Run step 3 on a throwaway branch (`git switch -c x5-parallel`) and look at what it left. Then go back (`git switch -`), where the stories are still pending, and run step 6 for real. The throwaway branch is the experiment: delete it when you are done.
+- **Build each story once.** Run step 3 for real on your feature branch, and keep step 6 for your next plan.
+
+If your plan has no independent stories, use the workload from [Going further](#going-further) instead: build it with `setup.sh work`, run S01 and S02 one after the other (`/andthen:exec-plan <FIS>` each, in a fresh session), and continue at step 3 with S03–S05. S03 and S04 are independent once S02 is done, but they share files, so a merge conflict is a likely outcome. The Verify list covers a failed story.
 
 ## Output
 
@@ -36,15 +41,11 @@ Your team's plan after C3: `plan.json` with the first story `done` and at least 
 
 ### 2. Sequential baseline
 
-```text
-/andthen:exec-plan <feature-dir>
-```
-
-You ran a plan with `exec-plan` in F5. That is this mode: one fresh subagent per ready story, one at a time in the shared tree, because a shared tree shares one test run. Each story runs the fast check tier and its proofs; the plan run then runs the **full** tier once on the final tree. A story that fails is reported with a route out, its dependents are reported `skipped`, and other stories continue only when the failed changes are provably isolated. It closes with the aggregate report and one `Next (fresh session):` line: the plan-level review. Run this first, so you have a baseline to compare the parallel run against.
+Nothing to run here: the baseline is the run you already have. `/andthen:exec-plan <feature-dir>` without flags is what you ran in F5: one fresh subagent per ready story, one at a time in the shared tree, because a shared tree shares one test run. Each story runs the fast check tier and its proofs; the plan run then runs the **full** tier once on the final tree. A story that fails is reported with a route out, its dependents are reported `skipped`, and other stories continue only when the failed changes are provably isolated. It closes with the aggregate report and one `Next (fresh session):` line: the plan-level review. Note how long your C3 story took and how often it stopped for you: that is what you compare the parallel and unattended runs against.
 
 ### 3. Parallel with `--worktree`
 
-On a plan with two independent pending stories:
+On a plan with two independent pending stories (on the throwaway branch, if you chose that under Input):
 
 ```text
 /andthen:exec-plan --worktree <feature-dir>
@@ -57,16 +58,16 @@ What changes:
 
 Look at what it left: `git log --graph --oneline`, `git worktree list`, `git branch`.
 
-Run this before you turn the sandbox on in step 4. The OS sandbox denies writes to `.git/worktrees`, so inside it `--worktree` cannot create its worktrees: the run falls back to sequential and records that as an assumption (checked on Claude Code 2.1.323).
+Run this before you turn the sandbox on in step 4. The OS sandbox denies writes to `.git/worktrees`, so inside it `--worktree` cannot create its worktrees (checked on Claude Code 2.1.323; with AndThen 1.1.0 the run fell back to sequential and recorded that as an assumption).
 
 ### 4. Draw the boundary before you go unattended
 
-An agent's shell commands run as you. Three layers catch what the one above misses: **approval** (a prompt, not a boundary), **rules** (patterns that match a command as written, so a deny on `curl` misses the same request made from a script), and the **OS sandbox** (the only layer that contains a command). Read `permissions/README.md` and `hooks/README.md` in the AndThen repository (github.com/IT-HUSET/andthen) at the release you installed. Then, if you choose to (this is opt-in, touches your personal settings, and covers Claude Code and Codex only):
+An agent's shell commands run as you. Three layers catch what the one above misses: **approval** (a prompt, not a boundary), **rules** (patterns that match a command as written, so a deny on `curl` misses the same request made from a script), and the **OS sandbox** (the only layer that contains a command). Read [`extras/permissions/README.md`](https://github.com/IT-HUSET/andthen/blob/main/extras/permissions/README.md) and [`extras/hooks/README.md`](https://github.com/IT-HUSET/andthen/blob/main/extras/hooks/README.md) in the AndThen repository at the release you installed. Then, if you choose to (this is opt-in, touches your personal settings, and covers Claude Code and Codex only):
 
-1. **Merge the personal baseline** from `permissions/claude/settings.json` into your `~/.claude/settings.json`. It turns the sandbox on with the network off, hides `.env` files, cloud credentials and browser profiles from commands, makes `git push` ask, and refuses the bypass flag. It also sets `"defaultMode": "auto"`. From Claude Code 2.1.283 auto mode is already the start mode of interactive sessions where it is available (the status line shows `manual mode on` where it is not), so the baseline mostly pins it. In auto mode a classifier reviews each action in your place. `permissions/README.md` explains the trade-off, so read it before you merge. On native Windows Claude Code has no sandbox; use WSL2.
-2. **Install the hook:** copy `hooks/scripts/block-dangerous-commands.py` (and `hooks/configs/blocked-commands.json`) to `~/.claude/hooks/scripts/` and `~/.claude/hooks/configs/`, and add its `PreToolUse` entry from `hooks/README.md`. It refuses `rm -rf`, pipe-to-shell and similar in every mode. Its list is a starting set, not a complete one.
+1. **Merge the personal baseline** from `extras/permissions/claude/settings.json` into your `~/.claude/settings.json`. It turns the sandbox on with the network off, hides `.env` files, cloud credentials and browser profiles from commands, asks before commands that discard uncommitted work (`git reset --hard`, a forced `git clean`), and turns off telemetry. It also sets `"defaultMode": "auto"`: a classifier reviews each action in your place. From Claude Code 2.1.283 auto mode is already the start mode where it is available (the status line shows `manual mode on` where it is not), so the baseline mostly pins it. **It does not stop publishing:** `git push`, `gh pr` and `gh issue` run outside the sandbox with your credentials, reviewed only by the classifier, so an agent can push and open pull requests on its own. On native Windows Claude Code has no sandbox; use WSL2.
+2. **Install the hook:** copy `extras/hooks/scripts/block-dangerous-commands.py` to `~/.claude/hooks/scripts/` and `extras/hooks/configs/blocked-commands.json` to `~/.claude/hooks/configs/`. The baseline already carries its `PreToolUse` entry. It refuses `rm -rf`, force pushes, pipe-to-shell and similar in every mode. Its list is a starting set, not a complete one.
 3. **See it work.** In a throwaway directory create `.agent_temp/sandbox-test/.env` containing `FAKE_KEY=not-a-secret`. Ask the agent to print it with `cat`, and to read it with its Read tool. Then ask it to run `rm -rf .agent_temp/sandbox-test`. Note which layer stopped which request.
-4. **A command that needs the network** (a `uv sync` that downloads packages) fails inside the sandbox, and the agent asks before running it outside. Sync dependencies before an unattended run.
+4. **A command that needs the network** (a `uv sync` that downloads packages) fails inside the sandbox and is retried outside it. In auto mode the classifier decides the retry, not you. Sync dependencies before an unattended run.
 
 Never use `--dangerously-skip-permissions` outside a container or VM with no host credentials and restricted egress. Even then it can read Claude Code's own login.
 
@@ -89,38 +90,26 @@ In the sandbox, with a plan whose FIS files you have read:
 `--auto` makes a run ask nothing. It takes each recommendation and records it as `ASSUMPTION: <what> – <what would change it>`, skips any action that needs your consent, and stops with `BLOCKED: <what is needed>` if the call is unusable. Only the flag does this, never how the run was launched, and it passes `--auto` to every skill it invokes.
 - `clarify` has no unattended form, because the interview is the skill. An unattended pipeline starts at `plan`, from a requirements file or tracker item.
 - `exec-plan` leaves a failed story `in-progress`, skips its dependents, continues the independent stories only when the failure is provably isolated (always under `--worktree`), and ends with the aggregate report. It **never reviews the plan itself**: the `Next (fresh session):` line is the review, and something has to run it.
-- `ship --auto` stops before anything leaves the machine and prints the push and PR commands. That holds for 1.1.0: from 1.2.0 it pushes and opens the PR when there is a remote.
+- `ship --auto` pushes the branch and opens the pull request when there is a remote: `--auto` is the consent. Run it only when you mean to publish.
 
 **After** the run, read every `ASSUMPTION:` line in the FIS files and the report before you trust the result.
 
-### 7. A coordinating loop
+### 7. Review what the run built
 
-To review and fix repeatedly without the reports filling the session you steer from, give one session this job (adapted from AndThen's cookbook):
+The run's `Next (fresh session):` line is the plan-level review, and nothing runs it for you. Paste it in a fresh session. It is this command, with `--auto` added after an unattended run:
 
 ```text
-Run a review/fix loop on the implementation of <feature-dir>/plan.json.
-Delegate every review and every fix round to its own fresh subagent; this
-conversation only coordinates and reports.
-
-Each review subagent invokes the andthen:review skill on that plan; from the
-second review on, it also asks for a follow-up on the previous report, by its
-path. Each fix subagent invokes the andthen:implement-fix skill on the report
-that review wrote. Every subagent brief passes --auto.
-
-Stop when a fix round fixes nothing or its Next line asks for no follow-up
-review. Also stop, and report, when a finding survives a fix round unchanged or
-a fix needs a decision. Finish with the final verdict, the report paths, and
-the remaining Note and DEFERRED findings.
+/andthen:review --fix <feature-dir>/plan.json
 ```
 
-The loop ends on the hand-off, never on a verdict or a severity count: a `Note` no fix round may apply can hold a lens at *FAIL*, so "until PASS" may never terminate.
+To run review and fix rounds until they are clean without the reports filling the session you steer from, hand the rounds to a coordinating session. The prompt, and why the loop stops where it does, is [X13](x13-review-loop.md).
 
 ## Verify
 
-- [ ] After the sequential run: every story `done` in `plan.json` with a `verified.summary` that quotes a command, its exit status and a result line. The report's `Scope:` line says complete and its `Verification:` line says passed. You ran at least one summary command yourself.
+- [ ] After each plan run: every story it ran `done` in `plan.json` with a `verified.summary` that quotes a command, its exit status and a result line. The report's `Scope:` line says complete and its `Verification:` line says passed. You ran at least one summary command yourself.
 - [ ] After `--worktree`: `git log --graph` shows a `--no-ff` merge per story, `git worktree list` shows no leftover worktree except a preserved failed one, and the full tier ran once on the final tree.
 - [ ] A failed story, if any, is contained: its dependents are reported `skipped` (in the run report only: their `plan.json` rows stay `pending`), not built on, and its branch and worktree are preserved.
-- [ ] The sandbox refused the `cat` of the fake `.env`, and the hook refused `rm -rf`. You can say which layer did which.
+- [ ] The `cat` and the Read tool were both refused the fake `.env`, and the hook refused `rm -rf`. You can say which layer did which (a deny rule can stop `cat` before the sandbox does).
 - [ ] You read each `ASSUMPTION:` line from the unattended run, and overturned or accepted each deliberately.
 - [ ] The plan-level `review --fix` still ran afterwards. Autonomy does not replace the gate.
 
@@ -130,7 +119,7 @@ The loop ends on the hand-off, never on a verdict or a severity count: a `Note` 
 
 ## Going further
 
-Two deepenings for a team that has run steps 1–7 and wants a harder question answered. Both go **guess, run, keep**: write down what you expect, run it, keep one artifact (a rule, a policy). Claude Code only. Files are in [`x5-parallel-autonomy/`](x5-parallel-autonomy/README.md). Each uses one thing from [X9](x9-harness-workshop.md): H3's routing table (skip that step without X9) and H5's hooks (without X9, use the two example hooks, see step 1 of the pipeline).
+**The exercise ends at the Sizing check above.** What follows is two deepenings for an experienced team that has run steps 1–7 and wants a harder question answered. Both go **guess, run, keep**: write down what you expect, run it, keep one artifact (a rule, a policy). Claude Code only. Files are in [`x5-parallel-autonomy/`](x5-parallel-autonomy/README.md). Each uses one thing from [X9](x9-harness-workshop.md): H3's routing table (skip that step without X9) and H5's hooks (without X9, use the two example hooks, see step 1 of the pipeline).
 
 **The workload.** Both run on one plan: five stories on `todo-app` for shared lists, S01 → S02 → (S03, S04) → S05, with a PRD, an ADR and a glossary, in [`x5-parallel-autonomy/workload/`](x5-parallel-autonomy/workload/). Build it once, in the dev container or locally:
 
@@ -169,7 +158,7 @@ Agent teams are a fourth form. They are experimental and off by default, so this
    ```
 
    Keep keys out of the host's ssh agent, then run `<repo>/labs/x5-parallel-autonomy/fence-check.sh` in the container before the first `claude`. Still open after that: outbound network, and that the workspace is bind-mounted, so an agent can change host files.
-3. **Version and mode.** `claude --version` is 2.1.302 or later, `claude plugin list` shows `andthen` 1.1.x, and `git config --global user.name` and `user.email` are set. If the status line shows `manual mode on`, auto mode is missing and runs will ask: neither A nor C runs unattended.
+3. **Version and mode.** `claude --version` is 2.1.302 or later, `claude plugin list` shows `andthen` 1.4.1 (the deepenings' reference run used 1.1.0), and `git config --global user.name` and `user.email` are set. If the status line shows `manual mode on`, auto mode is missing and runs will ask: neither A nor C runs unattended.
 4. **The start.** Run S01 and S02, each in a fresh session, then tag and clone:
 
    ```bash
@@ -269,7 +258,7 @@ Agent teams are a fourth form. They are experimental and off by default, so this
 <details>
 <summary>Answer key: what the guess should have found</summary>
 
-- **Overlap.** The graph says S03 and S04 depend only on S02. The FIS files say `docs/ARCHITECTURE.md`, `docs/UBIQUITOUS_LANGUAGE.md`, `src/app/core/`, `src/app/database.py` and `src/app/routes/shares.py`. `dependsOn` shows order. `### Work Areas` shows files.
+- **Overlap.** The graph says S03 and S04 depend only on S02. The FIS files say `docs/ARCHITECTURE.md`, `docs/UBIQUITOUS_LANGUAGE.md`, `src/app/core/`, `src/app/database.py` and `src/app/routes/shares.py`. `dependsOn` shows order. `### Work Areas` shows files. Since 1.4.0, AndThen's `plan` puts stories that change the same or adjacent lines in `dependsOn`; this workload was planned before that rule, so check your own plan the same way.
 - **Beyond the Work Areas (expected, not proven).** Under `--worktree` the orchestrator tells each story to edit only its own row in `plan.json`. Forms B and C run direct story runs, which edit their row without that rule and append discoveries to the FIS files of stories not yet started (S05's, here), committed with the story. Expect conflicts in `plan.json` and in S05's FIS as well.
 - **Form A, expected (not run in this version).** S03 and S04 land in the same batch. A conflict that is not just lines both sides appended to an append-only document fails the story, aborts the merge (`git merge --abort`) and keeps the branch and worktree. S05 is reported `skipped`. You then resolve it by hand, which counts as an intervention: `git worktree list`, `git merge --no-ff story/S04`, resolve, `git add`, `git commit`, `uv run pytest -q`, `git worktree remove <path>`, `git branch -d story/S04`. Whether a rerun on the same directory picks up S05 after a manual merge is unchecked. The run report ends in `Scope:`, `Verification:` and a `Next (fresh session):` line with the plan review.
 - **Form B.** The script has no shell or file access of its own: every check is an agent running a command, and only the control flow is deterministic. The cap is the environment variable (default 16 concurrent agents, 1 to 256 allowed), and the number of agents Claude aims for comes from the size guideline: `medium` (fewer than 10 agents), or `small` (fewer than 5) on Pro. Change it with `/config workflowSizeGuideline=<value>`.
@@ -314,7 +303,7 @@ The fence is two parts. The sandbox (or, for parallel stories, the dev container
 
 If auto mode is not available to you (an admin set `disableAutoMode`, or the model is an older one), `--permission-mode auto` quietly starts the session in manual mode, and `claude -p` then denies everything that needs approval: all three probe commands in step 1 come back denied, the commit too. Interactively the status line shows `manual mode on`, the same check as in *Who holds the plan?*, Prepare step 3. Ask your admin to enable auto mode or switch to a supported model; without it this chain does not run unattended.
 
-AndThen's `permissions/README.md` recommends `dontAsk` with an explicit allowlist for unattended runs. This exercise uses auto mode because an allowlist wide enough to run the loop has to allow all of `Bash`, and then it reviews nothing.
+AndThen's `extras/permissions/README.md` puts unattended runs in a container (bypass mode suits it there) or in `dontAsk` mode with an explicit allowlist. This exercise uses auto mode because an allowlist wide enough to run the loop has to allow all of `Bash`, and then it reviews nothing.
 
 **Steps.**
 
@@ -454,4 +443,4 @@ Claude Code documentation:
 - Following a run from afar: [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (`--cloud`), [Remote Control](https://code.claude.com/docs/en/remote-control), [Scheduled tasks](https://code.claude.com/docs/en/routines), [GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - Cost: [Manage costs](https://code.claude.com/docs/en/costs)
 
-AndThen (checked against `v1.1.0`): [`COOKBOOK.md`](https://github.com/IT-HUSET/andthen/blob/main/COOKBOOK.md) (Running unattended, Review and fix until clean), [`permissions/README.md`](https://github.com/IT-HUSET/andthen/blob/main/permissions/README.md) and [`plugin/README.md`](https://github.com/IT-HUSET/andthen/blob/main/plugin/README.md) (`exec-plan --worktree`).
+AndThen (steps 1–7 checked against `v1.4.1`, the deepenings' reference run on `v1.1.0`): [`COOKBOOK.md`](https://github.com/IT-HUSET/andthen/blob/main/COOKBOOK.md) (Running unattended, Review and fix until clean), [`extras/permissions/README.md`](https://github.com/IT-HUSET/andthen/blob/main/extras/permissions/README.md) and [`plugin/README.md`](https://github.com/IT-HUSET/andthen/blob/main/plugin/README.md) (`exec-plan --worktree`).

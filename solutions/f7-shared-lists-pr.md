@@ -19,11 +19,11 @@ A planner can let another registered user follow one of their lists in the app, 
 
 ## Door and blast radius
 
-**Two-way door.** The access model is settled in [ADR-001](todo-app/docs/adrs/ADR-001-shared-list-access-model.md) and the refusal codes in [ADR-002](todo-app/docs/adrs/ADR-002-recipient-refusal-status-codes.md).
+**One-way door**, settled in [ADR-001](todo-app/docs/adrs/ADR-001-shared-list-access-model.md): the access model puts every single-list route behind one function, and reversing that seam means rewiring each route and rewriting the route × role tests. The refusal codes are a two-way door ([ADR-002](todo-app/docs/adrs/ADR-002-recipient-refusal-status-codes.md)).
 
 - **Blast radius**: every single-list route (lists, todos, the list page) now decides access in one function, `get_list_access` in `todo-app/src/app/core/access.py`. A mistake there either locks owners out of their own lists or shows a list to a stranger.
 - **Behaviour change for existing users**: a stranger's request on another user's todo now answers 404 instead of 403 (ADR-002); `tests/test_todos.py::TestTodoAccess` changed with it.
-- **Undo**: reverting the merge removes the feature. The `list_shares` table that `create_all` added to an existing `todo.db` stays, with any shares made, and nothing reads it; drop it by hand if wanted.
+- **Undo**: reverting the merge removes the feature, and stays cheap only until other work builds on the access function. The `list_shares` table that `create_all` added to an existing `todo.db` stays, with any shares made, and nothing reads it; drop it by hand if wanted.
 
 ## Where to read closely
 

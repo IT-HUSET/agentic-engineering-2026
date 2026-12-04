@@ -33,7 +33,7 @@ Your own case repo, or a repo you inherited. If you have neither, your facilitat
 ## Steps
 
 1. **Manual: feel the boundary.** Two things you only learn by feeling them.
-   - **The same small change twice.** Pick a change that touches one or two files (a created-at timestamp on each todo). Run it once at the end of a long, loaded session, and once in a fresh session that is given only the directly relevant files. Use `/context` before each to see how full the window is. Compare quality, speed and how much it re-explored. Write what you saw.
+   - **The same small change twice.** Pick a change that touches one or two files (in `todo-app`: show each todo's creation date in the list). Run it once at the end of a long, loaded session, undo it, and run it again in a fresh session that is given only the directly relevant files. Use `/context` before each to see how full the window is. Compare quality, speed and how much it re-explored. Write what you saw.
    - **A handoff by hand.** In `.agent_temp/x6-handoff.md` write: current state, key decisions, files changed, what's next, key constraints, open questions and dead ends. Run `/clear`, and resume from that file alone. Notice that some fields are **durable** (decisions, constraints: they belong in a permanent home) and some are **transient** (open questions, dead ends: they belong only in the resume note). That split is what `handoff` automates.
 2. **Make the code legible, and keep a typed model.**
    ```text
@@ -57,9 +57,9 @@ Your own case repo, or a repo you inherited. If you have neither, your facilitat
    `handoff` routes in exactly these bins, but it only **writes** Learnings bullets. It *recommends* Decisions lines and `decide` runs, and never writes an ADR for you.
 6. **Carry the context across a boundary.** After real work:
    ```text
-   /andthen:handoff "next: wire the share dialog"
+   /andthen:handoff "next: <what the next session should do>"
    ```
-   Then `/clear` and `Resume from .agent_temp/handoff/handoff-<UTC-ts>.md`. The fresh session reads durable stores through the Index and the named artifacts by path. The handoff references them, it does not re-paste them.
+   Then `/clear` and paste the resume line it prints, `Resume from .agent_temp/handoff/handoff-<UTC-ts>.md`. The fresh session reads durable stores through the Index and the named artifacts by path. The handoff references them, it does not re-paste them.
 7. **Simplify one finished story.** The agent's own reflection is where duplication shows. Pick a story marked `done`, or the files of one:
    ```text
    /andthen:simplify-code <paths from the story's commit>

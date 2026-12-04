@@ -34,7 +34,7 @@ Pull X5 when C3 is green and the case shows one of these:
 - **Entry check** – open `plan.json` and point at two independent stories. Without them there is no `--worktree`: a dependency chain runs one story at a time anyway
 - **Needs** – the plan and FIS files committed on a clean tracked tree
 
-> notes: Pulled by the team, never assigned (D17). The entry check is the point of the slide: say "show me two stories with no dependency path between them" before anyone types a flag. An empty `dependsOn` on both is not required: two stories that both wait only on S02 qualify. A team that cannot show two gets a lesson in dependencies, not a parallel run, and that is a fine outcome. Sizing: `--worktree` and `--auto` are switches, not sizes, so they never change the size. Pitfall: expecting Agent Teams. `--team`, `--max-parallel` and `merge-resolve` are not in AndThen 1.0, so the entry uses AndThen's `permissions/` and `hooks/` and builds no tooling. Playbook: PB §10, PB §11, PB §12.
+> notes: Pulled by the team, never assigned (D17). The entry check is the point of the slide: say "show me two stories with no dependency path between them" before anyone types a flag. An empty `dependsOn` on both is not required: two stories that both wait only on S02 qualify. A team that cannot show two gets a lesson in dependencies, not a parallel run, and that is a fine outcome. Sizing: `--worktree` and `--auto` are switches, not sizes, so they never change the size. Pitfall: expecting Agent Teams. `--team`, `--max-parallel` and `merge-resolve` are not in AndThen 1.0, so the entry uses AndThen's `extras/permissions/` and `extras/hooks/` and builds no tooling. Playbook: PB §10, PB §11, PB §12.
 
 ---
 
@@ -59,8 +59,8 @@ Start at the top. Move down only when the plan and the fence justify it.
 
 ```bash
 git status --short                                  # tracked tree clean, bundle committed
-/andthen:exec-plan docs/specs/<slug>/               # sequential: one fresh subagent per story
-/andthen:exec-plan --worktree docs/specs/<slug>/    # independent stories in parallel
+/andthen:exec-plan docs/specs/<slug>/s01-<name>.md  # baseline: one story in the shared tree
+/andthen:exec-plan --worktree docs/specs/<slug>/    # the rest, independent stories in parallel
 ```
 
 - Ready stories run in batches of about five, each on `story/<id>` in its own worktree
@@ -68,7 +68,7 @@ git status --short                                  # tracked tree clean, bundle
 - A failed story keeps its branch and worktree, and a rerun resumes there. Its dependents are reported `skipped` in the run report, while their `plan.json` rows stay unchanged
 - A merge conflict fails the story, except lines both sides added to the changelog or `Learnings`
 
-> notes: **Demo moment.** Run the first story sequentially so the room sees the baseline, then `--worktree` on the independent ones and open `git worktree list` while the batch runs. The reveal is that no agent resolves a conflict for you: a conflict fails the story and keeps its worktree, and resolving blind is how a green merge ships one story's requirement broken. Pitfalls: `--worktree` stops on a dirty tracked tree and on a bundle that is untracked or gitignored, so commit `plan.json` and the FIS files first. It merges into the branch you are on, so start from a feature branch.
+> notes: **Demo moment.** Run the first story sequentially so the room sees the baseline, then `--worktree` on the independent ones and open `git worktree list` while the batch runs. The reveal is that no agent resolves a conflict for you: a conflict fails the story and keeps its worktree, and resolving blind is how a green merge ships one story's requirement broken. Pitfalls: `--worktree` stops on a dirty tracked tree and on a bundle that is untracked or gitignored, so commit `plan.json` and the FIS files first. It merges into the branch you are on, so start from a feature branch. A plan run takes every story it can reach, so the same stories cannot feed both `--worktree` and `--auto`: the lab lets the team try `--worktree` on a throwaway branch and keep the stories pending, or run it for real and save `--auto` for the next plan.
 
 ---
 
@@ -82,12 +82,12 @@ git status --short                                  # tracked tree clean, bundle
 /andthen:review --auto --fix docs/specs/<slug>/plan.json    # the Next (fresh session): line the run printed
 ```
 
-- **Fence first** – the sandbox (or the dev container) contains what commands touch, auto mode reviews each action, deny rules keep `.env` out. Copy the sandbox and rules from AndThen's `permissions/`, add the `hooks/` command blocker as the floor, build nothing yourself
+- **Fence first** – the sandbox (or the dev container) contains what commands touch, auto mode reviews each action, deny rules keep `.env` out. Copy the sandbox and rules from AndThen's `extras/permissions/`, add the `extras/hooks/` command blocker as the floor, build nothing yourself
 - **Roles** – `init` offers `oracle`, `implementer`, `reviewer`, `worker`: a story goes to a fresh `implementer`, its review to a `reviewer`
 - **Coordinating loop** – one session delegates every review and fix round to a fresh `--auto` subagent and stops when a fix needs a decision
 - **Read afterwards** – every `ASSUMPTION:` line and any `BLOCKED:` stop before you trust the result
 
-> notes: `--auto` removes questions, not permissions, so the fence is what makes it safe. Run a headless chain with `claude -p … --permission-mode auto` and no allow rules: a broad `Bash` rule is dropped in auto mode anyway, so the classifier sees every shell command, and in `claude -p` a refused action does not run while the run carries on. The classifier is a judgment, not a boundary, so the sandbox or container stays under it. Say the layering out loud: approval is a prompt, rules are patterns, only the OS sandbox contains a command, and hooks and MCP servers run outside the sandbox. AndThen's examples keep `git push` behind an ask. A plan run never reviews itself, so the printed `Next (fresh session):` line has to be launched by a person or a coordinating loop. `clarify` has no unattended form, so an unattended chain starts at `plan`. The role agents take effect from the next session. Pitfall: an unattended run stays on the branch it is on and does not offer a feature branch.
+> notes: `--auto` removes questions, not permissions, so the fence is what makes it safe. Run a headless chain with `claude -p … --permission-mode auto` and no allow rules: a broad `Bash` rule is dropped in auto mode anyway, so the classifier sees every shell command, and in `claude -p` a refused action does not run while the run carries on. The classifier is a judgment, not a boundary, so the sandbox or container stays under it. Say the layering out loud: approval is a prompt, rules are patterns, only the OS sandbox contains a command, and hooks and MCP servers run outside the sandbox. AndThen's examples do not stop publishing: `git push`, `gh pr` and `gh issue` run outside the sandbox, reviewed only by the classifier, and `ship --auto` pushes and opens the PR. The hook still refuses force pushes. A plan run never reviews itself, so the printed `Next (fresh session):` line has to be launched by a person or a coordinating loop. `clarify` has no unattended form, so an unattended chain starts at `plan`. The role agents take effect from the next session. Pitfall: an unattended run stays on the branch it is on and does not offer a feature branch.
 
 ---
 

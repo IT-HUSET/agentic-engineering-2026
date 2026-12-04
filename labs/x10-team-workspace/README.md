@@ -38,13 +38,14 @@ claude plugin validate ./plugins/team-tools
 claude plugin validate .
 ```
 
-Both exit 0 with warnings about a missing `version` and `author`, which is expected. The first also prints catalog checks (LICENSE, icon) that only matter for a plugin submitted to the plugin directory.
+Both exit 0 with warnings about a missing `version` and `author`, which is expected. The first also prints plugin-directory checks (LICENSE, icon) that only matter for a plugin submitted to the plugin directory.
 
 The scripts under `plugins/team-tools/scripts/` must be executable (`chmod +x`). Git keeps the bit.
 
 ## `measure/`
 
 `measure.sh` asks three questions with and without `team-home`, two runs per arm, and `readout.sh` counts opened files and searches in the output. Copy both and `measure-settings.json` to `~/x10/` (the scripts point there) and run them with `bash`, since they have no shebang. Prerequisites:
+- **Without your personal home:** remove the link first (`[ -L ~/work/CLAUDE.md ] && rm ~/work/CLAUDE.md`), or arm B gets your `REPOS.md`. `measure.sh` does not check it.
 - **Without `~/.claude`:** `CLAUDE_CONFIG_DIR=~/x10/cfg` gives a directory with no `CLAUDE.md`, settings or plugins. Login and trust belong to the directory: run `claude` interactively once with the variable set, sign in and accept the trust dialog in `~/team-home` and `~/work`.
 - **Not `--bare`:** it skips `CLAUDE.md` discovery and reads only `ANTHROPIC_API_KEY`, not your login.
 - **`--tools "Read,Grep,Glob"`:** on macOS and Linux, `Grep` and `Glob` are otherwise missing and the agent searches through Bash. Both arms get the same three tools, so `readout.sh` counts only Read, Grep and Glob. In the interactive test in step 5, count Bash `find`, `grep`, `rg`, `ls` and `cat` too.

@@ -87,10 +87,10 @@ Connection lost, VM stopped and VM deleted are three different events.
 ## Rebuild: a second machine
 
 - Keep the first machine until the replacement passes
-- Provision your own `x11-pNN-rebuild` from the saved configuration, with temporary password access
+- The facilitator provisions your `x11-pNN-rebuild` from the saved configuration, with temporary password access
 - Check out the same repo commit and build the same devcontainer
 - Sign in afresh and run the same checks
-- Record versions and results, then remove the old resources
+- Record versions and results; then the rebuild VM is deleted
 
 > notes: The facilitator rebuilds one participant at a time and deletes that VM before the next starts, which fits the regional quota (four VMs plus one rebuild). A restart is not a rebuild. Keep evidence in git or the participant's external log, never only on the VM. Current image tags and installers float: record resolved versions and image IDs; exact binary reproduction needs pinned versions or an image digest. Never snapshot signed-in credentials for reuse. Azure deallocation stops compute billing but leaves disk and some networking costs. After the course and checking saved work, the facilitator deletes the entire course resource group, including disks and IPs.
 
@@ -105,7 +105,7 @@ Show working tests, the boundary checks, a surviving session and a clean rebuild
 
 **Sizing check:** one VM per participant, the existing devcontainer, one bootstrap. Add an image pipeline only when repeated builds justify it.
 
-> notes: Save the configuration, repo commit, versions and proof in the participant's log. X5 is the next exercise when the question becomes which tasks may run unattended. The materials and templates require a live dry run in the course subscription before use; documentation and local validation are not deployment proof. Lab: `labs/x11-remote-environment.md` in the participant repo.
+> notes: Save the configuration, repo commit, versions and proof in the participant's log. X5 is the next exercise when the question becomes which tasks may run unattended. The Azure pilot and the four prepared VMs are the dry run (preparation record in the kit README); Hetzner has had none. Before handing back the VM, the participant signs out of Claude and GitHub and deletes the token, because the course password is shared. Lab: `labs/x11-remote-environment.md` in the participant repo.
 
 </script>
     </section>

@@ -22,14 +22,14 @@ Pull X4 when one of these is true for your plan:
 
 ## Input
 
-Your team's `<feature-dir>/plan.json` and `prd.md` from C2. If your plan is not ready, use the reference several-story plan, [`solutions/f4-shared-lists-whole-prd/plan.json`](../solutions/f4-shared-lists-whole-prd/plan.json), for `visualize` and `--dry-run` only. Never publish live from the lab repo.
+Your team's `<feature-dir>/plan.json` and `prd.md` from C2. If your plan is not ready, use the reference several-story plan, [`solutions/f4-shared-lists-whole-prd/plan.json`](../solutions/f4-shared-lists-whole-prd/plan.json), for `visualize` and `--dry-run` only. Its PRD is not in the lab repo, so the preview's parent carries only the story checklist, and child titles start with `f4-shared-lists-whole-prd`. Never publish live from the lab repo.
 
 For `tracker`, GitHub through `gh` is the supported path, so `gh auth status` must show you signed in, and the repo needs a GitHub remote. Publish to your team's case repo, nowhere else.
 
 ## Output
 
 - `.agent_temp/visualize/plan.html`: a self-contained page with story dependencies and status. It is a derived copy, not committed by default.
-- A **dry-run preview** of what `tracker publish` would write, then the issues themselves in your team's case repo.
+- A **dry-run preview** of what `tracker publish` would write, then the issues themselves in your team's case repo: a parent issue and one child issue per story, linked as sub-issues and by blocked-by.
 
 ## Steps
 
@@ -49,20 +49,20 @@ For `tracker`, GitHub through `gh` is the supported path, so `gh auth status` mu
    ```text
    /andthen:tracker publish <feature-dir>/plan.json --dry-run
    ```
-   It shows what each issue would gain or lose and writes nothing. Check: one parent issue carrying the PRD and a story checklist, and a child issue per story titled `shared-lists S03 - <name>` (plan directory name, story id, name) with its scope, intent, expected outcomes, acceptance scenarios and dependencies. **No issue names a file or a commit**, because both are gone after the merge.
+   It shows each issue it would create, what each update would change, and the links it would add, and writes nothing. Check: one parent issue carrying the PRD and a `## Stories` checklist, and a child issue per story titled `shared-lists S03 - <name>` (plan directory name, story id, name) with its scope, intent, expected outcomes, acceptance scenarios and a `Blocked by:` line. **No visible text names a file or a commit**, because both are gone after the merge. The only path is the hidden `<!-- andthen-projection … -->` line at the top, which is how a re-run finds the issue.
 6. **Publish to your team's case repo.** Skip this step on the reference plan.
    ```text
    /andthen:tracker publish <feature-dir>/plan.json
    ```
-   It shows the preview again and asks once. Re-running updates the same issues, found through the parent's checklist. Flow is one way, plan to tracker, with no sync back, so an edit you make in the tracker is shown to you before it is replaced. A closed issue is a shipped record and is never edited.
-7. **Know what `ship` will do.** Under `Record: tracker`, `ship` offers to publish before the push, and the pull request closes each finished story's issue. With the plan unfinished it asks whether to keep the bundle (recommending keep) and closes only the finished stories' issues, leaving the parent open.
+   It shows the preview again and asks once. On a yes it creates **real issues**, visible to everyone who can see the repo. Re-running updates the same issues, found through the parent's checklist. Flow is one way, plan to tracker, with no sync back, so an edit you make in the tracker is shown to you before it is replaced. A closed issue is a shipped record and is never edited. If a sub-issue or blocked-by link fails (an older `gh` may lack them), the run reports it and the issues still stand. There is no unpublish: to undo, close each issue with `gh issue close <N>`, or delete it with `gh issue delete <N>` if you have admin rights on the repo.
+7. **Know what `ship` will do.** Once the plan is published, `ship` previews a refresh of these issues before the push and publishes on your yes. The pull request closes the issue of each story it finishes, and the parent once the plan is done. Under `Record: tracker` it also offers to publish a plan you never published.
 
 ## Verify
 
 - [ ] The page shows every story in `plan.json` and every `dependsOn` edge, and a stranger can tell what blocks what without opening a FIS.
 - [ ] The page's status per story matches `plan.json` (re-draw it after a story moves; it goes stale).
-- [ ] The dry-run preview lists one issue per story plus the parent, and none of them mentions a file path or commit.
-- [ ] Issues were written only to your team's case repo. Re-run `--dry-run` and confirm it targets the issues that exist instead of proposing new ones.
+- [ ] The dry-run preview lists one issue per story plus the parent, each `Blocked by:` matches `dependsOn`, and no visible text mentions a file path or commit.
+- [ ] Issues were written only to your team's case repo, and the parent's checklist links every child. A second `--dry-run` proposes no new issue and no change.
 - [ ] You know where your requirements live after the merge (`Record:` line) and what that means for `prd.md`.
 
 ## Sizing check

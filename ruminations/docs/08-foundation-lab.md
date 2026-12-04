@@ -73,7 +73,7 @@ Hint under the card: Pick a step on the rail, or use the arrow keys. Tick the ch
 - Command: `git switch -c feat/shared-lists` (1. Start a branch)
 - Command: `uv run pytest` (2. Check the tree is healthy)
 - Command: `./run.sh` (2. Start the app in its own terminal; stop it with Ctrl-C)
-- Command: `bash run.sh` (2. Or this, if ./run.sh won't start, for example on Windows)
+- Command: `bash run.sh` (2. Or this, if ./run.sh answers Permission denied)
 - Prompt: Expand the module docstring (comment) in the file `src/app/utils.py` so it says what each helper is for. (3. Ask Claude Code; a prompt, not a shell command)
 - Command: `git diff --stat` (3. See how big the change is)
 - Command: `git diff src/app/utils.py` (3. Read the diff)
@@ -103,7 +103,7 @@ Steps:
    Stop line: the step's Stop text sits here, between the steps.
 
 4. **Let `now-what` route a bare repo.** Run `/andthen:now-what` in Claude Code, started in `todo-app/`. It prints the Core Loop and offers `init`: answer yes. Started in the repository root instead? Restart in `todo-app/`, or `init` writes the Index into the root `CLAUDE.md`.
-5. **`init`.** It asks nothing here. It adds the Project Document Index to `CLAUDE.md`, writes the Key Dev Commands document and adds two `.gitignore` entries. Ignore the extra offers in its summary for now, and decline renaming `CLAUDE.md` to `AGENTS.md`: the lab refers to `CLAUDE.md`.
+5. **`init`.** It asks nothing here. It adds the Project Document Index and a few short sections to `CLAUDE.md`, keeping what is there, writes the Key Dev Commands document and adds two `.gitignore` entries. Ignore the extra offers in its summary for now, and decline renaming `CLAUDE.md` to `AGENTS.md`: the lab refers to `CLAUDE.md`.
 6. **`describe`: read the map of the code.** Don't run it here. Read the prepared output in `docs/` while your facilitator runs it on screen. If `todo-app/docs/` is missing or empty, tell your facilitator before you go on.
 7. **Learn to right-size.** Learn the three sizes and the entry test: if you can't list three acceptance criteria, start with `clarify`; otherwise start with `plan`.
 8. **Commit the setup.** Stage by path, never `git add -A`: `git add CLAUDE.md .gitignore docs`, then `git commit -m "Set up AndThen"`.
@@ -112,7 +112,7 @@ Verify:
 
 - `uv run pytest` passes on a clean tree.
 - `CLAUDE.md` has a Project Document Index, and its paths are real.
-- `docs/KEY_DEVELOPMENT_COMMANDS.md` lists a test command, and you ran it by hand.
+- `docs/KEY_DEVELOPMENT_COMMANDS.md` lists a test command, and you ran it by hand and it passed.
 - `.gitignore` contains `.agent_temp/`.
 - You picked one discovered requirement you would confirm and one you would doubt.
 - You can state the entry test and the three sizes.
@@ -134,12 +134,11 @@ Going deeper: Start a fresh session in `todo-app/` and run `/context` before you
 - Command: `/andthen:clarify "let people share their lists"` (3. Run the interview, in a fresh session)
 - Command: `/andthen:clarify "let people share their lists. Only the owner can share a list, and a recipient can read it but never change it"` (3. Or, if you are the one in your pair who adds two constraints of your own: for example like this)
 - Text: 3. Scope: ask for the whole sharing direction in phases, with view-only sharing as the first slice. Leave how access is modeled for F3
+- Text: 3. Asked for stage, scale and technical non-goals: a prototype, a handful of users, one SQLite file, no external services. Asked whether design runs before planning: no
 - Command: `ls docs/specs/` (4. Find your <feature-dir>)
 - Example: 4. Worked example: where the PRD lands → (prd)
 - Text: 5. Check the Non-Goal in docs/PRODUCT.md, ask the agent to correct any other line that still keeps lists private, and to add a Decisions Log row that supersedes the old one
-- Command: `git add docs CLAUDE.md` (6. Optional: commit the PRD now. Stage by path; CLAUDE.md sits outside docs/)
-- Command: `git commit -m "Add shared-lists PRD"` (6. Optional: commit the PRD, PRODUCT.md and the new Index lines)
-- Studio: Reader: open `prd.md` under Requirements. Jump with the section list to Out of Scope and Open Questions for step 6. Pin a note on a section you doubt: copy your notes as markdown into the comparison, or send them and let `clarify` revise the PRD, then commit it again.
+- Studio: Reader: open `prd.md` under Requirements. Jump with the section list to Out of Scope and Open Questions for step 6. Pin a note on a section you doubt: copy your notes as markdown into the comparison, or send them and let `clarify` revise the PRD.
 
 Steps:
 
@@ -215,7 +214,7 @@ Going deeper: Two tasks. **Reverse your own ADR**, without a skill: write three 
 - Tint: green
 - Skills: plan, visualize
 - Input: The PRD, the ADR and the glossary. plan finds them through the Index, so you paste nothing in.
-- Output: stack · plan.json + FIS per story · plan.json and one FIS per story beside it, every story pending, plus any PRD amendment committed. A story is a vertical slice: a thin piece of the feature through every layer (data, routes, UI, tests) that you can demo on its own.
+- Output: stack · plan.json + FIS per story · plan.json and one FIS per story beside it, every story pending, plus any PRD amendment committed. A story is a vertical slice: a thin piece of the feature through every layer (data, routes, UI, tests) that you can demo on its own. plan closes on a Next line for exec-plan on story S01's FIS, but you don't run it: F5 runs the whole plan.
 - Text: 1. Your facilitator walks through a FIS on screen: the first story of the reference plan, solutions/f4-shared-lists-whole-prd/s01-share-a-list-and-read-it-as-its-recipient.md
 - Command: `/andthen:plan docs/specs/let-people-share-their-lists` (2. /andthen:plan <feature-dir>: plan the PRD, in a fresh session. The slowest run of the day: read every question, change at least one recommendation, and don't run exec-plan yet)
 - Text: 3. Read plan.json: how many stories, each one's scope and dependsOn, any OVERSIZE: line, and whether S01 is a walking skeleton
@@ -223,8 +222,8 @@ Going deeper: Two tasks. **Reverse your own ADR**, without a skill: write three 
 - Text: 4. Read story S01's FIS, <feature-dir>/s01-<name>.md, against your own answers to the two edge cases from step 1
 - Prompt: Which scenario in this plan is weakest proved, and what did you assume about the code? (4. Ask the same session before you /clear. If the answer names a real gap, tell it to amend the FIS now)
 - Command: `/andthen:visualize docs/specs/let-people-share-their-lists/plan.json "story dependencies, and which stories could run at the same time"` (5. /andthen:visualize <feature-dir>/plan.json "…": see the plan as a picture, in a fresh session. It writes .agent_temp/visualize/plan.html)
-- Command: `git diff docs/specs/let-people-share-their-lists/prd.md` (6. Before F5, don't skip this: did an answer change the PRD, such as which refusal a request gets?)
-- Command: `git commit -m "Amend shared-lists PRD from planning" -- docs/specs/let-people-share-their-lists/prd.md` (6. If it changed and you agree, commit the PRD by path)
+- Command: `git diff` (6. Before F5, don't skip this: did an answer change the PRD or docs/PRODUCT.md, such as which refusal a request gets?)
+- Command: `git commit -m "Amend shared-lists PRD from planning" -- docs/specs/let-people-share-their-lists/prd.md docs/PRODUCT.md` (6. If it changed and you agree, commit the PRD, and PRODUCT.md if it changed, by path)
 - Command: `git status --short` (6. Check the tree: only plan.json and the FIS files are uncommitted. exec-plan commits them with the stories)
 - Studio: Plan board: after step 2, the plan shows its stories as columns with their dependsOn edges, the same plan you read in step 3. Open a story to read its FIS. In F5 the board follows the run story by story.
 
@@ -280,7 +279,7 @@ Steps:
 
    Stop line: the step's Stop text sits here, between the steps.
 
-3. **Run the whole plan.** In a fresh session. It runs the stories one at a time in `dependsOn` order, each in a fresh subagent: the tasks in FIS order, each passing its `Verify`, then a fresh reviewer, then one commit per story. It asks nothing more, but permission prompts stop it, so check back. A red gate is work to finish, and the report gives the way out. In the report, read the `Decided without asking:` list: every line is a call you did not make. While it works, write in `.agent_temp/f5-predictions.md` the file you would read most closely and the FIS line you expect it to guess at. When story S01 turns `done`, read its Implementation Observations, then story S02's FIS, and name one line you would change and one you can confirm. Change nothing. Compare your predictions with the report before you `/clear`.
+3. **Run the whole plan.** In a fresh session. If it asks about the branch, stay on `feat/shared-lists`. It runs the stories one at a time in `dependsOn` order, each in a fresh subagent: the tasks in FIS order, each passing its `Verify`, then a fresh reviewer, then one commit per story. It asks nothing more, but permission prompts stop it, so check back. A red gate is work to finish, and the report gives the way out. In the report, read the `Decided without asking:` list: every line is a call you did not make. While it works, write in `.agent_temp/f5-predictions.md` the file you would read most closely and the FIS line you expect it to guess at. When story S01 turns `done`, read its Implementation Observations, then story S02's FIS, and name one line you would change and one you can confirm. Change nothing. Compare your predictions with the report before you `/clear`.
 4. **Read what it learned.** `## Implementation Observations`, at the bottom of each FIS, lists the review's fixes, any `#### DRIFT` line where the code knowingly differs from the spec, and `NOTICED BUT NOT TOUCHING` items. For each, decide: accept it, take it to F6, or leave it for later. In F7, `ship` turns the real traps into Learnings.
 5. **Check it in a browser yourself.** Green tests are not the same as seeing it work. Start the app from `todo-app/` with `./run.sh`. Sign in as `demo@example.com` / `demo123`, and register a second user in a private window, with an `@example.com` email. As the demo user, share a list from its settings (the pencil). Reload the other window: the list is under "Shared with me", with no change controls. Revoke, reload, and it is gone. Shares you did not make come from the run's visual checks: ignore them.
 
@@ -290,7 +289,7 @@ Verify:
 - In plan.json, every story is done, and its verified.summary quotes a check that ran: command, exit status, result line.
 - You ran one of those commands yourself and got the same result.
 - `git log --oneline` shows one story commit per story with `Story-ID:` and `Plan:` trailers, `refactor` commits where a simplify pass changed something and a `chore` commit for each round of discoveries carried forward, and `git status` is clean.
-- Each story's `completedTaskIds` in plan.json lists every task in its FIS, each with a passing proof line in the report.
+- Each story's `completedTaskIds` in plan.json lists every task in its FIS, and each FIS changed only in its two tail sections, Discovered Requirements and Implementation Observations.
 - In the browser, the recipient can read the shared list but not change it, and loses it after a revoke.
 - Each story's `Reviewed:` line says a fresh reviewer looked, and you know what it left open.
 - You logged a friction row for this step, or can say there was none. A run that stopped, or a check you had to redo by hand, is a row.
@@ -351,7 +350,8 @@ Going deeper: Falsify a second test, once no run is working. Pick another accept
 - Skills: ship, handoff
 - Input: A reviewed branch: plan.json with every story done, a clean last review, and the Next line it printed, for ship, or for a decide you park (step 2 has the ship command either way). The pull request goes to your own repo.
 - Output: pr · Pull request + handoff · A merged pull request, new Learnings, a handoff a fresh session can resume from, and a friction log with two rows routed.
-- Command: `git status --short` (1. From todo-app/: what is uncommitted? Usually nothing: review --fix committed its fixes)
+- Command: `git remote -v` (1. From todo-app/: origin should be your own repo, <your-account>/agentic-engineering-2026, because that is where ship pushes and opens the pull request)
+- Command: `git status --short` (1. What is uncommitted? Usually nothing: review --fix committed its fixes)
 - Command: `git log --oneline main..HEAD` (1. The commits that will leave your machine)
 - Command: `git ls-files docs/specs/let-people-share-their-lists` (1. git ls-files <feature-dir>: tracked are prd.md, plan.json and the FIS files. The review report is gitignored)
 - Stop: **Stop.** Go on only when step 1 looks right: `ship` commits what is left, then asks once before it pushes and deletes `plan.json` and the FIS files.
@@ -359,7 +359,7 @@ Going deeper: Falsify a second test, once no run is working. Pick another accept
 - Command: `/andthen:ship docs/specs/let-people-share-their-lists/plan.json` (2. /andthen:ship <feature-dir>/plan.json: paste the Next line from F6's last run, from todo-app/, or type this if that line was a decide you park)
 - Text: 3. Does it name open work? Answer no and go back to F6, unless it is a finding F6 parked for a decide. Otherwise read which Learnings it writes and what it only recommends
 - Text: 4. Before you say yes, read the PR text: intent, outcomes, proof of each, one-way or two-way door, where to read closely, what stays open, and the Ship summary
-- Text: 4. Your own repo as the target? Accept the recommended delete and say yes. A clone of the course repo? Say no: it prints the title, the body and the commands. No remote? Answer keep
+- Text: 4. Your own repo as the target? Accept the recommended delete and say yes. Is origin the course repo or a fork of it? Say no: it prints the title, the body and the commands. No remote? Answer keep
 - Text: 4. Didn't push? Copy the title and body into .agent_temp/f7-pr.md now: the PR text exists only in this session
 - Command: `git ls-files docs/specs/let-people-share-their-lists` (5. git ls-files <feature-dir>: only prd.md is left, with a Shipped line at the top)
 - Command: `git log --oneline --stat -3` (5. The Learnings commit and the deletion of plan.json and the FIS files)
@@ -381,14 +381,14 @@ Going deeper: Falsify a second test, once no run is working. Pick another accept
 
 Steps:
 
-1. **Look before you ship.** From `todo-app/`, run `git status --short`, `git log --oneline main..HEAD` and `git ls-files <feature-dir>`. The tree should be clean, and the log is what leaves your machine. `plan.json` and the FIS files are tracked; the review report is gitignored.
+1. **Look before you ship.** From `todo-app/`, run `git remote -v`, `git status --short`, `git log --oneline main..HEAD` and `git ls-files <feature-dir>`. `origin` should be your own repo, `<your-account>/agentic-engineering-2026`: that is where `ship` pushes and opens the pull request. The tree should be clean, and the log is what leaves your machine. `plan.json` and the FIS files are tracked; the review report is gitignored.
 
    Stop line: the step's Stop text sits here, between the steps.
 
 2. **Run `ship` in a fresh session.** Type `/clear` (or open a new session) and paste the `Next (fresh session):` line from F6's last run, from `todo-app/`. If that line was a `decide` you park, type `/andthen:ship <feature-dir>/plan.json` instead.
-3. **Read what it does before it asks.** It checks for open work first: a story not done, or an open CRITICAL or HIGH finding, deferred ones included. If it names any, answer no and go back to F6, unless it is a finding you parked for a `decide`. Then it writes the real traps from the Implementation Observations as `docs/LEARNINGS.md` bullets, commits, and asks once before anything leaves: base branch, commits, title, body, and whether to delete `plan.json` and the FIS files. A yes removes only those: `prd.md`, the ADRs, the glossary, the code and the Learnings stay on `main`. In this lab you delete and squash-merge; in the case work you answer keep.
-4. **Read the PR text before you say yes.** With the FIS files deleted, the PR carries the intent. Does it lead with what the change is for, the outcomes and the proof of each, the door type, and what stays open? Its test count comes from before F6's fixes: if the text doesn't say so, have a line added. Then answer: your own repo as the target, accept the delete and say yes; a clone of the course repo, say no; no remote, answer keep. Didn't push? Copy the title and body into `.agent_temp/f7-pr.md` now.
-5. **Check what it left.** If you said yes, `git ls-files <feature-dir>` shows only `prd.md`, now with a `> **Shipped**:` line, and the log shows the Learnings commit and the deletion. If you answered keep, the bundle stays with a `shipped` marker. Read the new bullets in `docs/LEARNINGS.md`, often just one, and have Claude show the deleted FIS files' observations from git history next to them: each bullet should trace to one.
+3. **Read what it does before it asks.** It checks for open work first: a story not done, an open CRITICAL or HIGH finding (deferred ones included), or a load-bearing check the review found failing. If it names any, answer no and go back to F6, unless it is a finding you parked for a `decide`. Then it writes the real traps from the Implementation Observations as `docs/LEARNINGS.md` bullets, commits, and asks once before anything leaves: base branch, commits, title, body, and whether to delete `plan.json` and the FIS files. A yes removes only those: `prd.md`, the ADRs, the glossary, the code and the Learnings stay on `main`. It also offers screenshots, which the lab does not need. In this lab you delete and squash-merge; in the case work you answer keep.
+4. **Read the PR text before you say yes.** With the FIS files deleted, the PR carries the intent. Does it lead with what the change is for, the outcomes and the proof of each, the door type, and what stays open? Its test count comes from before F6's fixes: if the text doesn't say so, have a line added. Then answer: your own repo as the target, accept the delete and say yes; `origin` is the course repo or a fork of it, say no; no remote, answer keep. Didn't push? Copy the title and body into `.agent_temp/f7-pr.md` now.
+5. **Check what it left.** If you said yes, `git ls-files <feature-dir>` shows only `prd.md`, now with a `> **Shipped**:` line, and the log shows the Learnings commit and the deletion. If you answered keep, the bundle stays with a `shipped` marker. If you said no, nothing is deleted or stamped. Read the new bullets in `docs/LEARNINGS.md`, often just one, and have Claude show the deleted FIS files' observations from git history next to them: each bullet should trace to one.
 
    Stop line: the step's Stop text sits here, between the steps.
 

@@ -21,7 +21,10 @@ Pull X7 when one of these is true in your repo:
 
 ## Input
 
-Your own suite and `plan.json`. If you have none of these problems yet, use the `todo-app/` suite (`uv run pytest`) and the authorization rule from F6: a recipient of a view-only list must not be able to change it. Or `git switch bug-hunt` in your own repo (created with **Include all branches**): four planted bugs, two with red tests, two that only show when the app runs.
+Your own suite and `plan.json`. If your case shows none of these problems yet, use your copy of the course repo, in `todo-app/` (`uv run pytest`):
+
+- the shared-lists feature you built in F5, and its authorization rule from F6: a recipient of a view-only list must not be able to change it;
+- or `git switch bug-hunt`: four planted bugs, two with red tests and two that only show when the app runs. The branch is there if you created your copy with **Include all branches**. It starts from the course's `main`, so your F5 feature is not on it.
 
 ## Output
 
@@ -33,8 +36,8 @@ Your own suite and `plan.json`. If you have none of these problems yet, use the 
 
 1. **Manual: break it to see if the test notices.** A test protects a behavior only if removing the behavior turns it red. For three scenarios from your FIS files or `plan.json` rows:
    - Read the `verified.summary`. It should quote a command, its exit status and the runner's own result line. An exit code alone records that something ran, not what it found.
-   - On a scratch branch (`git switch -c scratch/falsify`), remove or break the behavior that scenario protects. Run the named test.
-   - Red: it protects the behavior. Green: the test is **tautological** (its expected value comes from the code under test), **vacuous** (it never runs, or checks nothing a bug would change) or a **success-only double** (a mock that can only succeed). Restore your change, `git switch -`, and write down which kind it was.
+   - From a clean tree, remove or break the behavior that scenario protects. Run the named test, then `git restore <file>`.
+   - Red: it protects the behavior. Green: the test is **tautological** (its expected value comes from the code under test), **vacuous** (it never runs, or checks nothing a bug would change) or a **success-only double** (a mock that can only succeed). Write down which kind it was.
 2. **Write a strategy if there is none.** In a fresh session:
    ```text
    /andthen:testing --mode strategy
@@ -49,7 +52,7 @@ Your own suite and `plan.json`. If you have none of these problems yet, use the 
    ```text
    /andthen:triage "<the symptom>"
    ```
-   It reaches a root cause, writes a failing test through `testing` that proves the defect **before** the fix, fixes, searches for other instances of the same cause, and closes on the **original symptom**, not on a green local test. Watch the stop rule: after two failed fix attempts it writes down what both assumed and tests that assumption before a third. After three it hands the problem once to an `oracle` role agent, if you installed them in X5, then stops and reports. A fix that turns green is committed by path.
+   It reaches a root cause, writes a failing test through `testing` that proves the defect **before** the fix, fixes, searches for other instances of the same cause, and closes on the **original symptom**, not on a green local test. Watch the stop rule: after two failed fix attempts it writes down what both assumed and tests that assumption before a third. After three it hands the problem once to the `oracle` role agent, if installed (an `init` offer, see X5), then stops and reports. A fix that turns green is committed by path.
 5. **A known defect: prove it.**
    ```text
    /andthen:testing --mode prove-it "<the defect>"

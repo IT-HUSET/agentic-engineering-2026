@@ -34,7 +34,7 @@ Dra X7 när caset visar något av det här:
 - **Tunt bevis** – en story blev `done` på en `verified.summary` som inte citerar någon riktig kontroll
 - **Ingångskontroll** – välj ett test och bryt koden det skyddar. Förblir det grönt är triggern på riktigt
 
-> notes: Plockas in av teamet, i slutet av dag 3 eller när triggern syns i `plan.json` eller PRD:n (D17). Ingångskontrollen är en mutation för hand: återställ fixen eller ta bort en förgrening i koden och kör sviten. Grönt betyder att sviten inte är bevis, och allt på nästa bilder följer av det. Reservindata: S03:s direktanropstest från F6. Det ger ett felande test bara om F5 byggde skyddet fel. Byggde F5 rätt är övningen att ta bort serverkontrollen och visa att testet faller. Dimensionering: en enradsfix med uppenbar orsak är `implement-fix`, inte det här. Playbook: PB §11.
+> notes: Plockas in av teamet, i slutet av dag 3 eller när triggern syns i `plan.json` eller PRD:n (D17). Ingångskontrollen är en mutation för hand: återställ fixen eller ta bort en förgrening i koden och kör sviten. Grönt betyder att sviten inte är bevis, och allt på nästa bilder följer av det. Reservindata: grenen `bug-hunt` i teamets kopia av kursrepot (D28: fyra planterade buggar, två med röda tester), eller F6:s direktanropstest (scenario S05 i referens-FIS:en). F6-testet ger ett felande test bara om F5 byggde skyddet fel. Byggde F5 rätt är övningen att ta bort serverkontrollen och visa att testet faller. Dimensionering: en enradsfix med uppenbar orsak är `implement-fix`, inte det här. Playbook: PB §11.
 
 ---
 
@@ -49,7 +49,7 @@ Dra X7 när caset visar något av det här:
 
 Täckning säger att en rad kördes, inte att något kontrollerade resultatet. PB *Granskning och kontroller*.
 
-> notes: De fyra raderna är katalogens triggers, en per rad. Den förenande idén är falsifierbarhet: tar du bort det skyddade beteendet måste det test som äger det falla. Nämn de tre sätt som gör att testet ändå förblir grönt: det förväntade värdet kommer från koden som testas, påståendet körs aldrig eller kontrollerar inget en bugg skulle ändra, och en mock som bara lyckas gör att felvägarna aldrig körs. Koppling till F6: S03:s test klickade i UI:t och frågade aldrig servern. Grönt och fel.
+> notes: De fyra raderna är katalogens triggers, en per rad. Den förenande idén är falsifierbarhet: tar du bort det skyddade beteendet måste det test som äger det falla. Nämn de tre sätt som gör att testet ändå förblir grönt: det förväntade värdet kommer från koden som testas, påståendet körs aldrig eller kontrollerar inget en bugg skulle ändra, och en mock som bara lyckas gör att felvägarna aldrig körs. Koppling till F6: ett test för direktanropet som bara klickar i UI:t frågar aldrig servern. Grönt och fel.
 
 ---
 
@@ -88,7 +88,7 @@ Täckning säger att en rad kördes, inte att något kontrollerade resultatet. P
 - **`strategy`** – skriver `docs/TESTING-STRATEGY.md` i en omfattning som passar produkten och ställer frågor om det koden inte kan svara på. Den skriver inga tester
 - **Aldrig** radera, hoppa över eller försvaga ett test för att få grönt. Ett flaky test rapporteras, och en människa beslutar om karantän
 
-> notes: Kör `prove-it` live på teamets bugg, eller på S03 (ta först bort serverkontrollen om F5 byggde rätt), och citera felutskriften före fixen: ”det föll” räcker inte, det exakta meddelandet gör det. Bryt sedan implementationen och se varje nytt test bli rött, vilket är falsifierbarhetssteget skillen kräver innan den räknar täckningen som klar. Nivån följer förtroendegränserna: korsar testet ingen är det ett enhetstest, korsar det en är det integration, korsar det flera är det E2E. Ett ”E2E” som aldrig lämnar backend är ett enhetstest. Ett mutationsverktyg projektet redan kör gör steget där koden bryts mekaniskt. Fallgrop: att be om tester först och få implementationen först. Läs testfilernas diff före kodens diff.
+> notes: Kör `prove-it` live på teamets bugg, eller på F6:s direktanropsscenario (ta först bort serverkontrollen om F5 byggde rätt), och citera felutskriften före fixen: ”det föll” räcker inte, det exakta meddelandet gör det. Bryt sedan implementationen och se varje nytt test bli rött, vilket är falsifierbarhetssteget skillen kräver innan den räknar täckningen som klar. Nivån följer förtroendegränserna: korsar testet ingen är det ett enhetstest, korsar det en är det integration, korsar det flera är det E2E. Ett ”E2E” som aldrig lämnar backend är ett enhetstest. Ett mutationsverktyg projektet redan kör gör steget där koden bryts mekaniskt. Fallgrop: att be om tester först och få implementationen först. Läs testfilernas diff före kodens diff.
 
 ---
 

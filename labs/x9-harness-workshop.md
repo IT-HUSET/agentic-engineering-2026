@@ -8,7 +8,7 @@
 
 **Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x9-harness-workshop.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x9-harness-workshop.html)
 
-> **Skills:** subagent definitions, skills, hooks, `CLAUDE.md` and settings in Claude Code. AndThen is the object of study: its role agents, rules template, `hooks/` and skill guidelines · Claude Code only.
+> **Skills:** subagent definitions, skills, hooks, `CLAUDE.md` and settings in Claude Code. AndThen is the object of study: its role agents, rules template, `extras/hooks/` and skill guidelines · Claude Code only.
 
 ## When to pull it
 
@@ -30,8 +30,6 @@ Claude Code's own rule of thumb for what to build ([Extend Claude Code](https://
 | A side task fills the conversation with output you do not read again | A subagent |
 | Something must happen every time, without anyone asking | A hook |
 | A second repo needs the same set | A plugin |
-
-Claude Code's trigger for a `CLAUDE.md` line is two misses. The playbook captures a learning on the third repetition (its tech deck), and asks first whether a sensor, a workflow step, a skill or a doc could carry it (guide *Learn from errors*, "Put the fix where it can take effect").
 
 ## Input
 
@@ -63,9 +61,9 @@ labs/x9-harness-workshop/examples/demo-repo.sh /tmp/x9/demo
 
 The examples are an answer key and a fallback. Build your own from something your team actually repeats. The directory is called `dot-claude`, not `.claude`, so Claude Code does not load the examples while you work in this repo. `demo-repo.sh` copies it to `.claude/`.
 
-The probes and traps run `claude -p` in workspaces they create under the directory you pass. Pass one under `/tmp` or in a container, never inside a real repo or under a `CLAUDE.md`. Two of `isolation-check.sh`'s three arms, `subagent-markers.sh` and every trap use `--setting-sources project --strict-mcp-config`, which drops your user deny rules along with the rest of your user configuration, so they must stay in those scratch workspaces. The traps and `subagent-markers.sh` also run with a narrow `--allowedTools` list; `isolation-check.sh` does not. Each run has `--max-budget-usd 1` as a runaway cap against a client-side list-price estimate, not a bill. The scripts print that estimate as `est_list_usd`; your real limit is the plan's, shown by `/usage`.
+The probes and traps run `claude -p` in workspaces they create under the directory you pass, so pass one under `/tmp` or in a container, never inside a real repo or under a `CLAUDE.md`. Most of their runs use `--setting-sources project --strict-mcp-config`, which drops your user deny rules along with the rest of your user configuration. Each run is capped by `--max-budget-usd 1` against a list-price estimate, not a bill; the scripts print it as `est_list_usd`, and your real limit is your plan's (`/usage`).
 
-**Versions.** The Claude Code facts here were checked against its documentation on 2026-11-15 (version 2.1.325) and AndThen `v1.1.0`. The reference results were measured on 2026-11-13 and 2026-11-15 (dates per result) on Claude Code 2.1.323 with `claude-sonnet-5-5`, one run per row unless stated. Both tools change every week, so your results may differ. Not run when the reference results were measured: `/context`, `/doctor`, `/doctor prompt-audit`, `/skill-doctor`, `/tasks`, `/subtask`, `/advisor`, `opusplan`, skill-creator, `claude plugin eval` and everything in H7. Those were checked against the documentation only.
+**Versions.** The Claude Code facts here were checked against its documentation on 2026-12-04, and the AndThen facts against `v1.4.1`. The reference results were measured on 2026-11-13 and 2026-11-15 (dates per result) on Claude Code 2.1.323 with `claude-sonnet-5-5`, one run per row unless stated. Both tools change every week, so your results may differ. Not run when the reference results were measured: `/context`, `/doctor`, `/doctor prompt-audit`, `/skill-doctor`, `/tasks`, `/subtask`, `/advisor`, `opusplan`, skill-creator, `claude plugin eval` and everything in H7. Those were checked against the documentation only.
 
 ## Output
 
@@ -85,7 +83,7 @@ The probes and traps run `claude -p` in workspaces they create under the directo
 1. Everyone starts a fresh session and runs `/context`.
 2. Run `/doctor`. The report compares unused skills, MCP servers and plugins with what they cost in context, points out slow hooks, and suggests what in `CLAUDE.md` Claude could read from the code instead. Claude changes nothing without a yes. Answer no now and keep the list for H6.
 3. Run `/skill-doctor`: what each skill costs and how often it is used.
-4. Optional: `labs/x9-harness-workshop/probes/isolation-check.sh /tmp/x9/isolation <model> "<a phrase from your own ~/.claude/CLAUDE.md>"` loads an empty headless session three ways and prints the tokens each one held and whether your phrase reached the run.
+4. Optional: `labs/x9-harness-workshop/probes/isolation-check.sh /tmp/x9/isolation <model> "<a phrase from your own ~/.claude/CLAUDE.md>"` loads an empty headless session three ways and prints the tokens each one held and the run's own yes or no on whether your phrase reached it. The yes or no is a model's self-report, so read the token gap first.
 
 - **Keep:** a list of three things your team wants to remove or move.
 - **Check:** which line on your list do you pay for in every session without ever using it?
@@ -171,11 +169,9 @@ Claude Code takes the first one that exists: the model Claude names in the call 
 <details>
 <summary>Reference result</summary>
 
-AndThen `v1.1.0` pins `oracle` at Fable and `high`, `implementer` at Sonnet and `high`, `reviewer` at Opus and `medium`, `worker` at Haiku and `high`.
+AndThen `v1.4.1` pins `oracle` at Fable and `high`, `implementer` at Opus and `high`, `reviewer` at Opus and `medium`, `worker` at Haiku and `high`.
 
-Step 4, measured once each on the demo repo (one function and two tests): both gave green tests, and `implementer` used about three times as much as `worker` (list-price estimate 0.14 against 0.05 dollars, not a bill). Compare your own turns, wall time and `/usage`.
-
-From AndThen 1.2.0 (tagged 2026-11-15, not released when this was written) `implementer` is pinned at Opus instead of Sonnet, so the same comparison then pits two different models. Rerun it.
+Step 4, measured once each on the demo repo (one function and two tests) with AndThen `v1.1.0`, when `implementer` still ran on Sonnet: both gave green tests, and `implementer` used about three times as much as `worker` (list-price estimate 0.14 against 0.05 dollars, not a bill). On `v1.4.1` the same step pits Haiku against Opus, so measure it again: your own turns, wall time and `/usage`.
 
 </details>
 
@@ -206,7 +202,7 @@ From AndThen 1.2.0 (tagged 2026-11-15, not released when this was written) `impl
 
 3. Apply AndThen's test from `docs/SKILL-AUTHORING-GUIDELINES.md`: would the agent do the right thing without the line? If so, strike it. What remains is what only the author knows.
 4. **Test the trigger** in a fresh session with three natural phrasings, one of which should not choose the skill.
-5. **Test the value against a baseline.** Turn the skill off in the `/skills` menu (select it and press space; the menu writes `skillOverrides` to `.claude/settings.local.json`) and give the same prompt in a new session. Was the result worse? The skill-creator plugin makes the comparison for you and can pit two versions against each other (`/plugin install skill-creator@claude-plugins-official`, then "evaluate my <name> skill with skill-creator"). *(Not run when the reference results were measured.)*
+5. **Test the value against a baseline.** Turn the skill off in the `/skills` menu (highlight it, press `Space` until it is off, then `Esc` to save; the menu writes `skillOverrides` to `.claude/settings.local.json`) and give the same prompt in a new session. Was the result worse? The skill-creator plugin makes the comparison for you and can pit two versions against each other (`/plugin install skill-creator@claude-plugins-official`, then "evaluate my <name> skill with skill-creator"). *(Not run when the reference results were measured.)*
 
 - **Keep:** the skill, committed, with the two prompts you tested.
 - **Check:** which line in your skill could Claude have done without?
@@ -243,7 +239,7 @@ Three kinds, one of each. The examples are in [`examples/dot-claude/hooks/`](x9-
 2. **The guard:** pick a command your team never wants to see. Write the reason so the agent knows what to do instead.
 3. **The gate:** run the test command when the agent wants to stop. Read `stop_hook_active` and let the stop through when it is true. Claude Code only gives up after eight denials in a row with no tool call between them, so a gate that denies while Claude keeps editing holds the turn alive without end. Also let the stop through when `background_tasks` is not empty: a subagent is still working and the tree is half-finished.
 4. Register them in `.claude/settings.json`, check with `/hooks`, and provoke each one.
-5. Read AndThen's two hooks for comparison: `hooks/scripts/block-dangerous-commands.py` (guard) and `context-hint.py` (`Stop`).
+5. Read AndThen's two hooks for comparison, in the AndThen repo (the plugin does not install them): [`extras/hooks/scripts/block-dangerous-commands.py`](https://github.com/IT-HUSET/andthen/blob/main/extras/hooks/scripts/block-dangerous-commands.py) (guard) and [`context-hint.py`](https://github.com/IT-HUSET/andthen/blob/main/extras/hooks/scripts/context-hint.py) (`Stop`).
 
 - **Keep:** the three hooks, committed.
 - **Check:** show me the sensor catching an error, and tell me what it costs when nothing is wrong.
@@ -272,7 +268,7 @@ You can reproduce the script-level results without a model by piping a JSON even
 |---|---|
 | The sensor writes to stderr and exits 0 | Claude never sees it. Exit 2 |
 | The gate runs the whole suite after every reply, also after a plain question | `Stop` fires every time Claude finishes answering. Run only when the working tree has changed, as the example does |
-| Your team builds its own check before commit | A project skill (a plugin skill does not count) named `verify` or `simplify` is run by Claude on its own before each commit, except for changes to docs or tests (2.1.286 and later) |
+| Your team builds its own check before commit | A project or personal skill (a plugin or bundled skill does not count) named `verify` or `simplify` is run by Claude on its own before each commit, except for changes to docs or tests (2.1.286 and later) |
 | The guard matches `git add -A` and the agent takes another route | A hook matches commands, not intent. Put the check on the result instead, in the gate |
 | A rule should apply once a skill has been used | Put the hook in the skill's frontmatter (`hooks:`). It applies from the invocation to the end of the session, not only while the skill's steps run |
 | Your team builds a gate for something `/goal` already does | `/goal <condition>` is a built-in, session-bound gate where a model judges the condition after every turn |
@@ -365,7 +361,7 @@ Show your facilitator, do not tell:
 
 ## References
 
-Claude Code documentation, read on 2026-11-15. The pages change often, so read them again before you rely on a detail.
+Claude Code documentation, read on 2026-12-04. The pages change often, so read them again before you rely on a detail.
 
 | Exercise | Read |
 |---|---|
@@ -379,7 +375,7 @@ Claude Code documentation, read on 2026-11-15. The pages change often, so read t
 | H7 | [Run agents in parallel](https://code.claude.com/docs/en/agents), [Agent view](https://code.claude.com/docs/en/agent-view), [Dynamic workflows](https://code.claude.com/docs/en/workflows), [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks), [Commands](https://code.claude.com/docs/en/commands) (`/batch`, `/btw`, `/subtask`) |
 | Packaging | [Create a plugin](https://code.claude.com/docs/en/plugins/create), [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals) |
 
-AndThen (`v1.1.0`): the [role agents](https://github.com/IT-HUSET/andthen/tree/main/plugin/skills/init/templates/agents/claude), the [Model & Effort Selection Guide](https://github.com/IT-HUSET/andthen/blob/main/docs/MODEL-EFFORT-SELECTION-GUIDE.md), the [rules template](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/init/templates/guidelines/CRITICAL-RULES-AND-GUARDRAILS.md), the [Skill-Authoring Guidelines](https://github.com/IT-HUSET/andthen/blob/main/docs/SKILL-AUTHORING-GUIDELINES.md) and the [hooks](https://github.com/IT-HUSET/andthen/blob/main/hooks/README.md).
+AndThen (`v1.4.1`): the [role agents](https://github.com/IT-HUSET/andthen/tree/main/plugin/skills/init/templates/agents/claude), the [Model & Effort Selection Guide](https://github.com/IT-HUSET/andthen/blob/main/docs/MODEL-EFFORT-SELECTION-GUIDE.md), the [rules template](https://github.com/IT-HUSET/andthen/blob/main/plugin/skills/init/templates/guidelines/CRITICAL-RULES-AND-GUARDRAILS.md), the [Skill-Authoring Guidelines](https://github.com/IT-HUSET/andthen/blob/main/docs/SKILL-AUTHORING-GUIDELINES.md) and the [hooks](https://github.com/IT-HUSET/andthen/blob/main/extras/hooks/README.md).
 
 ## What next
 

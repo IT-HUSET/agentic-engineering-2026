@@ -81,15 +81,15 @@ A row says where it happened, what happened, what should have happened, and your
    uv run pytest
    ./run.sh        # runs in the foreground
    ```
-   Run `./run.sh` in its own terminal (`bash run.sh` if it won't start, for example on Windows), open http://localhost:8000 (`demo@example.com` / `demo123`) and click around: lists belong to one owner, and nothing is shared. Stop it with Ctrl-C.
+   Run `./run.sh` in its own terminal (`bash run.sh` if it answers *Permission denied*), open http://localhost:8000 (`demo@example.com` / `demo123`) and click around: lists belong to one owner, and nothing is shared. Stop it with Ctrl-C.
 3. **Warm up (B): one change, no skills.** Ask the agent for something tiny and safe, for example: *"Expand the module docstring in `src/app/utils.py` so it says what each helper is for."* Read the diff and re-run the tests. Say out loud what it got right and what you would have done differently. You own every line. When you've formed a view, discard the change: `git restore src/app/utils.py`.
 4. **Let `now-what` route a bare repo.** In Claude Code, started in `todo-app/`, run:
    ```text
    /andthen:now-what
    ```
    It inspects the project, prints the chain `clarify (optional) → plan → exec-plan → review --fix → ship`, and offers `init` because the project has no Project Document Index yet. Answer yes. (Started in the repo root instead, Claude Code loads the root `CLAUDE.md`, and `init` writes the Index there: restart in `todo-app/`.)
-5. **`init`.** It asks nothing in an existing repository. It adds the **Project Document Index** to `todo-app/CLAUDE.md` without rewriting what is there, writes a `Key Dev Commands` document with the project's test commands, and adds two `.gitignore` entries (`.agent_temp/` and review reports). `docs/PRODUCT.md` and `docs/ARCHITECTURE.md` get Index entries; the two discovered files do not. Its closing summary offers extras one line each (role agents, critical rules, more documents, a testing strategy, visual validation). **Ignore them for now**: an ignored offer writes nothing, and the catalog exercises pick them up when a case needs them. If one is to rename `CLAUDE.md` to `AGENTS.md`, decline it: this lab refers to `CLAUDE.md`.
-6. **`describe`: read the map of the code.** `describe` maps an existing codebase into `docs/ARCHITECTURE.md`, `docs/requirements-discovered.md` and `docs/decisions-discovered.md`. Its parallel subagents make it too heavy for the whole room at once, so **do not run it here**: a prepared run's output is committed in `todo-app/docs/`, and your facilitator re-runs it on screen. Your case starts from an empty repo, so there you skip it. If `todo-app/docs/` is missing or empty, tell your facilitator.
+5. **`init`.** It asks nothing in an existing repository. It adds the **Project Document Index** and a few short sections to `todo-app/CLAUDE.md`, keeping what is there, writes a `Key Dev Commands` document with the project's test commands, and adds two `.gitignore` entries (`.agent_temp/` and review reports). `docs/PRODUCT.md` and `docs/ARCHITECTURE.md` get Index entries; the two discovered files do not. Its closing summary offers extras one line each (role agents, critical rules, more documents, a testing strategy, visual validation). **Ignore them for now**: an ignored offer writes nothing, and the catalog exercises pick them up when a case needs them. If one is to rename `CLAUDE.md` to `AGENTS.md`, decline it: this lab refers to `CLAUDE.md`.
+6. **`describe`: read the map of the code.** `describe` maps an existing codebase into `docs/ARCHITECTURE.md`, `docs/requirements-discovered.md` and `docs/decisions-discovered.md` (a full run also writes Key Dev Commands and a Conventions section, left out here so that `init` writes Key Dev Commands). Its parallel subagents make it too heavy for the whole room at once, so **do not run it here**: a prepared run's output is committed in `todo-app/docs/`, and your facilitator re-runs it on screen. Your case starts from an empty repo, so there you skip it. If `todo-app/docs/` is missing or empty, tell your facilitator.
 7. **Learn to right-size.** Your facilitator introduces it. This is the whole course in one table:
 
    | Work | Path | Structure |
@@ -115,7 +115,7 @@ A project AndThen can navigate: a Document Index in `todo-app/CLAUDE.md`, `docs/
 ### Verify
 
 - [ ] `uv run pytest` passes on a clean tree. Not a formality: a green suite is what lets you trust an agent's changes later.
-- [ ] `CLAUDE.md` in `todo-app/` has a `## Project Document Index` section, and every path in it that exists is real.
+- [ ] `CLAUDE.md` in `todo-app/` has a `## Project Document Index` section, and every path in it leads to a file or folder that exists (`.agent_temp/` appears with the first run that writes there).
 - [ ] `docs/KEY_DEVELOPMENT_COMMANDS.md` lists a test command, and you ran that exact command by hand and it passed.
 - [ ] `.gitignore` contains `.agent_temp/`.
 - [ ] In the committed `docs/requirements-discovered.md`, find one discovered requirement. Read its evidence and confidence. It is headed *Discovered – requires validation by team*: it is the code's story about itself, not yet a fact. Name one you would confirm and one you would doubt.
@@ -299,16 +299,16 @@ Two tasks, the first without a skill.
    ```text
    /andthen:visualize <feature-dir>/plan.json "story dependencies, and which stories could run at the same time"
    ```
-   It writes one self-contained page, `.agent_temp/visualize/plan.html`, which is never committed. If it reports the page **unchecked** (no browser in reach), open it yourself. Did you read the parallel stories right in step 3? AndThen Studio's Plan board shows the same plan, live, and follows F5's run story by story.
+   It writes one self-contained page, `.agent_temp/visualize/plan.html`, which is never committed. If it reports the page **unchecked** (no browser in reach), open it yourself. Did you read the parallel stories right in step 3? AndThen Studio's Plan board shows the same plan live and follows F5's run story by story. Your facilitator has it on the projector, and running Studio yourself is optional ([AndThen Guide, Studio tab](https://it-huset.github.io/agentic-engineering-2026/andthen-guide.html#studio)).
 6. **Commit any PRD change.** F5 starts with nothing uncommitted but the bundle. Your answers can edit `prd.md`, and sometimes `docs/PRODUCT.md`. Read `git diff`; if you agree, commit by path:
    ```bash
-   git commit -m "Amend shared-lists PRD from planning" -- <feature-dir>/prd.md
+   git commit -m "Amend shared-lists PRD from planning" -- <feature-dir>/prd.md docs/PRODUCT.md
    ```
    Leave `plan.json` and the FIS files uncommitted: `exec-plan` commits each FIS with its story.
 
 ### Output
 
-`<feature-dir>/plan.json` and one FIS per story beside it (`s01-<name>.md`, `s02-<name>.md`, …), every story `pending`, plus any PRD amendment committed. (Story IDs and scenario IDs both start at `S01`; this lab always says "story S01" or "scenario S03" to keep them apart.) The skill closes on a `Next (fresh session):` line for `exec-plan`.
+`<feature-dir>/plan.json` and one FIS per story beside it (`s01-<name>.md`, `s02-<name>.md`, …), every story `pending`, plus any PRD amendment committed. (Story IDs and scenario IDs both start at `S01`; this lab always says "story S01" or "scenario S03" to keep them apart.) The skill closes on a `Next (fresh session):` line for `exec-plan` on story S01's FIS. Don't run it: F5 runs the whole plan.
 
 ### Verify
 
@@ -374,7 +374,7 @@ The agent attested. You still check, and it is cheap because each FIS says exact
 - [ ] In `plan.json`, every story is `status: done` and its `verified.summary` quotes a **run** check: the command, its exit status, and the runner's own result line. "Looks right" and an exit code alone don't count.
 - [ ] **Run one of those commands yourself.** Same result?
 - [ ] `git log --oneline` shows one story commit per story, each with `Story-ID:` and `Plan:` trailers, plus `refactor` commits where a simplify pass changed something and a `chore` commit for each round of discoveries carried forward. `git status` is clean: you started with only the F4 bundle uncommitted, and `exec-plan` committed it with the stories.
-- [ ] Each story's `completedTaskIds` in `plan.json` lists every task in its FIS. A FIS itself only gains `## Implementation Observations`, and a later story's FIS may gain `## Discovered Requirements`.
+- [ ] Each story's `completedTaskIds` in `plan.json` lists every task in its FIS. A FIS changes only in its two tail sections, `## Discovered Requirements` and `## Implementation Observations`.
 - [ ] **Check it in a browser yourself.** Start `./run.sh`, register a second user in a private window, then share a list with them as the demo user (sharing needs an account behind the email), and check that they can read the list but not change it. Then revoke and reload as the second user. If you see shares you did not make, the run's visual checks left them: ignore them.
 - [ ] Each story's `Reviewed:` line says a fresh reviewer looked, and you know what it left open.
 - [ ] You logged a friction row for this step, or can say there was none. A run that stopped, or a check you had to redo by hand, is a row.
@@ -417,7 +417,7 @@ The committed feature from F5, `plan.json` (every story done) and the FIS files.
 
    **While it works**, do F5's Going deeper if you skipped it, or read F7's *What stays and what goes*. Not F6's own Going deeper: it changes a tracked file.
 3. **Compare the report with your hunt.** Did review prove the bypass you suspected, citing the unguarded handler? Did it confirm the scenarios that genuinely pass, and correctly dismiss things you parked in **What We're NOT Doing** (no "you forgot editor roles")?
-4. **Settle the rest.** In the report's `## Remediation Status`, Fix findings are resolved or deferred with a reason; **Note** findings wait for you: fix, or defer on purpose. The run ends on one question covering every Note: slow down here. A Fix blocked by an open decision goes to `docs/TECH-DEBT-BACKLOG.md` once you approve it. The `Next (fresh session):` line is in the skill's output, not in the report file:
+4. **Settle the rest.** In the report's `## Remediation Status`, Fix findings are resolved or deferred with a reason; **Note** findings wait for you: fix, defer on purpose, or drop with a reason. The run ends on one question covering every Note: slow down here. A deferred finding goes to `docs/TECH-DEBT-BACKLOG.md` once you approve it. The `Next (fresh session):` line is in the skill's output, not in the report file:
    - Usually `ship`.
    - A follow-up `review --fix`: run it, because a session that did not apply the fixes should re-read them.
    - `Next: blocked`: a CRITICAL or HIGH finding is deferred. Settle it before F7.
@@ -428,7 +428,7 @@ The committed feature from F5, `plan.json` (every story done) and the FIS files.
 
 ### Output
 
-A review report beside `plan.json`, the Fix-routed findings applied and committed (`git log -1` shows the commit), and the skill's `Next (fresh session):` line, for `ship`, or for a `decide` you park.
+A review report beside `plan.json`, the Fix-routed findings applied and committed (`git log` shows the commit; no Fix findings, no commit), and the skill's `Next (fresh session):` line, for `ship`, or for a `decide` you park.
 
 ### Verify
 
@@ -476,7 +476,7 @@ Two rules, one per part of the course, because they differ:
 
 ### Steps
 
-1. **Look before you ship.** `git status` and `git log --oneline`. The plan bundle (`plan.json` and the FIS files) is tracked, because `exec-plan` committed it with the stories.
+1. **Look before you ship.** `git remote -v`, `git status` and `git log --oneline`. `origin` should be your own repo, `<your-account>/agentic-engineering-2026`: that is where `ship` pushes and opens the pull request. The plan bundle (`plan.json` and the FIS files) is tracked, because `exec-plan` committed it with the stories.
 2. **Run `ship`.** In a fresh session:
    ```text
    /andthen:ship <feature-dir>/plan.json
@@ -489,7 +489,7 @@ Two rules, one per part of the course, because they differ:
    - **Asks once before anything leaves the machine**: base branch, the commits leaving, title and body, and for a ready plan whether to **delete `plan.json` and the FIS files**, recommending deletion. It also offers screenshots of the pushed commit without recommending them; the lab does not need them. A clone with no remote gets only the question about the bundle.
 3. **Read the PR text before you say yes.** Could a reviewer who never saw your chat tell what the change is for and how it was proved? Its proof comes from `verified.summary`, written before F6's fixes, so the test count can be lower than your last run: if the text doesn't say so, have a line added, and answer only once you see the changed body. Then answer:
    - **Your own repo as the target:** accept the recommended delete and say yes.
-   - **A clone of the course repo** (your remote is the course repo, which you cannot push to): say no. The skill prints the title, the body and the commands to run later, and deletes nothing.
+   - **`origin` is the course repo or a fork of it:** say no, so nothing is pushed toward the course repo. The skill prints the title, the body and the commands to run later, and deletes nothing.
    - **No remote at all:** answer **keep**. A delete goes ahead at once here, and nothing was pushed.
 
    If you did not push, copy the title and body into `.agent_temp/f7-pr.md` now: the PR text exists only in this session. (`ship --auto` asks nothing: it pushes and opens the pull request, so do not use it here.)
@@ -542,7 +542,7 @@ A merged pull request (or, if you did not push, its title, body and commands sav
 
 ### Sizing check
 
-*Did the change need `ship`'s full close-out?* For a plan: yes. For a one-sentence fix: `implement-fix`, which commits the verified change, then `ship`, which just opens the PR with no bundle to land. When the plan is not ready, `ship` asks whether to keep the bundle and recommends keeping it while it opens the PR without the close-out, which is the per-story PR case. `handoff` is for a session that must end mid-work or has grown heavy; a short task that finishes in one sitting needs none.
+*Did the change need `ship`'s full close-out?* For a plan: yes. For a one-sentence fix: `implement-fix`, which commits the verified change, then `ship`, which just opens the PR with no bundle to land. When the plan is not ready, `ship` names the open work and recommends finishing first. If you ship anyway it recommends keeping the bundle and opens the PR without the close-out, which is the per-story PR case. `handoff` is for a session that must end mid-work or has grown heavy; a short task that finishes in one sitting needs none.
 
 ### Where an issue tracker fits
 

@@ -32,7 +32,7 @@ Pull X1 when the PRD or the interviews show one of these:
 - **A fork** – a technical choice that binds beyond one story or is costly to reverse, still open in the PRD
 - **Two names** – one concept goes by two words ("share" and "grant", "member" and "recipient")
 - **A question only code answers** – "does it hold at 10,000 lists?" cannot be settled by reading
-- **A stale glossary** – the glossary from F3 no longer matches what the case says
+- **A drifting glossary** – the case's glossary no longer matches what its PRDs say
 
 > notes: The trigger is a fact in the team's artifacts, not a feeling: an open row in the PRD's Decisions Log, or the same concept spelled two ways in the interview notes. When one of these is in `plan.json` or the PRD, the facilitator can point the team at X1 (D17). F3 already ran `decide` and the glossary once on the shared-lists sharing model. X1 starts where F3 stopped: spike, two-way doors, curation. No fork and no second name means no X1.
 
@@ -66,7 +66,7 @@ F3 taught the sort, one ADR and a first glossary. X1 starts where it stopped:
 - **No real alternative** – "SQLite stays the store" is load-bearing but has no rival, so `docs/DECISIONS.md` gets a Still Current line and no ADR
 - **A fork with real alternatives** – an ADR in `docs/adrs/`, in the form F3 taught, with a weighted trade-off only when contested, citing the Verdict as its evidence
 
-> notes: **Demo moment.** Pick a fork from the team's own PRD that nobody can settle by reading. Run `decide` and let it route the question: the pause where it hands over to `spike` is the reveal. Run the spike. It opens its own worktree, so your checkout stays untouched, and the Verdict must hold a number or a concrete wall. Show that the branch exists and is not merged: spike code is evidence, the real implementation goes through `plan`. Then back in `decide`: the Verdict is cited in the ADR, and "SQLite stays the store" gets one Still Current line. Do not repeat the F3 moments (the sort, the weights gate). Reference input if the team has no fork: the sharing-model fork from F3 (`solutions/f3-shared-lists-adr.md`), whose open question "does the per-request access lookup hold?" is spikeable.
+> notes: **Demo moment.** Pick a fork from the team's own PRD that nobody can settle by reading. Run `decide` and let it route the question: the pause where it hands over to `spike` is the reveal. Run the spike. It opens its own worktree, so your checkout stays untouched, and the Verdict must hold a number or a concrete wall. Show that the branch exists and is not merged: spike code is evidence, the real implementation goes through `plan`. Then back in `decide`: the Verdict is cited in the ADR, and "SQLite stays the store" gets one Still Current line. Do not repeat the F3 moments (the sort, the weights gate). Reference input if the team has no fork: the sharing model from F3 (`solutions/f3-shared-lists-adr.md`) in the Day 1 repo. Ask a question its ADR leaves to evidence, such as "does the single access function stay fast with 10,000 shares?", and spike it.
 
 ---
 
@@ -79,7 +79,7 @@ F3 taught the sort, one ADR and a first glossary. X1 starts where it stopped:
 /andthen:domain --mode glossary "sharing"
 ```
 
-- **Merge, not regenerate** – it extends `docs/UBIQUITOUS_LANGUAGE.md` from F3. A full rewrite only when you ask for one
+- **Merge, not regenerate** – it extends the case's `docs/UBIQUITOUS_LANGUAGE.md`, or writes it if there is none. A full rewrite only when you ask for one
 - **One term per concept** – synonym clusters get a canonical term and an Avoid column. Overloaded words get context qualifiers under Overloaded Terms
 - **Marked changes** – additions say `(new)`, edits say `(updated)`. Reviewing those marks is the curation
 - **Glossary and nothing else** – a term earns a row when a wrong name causes a defect. One sentence per row
