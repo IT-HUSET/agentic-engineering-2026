@@ -1,5 +1,6 @@
-# Publishes the AndThen Guide, the course page and the rendered course decks
-# (slides/, built in the instructor repo) as the repo's GitHub Pages site.
+# Publishes the AndThen Guide, the course page, the rendered course decks
+# (slides/, built in the instructor repo) and the playbook's Claude Code tips
+# page (tips/, copied from the playbook build) as the repo's GitHub Pages site.
 # index.html is the English guide; both language files are published too,
 # because the guide's language switch links to them by file name.
 name: Pages
@@ -11,6 +12,7 @@ on:
       - ruminations/html/**
       - course/**
       - slides/**
+      - tips/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -43,6 +45,7 @@ jobs:
           # Also at its repo path, so the decks' home link works on Pages and locally.
           mkdir _site/course && cp course/course.html _site/course/
           cp -R slides _site/slides && rm _site/slides/README.md
+          cp -R tips _site/tips && rm _site/tips/README.md
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
