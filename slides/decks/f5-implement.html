@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F5 – Implement · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F5 · Implement">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F5</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F5</p><h1>Implement<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> implement<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">F5</div><div class="mark-label">Foundation F5</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → `clarify` → `decide` → `plan` → **`exec-plan`** → `review` → `ship`
+
+In F4 you got the **contract**: a FIS per story, with scenarios and a proof for each. Now the run writes the code against it, story by story, a fresh reviewer reads each story, and nothing counts as done until a command has run.
+
+> notes: Light `exec-plan` on the loop strip. Callback: the worry "will the agent build the right thing?" was answered upstream, in the FIS. Implementation is bounded because the definition of done already exists. Same shared-lists plan as F4, usually two to four stories (D42). Do not teach a manual version of this step: D4 keeps "manual once" for F2 and F6, where the by-hand version is short. Here the by-hand version is the thing you are replacing.
+
+---
+
+## Principle: a story is done on a quoted line
+
+A story is `done` only when its `plan.json` row says so, and the row says so only with a line **quoted from output that was run**:
+
+```json
+"verified": {
+  "at": "<UTC ISO-8601 minute>",
+  "summary": "<proof command> -> exit=0, <the runner's own result line>"
+}
+```
+
+- Command, exit status, and the runner's result line. An exit code alone records that something ran, not what it found.
+- "Looks right" is never a verification.
+- A red gate is work to finish, never a caveat on delivery.
+
+> notes: The core of the step and the core of C3 later. The agent writes the row itself, and writes `status: done` last, after `verified`. The schema's own example is `{cmd} -> exit=0, Ran 4 tests, OK`. Make the contrast with how most agent runs end: a paragraph that says "all tests pass" with no command in it. Here the claim is a line you can paste into a terminal. Pitfall: reading "tests pass" in a report and treating it as the line. Source: AndThen `references/plan-schema.md` (State writers, Execution semantics) and `exec-plan/references/story.md` Step 4.
+
+---
+
+## Why each piece of the run earns its place
+
+| Piece of the run | What it buys you |
+|------------------|------------------|
+| **Tasks in FIS order**, each passing its `Verify` | Breakage is caught at the task that caused it |
+| **The agent runs every proof itself** | Evidence comes from execution, not recall |
+| **One fresh reviewer, always** (`review --quick --fix`) | The author is not the only reader of the change |
+| **Chain Attestation** | One sentence per outcome over its scenarios and tasks, handed to the reviewer as the claims to falsify. A missing link is unfinished work |
+| **Row written last, then one commit** | `Story-ID:` and `Plan:` trailers tie the commit to the story |
+| **A fresh subagent per story** | Each story starts in a clean context, and the run carries what one story found into the FIS files still to run |
+
+The `Verify` lines and scenario proofs from F4 are exactly what runs here.
+
+> notes: Walk the table once. Two rows matter most. The fresh reviewer: `exec-plan` spawns a fresh subagent that runs `review --quick --fix` over the story's changed paths against the FIS, and the report carries a `Reviewed:` line saying what reviewed it and what stays open. The Chain Attestation no longer appears in the report (since AndThen 1.3): the reviewer gets it as the claims to falsify. That is the quick, inline pass. F6 is the full, independent one. The commit: stage by path, a subject plus `Story-ID:` and `Plan:` trailers, no body. Each done story then gets one `simplify-code` pass, which lands as its own `refactor` commit when it changes something. The quick review gives findings, not a verdict. Source: `exec-plan/references/story.md` Steps 2-4, `exec-plan/references/between-stories.md` § Simplify.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## `/andthen:exec-plan <plan.json>`
+
+```bash
+/andthen:exec-plan <feature-dir>/plan.json
+```
+
+- You are on `feat/shared-lists` from F1, so it builds there. On the remote's default branch it would **ask first** whether to start a feature branch.
+- Runs the stories one at a time in `dependsOn` order, **a fresh subagent each**: tasks, `Verify`, proofs, a fresh reviewer, a commit.
+- Between stories: discoveries go into the FIS files not yet run, and one `simplify-code` pass per story.
+- Ends with one check of the combined tree and a report: `Scope:`, `Verification:`, how each story works, `Decided without asking:`, and one `Next (fresh session):` line.
+
+> notes: **Demo moment, the one live run of the step.** Run it on the plan from F4 and let it run while you teach (D42). Where `plan`'s `Next` line named one story's FIS, the lab's order wins: run the plan. The skill asks about a feature branch only on the remote's default branch, and F1 already made `feat/shared-lists`. After that a plan run asks nothing unless a discovery contradicts a later story, but Claude Code's permission prompts still stop it until someone answers: the participant repo ships no permission allowlist, and each story's `visual-validation` pass adds prompts, so tell the room to check their terminal between your segments. Keep Studio's Plan board up: stories move to done one by one. Each story subagent runs with `--auto` and `--no-full-tier`, because the plan run owns the integrated check on the combined tree at the end. The report opens with `Scope:` and `Verification:`, then each story's How it works and `Reviewed:` line, one Where to read closely list and one `Decided without asking:` list under story IDs; commits and proof lines follow as reference. It ends on the plan-level review, which is F6. No FIS has a browser item: since 1.4.1 a FIS carries a Final Validation Checklist only when the feature needs a check nothing else makes, so the two-user browser check is the participant's own, in the lab's Verify. A participant without F4 output copies the reference plan, `solutions/f4-shared-lists-whole-prd/`, whole: every FIS with its `plan.json`. A failed story's dependents are skipped, and the report gives its route out (`review --fix` over the story's changed paths, then `exec-plan` again on the plan). Do not hand-edit during the run. Quota: each story spends an implementer, a reviewer and a visual check, so a five-story plan costs well over the old one-story run. Meanwhile participants write two predictions and do the reflection on story S02's FIS (Slide 6, D40).
+
+---
+
+## Verify: read the line, run the line
+
+Open `plan.json`. Then check, in this order:
+
+- [ ] The report says `Scope: complete` and `Verification: passed`
+- [ ] Every story is `done` and its `verified.summary` names a **command, an exit status and a result line**
+- [ ] You **run one of those commands yourself** and get the same result line
+- [ ] Each story's `Reviewed:` line says what reviewed it and what **stays open**
+- [ ] The FIS tails (`## Implementation Observations`) are read: drift, `NOTICED BUT NOT TOUCHING`, discovered requirements
+
+**Tests pass ≠ it works.** The proofs show the scenarios you wrote. Whether those were the right scenarios is F6.
+
+> notes: The named reveal of the step: the participant runs the summary command from the `plan.json` row in their own terminal and gets the line the agent quoted. That is the moment "done" stops being a claim. Two failure modes to name: a box ticked without real verification, and a scenario F4 wrote so that no command can observe it (an `inspect:` proof needs a reader, it is not executable). A weak FIS gives weak evidence, so amend the FIS, not the code. The facilitator on case work does exactly this check at C3.
+
+---
+
+## Reflect before the next story
+
+Three questions, in this order, before the next story runs (PB *Write and split the task*):
+
+- **Did it hit the intent?** Read the report against the Expected Outcomes, not just the green checks.
+- **Is the code still easy to change?** An agent adds and never volunteers repair.
+- **What does the next spec not know yet?** Amend the next FIS while its story is still `pending`. (Here: read story S02's FIS once story S01 is done.)
+
+A finding that changes scope goes back to the PRD or the plan.
+
+> notes: This is the one human step inside the pipeline, and it is short. Material: the story's FIS tail (`Discovered Requirements`, `Implementation Observations`, drift notes) and the report. A FIS can be rewritten until its story leaves `pending`, so amending the next one is the designed path. In the lab the plan run keeps going, so the reflection is read-only: when story S01's row turns `done`, participants read its Implementation Observations, then story S02's FIS, and name one line they would change and one they can confirm. Later they compare with what the run appended under story S02's `## Discovered Requirements`. On case work, where stories run one session at a time, this becomes the second half of C3 and the amendment is real. An unattended multi-story run skips all three questions. `exec-plan` does carry each discovery into the unstarted FIS files it affects (appended under `## Discovered Requirements` and committed), asks before the next story on a contradiction or scope change, and under `--auto` decides and records it. What it does not automate is the human reflection: what the story taught you that no discovery list holds. Playbook: PB §6 (The reflection), PB §11.
+
+---
+
+## Skill card: `exec-plan`
+
+| | `exec-plan` |
+|---|---|
+| **Purpose** | Build a story against its FIS, done only on executed proof |
+| **Reads** | `plan.json` and each story's FIS, `Key Dev Commands`, `Learnings` |
+| **Writes** | Code and tests, the `plan.json` row (`verified`, `done`), the FIS's `## Implementation Observations`, `Learnings` bullets, a commit per story, a `chore` commit for discoveries carried forward, and a `refactor` commit when a simplify pass changes something |
+| **Asks you** | A feature branch on the default branch, a discovery that contradicts a later story |
+| **Your call** | `verified.summary` (run it yourself) and the `Decided without asking:` list |
+| **Ends with** | Report: `Scope:`, `Verification:`, how each story works, where to read closely, `Reviewed:`, then `Next (fresh session):` |
+
+> notes: Use this card as the recap of F5: a story is done on a quoted line, not on a claim. Stress the "Your call" row: running the `verified.summary` command yourself and reading the `Decided without asking:` list are the two checks nobody should skip. Checked against `plugin/skills/exec-plan/SKILL.md` (with `references/plan-run.md`, `references/story.md` and `references/between-stories.md`) at AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F6 (Verify and review)
+
+The stories are built and proven by the builder's own run. Next: an **independent** pass over the whole change, `review --fix`, that asks what the proofs did not.
+
+> notes: The builder graded its own homework with one quick reviewer. F6 runs the full review in fresh context. The thread continues on the same shared-lists change. Participant lab: `labs/foundation.md`, section F6.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f5-implement.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

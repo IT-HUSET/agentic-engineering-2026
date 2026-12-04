@@ -6,6 +6,8 @@
 
 **What you have at the end:** a chain of review reports, each one naming the report before it, one commit per fix round, and a written comparison of the stop condition you guessed with the one the recipe uses. Optionally, the loop as a project skill your team calls by name.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x13-review-loop.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x13-review-loop.html)
+
 > **Skills:** `review`, `implement-fix` · AndThen COOKBOOK: *Review and fix until clean, from a coordinating session* · Playbook background: the guide *Review and checks*.
 
 ## When to pull it

@@ -7,15 +7,15 @@ This is Day 1's foundation: the whole loop for **one feature, once**, on the lab
 
 The worked feature is **shared lists**: an owner lets another registered user see one of their lists. The idea is deliberately fuzzy, which is the point.
 
-| Step | Skills | Output |
-|------|--------|--------|
-| [F1 – Orientation and set up](#f1--orientation-and-set-up) | `now-what`, `init`, `describe` | A project AndThen can navigate |
-| [F2 – Clarify](#f2--clarify) | `clarify` | `prd.md` |
-| [F3 – Decide](#f3--decide) | `decide`, `domain --mode glossary` | An ADR and a glossary |
-| [F4 – Plan](#f4--plan) | `plan`, `visualize` | `plan.json` and a FIS per story |
-| [F5 – Implement](#f5--implement) | `exec-plan <plan.json>` | Committed code, proven, story by story |
-| [F6 – Verify and review](#f6--verify-and-review) | `review --fix` | A review report, findings fixed |
-| [F7 – Ship and hand off](#f7--ship-and-hand-off) | `ship`, `handoff` | A merged pull request and a handoff |
+| Step | Skills | Output | Deck |
+|------|--------|--------|------|
+| [F1 – Orientation and set up](#f1--orientation-and-set-up) | `now-what`, `init`, `describe` | A project AndThen can navigate | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f1-orient-setup.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f1-orient-setup.html) |
+| [F2 – Clarify](#f2--clarify) | `clarify` | `prd.md` | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f2-clarify.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f2-clarify.html) |
+| [F3 – Decide](#f3--decide) | `decide`, `domain --mode glossary` | An ADR and a glossary | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f3-decide.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f3-decide.html) |
+| [F4 – Plan](#f4--plan) | `plan`, `visualize` | `plan.json` and a FIS per story | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f4-plan.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f4-plan.html) |
+| [F5 – Implement](#f5--implement) | `exec-plan <plan.json>` | Committed code, proven, story by story | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f5-implement.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f5-implement.html) |
+| [F6 – Verify and review](#f6--verify-and-review) | `review --fix` | A review report, findings fixed | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f6-verify-review.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f6-verify-review.html) |
+| [F7 – Ship and hand off](#f7--ship-and-hand-off) | `ship`, `handoff` | A merged pull request and a handoff | [en](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f7-ship-handoff.html) · [sv](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f7-ship-handoff.html) |
 
 ## How to work through it
 

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X12 – From pushed plan to PR · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X12 · From pushed plan to PR">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X12</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X12</p><h1>From pushed plan to PR<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> implement → verify → review → remediate → ship<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan --auto</code>, <code>review --auto</code>, <code>ship --auto</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">X12</div><div class="mark-label">Catalog X12</div></div>
+
+
+## When to pull this
+
+- The same command chain is pasted for each approved plan
+- Finished code waits for someone to start review or open its PR
+- A stopped unattended run has no saved reason
+
+X5 gives unattended execution. X11 gives the remote environment.
+
+> notes: The participant chooses X12 (D17). It adds triggering, orchestration and publication without re-teaching X5 or X11. This is preparation material, not a live-tested exercise. Status and offer condition: `labs/x12-plan-to-pr/README.md#status` in the participant repo, which also holds the kit and checklist. Lab: `labs/x12-plan-to-pr.md`.
+
+---
+
+<!-- .slide: class="ith forest s-quote" data-background-color="#11251A" -->
+<p class="eyebrow">The one idea</p>
+
+> A remote job owes us a verified PR or a saved reason to stop.
+
+> Exit 0 from the agent is not a feature gate.
+
+> notes: Apply PB §2, §12 and §14. The outer loop remains human: create the plan and approve C2. The inner loop has explicit inputs, limits and evidence. A semantic BLOCKED result must stop even if the process exits 0. Invalid machine output fails closed. The wrapper's status contract is not a new AndThen plan field.
+
+---
+
+## Handoff: pin the input
+
+1. Push the plan bundle on a feature branch
+2. Record plan path, source SHA and target branch
+3. Start `workflow_dispatch`
+4. Run trusted control code with a separate job checkout
+
+The runner stays on the VM host. The agent stays in the devcontainer. The VM, repo and token are your own.
+
+> notes: Prepare the workflow on the default branch. GitHub Actions can use the X11 self-hosted runner through outbound HTTPS, without a public webhook receiver. Azure is the main path and Hetzner the alternative. Restrict the runner to the participant's own repo. Reuse the repo's full devcontainer configuration; do not mount the host Docker socket or credentials inside it. Branch, path and SHA are data, not shell code. Decided 2026-11-16 (D33): X12 is individual, like X11. Each participant uses their own X11 VM, repo and `setup-token` token, so model use counts against their own plan (D11). There is no shared runner or seat. An API key is a separate, per-token-billed alternative (D11). Exact commands and wiring belong to the kit README.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">With AndThen</p>
+
+## one bounded chain
+
+`exec-plan --auto` → `review --fix --auto` → `review --auto` → full checks → `ship --auto`
+
+- Review the plan through `code,gap,security`
+- Fix rounds end on the hand-off, not the verdict; three is a backstop
+- Then a fresh delta review confirms the final revision
+- Keep the plan bundle, design assets and review evidence
+- Every stage runs in auto mode; never a bypass mode
+
+> notes: Each agent call starts fresh. exec-plan on the plan directory runs the stories but only prints the plan-review follow-up; the orchestrator must run it. review --fix applies one fix round and does not re-review its own fixes. The loop ends on the hand-off, never on the verdict: a Note no fix round may apply can hold readiness at FAIL. The Next line asks for another review only after a round fixed a CRITICAL or HIGH finding or left a fix partial. Ready to ship is plan-schema § Shipping: every story done and no CRITICAL or HIGH finding open, DEFERRED counting as open. The closing review is a delta review (work since the last revision plus open findings), not a whole-plan one. Stages run with `--permission-mode auto`: a classifier reviews each action, a blocked action does not run and the controller stops on any denial. Pin `v1.2.0`. In its ship skill, `--auto` supplies consent to push the branch, publish a required tracker entry and open a PR; incomplete publication ends BLOCKED. `--auto` may also delete a ready plan's bundle, so the keep instruction is a probe. The live remote flow remains to be rehearsed. No replacement PR-publishing script is part of X12.
+
+---
+
+## Stop: a limit is an outcome
+
+- `BLOCKED`, malformed output or a red full check
+- Fix-round or runtime limit reached, or a per-call runaway cap
+- A CRITICAL or HIGH finding still open
+- Remote branch changed since the pinned start
+- Duplicate handoff or an existing delivery
+
+Stop before ship. Save the reason, logs and owned work.
+
+> notes: The per-call cap is a list-price estimate, not a bill (D11). Demo a success and an exit-0 BLOCKED result with the local fake agent. Point out that ship is not called in the second run. A fake proves the orchestrator's branch, not model or remote integration. Serialize jobs per branch and inspect existing remote PR state before retries. Never force-push. A pre-ship SHA check does not close the check/push race; concurrent publication must be tested against the pinned `v1.2.0` during live activation. An interrupted ship may already have published, so inspect GitHub before retrying.
+
+---
+
+## Verify: prove the failure paths
+
+| Probe | Required result |
+|---|---|
+| Real checks fail | No publication; saved command and result |
+| Same handoff starts twice | No duplicate PR or overwritten job |
+| Remote branch advances | Stop without overwriting commits |
+| Client disconnects | Remote job continues; evidence survives |
+
+> notes: Also prove old-version rejection before any agent call, malformed or BLOCKED output, and the round cap. Re-run one actual final check as facilitator. Record source SHA, reviewed revision, final SHA and tool versions. Inspect plan and design retention after ship. Upload only selected evidence without credentials. A green local test suite is not a completed live activation rehearsal.
+
+---
+
+## Principle: C2 and C4 stay human
+
+- **Before:** approve the committed plan at C2
+- **During:** the job implements, reviews, checks and creates the PR
+- **After:** read the PR at C4; a human decides to merge
+
+Automatic PR creation has a bounded mandate for this exercise.
+
+> notes: X12 permits automatic PR creation only for the configured repository, branch and target after all required gates pass. It does not make every course ship unattended or automate facilitator acceptance. C4 still reads intent, proof and review on GitHub. Read what was not reviewed and the assumptions as well as the PASS verdicts. Required UI verification remains required when the plan includes a UI change; missing browser evidence cannot silently count as green.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the handoff is repeatable
+
+Show a real PR with its evidence and a stopped run with its cause and work preserved.
+
+**Sizing check:** one runner, a sequential chain, an intentional trigger. For a single story, X5 may be enough.
+
+> notes: Complete the activation checklist and live rehearsal against the pinned `v1.2.0` before offering the exercise. Keep the human C4 and merge decision. Save code and evidence before cleanup, remove temporary credentials, and follow X11's resource cleanup. A push or webhook trigger is an extension: require an intent marker and prove duplicate events and the job's own pushes cannot restart publication. No webhook service, portal or new image pipeline belongs to the core lab.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x12-plan-to-pr.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

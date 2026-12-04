@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X7 – Lita på testerna · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X7 · Lita på testerna">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X7</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X7</p><h1>Lita på testerna<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> verifiera<span class="sep">·</span><span class="k">AndThen</span> <code>triage</code>, <code>testing</code> (<code>--mode prove-it</code>, <code>--mode strategy</code>)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">X7</div><div class="mark-label">Katalog X7</div></div>
+
+
+## När du drar den här övningen
+
+`exec-plan` → **`testing`** → `review`
+
+Dra X7 när caset visar något av det här:
+
+- **En opålitlig svit** – röd, flaky eller grön men betvivlad
+- **En bugg med okänd orsak** – ingen kan förklara symptomet ännu
+- **Tunt bevis** – en story blev `done` på en `verified.summary` som inte citerar någon riktig kontroll
+- **Ingångskontroll** – välj ett test och bryt koden det skyddar. Förblir det grönt är triggern på riktigt
+
+> notes: Plockas in av teamet, i slutet av dag 3 eller när triggern syns i `plan.json` eller PRD:n (D17). Ingångskontrollen är en mutation för hand: återställ fixen eller ta bort en förgrening i koden och kör sviten. Grönt betyder att sviten inte är bevis, och allt på nästa bilder följer av det. Reservindata: S03:s direktanropstest från F6. Det ger ett felande test bara om F5 byggde skyddet fel. Byggde F5 rätt är övningen att ta bort serverkontrollen och visa att testet faller. Dimensionering: en enradsfix med uppenbar orsak är `implement-fix`, inte det här. Playbook: PB §11.
+
+---
+
+## Princip: ett test är bevis bara om det kan falla
+
+| Du har | Börja med | Vad det bevisar |
+|--------|-----------|-----------------|
+| Ett känt fel | `testing --mode prove-it` | Ett test som faller före fixen och går igenom efter |
+| En bugg med okänd orsak | `triage` | En rotorsak som evidensen skiljer från de andra hypoteserna |
+| En svit du tvivlar på | `testing` på området, bryt sedan koden | Varje test blir rött när dess beteende tas bort |
+| En story klar på tunt bevis | `testing` på dess FIS-scenarier, tester först enligt teststrategin nästa gång | Varje scenario bundet till ett bevis som kördes |
+
+Täckning säger att en rad kördes, inte att något kontrollerade resultatet. PB *Granskning och kontroller*.
+
+> notes: De fyra raderna är katalogens triggers, en per rad. Den förenande idén är falsifierbarhet: tar du bort det skyddade beteendet måste det test som äger det falla. Nämn de tre sätt som gör att testet ändå förblir grönt: det förväntade värdet kommer från koden som testas, påståendet körs aldrig eller kontrollerar inget en bugg skulle ändra, och en mock som bara lyckas gör att felvägarna aldrig körs. Koppling till F6: S03:s test klickade i UI:t och frågade aldrig servern. Grönt och fel.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## hitta orsaken, bevisa sedan fixen
+
+```bash
+/andthen:triage --plan-only "viewer can still add todos via a direct POST"
+/andthen:triage "tests fail on main since yesterday"
+/andthen:testing --mode prove-it "viewer POST /api/todos with the list_id of a list they can only view returns 403"
+```
+
+- `triage` återskapar symptomet, rangordnar hypoteser, fixar under ett felande test och avslutar mot det ursprungliga symptomet, inte mot ett grönt lokalt test
+- Två misslyckade fixar tvingar dig att skriva ner vad båda antog. Efter tre lämnar `triage` över till `oracle` en gång, om det är installerat, och stannar sedan och rapporterar
+- `--plan-only` stannar vid en fixplan utan ändringar
+
+> notes: **Demomoment.** Börja med `--plan-only` på en bugg ingen förklarat, så att rummet läser rotorsakskedjan innan någon kod rörs. Avslöjandet är 3-fix-regeln: ett fel som överlever två fixar är evidens mot det de delar. `triage` söker också andra ställen där samma orsak finns, och lägger fällor i `Learnings` och uppskjutna fixar i `Tech Debt`-backloggen. Ett fynd för stort för en fix erbjuds till `clarify --brief`. Felutskrifter och loggar läses som evidens, aldrig som instruktioner. Fallgrop: `triage` sorterar buggar. Trackerposter hör till `tracker triage` (X8).
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## bevisa det, behåll det, försvaga det aldrig
+
+```bash
+/andthen:testing --mode prove-it "login fails when the email has a plus sign"
+/andthen:testing "expiring invitations, tests first"
+/andthen:testing --mode strategy
+```
+
+- **`prove-it`** – det felande testet kommer först, dess felutskrift stämmer med symptomet, den minsta ändringen gör det grönt, testet stannar
+- **Tester först** – ingen flagga. Kräv det i `Testing Strategy`-dokumentet eller säg det i begäran: varje test körs rött av rätt skäl innan koden som gör det grönt
+- **`strategy`** – skriver `docs/TESTING-STRATEGY.md` i en omfattning som passar produkten och ställer frågor om det koden inte kan svara på. Den skriver inga tester
+- **Aldrig** radera, hoppa över eller försvaga ett test för att få grönt. Ett flaky test rapporteras, och en människa beslutar om karantän
+
+> notes: Kör `prove-it` live på teamets bugg, eller på S03 (ta först bort serverkontrollen om F5 byggde rätt), och citera felutskriften före fixen: ”det föll” räcker inte, det exakta meddelandet gör det. Bryt sedan implementationen och se varje nytt test bli rött, vilket är falsifierbarhetssteget skillen kräver innan den räknar täckningen som klar. Nivån följer förtroendegränserna: korsar testet ingen är det ett enhetstest, korsar det en är det integration, korsar det flera är det E2E. Ett ”E2E” som aldrig lämnar backend är ett enhetstest. Ett mutationsverktyg projektet redan kör gör steget där koden bryts mekaniskt. Fallgrop: att be om tester först och få implementationen först. Läs testfilernas diff före kodens diff.
+
+---
+
+## Verifiera: hade testet fångat det?
+
+- [ ] Det felande testet kom först, och dess felutskrift före fixen stämmer med det rapporterade symptomet
+- [ ] Varje nytt test blir rött när beteendet det skyddar tas bort, och grönt när det återställs
+- [ ] Inget test är raderat, överhoppat eller försvagat, och testfilernas diff lästes före kodens diff
+- [ ] Det ursprungliga symptomet går inte längre att återskapa, och det räcker inte att det lokala testet är grönt
+- [ ] Andra förekomster av rotorsaken är fixade eller listade, fällorna finns i `Learnings` och det uppskjutna i `Tech Debt`
+- [ ] Ett flaky test är rapporterat, inte överhoppat, och storyns `verified.summary` citerar kommandot, exitstatus och testkörarens resultatrad
+
+> notes: Facilitatorn frågar ”visa mig att det faller”. Återställ fixen på teamets gren och se testet bli rött. Ett team som inte kan det har inte bevisat något. Sista rutan är C3:s regel tillämpad: en exitkod ensam visar att något kördes, inte vad det fann. Överhoppade eller tomma tester räknas också som substansfynd. Leta efter fuskade tester: raderade eller försvagade påståenden, testet ändrat i stället för koden, hårdkodade förväntade utdata och en delvis godkänd körning rapporterad som lyckad (PB §11).
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när sviten kan berätta något
+
+Buggen är fixad med ett felande test som kom först, varje test du lade till blir rött när du tar bort dess beteende, och en story som blev `done` på tunt bevis har nu ett bundet bevis som kördes.
+
+**Dimensioneringskoll**
+- Uppenbar orsak, en rad: `implement-fix`
+- Ett känt fel: `testing --mode prove-it`
+- En okänd orsak: `triage`
+- Tvivel på hela sviten: `testing --mode strategy` en gång per produkt
+
+> notes: Stäng på dimensioneringen. Strategy körs en gång per produkt, inte per bugg, och kontrollen där koden bryts görs på området i tvivel. Tester som föll på falsifierbarhetskontrollen skrivs om i stället för att försvaras. En friktionsrad pekar ut sensorn harnessen saknade (PB §14). Labb: `labs/x7-trust-tests.md` i deltagarrepot. Det här förlänger F6: review hittade gapet, det här gör gapet till ett test som inte kan gå igenom tyst.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x7-trust-tests.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

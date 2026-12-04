@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X11 – Egen remote agentmiljö · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X11 · Egen remote agentmiljö">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X11</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X11</p><h1>Egen remote agentmiljö<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> rama in → verifiera, på deltagarens körmiljö<span class="sep">·</span><span class="k">AndThen</span> deltagarens befintliga arbetsflöde inuti containern</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">X11</div><div class="mark-label">Katalog X11</div></div>
+
+
+## När övningen passar
+
+- En uppgift stannar när utvecklaren stänger sin dator
+- Agenten har åtkomst till andra repon eller credentials
+- En kollega kan inte återskapa miljön från repot
+
+Före start: facilitatorn har ordnat prenumeration, kvot och åtkomst. Modellförbrukningen kommer från ditt eget Claude-abonnemang.
+
+> notes: Deltagaren väljer X11 (D17), även efter X9. Be om ett konkret exempel i friktionsloggen. En fungerande lokal container räcker om inget av problemen finns. Azure debiterar bara VM:erna, på arrangörens prenumeration. Modellförbrukningen kommer från varje deltagares Claude-abonnemang: IT-HUSET:s teamplats eller eget abonnemang (D11). Playbook: PB §12, ”The disposable agent box”, och Evidence Base, ”A self-managed remote box”. Lucka: PB:s box förutsätter inga personliga credentials, men här ligger deltagarens egna Claude- och GitHub-inloggningar i containern. Därför får GitHub en token för ett enda repo, och åtkomstproven omfattar `gh auth status`.
+
+---
+
+<!-- .slide: class="ith forest s-quote" data-background-color="#11251A" -->
+<p class="eyebrow">Kärnidén</p>
+
+> Utvecklingsmiljön hör hemma i repot. Maskinen ska gå att ersätta.
+
+> VM:n kör Docker. Containern kör agenten, verktygen och testerna.
+
+> notes: Återanvänd hela `.devcontainer/devcontainer.json`, dess Dockerfile, Features och setup-skript. Bara Dockerfile missar Features och postCreateCommand. Azure behöver en Ubuntu-image för värdmaskinen; den befintliga Python-containern är fortsatt utvecklingsmiljön. Första versionen behöver ingen egen Azure-image.
+
+---
+
+## Bygg: två lager, samma verktyg
+
+| Lager | Azure, huvudspår | Hetzner, alternativ |
+|---|---|---|
+| Värdmaskin | Ubuntu-VM från Bicep | Ubuntu-VM i förberett projekt |
+| Bootstrap | cloud-init, Docker, Dev Container CLI | Samma värdverktyg |
+| Utveckling | Repots befintliga `.devcontainer/` | Samma konfiguration |
+| Åtkomst | Tillfälligt kurslösenord, begränsad källadress | Tillfälligt lösenord, motsvarande brandvägg |
+
+> notes: Skapa resurserna från facilitatorns lokala Azure CLI-session. Lägg aldrig dess credentials på VM:n, i containern eller i cloud-init. Den tillfälliga resursgruppen heter `agentic-engineering-2026`, med en egen VM och container per deltagare. Första tillfället har fyra personer. Facilitatorn förbereder fyra VM:er och containrar med samma tillfälliga kurslösenord. Varje person får sitt ID och ett SSH-kommando för Windows PowerShell eller Mac Terminal. Inga nyckelfiler behövs. Azure-portalåtkomst behövs inte. Ska deltagarna själva skapa Azure-resurser används separata deltagaravgränsningar. Vänta tills cloud-init är klart innan containern startas. Tailscale är valfritt där det redan är godkänt. Kommandon och mallar står i `labs/x11-remote-environment/README.md` i deltagarrepot.
+
+---
+
+## Verifiera: pröva gränsen
+
+- Containern läser sitt repo och kör dess tester
+- En ofarlig markör på VM-värden saknas i containern
+- Värdens SSH-agent, molnuppgifter och Docker-socket är inte exponerade; GitHub-token når bara ett repo
+- Bara avsedda SSH-källor når VM:n; appens portar går genom tunnel
+
+En brandvägg för inkommande trafik begränsar inte agentens utgående trafik.
+
+> notes: Be deltagaren gissa varje resultat före kontrollen. Inspektera faktiska mounts och miljön, inte bara devcontainer.json. Containeranvändaren kan ha sudo i containern utan att vara VM-administratör. Varje deltagare har en egen VM; flera sessioner på en VM delar gräns, och separata worktrees är ingen säkerhetsisolering. Markörprovet visar en gräns, inte en fullständig säkerhetsgranskning. X5 kräver fortfarande sin egen stängselkontroll före obevakat eller parallellt arbete.
+
+---
+
+## Återanslut: stäng klienten
+
+1. Kör en avgränsad uppgift i `tmux` inuti containern
+2. Koppla bort SSH och stäng klienten
+3. Återanslut och läs sessionen, exitstatus och testresultatet
+
+Bruten anslutning, stoppad VM och raderad VM är tre olika händelser.
+
+> notes: Börja med ett deterministiskt testjobb; kör sedan en avgränsad agentuppgift med mänsklig granskning. Använd labbens CLI-väg för frånkopplingsprovet. En editor kan hantera containerns livscykel annorlunda, så prova den separat innan du lovar fortsatt körning. tmux överlever en frånkopplad klient, inte avallokering av VM:n. En körande Azure-VM kostar även utan anslutna klienter.
+
+---
+
+## Återskapa: en andra maskin
+
+- Behåll den första tills ersättaren klarar kontrollerna
+- Skapa din egen `x11-pNN-rebuild` från den sparade konfigurationen, med tillfällig lösenordsåtkomst
+- Checka ut samma commit och bygg samma devcontainer
+- Logga in på nytt och kör samma kontroller
+- Notera versioner och resultat, ta sedan bort gamla resurser
+
+> notes: Facilitatorn återskapar en deltagare i taget och raderar den VM:n innan nästa startar, vilket ryms i den regionala kvoten (fyra VM:er plus en för återskapande). En omstart är inget återskapande. Spara bevis i git eller deltagarens externa logg, aldrig bara på VM:n. Dagens image-taggar och installerare flyter: notera upplösta versioner och image-ID:n; exakt binär reproduktion kräver låsta versioner eller image-digest. Återanvänd aldrig en snapshot med inloggningar. Avallokering i Azure stoppar beräkningskostnaden men lämnar disk- och vissa nätkostnader. Efter kursen och kontroll av sparat arbete raderar facilitatorn hela kursens resursgrupp, inklusive diskar och IP-adresser.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när en kollega kan ersätta maskinen
+
+Visa gröna tester, åtkomstkontrollerna, en överlevande session och ett återskapande på en andra VM.
+
+**Dimensioneringskoll:** en VM per deltagare, befintlig devcontainer, en bootstrap. Bygg en image-pipeline först när upprepade byggen motiverar den.
+
+> notes: Spara konfigurationen, repo-commit, versioner och bevis i deltagarens logg. X5 är nästa övning när frågan blir vilka uppgifter som får köra obevakat. Materialet och mallarna behöver en levande torrkörning i kursens prenumeration före användning; dokumentation och lokal validering bevisar ingen driftsättning. Deltagarlabb: `labs/x11-remote-environment.md` i deltagarrepot.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x11-remote-environment.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

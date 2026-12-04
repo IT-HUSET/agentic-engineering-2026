@@ -6,6 +6,8 @@
 
 **What you have at the end:** a personal home each, `team-home` with an `AGENTS.md`, a catalog file per repo and a plugin installed in one of your repos, two ADRs for the choices that are hard to undo, and a measured answer to "what does each one add?" from three questions asked in three arms.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x10-team-workspace.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x10-team-workspace.html)
+
 > **Skills:** `clarify`, `decide`, `plan`, `exec-plan`, `review`, `ship`, `init`, and Claude Code's plugin marketplace, hooks and `AGENTS.md` · Builds on the skill and hooks from [X9](x9-harness-workshop.md).
 
 ## When to pull it

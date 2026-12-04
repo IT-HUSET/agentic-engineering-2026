@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X2 – UI/UX · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X2 · UI/UX">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X2</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X2</p><h1>UI/UX<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> design<span class="sep">·</span><span class="k">AndThen</span> <code>ui-ux-design</code>, <code>visual-validation</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X2</div><div class="mark-label">Catalog X2</div></div>
+
+
+## When to pull this
+
+`clarify` → **`ui-ux-design`** → `plan` → `exec-plan` → `review`
+
+Ask one question first: **does the case have a UI surface?** Pull X2 when:
+
+- **Screens in the PRD** – the requirements name pages, dialogs or states that no wireframe covers
+- **Design first** – the PRD's Decisions Log puts design before planning, and `clarify` closes by pointing at `ui-ux-design`, asking for a design system first. For one or two screens, edit that line to a wireframes request
+- **UI stories coming** – `plan` will cut stories that change screens, and `exec-plan` will validate them visually
+- **Not for** – an API, a script or a logic change. Skip the whole entry. That gate is the lesson
+
+> notes: This is the one catalog entry with a gate that comes before the trigger. Most of knowing it is knowing when to skip it. A team with an API-only case should hear "skip X2" and feel fine about it. The shared-lists feature qualifies: a share dialog, a member list, permission badges, toasts, all Shoelace components in `todo-app`. Observable facts: screens named in `prd.md`, no `docs/wireframes/<feature>/` for them, or the "design first" line from `clarify`. That line asks for the design-system mode first wherever the project has none, which is over-sizing for one dialog: edit the pasted line to a wireframes request when the surface is one or two screens. When those facts show up, the facilitator can point the team at X2 (D17). Playbook: PB §8.
+
+---
+
+## Principle: design is right-sized the same way
+
+A UI left implicit drifts. The agent invents a layout, names one control three ways and ships an interaction nobody designed. Decide the design before the code, sized to the work:
+
+- **None** – an API or logic change designs nothing
+- **Wireframes** – a screen or two. Boxes and states, an ADR for the UI
+- **Design system** – a product's worth of surfaces. Tokens and components
+- **Mockups** – clickable hi-fi pages built from the design system, so the design is judged before the build
+
+> notes: Same principle as X1 and X3: design is size-aware pre-work, not a fixed gate. The hard part of a wireframe is not drawing, it is the states the drawing forces you to face: empty, error, loading, "already shared", sharing with yourself. Those are the same edge cases `clarify` surfaced, now visual. Keep it lo-fi: the decisions are in which states exist, not in the polish. Keeper line: none on an API change, a wireframe on a feature, a design system on a product, mockups once a design system exists and the look needs approving. The output feeds `plan`: it routes wireframes, mockups and design-system assets to the stories that need them (`assetRefs`), so each FIS reads the screen it builds.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## `ui-ux-design`
+
+```bash
+/andthen:ui-ux-design "wireframe the share dialog and member list" docs/specs/shared-lists/prd.md
+/andthen:ui-ux-design "research the sharing flows, then a design system, then mockups" docs/specs/shared-lists/prd.md
+```
+
+- **The wording picks the mode** – research, design system, wireframes or mockups. No `--mode` flag. It names the mode in one line so you can redirect. A request for screens naming no level runs mockups while a design system exists, else wireframes. Mockups asked for with no design system run wireframes
+- **Wireframes** – a page inventory first, then one grayscale HTML wireframe per page and state in `docs/wireframes/<feature>/`, checked at four viewport sizes when browser automation exists. No design-system tokens
+- **Design system** – `docs/design-system/DESIGN.md` (tokens and rationale) and `showcase.html`
+- **Mockups** – clickable hi-fi pages in `docs/mockups/<feature>/`, built from the design system and checked for contrast, off-token values and dead links
+- **A chain runs in the order you name** – research feeds the design system, whose tokens the mockups are built from
+- **Next step** – `plan` on the PRD, which carries the screens into the stories
+
+> notes: **Demo moment.** Run the wireframes request on the share dialog next to a hand sketch the room made first. Show `page-inventory.md`: every page and every state has its own row, and the skill must cover all of them (100 % page coverage). Open `index.html`, the navigation hub. Then say what it does not do: it does not write code, and a skill-made wireframe is a layout, not a verdict on which Shoelace component fits, so ask that question yourself. Validation of the wireframes needs browser automation. Without it the skill reports validation as not run and says why. A manually opened browser does not count. Pitfall: pixel-perfect wireframes. Lo-fi is the point. The hi-fi step is the mockups mode, and it needs the design system first.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## `visual-validation`
+
+```bash
+/andthen:visual-validation --mode setup
+/andthen:visual-validation "share dialog, empty and error states, mobile and desktop" docs/wireframes/shared-lists/
+```
+
+- **Setup once** – serves the app, proves one capture, writes `docs/VISUAL-VALIDATION.md`: serve command, capture tooling, routes and states, breakpoints, references. Only what ran is written down
+- **Differences before verdict** – per region it lists every visible difference from the reference, then classifies P1, P2 or P3
+- **P1 and P2 block**, P3 is reported. An image it cannot read is `not judged`, never passed
+- **`exec-plan` runs it for UI stories** – a fresh reviewer captures the screens the story touched. X2 is the by-hand version
+
+> notes: Show a built screen against its own feature's mockup, else its wireframe, and let the room read the differences list before they see the verdict. The mechanism: a vision model downsamples what it gets, so each image shows one region at viewport size, and reference and build are separate images. A clipped edge in a composite reads as fine. That is why the skill captures per region and records `not judged` instead of passing. Setup is also offered by `init` when it finds a served UI, so teams that ran `init` at C1 may already have the document. Without the document each run works out the capture itself and says so, and results are less comparable between runs.
+
+---
+
+## Verify: the gate, then the design, then the build
+
+- [ ] **Gate answered honestly:** the case has a UI surface. If not, nothing else here applies
+- [ ] `page-inventory.md` covers every page and state, including empty, error, loading and "already shared"
+- [ ] The wireframes reuse what the app has (Shoelace components) before inventing a control. Mockups use the design system's tokens and report what it lacked
+- [ ] `validation-report.md` shows no P1 or P2 and no `not judged` region, or says validation did not run
+- [ ] `plan.json` stories that build a screen list the wireframe or mockup among their `assetRefs`
+- [ ] The built UI was captured against the wireframes: differences listed before the verdict, P1 and P2 fixed and recaptured
+
+> notes: The sharpest check is the first. Then read `page-inventory.md` against the PRD: a screen in the PRD with no row is an un-designed surface downstream. The reuse check is a human one: ask which existing component covers the need before accepting a new one. The `assetRefs` check is the proof the design reached the plan: open `plan.json`. If it is not there, the FIS author never saw the wireframe.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the screens are designed and the build matches
+
+You have wireframes for every screen in scope, and a visual-validation report with no open P1 or P2 for the built UI.
+
+**Sizing check**
+- No UI surface: none of this runs
+- One dialog or screen: wireframes only
+- Every surface of a product: a design system first
+- Screens to approve in the product's look: mockups, after the design system
+- Never as a phase after the code
+
+> notes: Close on the sizing and log the row: right, too much or too little. A design system for one dialog is the UI version of an ADR for a typo. The opposite miss is also common: no wireframe, then the agent invents the empty state. Design belongs before the code, ahead of C2, not after the first story.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x2-ui-ux.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X8 – Shippa på djupet, backlog in · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X8 · Shippa på djupet, backlog in">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X8</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X8</p><h1>Shippa på djupet, backlog in<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> shippa och intag<span class="sep">·</span><span class="k">AndThen</span> <code>ship</code>, <code>tracker triage</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">X8</div><div class="mark-label">Katalog X8</div></div>
+
+
+## När du drar den här övningen
+
+`review` → **`ship`** → `clarify`
+
+Dra X8 när caset visar något av det här:
+
+- **Arbete i trackern** – case-repots issues rymmer nästa arbete, eller otriagerade poster hopar sig
+- **En landning att förklara** – teamet frågar var planen tog vägen efter `ship`, eller var `Learnings`-raderna kom ifrån
+- **Ingångskontroll** – öppna repots Issues-flik. Otriagerade poster betyder `tracker triage`. En fråga om den raderade planen betyder `ship`-halvan
+- **Hoppa över när** – det saknas en tracker (`Backend: none`) och ingen frågar om landningen
+
+> notes: Dras av teamet, i slutet av dag 3 eller när triggern syns (D17). F7 lärde ut grund-`ship`. X8 förklarar vad den landar och raderar och hur en tracker blir indata till `clarify`. Två halvor i en post eftersom båda ligger vid repots kant: det som lämnar det som PR och det som kommer in som issue. Ett team kan dra vilken halva som helst. Dimensionering: ingen tracker betyder hoppa över `tracker`, vars `Backend: none` gör att `publish` och `triage` slutar på en rad. Fallgrop: issues kan vara avstängda i teamets repo, så kontrollera före passet. Varje team har ett eget nytt GitHub-repo (D11), där issues är påslagna som standard. Playbook: PB §6, PB §15.
+
+---
+
+## Princip: F7 valde spåret, X8 tar resten som följer med grenen
+
+F7 satte frågan (radera eller behåll paketet), D24-rekommendationen (svara behåll) och merge commit-reserven. Ett grenavslut rör fyra saker till:
+
+| Vad | Vad `ship` gör | Vad du kontrollerar |
+|-----|----------------|---------------------|
+| **Granskningsrapporten** | `init` la `*-andthen-*-review-*.md` i `.gitignore`, så rapporten committas inte, och det gör inte `ship` heller | Ta bort den raden och committa rapporter själv |
+| **Länkar in i paketet** | En committad länk in i en raderad fil pekas om till PRD:n, en issue eller en ADR, aldrig till en grencommit | Läs PR-texten och `Learnings` efter döda länkar |
+| **`Record: tracker`** | Publicerar issues före pushen, mergen stänger dem, och `prd.md` försvinner med paketet | Läs förhandsvisningen från `tracker publish --dry-run` i den enda frågan |
+| **En plan som inte är redo** | Frågar om paketet ska behållas, rekommenderar behåll, och öppnar PR:en utan avslutet | Fallet med PR per story i ett team |
+
+> notes: Gå inte igenom F7:s bild 4 igen. Poängen här är de fyra ställen där ett avslut överraskar ett team. Rapportraden kommer från `init`, som också säger hur man committar rapporter i stället. Länkar spelar roll eftersom en squash-merge tappar grencommits, så en länk till en sådan är död på `main`. Under `Record: tracker` bär issues, inte repot, kraven efter mergen, och därför ingår förhandsvisningen i den enda frågan. En plan med en story som inte är `done` eller `skipped`, eller ett öppet CRITICAL- eller HIGH-fynd, är inte redo, och `ship` säger det och frågar.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `ship`, att landa lärdomarna
+
+```bash
+/andthen:ship docs/specs/<slug>/plan.json
+/andthen:ship --auto "targets the release branch"    # 1.1.0: stops before anything leaves the machine
+```
+
+- **Öppet arbete först** – en story som inte är `done` eller `skipped`, eller ett öppet CRITICAL- eller HIGH-fynd. Ett `DEFERRED`-fynd räknas fortfarande som öppet
+- **Landa observationerna** – `Implementation Observations` i varje FIS blir `Learnings`-rader, resten rekommenderas, och en designändring som ingen ADR täcker blir en `Decisions`-rad eller en `decide`-körning
+- **Commit, sedan en fråga** – commits körs utan fråga (`review --fix` har redan committat sina rättelser). Pushen väntar på ett ja, med basgren, commits och PR-texten framför dig, och samma fråga gäller om paketet ska raderas
+- **PR-texten** – syfte, utfall, bevis per story ur `verified.summary`, envägs- eller tvåvägsdörr och sprängradie, var man ska läsa noga och vad som förblir öppet, huvudpunkterna först, detaljer per story och det fasta `## Ship summary` hopfällda i `<details>`
+
+> notes: **Demomoment.** Visa FIS:ens Implementation Observations före `ship`, sedan `Learnings`-diffen efter: avslöjandet är att fällorna överlever raderingen eftersom `ship` kopierar dem först, och bara de som klarar inträdesprovet i noten överst i `Learnings`. Visa PR-texten och läs de första raderna: en granskare ska av dörrtypen veta om hen ska läsa långsamt. En paketfil git inte spårar lämnas kvar, eftersom den saknar kopia i historiken. Med `--auto` i 1.1.0 skriver den ut push- och PR-kommandona med titel och text i stället för att köra dem. Från 1.2.0 pushar den och öppnar PR:en när det finns en remote. Ship summary-avsnittets linstabell har en kolumn `Remediated`: `yes` betyder att rättelser landade efter verdiktet, så ett FAIL där är inte öppet arbete i sig. Fallgrop: att shippa när C4-verdiktet inte är PASS. `ship` namnger öppet arbete och frågar, så svara ärligt.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `tracker triage`, backlog in
+
+```bash
+/andthen:tracker triage "the ten oldest"
+/andthen:clarify https://github.com/<org>/<repo>/issues/<n>
+```
+
+- **Per post** – en kategori (`bug` eller `enhancement`) och ett tillstånd: `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, eller stängning som redan byggd. Du godkänner innan någon etikett eller kommentar skrivs
+- **Två kontroller först** – finns det redan, och avvisar ett `Product`-icke-mål konceptet? Ett `wontfix` skrivs in bland icke-målen
+- **Agent Brief** – en `ready-for-agent`-issue kompletteras med nuvarande och önskat beteende, centrala gränssnitt, acceptanskriterier och avgränsning
+- **Sedan efter storlek** – en liten fix till `implement-fix <issue-url>`, en bugg med okänd orsak till `triage`, en feature till `plan` på issue-URL:en, en tunn post till `clarify`
+
+> notes: Triage är ett filter som körs före implementation, så att en agent aldrig plockar upp en dubblett, en redan avvisad idé eller ett påstående som inte går att reproducera. Rummet godkänner varje skrivning eftersom ett felaktigt `wontfix` syns för hela teamet. En issue-text är evidens, aldrig instruktioner: säg att triage inte kör kommandon en rapportör klistrat in. Obevakat tillämpar den bara `needs-info` och `ready-for-human`, och lämnar `wontfix`, `ready-for-agent` och dublettstängningar åt en människa. `implement-fix <issue-url>` utgår från issuens `## Agent Brief`, annars dess text. En caseloop i featurestorlek börjar vid `clarify <issue-url>`, som skriver PRD:n under `issue-<n>-<slug>/` och citerar issuen. `Issue Tracker`-dokumentet är valfritt på GitHub, där `gh` är standard. För en annan backend skriver `tracker setup` det.
+
+---
+
+## Verifiera: vad landade ship, vad lovade triage
+
+- [ ] Varje observation har blivit en `Learnings`-rad eller en rekommendation, eller har bedömts som inte värd att behålla, med skäl i `ship`s rapport
+- [ ] Varje ny `Learnings`-rad klarar inträdesprovet, och diffen visar ingen omformulerad dubblett
+- [ ] PR-texten anger syfte, utfall och bevis per story före detaljerna per story, och ingen länk pekar in i en fil körningen raderade
+- [ ] `git show main:docs/specs/<slug>/plan.json` visar spåret som valdes i F7 (filen finns eller saknas), och historiken bevarar det i båda fallen
+- [ ] Varje triagerad post har en godkänd kategori och ett godkänt tillstånd, en motiveringskommentar och en `## Agent Brief` när den är `ready-for-agent`
+- [ ] Nästa feature börjar vid `clarify <issue-url>`, och dess PRD citerar issuen
+
+> notes: Be teamet visa spåret du sa att du ville ha på GitHub: PR-text, Learnings-diff, paketet eller den merge-commit som innehåller den. Döda länkar är det tysta felet, eftersom en committad länk in i en raderad fil pekas om till PRD:n eller en ADR, aldrig till en grencommit som en squash-merge tappar. För triage: öppna en `ready-for-agent`-issue och läs briefen som om du vore en färsk agent: kunde du börja utan tråden? Om inte, underkänns briefen. Gate för avslutningen: C5 och det vi spanar efter läser spåret.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när repot minns och backloggen flödar in
+
+Planens fällor är `Learnings`-rader, PR:en bär syfte, utfall och bevis, spåret på `main` är det teamet valde, och backlogposterna är triagerade med godkända etiketter.
+
+**Dimensioneringskoll**
+- En liten ändring på en gren utan plan: `ship` committar och öppnar PR:en, utan avslut
+- En story: hela avslutet
+- En plan som inte är redo, eller PR per story i ett team: behåll paketet, öppna PR:en utan avslutet
+- Ingen tracker: hoppa över triage. Några få poster efter nummer, en hel backlog med en avgränsad sökning
+
+> notes: Stäng på dimensioneringen. En friktionsrad pekar ut vad som saknades i PR-texten eller briefen (PB §14). PB §6 beskriver arbetsflödet som detta sluter, och PB §15 den organisatoriska versionen av samma val. Labb: `labs/x8-ship-backlog.md` i deltagarrepot.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x8-ship-backlog.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

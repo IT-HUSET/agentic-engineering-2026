@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X13 – Review and fix until clean · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X13 · Review and fix until clean">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X13</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X13</p><h1>Review and fix until clean<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> review → remediate<span class="sep">·</span><span class="k">AndThen</span> <code>review</code>, <code>implement-fix</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X13</div><div class="mark-label">Catalog X13</div></div>
+
+
+## When to pull this
+
+- The last `review --fix` printed a `Next` line asking for a follow-up review
+- You run `review --fix` by hand, round after round
+
+> notes: The team chooses X13 (D17). Source: the AndThen COOKBOOK recipe "Review and fix until clean, from a coordinating session". Lab: `labs/x13-review-loop.md` in the participant repo.
+
+---
+
+## Guess first
+
+> When would you stop a loop of review and fix rounds?
+
+Write it down in one line.
+
+> notes: Most people write "until PASS" or "until no HIGH remains". Keep the answers for Slide 3.
+
+---
+
+## The recipe stops on the hand-off
+
+- A fix round fixes nothing, or its `Next` line asks for no follow-up
+- A finding survives a fix round unchanged
+- A CRITICAL or HIGH fix is blocked and needs a decision
+
+Never on the verdict. One open `Note` can hold FAIL forever.
+
+> notes: A Note is a finding no fix round may apply without a person, so "until PASS" may never end. A coordinator told to reach PASS can also write it itself: in the rehearsal on 2026-11-15 it changed the reviewer's FAIL to PASS. A MEDIUM or LOW finding moved to the Tech Debt Backlog is handled, not a stop. Every review and fix round runs in a fresh subagent; the coordinating session only reads the hand-off lines.
+
+---
+
+## Read the chain
+
+1. Each follow-up report names the one before it in `**Follows**:`
+2. One commit per fix round
+3. The final reply names its stop reason and the last report's verdict
+
+> notes: Open a real chain. A large target makes the loop long, because every review finds a smaller issue further away: on all of `todo-app/src/` a Codex run was stopped by hand after four reviews and 90 minutes. Point the loop at the plan or the changed paths. On Codex, `workspace-write` blocks commits unless `.git` is added with `--add-dir`.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when
+
+The team can say why its loop stopped, and where its own guess would have stopped it.
+
+**Sizing check:** one `review --fix` round is enough when its `Next` line asks for nothing more.
+
+> notes: Optional: wrap the recipe as a project skill (COOKBOOK "A recipe you run every week"). X12 runs the same loop unattended with a cap of three fix rounds.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x13-review-loop.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

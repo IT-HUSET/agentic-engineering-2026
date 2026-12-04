@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F6 – Verifiera och granska · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F6 · Verifiera och granska">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F6</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F6</p><h1>Verifiera och granska<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> verifiera och granska<span class="sep">·</span><span class="k">AndThen</span> <code>review</code> (<code>--fix</code>)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">F6</div><div class="mark-label">Grundpass F6</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → `clarify` → `decide` → `plan` → `exec-plan` → **`review`** → `ship`
+
+I F5 bevisade byggaren sin egen story och lät en snabb granskare titta på den. Nu kontrollerar en **färsk granskare** hela ändringen mot planen och rättar det som är mekaniskt säkert att rätta.
+
+> notes: Markera `review` i loopremsan. Granskaren i F5 var `review --quick`: ett pass, inline, ingen rapport. Det här är den fulla granskningen, den som `exec-plan`-körningen skrev ut som sin `Next (fresh session):`-rad. Oberoende verifiering handlar om att kalibrera förtroendet, inte om misstro: du får rätt att lita på ändringen först när du har kontrollerat den en gång, i en kontext som inte skrev den. I casearbetet körs den en gång till, som `review --fix` över `plan.json` efter sista storyn (C4).
+
+---
+
+## Princip: tester som går igenom ≠ det fungerar
+
+En grön svit bevisar scenarierna du **skrev**. Inte de du glömde, specen som koden tyst avvek från, eller en regel som upprätthålls i gränssnittet men inte på servern.
+
+Review ställer de frågor bevisen inte ställde och **routar sedan varje finding**:
+
+- `Fix`: mekanisk, avgränsad, ett bestämt botemedel. Tillämpas.
+- `Note`: lyfts till dig, tillämpas aldrig på egen hand.
+
+> notes: Meningen som ska fastna: ”tests pass är inte it works”. Review körs i en färsk subagent eftersom författaren inte kan vara granskningens enda läsare. Routingen följer rättelsens karaktär, inte allvarlighetsgraden: utan den uppdelningen skulle varje godkänd finding flöda in i `--fix` och marginella iakttagelser bli ändringar. Fix kräver konfidens på minst 75, en finding inom primär scope, klassen `code-defect` och ett botemedel som är mekaniskt och inte går utöver avsikten. Oavgjort går till Note. Källa: `review/SKILL.md`, `references/review-calibration.md` (Structured Finding Contract).
+
+---
+
+## Vilken lins ställer vilken fråga
+
+| Lins | Felet den fångar |
+|------|------------------|
+| **code** | Korrekthet och kantfall, tester som inte kunde falla, avvikelse från repots mönster |
+| **gap** | Ett scenario tyst ouppfyllt, ett utfall halvbyggt, scope förbi ”What We're NOT Doing” |
+| **security** | Regeln att en viewer inte får ändra gäller i mallen men inte på routen |
+| **outcome** | Byggt enligt FIS:en, men PRD:ns problem är inte löst för sin användare |
+
+Utan `--mode` väljer review linserna själv: `code`, `gap`, `outcome` när en PRD finns och `security` när diffen rör behörighet.
+
+> notes: Gå igenom tabellen. Security-raden ger igenkänningsskratt: alla har shippat en inaktiverad knapp som ett `curl`-anrop går förbi. Den raden är viewer-scenariot (S05 i referens-FIS:en). Namnge den automatiska eskaleringen: ingen angav `--mode security`, linsen läggs till eftersom diffen rör behörighet (auth, session, authz och nätverksexponerade handlers är dess triggers). `outcome` kräver en PRD som baslinje, och den gav F2. Säg de övriga linsgränserna en gång: gap är implementationen mot sin FIS eller plan, outcome är featuren mot sin PRD. Källa: `review/SKILL.md` linstabellen, `references/full-review.md` steg 1, `lens-security.md` Escalation Triggers.
+
+---
+
+## Manuellt en gång: jaga gapet för hand
+
+Ta viewer-scenariot (S05 i referens-FIS:en, ditt kan ha ett annat nummer): en viewer kan inte ändra en delad lista, *inte heller via ett direktanrop*.
+
+- Öppna de routes som ändrar data (`src/app/routes/todos.py`, `src/app/routes/todo_lists.py`). Anropar var och en åtkomstresolvern och ger **403 till en viewer**, eller är en dold knapp enda skyddet?
+- Pröva kringgåendet: en viewer skickar en ändrande `/api/todos`- eller `/api/lists/{id}`-request direkt, utan webbläsare.
+- **Falsifiera beviset:** försvaga serverkontrollen i en handler och kör sviten. Är sviten fortfarande grön är det testet som är buggen.
+
+> notes: D4-säkringen: färdigheten är ”jag kan läsa en ändring mot sitt kontrakt och hitta gapet”, inte ”jag kan köra en skill”. Ursprung: den gamla Bug Hunt. Buggtypen är skydd som bara finns i gränssnittet. Gör det live i koden. Anropar handlerna en gemensam åtkomstfunktion (`src/app/core/access.py` i auditkörningen), följ anropet dit kontrollen görs. Ett skraptest i `.agent_temp/` kan behöva `PYTHONPATH=.`. Aha: en svit kan vara helgrön medan S05 bryts, eftersom testet prövade det gränssnittet visar och inte det servern måste hålla. Om F5 byggde korrekt serverskydd bekräftar jakten det, och falsifieringssteget (försvaga kontrollen i en handler, till exempel genom att sänka åtkomstnivån den kräver, kör sviten, se ett test falla) visar om testet är värt något. Rött räknas bara när ett test för viewern faller på vägran och ägarens tester fortfarande går igenom: att kommentera bort anropet kan krascha handlern när kontrollen också returnerar objektet handlern använder (i auditkörningen på 1.4.1, 2026-12-01: 7 failed med `NameError`, ägarens tester inräknade). Vill du att deltagarna ska hitta en verklig bugg försvagar facilitatorn åtkomstkontrollen i en route som ändrar data, på en demogren före passet. Grenen `bug-hunt` (D28) hjälper inte här: den har grundappens buggar, ingen viewer-bugg. Behåll anteckningarna: de jämförs med det skillen hittar. Djupare arbete med testernas styrka (`testing --mode prove-it`) hör till X7.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `/andthen:review --fix`
+
+```bash
+/andthen:review --fix <feature-dir>/plan.json
+```
+
+- En **färsk granskare** läser ändringen med planen, FIS:en och PRD:n som baslinje.
+- Den bevisar täckning först: en rad per scenario med ett **försökt falsifierande**, sedan ett verdikt.
+- `--fix` ger rapporten till `implement-fix`, som bara tillämpar `Fix`-routade findings, en gång, kontrollerar dem igen och **committar** den verifierade ändringen.
+
+Rapporten hamnar bredvid planen: verdikt, findings med `Class:` och `Routing:` och en `## Remediation Status`.
+
+> notes: **Demomoment, det som måste sitta.** Kör live och lägg rapporten bredvid handjakten från Bild 4. Innan den startar är jaktens anteckningar skrivna i `.agent_temp/f6-hunt.md` och `git status --short` tomt. Medan den arbetar gör deltagarna F5:s Going deeper eller läser F7:s tabell över vad som stannar, aldrig F6:s egen (D40). Deltagaren misstänkte kringgåendet via gränssnittet. Review bevisar det (eller bevisar att servern håller): den pekar ut routen, kopplar den till S05 och dess utfall och routar den `Fix`. Tre avslöjanden, sedan stopp: den automatiskt tillagda security-linsen, täckningsraden med sitt falsifierande, routingen `Fix` eller `Note`. En granskarsubagent kör alla linser i ett långt pass, och rapporten har en rubrik per lins. Med en stor diff (20 filer, 1000 ändrade rader eller tre moduler på toppnivå) delas granskningen i partitioner med en granskare var, plus ett pass över gränserna. `--fix` kör en runda utan ny granskning och kan skicka rättelserna till implementer-subagenter, test först: dagens tyngsta steg för kvoten, och tyngre med en stor diff (auditkörningen: 27 filer, två granskare, en tredje på gränserna, två implementerare). Rättelserna landar som en commit, stageade per sökväg, så `git log` visar dem innan `ship` körs. Om rundan rättade en CRITICAL- eller HIGH-finding eller lämnade en delvis rättad, slutar skillens utskrift (inte rapportfilen) med en `Next (fresh session):`-rad för en andra `review --fix`. Skälet: den här sessionen tillämpade rättelserna och får inte vara sin egen läsare. Med ett troget F5 är `ship` det vanliga, eller `clarify` på PRD:n när outcome-linsen lämnade Notes om den (auditkörningen: PASS, två PRD-Notes), eller `decide` på rapporten. I labbet parkerar deltagaren den `clarify`- eller `decide`-körningen, går vidare till F7 och skriver `ship`-kommandot, och `ship` kan lista de öppna fynden under det som förblir öppet. Referensrapporten i `solutions/f6-shared-lists-review.md` är en verklig körning från 2026-11-09: PASS, 0 CRITICAL eller HIGH, 3 MEDIUM, 5 LOW. Dess security-lins hittade en verklig CSS-injektion via listans färg, som delningen gjorde nåbar för en annan användare: en bättre kontrast än en planterad bugg. Om en körning hittar en sådan beror på FIS:en: i auditkörningen låg färghärdningen redan i den, och security-linsen hittade inget levande fel. Källa: `review/SKILL.md`, `references/full-review.md`, `README.md` § review.
+
+---
+
+## Verifiera: PASS, eller inte än
+
+Gate innan ändringen shippas:
+
+- [ ] Varje lins är **PASS**, eller **FAIL** med en `**Remediated**:`-rad och varje finding bakom den `RESOLVED`. **Ingen öppen CRITICAL eller HIGH**: `DEFERRED` räknas som öppen
+- [ ] Varje scenario spåras till **bevis som kördes** i Coverage Matrix
+- [ ] `## Remediation Status`: varje `Fix`-finding `RESOLVED` med belägg, varje `Note` avgjord
+- [ ] Viewerns direktanrop ger **403**, och ett test driver routen, inte knappen
+- [ ] Du kan säga i en mening **hur mycket du litar på ändringen**, och varför
+
+> notes: Behållningen är kalibrerat förtroende. Fallgrop: att åtgärda för mycket. `--fix` tillämpar bara Fix. Notes förblir lyfta till dig, och inget som strider mot ett Non-Goal tillämpas. Verdiktsmodell: varje lins ger PASS eller FAIL. Gap poängsätter tre dimensioner. Code, security och outcome ger FAIL vid en CRITICAL- eller HIGH-finding, tre MEDIUM som tillsammans kräver omarbetning eller en lastbärande kontroll som är röd. En kedja är FAIL när någon lins är det. Ett FAIL vars findings `--fix` sedan rättade behåller sitt verdikt och får en `**Remediated**:`-rad i huvudet. Rättade rundan en CRITICAL eller HIGH är det den utskrivna uppföljande granskningen som ger verdiktet som gäller. AndThen 1.0 skrev Ready, Needs Fixes eller Blocked. En rapport från då läser Ready som PASS och de båda andra som FAIL. Läs `Next`-raden: en ren granskning på plannivå av en plan där alla stories är klara slutar med `ship`, utom när outcome-linsen lämnade Notes om PRD:n, för då kommer `clarify` eller `decide` först. Om gränssnittet ändrats är skärmbildshalvan av ”tests pass är inte it works” X2 (`visual-validation`). Om sviten själv är tvivlet, X7. Avsluta med dimensioneringsfrågan i handledningen.
+
+---
+
+## Skillkort: `review --fix`
+
+| | `review --fix` |
+|---|---|
+| **Syfte** | Kontrollera ändringen mot plan, FIS och PRD med färsk kontext |
+| **Läser** | `plan.json`, dess FIS och PRD som baslinje, den ändrade koden |
+| **Skriver** | En rapport bredvid planen, committade `Fix`-rättelser, `## Remediation Status` |
+| **Frågar dig** | En avslutande fråga om öppna Notes och `DEFERRED`-findings |
+| **Ditt avgörande** | Varje `Note` och `DEFERRED`-finding: tillämpas aldrig automatiskt |
+| **Slutar med** | Rapportsökvägen, sedan `Next (fresh session):` en andra review, `clarify`, `decide` eller `ship`, eller `Next: blocked`; slutfrågan kommer sist |
+
+> notes: Använd kortet som repetition av F6: ”tests pass” är inte ”it works”, så den färska granskaren ställer de frågor som bevisen inte ställde. Betona raden ”Ditt avgörande”: bara `Fix`-findings tillämpas, och varje `Note` och `DEFERRED`-finding avgör du själv, så länge en CRITICAL eller HIGH står öppen är planen inte redo att shippa. Kontrollerat mot `plugin/skills/review/SKILL.md` (med `references/full-review.md`) och `plugin/skills/implement-fix/SKILL.md` i AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F7 (Shippa och lämna över)
+
+Ändringen är byggd, bevisad och oberoende granskad. Härnäst ska den **lämna sessionen** i en form någon annan kan använda: en pull request med sitt bevis och en handoff som en färsk session kan återuppta från.
+
+> notes: F6 stänger kvalitetsloopen. F7 handlar om vad som överlever sessionen. Bär ändringen för delade listor vidare: PR-texten hämtar sitt bevis ur `verified.summary` och verdiktet du nyss fick. Deltagarlabb: `labs/foundation.md`, avsnitt F7.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f6-verify-review.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

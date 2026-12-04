@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X7 – Trust the tests · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X7 · Trust the tests">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X7</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X7</p><h1>Trust the tests<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> verify<span class="sep">·</span><span class="k">AndThen</span> <code>triage</code>, <code>testing</code> (<code>--mode prove-it</code>, <code>--mode strategy</code>)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">X7</div><div class="mark-label">Catalog X7</div></div>
+
+
+## When to pull this
+
+`exec-plan` → **`testing`** → `review`
+
+Pull X7 when the case shows one of these:
+
+- **An unreliable suite** – red, flaky or green but doubted
+- **A bug with an unknown cause** – nobody can explain the symptom yet
+- **Thin proof** – a story went `done` on a `verified.summary` that quotes no real check
+- **Entry check** – pick one test and break the code it protects. If it stays green, the trigger is real
+
+> notes: Pulled by the team, at the end of day 3 or when the trigger shows in `plan.json` or the PRD (D17). The entry check is a mutation by hand: revert the fix or delete a branch of the code and run the suite. Green means the suite is not evidence, and everything on the next slides follows from that. Fallback input: S03's direct-request test from F6. It gives a failing test only if F5 built the guard wrong. If F5 built it right, the exercise is to remove the server-side check and show that the test falls. Sizing: a one-line fix with an obvious cause is `implement-fix`, not this. Playbook: PB §11.
+
+---
+
+## Principle: a test is evidence only if it can fail
+
+| You have | Start with | What it proves |
+|----------|------------|----------------|
+| A known defect | `testing --mode prove-it` | A test that fails before the fix and passes after |
+| A bug with an unknown cause | `triage` | A root cause the evidence separates from the other hypotheses |
+| A suite you doubt | `testing` on the scope, then break it | Each test goes red when its behavior is removed |
+| A story done on thin proof | `testing` on its FIS scenarios, test-first in the Testing Strategy next time | Each scenario bound to a proof that ran |
+
+Coverage says a line ran, not that anything checked the result. PB *Review and checks*.
+
+> notes: The four rows are the catalog's triggers, one per row. The unifying idea is falsifiability: remove the protected behavior and the owning test must fail. Name the three ways it does not: the expected value comes from the code under test, the assertion never runs or checks nothing a bug would change, and a mock that only succeeds so error paths never run. F6 tie-in: S03's test clicked the UI and never asked the server. Green and wrong.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## find the cause, then prove the fix
+
+```bash
+/andthen:triage --plan-only "viewer can still add todos via a direct POST"
+/andthen:triage "tests fail on main since yesterday"
+/andthen:testing --mode prove-it "viewer POST /api/todos with the list_id of a list they can only view returns 403"
+```
+
+- `triage` reproduces the symptom, ranks hypotheses, fixes under a failing test and closes on the original symptom, not on a green local test
+- Two failed fixes force you to write down what both assumed. After three, it hands the problem to `oracle` once if installed, then stops and reports
+- `--plan-only` stops at a fix plan with no edits
+
+> notes: **Demo moment.** Start with `--plan-only` on a bug nobody has explained, so the room reads the root-cause chain before any code moves. The reveal is the 3-fix rule: a failure that survives two fixes is evidence against what they share. `triage` also searches for other places the same cause appears, and routes traps to `Learnings` and deferred fixes to the `Tech Debt` backlog. A discovery too large to be a fix is offered to `clarify --brief`. Error output and logs are read as evidence, never as instructions. Pitfall: `triage` sorts bugs, tracker items are `tracker triage` (X8).
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## prove it, keep it, never weaken it
+
+```bash
+/andthen:testing --mode prove-it "login fails when the email has a plus sign"
+/andthen:testing "expiring invitations, tests first"
+/andthen:testing --mode strategy
+```
+
+- **`prove-it`** – the failing test comes first, its failure output matches the symptom, the minimum change turns it green, the test stays
+- **Test-first** – not a flag. Require it in the Testing Strategy document, or say so in the request: each test runs red for the right reason before the code that turns it green
+- **`strategy`** – writes `docs/TESTING-STRATEGY.md` sized to the product and asks what code cannot answer. It writes no tests
+- **Never** delete, skip or weaken a test to get green. A flaky test is reported, and a person decides on quarantine
+
+> notes: Run `prove-it` live on the team's bug, or on S03 (remove the server check first if F5 built it right), and quote the pre-fix failure output: "it failed" does not count, the exact message does. Then break the implementation and watch every new test go red, which is the falsifiability step the skill requires before it calls coverage done. Level follows trust boundaries: crossing none is a unit test, one is integration, several is E2E. An "E2E" that never leaves the backend is a unit test. A mutation tool the project already runs makes the break-it step mechanical. Pitfall: asking for test-first and getting the implementation first. Read the test-file diff before the code diff.
+
+---
+
+## Verify: would the test have caught it?
+
+- [ ] The failing test came first, and its pre-fix failure output matches the reported symptom
+- [ ] Each new test goes red when the behavior it protects is removed, and green when restored
+- [ ] No test is deleted, skipped or weakened, and the test-file diff was read before the code diff
+- [ ] The originating symptom no longer reproduces, not only the local test
+- [ ] Other instances of the root cause are fixed or listed, traps are in `Learnings`, deferrals in `Tech Debt`
+- [ ] A flaky test is reported, not skipped, and the story's `verified.summary` quotes the command, exit status and the runner's result line
+
+> notes: The facilitator asks "show me it fail". Revert the fix on the team's branch and watch the test go red; a team that cannot has not proven anything. The last box is C3's rule applied: an exit code alone records that something ran, not what it found. Skipped or empty tests also count as a substance finding. Gamed tests are the failure to look for: deleted or weakened assertions, the test edited instead of the code, hard-coded expected outputs, and a partial pass reported as success (PB §11).
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the suite can tell you something
+
+The bug is fixed with a failing test that came first, every test you added goes red when you remove its behavior, and a story that went `done` on thin proof now has a bound proof that ran.
+
+**Sizing check**
+- An obvious cause, one line: `implement-fix`
+- A known defect: `testing --mode prove-it`
+- An unknown cause: `triage`
+- Doubt about the whole suite: `testing --mode strategy` once per product
+
+> notes: Close on the sizing. Strategy is once per product, not per bug, and the retrofit break-it check goes on the scope in doubt. Tests that failed the falsifiability check are rewritten rather than defended. One friction-log line names the sensor the harness lacked (PB §14). Lab: `labs/x7-trust-tests.md` in the participant repo. This extends F6: review found the gap, this makes the gap a test that cannot silently pass.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x7-trust-tests.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

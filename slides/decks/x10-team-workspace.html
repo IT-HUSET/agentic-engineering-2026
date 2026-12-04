@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X10 – Team workspace · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X10 · Team workspace">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X10</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X10</p><h1>Team workspace<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> frame → ship, on the team&rsquo;s own knowledge<span class="sep">·</span><span class="k">AndThen</span> <code>clarify</code>, <code>decide</code>, <code>plan</code>, <code>exec-plan</code>, <code>review --fix</code>, <code>ship</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X10</div><div class="mark-label">Catalog X10</div></div>
+
+
+## When to pull this
+
+Pull X10 when your team works across several repos and the agent keeps asking what no single repo tells it:
+
+- **Where things are** – which repo owns what, and where it is cloned
+- **How to run them** – each repo's test command
+- **What applies everywhere** – a rule the team holds that no repo's `CLAUDE.md` carries
+- **Needs** – two or three of your repos named, access for everyone, and a clear answer on what may leave your employer's network
+
+> notes: Pulled by the team, never assigned (D17). It builds on X9: the skill and hooks the team wrote there are what the plugin carries. A team that skipped X9 can use the examples in `labs/x9-harness-workshop/examples/`. PB §15 calls the harness "a team asset, not a personal stash". The prerequisite check comes first: without access to real repos, the exercise is a demo, not a build. Playbook: PB §13, PB §14, PB §15.
+
+---
+
+## Principle: pointers in git, curated by people
+
+- **Pointers, not copies** – `AGENTS.md` names each repo, its path and its remote, and a catalog file per repo gives owner, stack and test command
+- **Only what deviates** – context files do not generally raise solve rates and add over 20 % cost. They help with non-standard practices the agent cannot read from the code
+- **A person decides** – the agent gathers the facts and drafts, a person decides each line and approves it in a pull request
+- **Scoped** – team rules live in `team-home`; each repo's own file applies in that repo's sessions
+
+> notes: The numbers are Gloaguen et al., arXiv 2602.11988 (2026): context files, hand-written or generated, do not generally raise solve rates and add over 20 % inference cost, and they help for non-standard practices. The structure follows the Home Repo Pattern (aihero.dev): one repo with pointers to "other repos", about 20 repos in one file, a file per business area near 400. Keep `AGENTS.md` under 200 lines, and test every line against PB §14 ("Where a learning goes"): a line stays only when no sensor, workflow step, skill or doc could carry it, and it came up three times (capture on the third repetition).
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## the loop, on your team's knowledge
+
+personal home → `clarify` → `decide` → **`plan`** → `exec-plan` → `review --fix` → `ship`
+
+| Step | Decides or builds |
+|---|---|
+| Personal home | Each person's pointers to their own repos, in a file linked as `~/work/CLAUDE.md`. Lines that several homes share feed `clarify` |
+| `clarify` | Team workspace v1, with stage, scale and standing non-goals |
+| `decide` | How skills, hooks and rules spread (door type), and the catalog format |
+| `plan` | S01 pointers and catalog, a fresh session finds a child repo. S02 a plugin in a marketplace, installed in a child repo |
+| Try it | Three questions in three arms: `team-home`, a personal home, neither |
+
+> notes: The personal home is step 0, without the loop: the agent lists the repos and drafts the table, and each person decides the lines. Putting the homes side by side gives `clarify` its first candidate rules, so the team does not invent them in the interview. The structure is an example: the team decides it in `decide`. AndThen puts ADRs in `docs/adrs/` by default, so a `decisions/` folder needs a row in the Project Document Index. Mark the spreading decision's door type: changing it once ten repos depend on it is expensive. The try-it step compares the answers and how many files the agent opened. The telling pair is `team-home` against the personal home: the team rule is what separates them. v2 (a golden-path template repo, the session-note flow, the larger measurement) belongs to the case days.
+
+---
+
+## Claude Code's traps
+
+- **`--add-dir`** – does not load that directory's `CLAUDE.md` unless `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`, and never its `AGENTS.md`
+- **`AGENTS.md`** – read directly only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists at or above the start directory
+- **Plugins** – a `CLAUDE.md` in the plugin root is not loaded, so the rules go by `@` import or managed settings
+- **`SessionEnd`** – cannot ask Claude for anything and has 1.5 s by default, so a session note is a skill plus a script
+
+> notes: Each trap is in the Claude Code docs (memory, plugins, hooks). Step 0 hits the `AGENTS.md` trap first: a personal `~/work/CLAUDE.md` counts as a `CLAUDE.md` above every child repo, so a repo with only an `AGENTS.md` loses that file until it gets a `CLAUDE.md` with `@AGENTS.md`. Rules spread by `@`-import or managed settings, skills and hooks by a plugin marketplace. A plugin could inject text through a `SessionStart` hook (output capped at 10 000 characters) or an output style with `force-for-plugin`, which overrides the user's own style. The exercise avoids both and keeps the rules in a file people can read and review. A marketplace's `plugin.json` without `version` lets users follow your commits; set one and forget to bump it and nobody gets the new commits. Symlinks in `~/.claude` work only for the person who made them.
+
+---
+
+## Verify: a fresh session, no exploring
+
+- [ ] Each person's home loads in a child repo (`/context all`) and answers where another repo is, without searching
+- [ ] A fresh session started in `team-home` answers the three questions with no exploration outside `catalog/`: no Read, and no Bash `find`, `grep`, `rg`, `ls` or `cat`
+- [ ] The plugin is installed in a child repo: the skill runs, and a hook fires
+- [ ] `AGENTS.md` is under 200 lines, and every line passes the test in PB *Learn from errors*: nothing else could carry it, and it came up three times
+- [ ] Each ADR states its door type
+
+> notes: The facilitator asks for the first item live. On macOS, Linux and WSL Claude has no Grep or Glob tool by default and searches through Bash, so Bash search and listing calls count as exploring. A session that explores to answer means the catalog is missing what it needed, and that is the finding, not a failure. Compare with the two sessions started outside `team-home`, with and without the personal home: the differences are what each one bought.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the team's knowledge has an address
+
+A fresh session finds any of your repos, its test command and the rules that hold across them, and your skill and hooks install in any repo from one marketplace.
+
+**Sizing check, two ladders**
+- Pointers: one repo, its own `AGENTS.md` · one person across a handful of repos, a personal home · a team across them, one file of pointers in `team-home` · hundreds, a file per business area
+- Distribution: one repo, its `.claude/` · from the second repo that needs the same setup, a plugin in a marketplace · every machine, managed settings
+
+> notes: Close on the sizing: a team with one repo should not build this. A team below roughly 30–50 engineers that wants Backstage is buying the wrong cost shape (the course's estimate, research/02 §3.5, not a measured figure). During the case days, the case repo joins the catalog and installs the team's plugin, and each friction-log line becomes a test of `team-home`: what the agent had to ask about is missing from the catalog. Lab: `labs/x10-team-workspace.md` in the participant repo.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x10-team-workspace.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

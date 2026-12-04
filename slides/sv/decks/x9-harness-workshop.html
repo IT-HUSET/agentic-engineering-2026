@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X9 – Harnessverkstaden · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X9 · Harnessverkstaden">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X9</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X9</p><h1>Harnessverkstaden<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> alla steg (harnesset under loopen)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X9</div><div class="mark-label">Katalog X9</div></div>
+
+
+## När du drar den här övningen
+
+Dra X9 när teamet använder sitt harness varje dag men inte kan svara på det här utan att pröva:
+
+- **Vad som laddas** – hur många tokens en färsk session börjar med, och vad som är störst
+- **Vad en subagent vet** – vilka delar av kontexten den får, och vilken modell den kör
+- **Om en skill väljs** – på en naturlig formulering, inte på sitt namn
+- **Vad en hook gör** – med agenten, när den nekar
+- **Behövs** – Claude Code, teamets eget repo (eller demorepot), AndThen installerat
+
+> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). För en erfaren grupp kan facilitatorn köra H1–H5 i stället för grundpasset på dag 1, men det är fortfarande öppet (D31). Övningen gäller bara Claude Code, eftersom subagenter, hooks och skills är Claude Codes mekanismer (D34). Sju övningar: H1–H5 är kärnan, H6 (reglerna) och H7 (inbyggda funktioner) är fortsättningen. Playbook: PB §10, PB §11, PB §14.
+
+---
+
+## Princip: en byggsten per utlösare
+
+| När det här händer | Ta till | Eftersom |
+|---|---|---|
+| Agenten gör samma fel två gånger | En rad i `CLAUDE.md` | Den laddas i varje session |
+| Du skriver samma prompt för tredje gången | En skill | Bara beskrivningen laddas tills den används |
+| En sidouppgift fyller kontexten | En subagent | Den börjar färsk och lämnar en sammanfattning |
+| Något måste hända varje gång | En hook | En instruktion är en begäran, en hook är tvång |
+
+Bygg en först när dess utlösare har inträffat.
+
+> notes: Tabellen kommer från Claude Codes dokumentation, ”Extend Claude Code” (code.claude.com/docs/en/features-overview). Raden att ta med sig: ”lägg skyddsräcken i hooks”. PB §11 kallar skrivna regler trångbodda och deterministisk styrning underutnyttjad, och det är luckan övningen fyller. Dimensioneringsfrågan för hela övningen är sista raden: en hook för ett fel som aldrig har hänt är ren kostnad.
+
+---
+
+## Gissa, kör, behåll
+
+| Övning | Gissa först | Behåll |
+|---|---|---|
+| **H1** Vad laddas? | Tokens i en färsk session, och det största inslaget | Tre saker att ta bort eller flytta |
+| **H2** Subagenten | Vilka av tre kodord subagenten känner till | En egen agentdefinition |
+| **H3** Modellroutning | Vilken modell subagenten kör när miljövariabeln säger en annan | En routningstabell, en ändrad roll |
+| **H4** En egen skill | Om Claude väljer den på en naturlig formulering | En skill, prövad mot en baslinje |
+| **H5** Egna hooks | Vad agenten gör när en hook nekar | En spärr, en sensor och en grind |
+
+> notes: **Demomoment.** Före H2: be rummet skriva ner vilka kodord subagenten kommer att känna till, och kör sedan proben. En subagent får sin egen prompt, uppdraget, alla nivåer av `CLAUDE.md` och git-läget, inte konversationen, så kodordet som bara sades i chatten är det den missar. Gissningen är övningen: felgissningarna är det teamet lär sig, och de väljer fortsättningen efter H5. Referensutfallen ligger hopfällda i labben, uppmätta på Sonnet 5.5 med Claude Code 2.1.323 i demorepot. Kör om dem på teamets modell.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## rollagenter och regelmall
+
+```text
+/andthen:init          # offers the role agents: oracle, implementer, reviewer, worker
+/tasks                 # shows the model each running subagent uses
+```
+
+- **Modellordningen** – anropets egen parameter, sedan definitionens `model`, sedan `CLAUDE_CODE_SUBAGENT_MODEL`, sedan förälderns modell
+- **Routning** – `worker` för en liten, fastlagd uppgift; `implementer` för en story; `reviewer` för varje review; `oracle` för omdöme du tilldelar
+- **Regler** – varje rad i AndThens regelmall klarar ett prov: skulle agenten göra fel utan den?
+- **H6** – kör en regel med och utan i en fälla, fem gånger var, och behåll det som ändrade utfallet eller vägen dit, och regler som bär ett skäl koden inte kan visa
+
+> notes: I provkörningen 2026-11-15 vann definitionens `model` över miljövariabeln, och `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` körde över definitionen. `worker` och `implementer` löste samma lilla uppgift, och `implementer` använde ungefär tre gånger så mycket (uppskattat listpris 0,14 och 0,05 USD, ingen faktura). Av tre regler ur regelmallen gav två ingen skillnad i utfall i fällan (en av dem med färre turer) och en full effekt, som en inställning också gav. En regel utan effekt i en fälla är inte värdelös om den bär ett skäl agenten inte kan läsa sig till ur koden. Pinnarna är AndThen `v1.1.0`:s: kontrollera dem mot senaste release. 1.2.0 (taggad 2026-11-15) pinnar `implementer` på Opus, vilket ändrar den här jämförelsen.
+
+---
+
+## Verifiera: visa det, berätta inte
+
+- [ ] Den egna subagenten syns i `/tasks` med den modell och effort ni valde
+- [ ] Routningstabellen har minst en rad som avviker från AndThens standard, med skälet
+- [ ] Skillen väljs i en färsk session på en naturlig formulering, och samma prompt med skillen avstängd går sämre
+- [ ] Alla tre hookarna syns i `/hooks`, och ni har provocerat var och en
+- [ ] Efter H6: en PR mot harnesset, och `/context` före och efter
+
+> notes: Facilitatorn ber teamet visa varje punkt på skärmen. Skillkontrollen kräver baslinjen: en skill som inte vinner något över prompten utan den är en kostnad i varje sessions lista. `/skill-doctor` visar skills som ingen anropar. Grinden måste släppa på ett rent träd och medan en subagent fortfarande arbetar, annars spärrar den frågor och halvfärdigt arbete.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när harnesset gör det ni gissade
+
+Varje felgissning har en förklaring, och teamet behåller en agent, en routningstabell, en skill och tre hooks som det byggt själv.
+
+**Dimensioneringskoll**
+- Ett fel en gång: inget än
+- Två gånger: en rad i `CLAUDE.md`
+- En prompt skriven tre gånger: en skill
+- Något som alltid måste hända: en hook
+
+> notes: Avsluta med felgissningarna, sorterade på tavlan. De pekar ut fortsättningen: H6–H7 här, X10 för att paketera skillen och hookarna åt teamet, eller X5:s ”Going further” för att köra dem obevakat eller parallellt. X11 tillför en remote agentmiljö när Azure-åtkomst och pilot är förberedda (D32). En rad i friktionsloggen namnger utlösaren bakom varje byggsten teamet behöll (PB §14). Claude Codes utlösare för en `CLAUDE.md`-rad är två missar, medan PB §14 fångar en lärdom på tredje upprepningen och frågar först om en sensor, ett arbetsflödessteg, en skill eller ett dokument kunde bära den. Labb: `labs/x9-harness-workshop.md` i deltagarrepot.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x9-harness-workshop.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 **What you have at the end:** wireframes for every screen and state the plan builds, and for a built screen, visual-validation findings ranked P1 to P3. A design system and mockups only if the surface is broad.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x2-ui-ux.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x2-ui-ux.html)
+
 > **Skills:** `ui-ux-design`, `visual-validation`
 
 ## When to pull it

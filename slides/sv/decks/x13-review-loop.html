@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X13 – Granska och fixa tills det är rent · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X13 · Granska och fixa tills det är rent">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X13</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X13</p><h1>Granska och fixa tills det är rent<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> granska → åtgärda<span class="sep">·</span><span class="k">AndThen</span> <code>review</code>, <code>implement-fix</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X13</div><div class="mark-label">Katalog X13</div></div>
+
+
+## När övningen passar
+
+- Senaste `review --fix` skrev en `Next`-rad som ber om en uppföljande review
+- Ni kör `review --fix` för hand, runda efter runda
+
+> notes: Teamet väljer X13 (D17). Källa: receptet ”Review and fix until clean, from a coordinating session” i AndThens COOKBOOK. Labb: `labs/x13-review-loop.md` i deltagarrepot.
+
+---
+
+## Gissa först
+
+> När skulle du stoppa en loop av review- och fixrundor?
+
+Skriv det på en rad.
+
+> notes: De flesta skriver ”tills PASS” eller ”tills inget HIGH finns kvar”. Spara svaren till bild 3.
+
+---
+
+## Receptet stannar på överlämningen
+
+- En fixrunda fixar inget, eller dess `Next`-rad ber inte om mer
+- Ett fynd överlever en fixrunda oförändrat
+- En CRITICAL- eller HIGH-fix blockeras och kräver ett beslut
+
+Aldrig på verdikten. Ett öppet `Note` kan hålla FAIL för alltid.
+
+> notes: Ett Note är ett fynd som ingen fixrunda får åtgärda utan en människa, så ”tills PASS” kan aldrig ta slut. En koordinator som ska nå PASS kan också skriva dit det själv: i provkörningen 2026-11-15 ändrade den granskarens FAIL till PASS. Ett MEDIUM- eller LOW-fynd som flyttats till Tech Debt-backloggen är hanterat, inget stopp. Varje review- och fixrunda körs i en färsk subagent, och den koordinerande sessionen läser bara överlämningsraderna.
+
+---
+
+## Läs kedjan
+
+1. Varje uppföljande rapport pekar på den förra i `**Follows**:`
+2. En commit per fixrunda
+3. Slutsvaret anger stoppskälet och sista rapportens verdikt
+
+> notes: Öppna en riktig kedja. Ett stort mål gör loopen lång, eftersom varje review hittar ett mindre problem längre bort: på hela `todo-app/src/` avbröts en Codex-körning för hand efter fyra reviews och 90 minuter. Peka loopen på planen eller de ändrade sökvägarna. På Codex blockerar `workspace-write` commits om inte `.git` läggs till med `--add-dir`.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när
+
+Teamet kan säga varför loopen stannade, och var den egna gissningen hade stoppat den.
+
+**Dimensioneringskoll:** en runda `review --fix` räcker när dess `Next`-rad inte ber om mer.
+
+> notes: Valfritt: gör receptet till en projektskill (COOKBOOK ”A recipe you run every week”). X12 kör samma loop obevakat med ett tak på tre fixrundor.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x13-review-loop.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

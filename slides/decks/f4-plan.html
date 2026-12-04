@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F4 – Plan · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F4 · Plan">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F4</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F4</p><h1>Plan<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> plan<span class="sep">·</span><span class="k">AndThen</span> <code>plan</code>, <code>visualize</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">F4</div><div class="mark-label">Foundation F4</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → `clarify` → `decide` → **`plan`** → `exec-plan` → `review` → `ship`
+
+You clarified the *what* (F2) and decided the *how* (F3). Now you write the **contract** an agent can execute without asking.
+
+> notes: Light `plan`. Callback: we are still not writing code. One more step of thinking, the step that makes the code boring. Input: the PRD, the ADR and the glossary in `<feature-dir>/`. Promise: they can read a FIS, turn the PRD into a plan an unattended executor runs and a person verifies against, and they have seen how `plan` sizes work. Playbook: PB §6, PB §7 (vertical slices).
+
+---
+
+## Principle: the plan is an executable contract
+
+Idea to code **drifts** on anything non-trivial. `plan` writes the contract first. Its unit is the **FIS**, the Feature Implementation Specification:
+
+- **What** to build – intent and observable outcomes
+- **How you will know** – Given/When/Then scenarios, each with something that can prove it
+- **What is not in scope** – the things an executor could plausibly build and must not
+
+`plan` decides **one story or several**. One vertical slice that fits a fresh-context run is a story; anything larger is cut into stories, a FIS each.
+
+> notes: The conceptual core of the foundation. Drift is the hook: front-load the thinking into a document the agent executes and you verify against. The FIS is input to implementation, not documentation written after. "Tests pass" only means something because the scenarios were written here, first. Size is right-sizing made concrete: `plan` picks one story or several; "as one story" overrides it, but this course lets it pick (D42). The unit of size is fresh-context fit (about 12 tasks), not a story-point guess. Vertical means a slice a user can see, demoable through every layer, never a horizontal band like "do all the database work".
+
+---
+
+## Walkthrough: what a FIS holds
+
+The format is easy. The decisions sit in a few places:
+
+- **Intent and outcomes** – why the story exists, what is true when it is done, each outcome tagged `[OC01]`
+- **Scenarios** – Given/When/Then, each tagged to an outcome: the edge cases decided before any code
+- **What we are NOT doing** – the things an executor could plausibly build and must not
+- **Architecture Decision** – one line pointing at the ADR, not a new debate
+- **Tasks and their proof** – a `Verify` per task: a test, `cmd:` or `inspect:`
+
+> notes: **Walk it, do not write it.** Open the reference plan's first FIS, `solutions/f4-shared-lists-whole-prd/s01-share-a-list-and-read-it-as-its-recipient.md` in the participant repo, and scroll it section by section. Stop at the scenarios and ask the room two questions before you show the answers: what happens when the owner shares with an email that is not registered, and what can the recipient not do, including by sending the request directly, and how would you observe it? Those answers are product decisions you would otherwise meet in production; participants check them against their own FIS in step 4. A task's `Verify` takes one of three proof forms, two of them runnable: a test (`file#test`) or a command (`cmd: …`). The third, `inspect: path:LINE`, needs a reader. Free prose is not a proof: a proof nothing can run lets unwired code complete green. A scenario's `Proof` binds only a test that already exists, so for a new feature almost every scenario is unbound and its proof lives in a task's `Verify`. Show Scope & Boundaries: the Work Areas name real files in this repo, and What We're NOT Doing parks editor roles, invitations and notifications. Keep it short: the point is that they know where to look when their own plan lands.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `plan` on the PRD
+
+```bash
+/andthen:plan <feature-dir>
+```
+
+`plan` sizes the PRD itself, asks what is missing, then writes a FIS per story and reviews them together. **No code changes.**
+
+- **Read every question**, in the requirements round and the final round, and **change at least one recommendation**: each answer becomes a line in the contract
+- A defensible reading is not asked: it becomes an `ASSUMPTION:` line, listed under **`Assumed:`**
+- Expect **two to four stories**: the count follows the MVP boundary from F2
+
+Keep the plan. F5 runs it.
+
+> notes: **Demo moment, the one to nail.** Start the run early: it is the slowest of the day. It writes the walking skeleton's FIS first, then the other stories' FIS in one parallel batch (since AndThen 1.4.1), and stops for answers several times; it can also run `clarify` inside itself to amend the PRD. Read the questions aloud and answer one differently from the recommendation, with the reason. The final round asks one question per decision still open; since 1.4.1 a several-story run records each defensible reading as an `ASSUMPTION:` line without asking, so expect a short final round and a longer `Assumed:` list. A final round can be empty: then the participant picks one `Assumed:` line to settle differently and tells the session to amend the FIS (D37). Read one `Assumed:` line aloud: it is a choice nobody was asked about. The reference run gave three stories (2026-12-01); the dogfood run on 1.0 gave five, so the count is no answer key. One story is a finding too: the MVP fit one run. More than four means the participant's MVP is wider than the lab's; see the lab notes before they start F5.
+
+---
+
+## Read the plan
+
+- **The cut** – how many stories, each a vertical slice. When the main flow crosses stories, story S01 is its **walking skeleton**
+- **`plan.json`** – `dependsOn` edges (every order the run must keep), `status`, `fis`, `scope`
+- **`OVERSIZE:`** – a story too broad for one run: re-cut, or trade the requirement
+- **The picture** – `/andthen:visualize <feature-dir>/plan.json` draws the stories and their edges on one page
+
+Which stories could run at the same time?
+
+> notes: Put `plan.json` on the screen. Three contrasts. First, `dependsOn` are edges, not prose: an order you could not hand to a scheduler ("after the sharing stuff") becomes data, and the stories with no unmet dependency are the ones that could run together (X5). An edge is not only "consumes what the other built": since AndThen 1.4 it also orders two stories that change the same or adjacent lines, because the executor reads no other field and parallel runs would fail their merge. In the reference plan the answer is S02 and S03, which depend only on S01. Second, size: the plan chose the number of stories, not you. Third, since AndThen 1.1 a flow that crosses several stories starts with a walking skeleton: story S01's `scope` names the flow and says it is the skeleton, and every story that thickens it carries S01 in `dependsOn`. If a story comes back `OVERSIZE:`, re-cut it into thinner vertical slices or trade the requirement, never trim the FIS. Do not count on showing `OVERSIZE:` live: the reference run had none. Then run `/andthen:visualize <feature-dir>/plan.json "story dependencies, and which stories could run at the same time"` in a fresh session: ask the room first which stories could run together, then show `.agent_temp/visualize/plan.html` beside the JSON. Keep AndThen Studio's Plan board on the projector through F4 and F5 (`andthen_studio` in `todo-app/`): it shows the stories as status columns with their dependencies and follows F5's run story by story. Participants can install Studio from the guide's Setup tab, and the dev container has it: show it, do not require it.
+
+---
+
+## Verify: the plan before any code
+
+A spec you cannot verify against is not a contract. Check that:
+- [ ] Every **scenario** is observable and tagged to an outcome
+- [ ] Every task has a `Verify` in one of the three forms (test, `cmd:`, `inspect:`; only the first two run), and a `Proof` names a test that exists
+- [ ] **What we are NOT doing** names the things an executor could plausibly build
+- [ ] The **ADR decision** is a pointer, not reopened, and glossary terms are used consistently
+- [ ] Every story is **execution-sized**: no `OVERSIZE:` left unanswered, each a vertical slice you could demo
+- [ ] `plan.json` has every story `pending`, its `fis` set, and `dependsOn` edges that match the FIS files
+- [ ] You **changed or rejected one recommendation** (or one `Assumed:` line) and can say why, and you logged a friction row or can say there was none
+
+> notes: Preview of F6: read the plan critically before implementation effort lands on it. Check story S01's FIS closely and skim the others. Sharpest check is the proof: pick one scenario and ask which command shows it. If the answer is "look at it", the scenario is not done. End on the sizing question: was a plan the right structure? For view-only sharing across the data model and permissions, yes, and `plan` chose how many stories. For a one-line copy change, no: that is `implement-fix`.
+
+---
+
+## Skill card: `plan`
+
+| | `plan` |
+|---|---|
+| **Purpose** | Write the FIS contract an executor can run without asking |
+| **Reads** | A PRD directory, file, tracker item or request; `Product`, `Decisions`, the glossary |
+| **Writes** | `s01-<name>.md` per story and `plan.json` in the spec directory |
+| **Asks you** | A requirements round, then one Preflight question per decision still open; slice or keep on `OVERSIZE:` |
+| **Your call** | The story cut, each scenario's proof, the Preflight answers you ratify, the `Assumed:` readings you let stand |
+| **Ends with** | The stories, `Decided:`, `Assumed:`, then one `Next (fresh session):` line |
+
+> notes: Use this card as the recap of F4: the plan is the contract the executor and the reviewer both hold. Stress the "Your call" row: every answer is read (D37), and the cut, the proof behind each scenario and what is out of scope are the parts never to accept unread. Checked against `plugin/skills/plan/SKILL.md` (with `references/breakdown.md` and `references/preflight.md`) at AndThen 1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F5 (Implement)
+
+You have a verified contract. Next, in a fresh session: **`exec-plan <plan.json>`** implements every story against it and completes each only on proof that actually ran.
+
+> notes: One-line handoff. "Will the agent do the right thing?" was answered here, in the plan: implementation is now a checked, bounded activity. `plan` ends on an `exec-plan` command for a fresh session; where it names one story's FIS, the lab's order wins and F5 runs the whole plan (D42). Lab: `labs/foundation.md`, section F4.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f4-plan.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

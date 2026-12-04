@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F7 – Shippa och lämna över · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F7 · Shippa och lämna över">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F7</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F7</p><h1>Shippa och lämna över<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> shippa och förvalta<span class="sep">·</span><span class="k">AndThen</span> <code>ship</code>, <code>handoff</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">F7</div><div class="mark-label">Grundpass F7</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → `clarify` → `decide` → `plan` → `exec-plan` → `review` → **`ship`**
+
+Ändringen är byggd, bevisad och granskad. Den sitter ändå fast i din session och ditt huvud. Det här steget flyttar ut den: en **pull request** åt granskaren, en **handoff** åt nästa session.
+
+> notes: Markera `ship` och `handoff` i loopremsan. Det här är grundpassets sista steg, och det sluter loopen tillbaka mot `clarify`: nästa arbete startar från det som det här steget lämnar efter sig. Playbook: PB §6 (ship), PB §14 (reflect and learn). Påminnelse om dimensionering för senare: en enmeningsfix slutar också med `ship`. Den har bara inget plan-paket att föra in.
+
+---
+
+## Princip: det som lämnar sessionen måste stå på egna ben
+
+- **Pull requesten.** En granskare avgör om den ska mergas utifrån enbart texten: avsikten, utfallen, beviset för varje utfall och om ändringen är en envägs- eller tvåvägsdörr.
+- **Handoffen.** En färsk session tar vid från en fil: öppna frågor, vad som prövats, vad som kommer härnäst och pekare till artefakterna med sökväg.
+
+Båda prövas av någon som **inte var där**.
+
+> notes: Två saker överlever sessionen och ingen av dem kan förlita sig på chatten. `ship` raderar oftast plan-paketet före pushen och granskningsrapporten committas oftast inte, så PR-texten är där avsikt och bevis överlever grenen. Handoffen täcker den andra gränsen: en session som måste sluta mitt i arbetet. Prövningen av båda är samma idé: kan en person eller session som missade samtalet använda den?
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `ship`
+
+```bash
+/andthen:ship <feature-dir>/plan.json
+```
+
+- `ship` **kontrollerar öppet arbete först.** Om planen inte är redo, eller en CRITICAL- eller HIGH-finding är öppen, nämner den det och frågar en gång.
+- Den skriver varje fälla ur FIS:ens `Implementation Observations` som klarar provet till en `Learnings`-punkt och skapar `docs/LEARNINGS.md` första gången.
+- Den skriver PR-texten ur `verified.summary` och granskningsverdiktet.
+- Den committar `Learnings` och det som fortfarande är ocommittat, och **frågar en gång före pushen**. För en redo plan frågar samma fråga också om paketet ska raderas.
+
+> notes: **Demomoment.** Kör den och stanna vid frågan. Skillen visar basgrenen, de commits som lämnar, PR-rubriken och PR-texten, och väntar på ett ja: commits körs utan att fråga eftersom grenhistoriken behåller dem, men en push och en pull request lämnar maskinen, och paketets radering väntar på samma ja. En klon utan remote får ingen push-fråga, ingen basgren och inget erbjudande om skärmbilder, bara frågan om paketet. Läs PR-texten högt: avsikten först, sedan utfallen, beviset hämtat ur varje storys `verified.summary` och dörrtypen. Visa sedan det en granskare ska läsa noga: var man ska läsa noga, vad som förblir öppet, den synliga tabellen `## Decided without asking` (valet, var det står, vad som skulle ändra det) som bevarar det körningarna avgjorde när FIS-filerna är borta, och det fasta avsnittet `## Ship summary` som avslutar texten, hopfällt i `<details>` med detaljerna per story. Dess linstabell ger PASS eller FAIL per lins, med en kolumn `Remediated` som säger om rättelser landade efter verdiktet. F6:s `review --fix` har redan committat sina rättelser, så `ship` committar `Learnings` och, vid ja, raderingen av paketet. En granskare ska inte behöva skrolla efter mergebeslutet. Bara om du fortfarande står på remotens standardgren frågar den först om en feature-gren ska startas (F1 skapade redan `feat/shared-lists`). `--auto` är samtycket: den pushar grenen och öppnar pull requesten utan att fråga (sedan AndThen 1.2), så ingen läser texten först. Använd den inte i labbet. Pushmålet är D11: deltagarens eget repo, skapat från kursrepots template, så att pull requesten öppnas där. Utskrivna kommandon är reserven, och kursledaren visar en riktig push. Källa: `ship/SKILL.md`, `README.md` § ship.
+
+---
+
+## Vad som blir kvar och vad som försvinner
+
+`ship`s enda fråga före pushen gäller också om plan-paketet ska raderas, och skillen rekommenderar **radera**.
+
+| Efter mergen | Vilka filer |
+|--------------|-------------|
+| **Blir kvar på `main`** | `PRODUCT.md`, `prd.md` (får en rad `> **Shipped**:` när paketet raderas), ADR:er, ordlistan, kod och tester, `LEARNINGS.md` |
+| **Levde bara på grenen** | `plan.json` och FIS-filerna: raderas vid ditt ja, när lärdomarna har flyttats till Learnings |
+| **Lämnade aldrig din maskin** | granskningsrapporter (i `.gitignore`), `.agent_temp/` |
+| **På GitHub** | pull requesten, som bär avsikt och bevis, och dina friktions-issues |
+
+**Två regler.** I det här labbet: **radera och squash-merga**, AndThens standard. I casearbetet: **svara behåll**, kursens medvetna undantag, eftersom spåret är produkten där.
+
+> notes: Det första kurstillfället visade att deltagarna inte visste vilka filer som försvinner och varför, och att labbets regel och casets regel uppfattades som en enda motsägelsefull regel (D37). Gå igenom tabellen rad för rad och säg sedan de två reglerna var för sig. En plan styr en gren och blir inaktuell när den mergas, och därför är radering standard. Vid ja committar `ship` raderingen av `plan.json` och FIS-filerna före pushen, och säger du nej till pushen raderas ingenting. Casearbetet (D24): svara behåll för paketet och för designmapparna (`docs/wireframes/<feature>/`, `docs/mockups/<feature>/`), och `plan.json` får en `shipped`-markör som `now-what` läser som en avslutad post. `init` git-ignorerar granskningsrapporter (`*-andthen-*-review-*.md`) och `ship` committar dem inte, så ett caseteam tar bort den raden ur `.gitignore` och committar rapporten själv. Ett caseteam som ändå svarar radera mergar med en merge-commit, inte squash, så att commits som innehåller paketet finns kvar i `main`s historik. Källa: `ship/SKILL.md` steg 5 och `README.md` § ship. Frågan ingår i den enda frågan före pushen. En radering, `Shipped`-raden och `shipped`-markören sker bara när pushen går vidare (eller när det saknas remote, eller vid `--auto`), och en nekad push lämnar paketet orört. Att behålla är kursens rekommendation för casearbetet (D24), men det är ett svar på `ship`s egen fråga, ingen projektinställning. Ett kvarlämnat redo paket får `shipped: {at, pr}`, som `now-what` räknar som en avslutad post, så den föreslår inte `ship` igen. `ship` committar inte granskningsrapporten i något av fallen (dess PR-steg säger att rapporten oftast aldrig committas), därför tas `.gitignore`-raden bort och du committar rapporten för hand. En paketfil som git inte spårar lämnas kvar, eftersom den inte har någon kopia i historiken.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `handoff`
+
+```bash
+/andthen:handoff "<what the next session focuses on>"
+```
+
+Den sorterar det sessionen vet efter hur länge det behöver finnas kvar:
+
+| Fragment | Vart det går |
+|----------|--------------|
+| ”Se upp med X” (en fälla) | en `Learnings`-punkt, skriven |
+| Ett avgjort val, eller ett beslut med verkliga avvägningar | en `Decisions`-rad, eller `decide`: **rekommenderas**, skrivs aldrig automatiskt |
+| Öppna frågor, vad som prövats, nästa steg | själva handoff-filen |
+
+Filen är `.agent_temp/handoff/handoff-<UTC-ts>.md`, och den pekar ut artefakter **med sökväg**.
+
+> notes: **Demomoment.** Kör efter verkligt arbete, visa sorteringen och öppna sedan filen: Next session focus, Where we are, Open questions, Hypotheses and things tried, Pending durable writes, Recommended next skill (oftast `now-what`) och ett Index med PRD, `plan.json`, FIS, granskningsrapporter och ADR:er med sökväg. Den refererar och klistrar inte in på nytt. Hemligheter maskas, men `.agent_temp/` är inte privat. Har du svarat radera är plan-paketet borta ur trädet efter `ship`, så en handoff som skrivs då pekar på `prd.md`, PR:en och Learnings. En handoff mitt i casearbetet pekar fortfarande på `plan.json` och FIS:en. Källa: `handoff/SKILL.md`.
+
+---
+
+## Verifiera: överlämningstestet
+
+Öppna en färsk session. Klistra in enbart:
+
+```text
+Resume from .agent_temp/handoff/handoff-<UTC-ts>.md
+```
+
+- [ ] Den kan säga **vad som kommer härnäst och varför**, med rätt filer, utan att fråga dig något annat än var ditt case-repo ligger
+- [ ] Varje annan fråga den ställer är ett **gap**: logga den som en rad i friktionsloggen
+- [ ] **Läs loggen**: `gh issue list --label friction`, och routa dina två dyraste rader med en `Route:`-kommentar
+- [ ] PR-texten anger **avsikt, utfall, bevis per story och dörrtyp**
+- [ ] Inget pushades innan **du** sa ja
+
+> notes: Det här är överlämningstestet, på riktigt. Ensam: en färsk session på samma maskin. I team: `.agent_temp/` är git-ignorerad (`init`), så en lagkamrat på en annan dator får inte filen via repot. Dela handoffens innehåll utanför repot, till exempel i en issue i teamets repo, så startar nästa person en färsk session från den texten. Om det räcker är ännu inte bekräftat (`course-design/BACKLOG.md`, punkt 5). Poängen är inte om agenten är klok utan om handoffen, FIS:en och regelfilen bär arbetet. En fråga är väntad och blir ingen friktionsrad: var case-repot ligger, eftersom labbets fokus för handoffen pekar dit och handoffen inte kan veta det. Varje annan fråga den färska sessionen måste ställa är en rad som saknas någonstans, och friktionsloggsvanan (PB §14) gör den till en harness-ändring. Friktionsloggen är GitHub-issues med etiketten `friction` (D35), utanför arbetsträdet: allt i ett arbetsträd hamnar förr eller senare i en agents kontext. Stäng grundpassets logg här (labbets steg 8): ta två rader ur rummet och routa dem högt, i den här ordningen: ett test eller en kontroll, specen, en skill eller hook, ett dokument, en rad i regelfilen. En rad stängs först när åtgärden finns.
+
+---
+
+## Skillkort: `ship` och `handoff`
+
+| | `ship` | `handoff` |
+|---|---|---|
+| **Syfte** | Få ut ändringen som en PR som bär sin avsikt och sitt bevis | Låta en färsk session ta vid från en enda fil |
+| **Läser** | `plan.json`, varje FIS:s Implementation Observations, `verified.summary`, granskningsrapporten | Samtalet, artefakterna i Index med sökväg, ditt fokusargument |
+| **Skriver** | `Learnings`-punkter, commits, radering av paketet eller `shipped`-markör, pushen och PR:en | `.agent_temp/handoff/handoff-<UTC-ts>.md`, `Learnings`-punkter |
+| **Frågar dig** | Shippa ändå om arbete är öppet; en fråga för push, PR och radering av paketet | Inget |
+| **Ditt avgörande** | PR-texten, visad i sin helhet: var du ska läsa noga, vad som beslutats utan att fråga | De `Decisions`-rader och ADR:er den bara rekommenderar och aldrig skriver |
+| **Slutar med** | PR-URL:en, eller rubrik, text och kommandon som återstår | `Resume from .agent_temp/handoff/handoff-<UTC-ts>.md` |
+
+> notes: Använd kortet som repetition av F7: det som lämnar sessionen måste stå på egna ben, i PR:en och i handoff-filen. Betona raden ”Ditt avgörande”: svaret ja på pushfrågan publicerar PR-texten, så läs den i sin helhet, och de beslut `handoff` bara rekommenderar är fortfarande dina att skriva ner. Kontrollerat mot `plugin/skills/ship/SKILL.md` (med `references/pr-section.md`) och `plugin/skills/handoff/SKILL.md` i AndThen v1.4.1.
+
+---
+
+## Var en issue tracker passar in
+
+Du körde loopen utan tracker, och det fungerar. En tracker kopplas in på tre ställen:
+
+- **In** – ge `clarify` eller `plan` en issue-URL i stället för en mening
+- **Ut** – `tracker publish` lägger ut PRD:n och dess plan som en överordnad issue och en underordnad issue per story (X4)
+- **Backlog** – `tracker triage` etiketterar inkommande ärenden och routar vart och ett till implementation eller ett mänskligt beslut (X8)
+
+Filerna är sanningskällan. Trackern är en vy av dem.
+
+> notes: Ingen övning här: bilden svarar på frågan från det första kurstillfället om var issue trackers hör hemma (D37). Friktionsloggen ligger redan i trackern, som issues. Ett team med backloggen i GitHub-issues börjar nästa feature med `clarify <issue-url>`. Publicera aldrig skarpt från labbrepot: X4 kör `--dry-run` först. Källa: `tracker/SKILL.md`, `clarify/SKILL.md` och `plan/SKILL.md` § Input.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till casearbetet
+
+Du har kört loopen en gång, på en feature vi valde. Härnäst kör du den på ett **case**: samma steg, med fem gates och en idé. **Processen är produkten.**
+
+> notes: Grundpassets avslutning. Bekräfta teamen om två till fyra (D16). Casestarten öppnar dag 2 (D44): varje team får sin brief, skapar ett nytt GitHub-repo, ramar in produkten och MVP:n med `clarify`, beslutar stacken och sätter upp projektet, som `labs/case-work.md` beskriver. Nästa bildspel: casearbete. Deltagarlabb för grundpasset: `labs/foundation.md`, avsnitt F7.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f7-ship-handoff.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

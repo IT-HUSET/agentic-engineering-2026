@@ -6,6 +6,8 @@
 
 **What you have at the end:** an event-storm board, `docs/DOMAIN-MAP.md` with subdomains, contexts and how they integrate, and a page that draws it. Or a written decision that your case does not need one, which is a valid result.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x3-strategic-design.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x3-strategic-design.html)
+
 > **Skills:** `domain --mode event-storming`, `domain --mode subdomains,contexts`, `visualize` · This exercise applies strategic DDD. It does not teach the theory from scratch.
 
 ## When to pull it

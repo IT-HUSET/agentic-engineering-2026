@@ -6,6 +6,8 @@
 
 **What you have at the end:** the environment configuration and a short runbook in your repo, and a log that proves the run survived a disconnect, the boundary checks held, and a second machine rebuilt the environment.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x11-remote-environment.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x11-remote-environment.html)
+
 > Azure is the reference provider, charged to the course organiser's subscription. Hetzner is an alternative with the same checks. Provider accounts and payment arrangements are prepared before the course.
 
 ## When to pull it

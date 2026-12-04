@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F2 – Clarify · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F2 · Clarify">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F2</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F2</p><h1>Clarify<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> clarify<span class="sep">·</span><span class="k">AndThen</span> <code>clarify</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">F2</div><div class="mark-label">Foundation F2</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → **`clarify`** → `decide` → `plan` → `exec-plan` → `review` → `ship`
+
+You arrive with one sentence, *"let people share their lists"*, and leave with a PRD solid enough to design and plan against.
+
+> notes: Light the `clarify` step. No carried-in artifact: the input is a sentence a stakeholder said, plus the repo F1 mapped. Promise: they can turn a one-line idea into a PRD that names gaps, edge cases, scope boundaries and a first slice. Frame: the cheapest bug to fix is the requirement you never wrote down. Playbook: PB §6.
+
+---
+
+## Principle: a fuzzy idea is not a requirement
+
+Hand an agent "add shared lists" and it builds *something*, confidently. Gaps get filled with guesses and you find them in code. **Clarify** adds one cheap step: a conversation that surfaces what the idea left unsaid.
+
+- **Gaps** – what the idea did not specify: who shares, with whom, to do what
+- **Edge cases** – share with a non-user, twice, with yourself, then revoke
+- **Scope boundaries** – what is in and what is explicitly out
+- **Alternatives** – shapes of the feature nobody had considered
+
+> notes: The conceptual core. Drift and rework start here, with an under-specified ask. Keeper line: a fuzzy idea is not a requirement. The fix is a conversation, not a form. Stress the last card, alternatives: it is the one people forget, because clarify raises options the user did not know to ask for. Everything downstream is capped by how good this conversation was.
+
+---
+
+## Manual once: three acceptance criteria, by hand
+
+Before any skill, write **three acceptance criteria** for *"let people share their lists"*. Observable, testable: given, when, then.
+
+**The entry test:** can you list three? **No** → start with `clarify`. **Yes** → go straight to `plan`.
+
+Then write down every question you could not answer. That list is what the interview is for.
+
+> notes: The D4 hedge for a discovery step: the durable skill is knowing when requirements are not yet requirements, and the three-criteria test is how `now-what` and you decide between `clarify` and `plan`. Give the room a short silence. They write the happy path (owner shares, recipient sees it, owner revokes) and stall on the rest: who counts as a recipient, what may they do, what happens to a non-user. The stall is the lesson; keep the unanswered questions for the comparison on the next slide. Pitfall: answering the questions yourself. Keep it to questions. Sizing: this is also the first sizing decision of the day, so say it out loud.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## `/andthen:clarify`
+
+```bash
+/andthen:clarify "let people share their lists"
+```
+
+An **interview in rounds**, not a form. It looks up what the code and project documents already answer before it asks, then asks what is left. Each question comes with a recommendation, real alternatives and room for your own answer.
+
+- Probes a load-bearing answer before accepting it, and **proposes alternatives and a smaller MVP**
+- Checks the `Product` document: asks for the **Proportionality facts** if missing, and surfaces a **Non-Goal** that matches your idea
+- Plays the settled picture back and asks you to confirm before writing
+- Writes `prd.md` in a directory under `docs/specs/`, called `<feature-dir>` from here on. No code changes
+
+**Your input is half the result.** In pairs: one runs the bare line, the other adds two constraints. Compare the PRDs. Both change at least one recommendation.
+
+> notes: **Judgment is practised, not preached (D37).** Split the room into pairs before the run, compare the two PRDs after it: which questions disappeared, which requirements differ? Neither PRD is the right one, the difference is what the prompt decided. Before `/clear`, show the follow-up once: "What in this PRD are you least sure of, and what did you assume?" **Demo moment.** Run `clarify` live and let the room watch it ask back. Answer one question deliberately vaguely ("anyone should be able to share") and let it probe. Two reveals. First, the seeded Non-Goal (the facilitator seeds it before F2): the Product document says multi-user sharing is out, and clarify surfaces it instead of silently re-litigating it. Contradicting it is the user's choice, say so aloud and record it. Second, the Proportionality question (stage, scale, technical non-goals): the answers land in `docs/PRODUCT.md` and later steps use them to drop or flag what the stage does not carry, so give honest answers. Land two or three exchanges and the confirmation, not all rounds. The PRD lands in a directory under `docs/specs/` named after the request: write `<feature-dir>` on the board, since F3 and F4 use it. Steer scope: the skill recommends the smallest MVP, so ask for the whole sharing direction in phases, with view-only sharing named as the first slice, and leave the sharing model open for `decide`. Where the phases land need not decide F4's cut: in the 1.4.1 audit run `clarify` put phases 2–4 under Out of Scope with a Phases table, and `plan` still cut three stories, all from phase 1. `clarify` curates `docs/PRODUCT.md`'s Non-Goals both ways, so the overturned bullet comes back narrowed or gone; lab step 5 has the participant read the whole file and ask the agent to correct any line that still says lists are personal only (Vision, a Product Principle, Value Propositions, Roadmap Themes, and the Decisions Log, where a new row supersedes the old one). Expect the fresh reviewer's Notes: in the dogfood run three of eight were blocking contradictions with the code.
+
+---
+
+## Verify: the PRD before any design
+
+A PRD you cannot act on is not done. Check that:
+- [ ] The interview ran: real answers on record, the settled picture confirmed
+- [ ] There are **three or more testable acceptance criteria**
+- [ ] **In scope, out of scope and the MVP boundary** are explicit: you can say what it will not do
+- [ ] Edge cases have stated behavior, and each feature's acceptance criteria are EARS rules with an **`If` rule** per unwanted condition (or a line saying it has none)
+- [ ] `docs/PRODUCT.md` no longer says sharing is out, in the **Non-Goal** or in any line outside it, and the **Proportionality facts** are recorded
+- [ ] Each Open Question is sharp enough for `decide` or `plan` to close it, or reads `Area to revisit: …`
+- [ ] You **changed or rejected one recommendation** and can say why, and you logged a friction row or can say there was none
+
+> notes: Preview of F6: read an artifact critically before effort lands on it. Sharpest check is the MVP boundary: no named first slice means a blob, and F4 inherits the ambiguity. The entry test closes the loop: if you still cannot list three acceptance criteria from the PRD, go another round. A PRD trying to pin all of collaboration down at once is a product, not a feature: name the first slice, keep the rest as phases or out of scope, and let `plan` do the cutting (F4). Sizing question: a one-line fix with no real unknowns would never have needed this, but shared lists forks a dozen ways.
+
+---
+
+## Skill card: `clarify`
+
+| | `clarify` |
+|---|---|
+| **Purpose** | Interview a fuzzy idea into a PRD you can plan against |
+| **Reads** | Your sentence, file or issue; `Product`, `Architecture`, `Decisions`, the code |
+| **Writes** | `prd.md` under `docs/specs/<feature-dir>/`; Non-Goals, the lines restating them, and Proportionality in `docs/PRODUCT.md` |
+| **Asks you** | Question rounds with recommendations, a playback to confirm, each reviewer Note |
+| **Your call** | Scope, the MVP boundary, and any Non-Goal you overturn |
+| **Ends with** | One `Next (fresh session):` line: `decide` for an open design fork, `ui-ux-design` when design goes first, else `plan` |
+
+> notes: Use this card as the recap of F2: the interview is the deliverable, so walk the rows once against the run the room watched. Stress the "Your call" row: the skill recommends, but scope, the MVP boundary and a Non-Goal you overturn are your decisions and should never be accepted unread. Checked against `plugin/skills/clarify/SKILL.md` at AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F3 (Decide)
+
+You have a PRD with a fork it could not settle: **how sharing is modelled**. `clarify` closes on one next step, and when a design fork binds beyond the work or is costly to reverse, that step is `decide`.
+
+> notes: One-line handoff. The "are we building the right thing" worry was answered here; downstream is design and planning on an agreed problem. Name the thread: the same `<feature-dir>` directory carries the PRD into F3 and F4. If the PRD had no open design fork, the next step would be `plan`: that is right-sizing skipping F3. Lab: `labs/foundation.md`, section F2.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f2-clarify.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

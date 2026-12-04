@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X9 – Harness workshop · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X9 · Harness workshop">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X9</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X9</p><h1>Harness workshop<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> every step (the harness under the loop)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X9</div><div class="mark-label">Catalog X9</div></div>
+
+
+## When to pull this
+
+Pull X9 when your team uses its harness every day but cannot answer these without trying:
+
+- **What loads** – how many tokens a fresh session starts with, and what is largest
+- **What a subagent knows** – which parts of your context it gets, and which model it runs on
+- **Whether a skill fires** – on a natural phrasing, not on its name
+- **What a hook does** – to the agent, when it denies
+- **Needs** – Claude Code, the team's own repo (or the demo repo), AndThen installed
+
+> notes: Pulled by the team, never assigned (D17). For an experienced group the facilitator may run H1–H5 in place of the foundation on day 1: that is still open (D31). The exercise is Claude Code only, because subagents, hooks and skills are Claude Code's mechanisms (D34). Seven exercises: H1–H5 are the core, H6 (rules) and H7 (built-in features) are the continuation. Playbook: PB §10, PB §11, PB §14.
+
+---
+
+## Principle: one building block per trigger
+
+| When this happens | Reach for | Because |
+|---|---|---|
+| The agent makes the same mistake twice | A line in `CLAUDE.md` | It loads every session |
+| You type the same prompt a third time | A skill | Only its description loads until it is used |
+| A side task floods the context | A subagent | It starts fresh and returns a summary |
+| Something must happen every time | A hook | An instruction is a request, a hook is enforcement |
+
+Build one only after its trigger has happened.
+
+> notes: The table is from the Claude Code docs, "Extend Claude Code" (code.claude.com/docs/en/features-overview). Keeper line: "put guardrails in hooks". PB §11 calls written rules crowded and deterministic controls under-used, and that is the gap this exercise fills. The sizing question for the whole exercise is the last line: a hook for a failure that never happened is pure cost.
+
+---
+
+## Guess, run, keep
+
+| Exercise | Guess first | Keep |
+|---|---|---|
+| **H1** What loads? | Tokens in a fresh session, and the largest item | Three things to remove or move |
+| **H2** The subagent | Which of three codewords the subagent knows | Your own agent definition |
+| **H3** Model routing | Which model your subagent runs when the env var says another | A routing table, one changed role |
+| **H4** Your own skill | Whether Claude picks it on a natural phrasing | A skill, tested against a baseline |
+| **H5** Your own hooks | What the agent does when a hook denies | A guard, a sensor and a stop gate |
+
+> notes: **Demo moment.** Before H2, ask the room to write down which codewords the subagent will know, then run the probe. A subagent gets its own prompt, the task, every level of `CLAUDE.md` and git status, not the conversation, so the codeword said only in chat is the one it misses. The guess is the exercise: the wrong guesses are what the team learns, and they choose the continuation after H5. Reference results sit collapsed in the lab, measured on Sonnet 5.5 with Claude Code 2.1.323 on the demo repo. Rerun them on the team's model.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## role agents and the rules template
+
+```text
+/andthen:init          # offers the role agents: oracle, implementer, reviewer, worker
+/tasks                 # shows the model each running subagent uses
+```
+
+- **Model order** – the call's own parameter, then the definition's `model`, then `CLAUDE_CODE_SUBAGENT_MODEL`, then the parent's model
+- **Routing** – `worker` for a small, pinned task; `implementer` for a story; `reviewer` for any review; `oracle` for judgment you assign
+- **Rules** – each line in AndThen's rules template passes one test: would the agent get it wrong without it?
+- **H6** – run a rule with and without it in a trap, five times each, and keep what changed the outcome or the path, and rules that carry a reason the code cannot show
+
+> notes: In the dry run on 2026-11-15 the definition's `model` beat the environment variable, and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` overrode the definition. `worker` and `implementer` solved the same small task, and `implementer` used about three times as much (list-price estimates 0.14 and 0.05 USD, not a bill). Of three rules from the rules template, two showed no difference in outcome in the trap (one of them in fewer turns) and one had full effect, which a setting also gave. A rule with no effect in a trap is not worthless if it carries a reason the agent cannot read from the code. Pins are AndThen `v1.1.0`'s: check them against the current release. 1.2.0 (tagged 2026-11-15) pins `implementer` at Opus, which changes this comparison.
+
+---
+
+## Verify: show it, don't tell it
+
+- [ ] Your own subagent appears in `/tasks` with the model and effort you chose
+- [ ] The routing table has at least one row that differs from AndThen's default, with the reason
+- [ ] The skill is picked in a fresh session on a natural phrasing, and the same prompt with the skill off does worse
+- [ ] All three hooks show in `/hooks`, and you provoked each one
+- [ ] After H6: a pull request against your harness, and `/context` before and after
+
+> notes: The facilitator asks the team to show each item on screen. The skill check needs the baseline: a skill that wins nothing over the prompt without it is a cost in every session's listing. `/skill-doctor` shows skills nobody invokes. The stop gate must release on a clean tree and while a subagent still works, or it blocks questions and half-done work.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the harness does what you guessed
+
+Every wrong guess has an explanation, and the team keeps one agent, one routing table, one skill and three hooks it built itself.
+
+**Sizing check**
+- A mistake made once: nothing yet
+- Made twice: a line in `CLAUDE.md`
+- A prompt typed three times: a skill
+- Something that must always happen: a hook
+
+> notes: Close on the wrong guesses, sorted onto the board. They point to the continuation: H6–H7 here, X10 to package the skill and hooks for the team, or X5's "Going further" to run them unattended or in parallel. X11 adds a remote agent environment when its Azure access and pilot are prepared (D32). One friction-log line names the trigger behind each building block the team kept (PB §14). Claude Code's trigger for a `CLAUDE.md` line is two misses, while PB §14 captures a learning on the third repetition and first asks whether a sensor, workflow step, skill or doc could carry it. Lab: `labs/x9-harness-workshop.md` in the participant repo.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x9-harness-workshop.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

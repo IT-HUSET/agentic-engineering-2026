@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X5 – Parallelize, run unattended · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X5 · Parallelize, run unattended">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X5</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X5</p><h1>Parallelize, run unattended<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> implement (at scale)<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan --worktree</code>, <code>exec-plan --auto</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X5</div><div class="mark-label">Catalog X5</div></div>
+
+
+## When to pull this
+
+`plan` → **`exec-plan`** → `review`
+
+Pull X5 when C3 is green and the case shows one of these:
+
+- **Independent stories** – `plan.json` has two or more stories with no dependency path between them, so they become ready in the same wave
+- **A run nobody watches** – the team wants a plan to run without sitting beside it, across a day boundary for instance
+- **Entry check** – open `plan.json` and point at two independent stories. Without them there is no `--worktree`: a dependency chain runs one story at a time anyway
+- **Needs** – the plan and FIS files committed on a clean tracked tree
+
+> notes: Pulled by the team, never assigned (D17). The entry check is the point of the slide: say "show me two stories with no dependency path between them" before anyone types a flag. An empty `dependsOn` on both is not required: two stories that both wait only on S02 qualify. A team that cannot show two gets a lesson in dependencies, not a parallel run, and that is a fine outcome. Sizing: `--worktree` and `--auto` are switches, not sizes, so they never change the size. Pitfall: expecting Agent Teams. `--team`, `--max-parallel` and `merge-resolve` are not in AndThen 1.0, so the entry uses AndThen's `permissions/` and `hooks/` and builds no tooling. Playbook: PB §10, PB §11, PB §12.
+
+---
+
+## Principle: match the machinery to the parallelism and the risk
+
+| Mode | What changes | What it prevents | What it costs |
+|------|--------------|------------------|---------------|
+| **Sequential** (plan run, no flags) | A fresh subagent per story, one at a time in the shared tree | One story's mess leaking into the next | Wall-clock |
+| **`--worktree`** | Independent stories run in parallel, each on its own branch in its own git worktree, merged after each batch | Two writers on one tree | Setup, merges, conflicts |
+| **`--auto`** | Nobody answers: each open choice becomes an `ASSUMPTION:` line, a dead end becomes `BLOCKED:` | A run that waits for a person | You read the assumptions afterwards |
+
+Start at the top. Move down only when the plan and the fence justify it.
+
+> notes: The three modes are D8 in one table. Sequential is the plan run F5 already used (D42), so it is the baseline you compare against, not new machinery. Parallelism only helps stories that do not depend on each other, and `--auto` only helps a plan whose open questions are cheap to get wrong. Keeper line: "autonomy is a property of the fence, not of the flag." The next slide builds the worktree mode, the one after builds the fence. PB §12 has the isolation ladder.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## sequential first, then `--worktree`
+
+```bash
+git status --short                                  # tracked tree clean, bundle committed
+/andthen:exec-plan docs/specs/<slug>/               # sequential: one fresh subagent per story
+/andthen:exec-plan --worktree docs/specs/<slug>/    # independent stories in parallel
+```
+
+- Ready stories run in batches of about five, each on `story/<id>` in its own worktree
+- After each batch: `git merge --no-ff story/<id>`, then the worktree and branch are removed
+- A failed story keeps its branch and worktree, and a rerun resumes there. Its dependents are reported `skipped` in the run report, while their `plan.json` rows stay unchanged
+- A merge conflict fails the story, except lines both sides added to the changelog or `Learnings`
+
+> notes: **Demo moment.** Run the first story sequentially so the room sees the baseline, then `--worktree` on the independent ones and open `git worktree list` while the batch runs. The reveal is that no agent resolves a conflict for you: a conflict fails the story and keeps its worktree, and resolving blind is how a green merge ships one story's requirement broken. Pitfalls: `--worktree` stops on a dirty tracked tree and on a bundle that is untracked or gitignored, so commit `plan.json` and the FIS files first. It merges into the branch you are on, so start from a feature branch.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## unattended, inside a fence
+
+```bash
+/andthen:exec-plan --auto docs/specs/<slug>/
+/andthen:review --auto --fix docs/specs/<slug>/plan.json    # the Next (fresh session): line the run printed
+```
+
+- **Fence first** – the sandbox (or the dev container) contains what commands touch, auto mode reviews each action, deny rules keep `.env` out. Copy the sandbox and rules from AndThen's `permissions/`, add the `hooks/` command blocker as the floor, build nothing yourself
+- **Roles** – `init` offers `oracle`, `implementer`, `reviewer`, `worker`: a story goes to a fresh `implementer`, its review to a `reviewer`
+- **Coordinating loop** – one session delegates every review and fix round to a fresh `--auto` subagent and stops when a fix needs a decision
+- **Read afterwards** – every `ASSUMPTION:` line and any `BLOCKED:` stop before you trust the result
+
+> notes: `--auto` removes questions, not permissions, so the fence is what makes it safe. Run a headless chain with `claude -p … --permission-mode auto` and no allow rules: a broad `Bash` rule is dropped in auto mode anyway, so the classifier sees every shell command, and in `claude -p` a refused action does not run while the run carries on. The classifier is a judgment, not a boundary, so the sandbox or container stays under it. Say the layering out loud: approval is a prompt, rules are patterns, only the OS sandbox contains a command, and hooks and MCP servers run outside the sandbox. AndThen's examples keep `git push` behind an ask. A plan run never reviews itself, so the printed `Next (fresh session):` line has to be launched by a person or a coordinating loop. `clarify` has no unattended form, so an unattended chain starts at `plan`. The role agents take effect from the next session. Pitfall: an unattended run stays on the branch it is on and does not offer a feature branch.
+
+---
+
+## Verify: the run, not the report
+
+- [ ] The report says `Scope: complete` and `Verification: passed`, from a run on the final tree
+- [ ] Every story row is `done` with a `verified.summary` quoting a check that ran, and you ran one summary command yourself
+- [ ] `git worktree list` shows no leftover worktree, and no `story/*` branch except a failed story's, named in the report
+- [ ] `git log --merges` shows one `--no-ff` merge per story
+- [ ] Every `ASSUMPTION:` line is read, and the ones that bite are overturned in the FIS
+- [ ] The plan-level review was run, not just printed
+- [ ] The fence held: a sandboxed command cannot read `.env` or reach an outside host
+
+> notes: Distrust a green summary until you have seen the final-tree line yourself. The last box is the one teams skip: ask the agent to read `.env` or call an outside host inside the sandbox and watch it be refused. AndThen's own check of its example files did exactly that. If the fence is not in place, say so and run sequentially and attended instead. A sequential plan should not pay worktree overhead.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the plan ran the way it allowed
+
+Independent stories ran in parallel and the rest in order, the plan-level review is launched, and any unattended run stayed inside a sandbox you tested.
+
+**Sizing check**
+- One story: `exec-plan <FIS>`, no switches
+- A chain of dependent stories: sequential
+- Two or more independent stories: `--worktree`
+- Nobody watching: `--auto` and a tested fence
+
+> notes: Close on the sizing: which switch, which story set justified it, what it saved or cost. The honest outcome is sometimes "the plan had nothing to parallelize". One friction-log line names the gate or the assumption that surprised the team (PB §14). Lab: `labs/x5-parallel-autonomy.md` in the participant repo.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x5-parallel-autonomy.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

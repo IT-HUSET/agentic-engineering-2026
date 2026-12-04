@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X5 – Parallellisera, köra obevakat · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X5 · Parallellisera, köra obevakat">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X5</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X5</p><h1>Parallellisera, köra obevakat<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> implementera (i skala)<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan --worktree</code>, <code>exec-plan --auto</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X5</div><div class="mark-label">Katalog X5</div></div>
+
+
+## När du drar den här övningen
+
+`plan` → **`exec-plan`** → `review`
+
+Dra X5 när C3 är grön och caset visar något av det här:
+
+- **Oberoende stories** – `plan.json` har två eller fler stories utan beroendeväg mellan dem, så de blir redo i samma omgång
+- **En körning ingen tittar på** – teamet vill att en plan körs utan att någon sitter bredvid, till exempel över en dagsgräns
+- **Ingångskontroll** – öppna `plan.json` och peka på två oberoende stories. Utan dem blir det ingen `--worktree`: en beroendekedja körs ändå en story i taget
+- **Förutsättning** – planen och FIS-filerna är committade på ett rent spårat träd
+
+> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Ingångskontrollen är bildens poäng: säg ”visa mig två stories utan beroendeväg mellan dem” innan någon skriver en flagga. Båda behöver inte ha tom `dependsOn`: två stories som bara väntar på S02 räknas. Ett team som inte kan visa två får en lektion om beroenden i stället för en parallell körning, och det är ett bra utfall. Dimensionering: `--worktree` och `--auto` är växlar, inte nivåer, så de höjer aldrig nivån. Fallgrop: att vänta sig Agent Teams. `--team`, `--max-parallel` och `merge-resolve` finns inte i AndThen 1.0, så posten använder AndThens `permissions/` och `hooks/` och bygger inga egna verktyg. Playbook: PB §10, PB §11, PB §12.
+
+---
+
+## Princip: anpassa maskineriet efter parallellismen och risken
+
+| Läge | Vad som ändras | Vad den förhindrar | Vad den kostar |
+|------|----------------|--------------------|----------------|
+| **Sekventiellt** (plankörning utan flaggor) | En färsk subagent per story, en i taget i det delade trädet | En storys röra som läcker in i nästa | Klocktid |
+| **`--worktree`** | Oberoende stories körs parallellt, var och en på egen gren i egen git worktree, mergas efter varje omgång | Två som skriver i samma träd | Setup, merger, konflikter |
+| **`--auto`** | Ingen svarar: varje öppet val blir en `ASSUMPTION:`-rad, en återvändsgränd blir `BLOCKED:` | En körning som väntar på en människa | Du läser antagandena efteråt |
+
+Börja överst. Gå nedåt först när planen och stängslet motiverar det.
+
+> notes: De tre lägena är D8 i en tabell. Sekventiellt är den plankörning som F5 redan använde (D42), så det är baslinjen du jämför mot, inte nytt maskineri. Parallellism hjälper bara stories som inte beror på varandra, och `--auto` hjälper bara en plan vars öppna frågor är billiga att gissa fel på. Slagordet: ”autonomi är en egenskap hos stängslet, inte hos flaggan.” Nästa bild bygger worktree-nivån, den efter bygger stängslet. PB §12 har isoleringsstegen.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## sekventiellt först, sedan `--worktree`
+
+```bash
+git status --short                                  # tracked tree clean, bundle committed
+/andthen:exec-plan docs/specs/<slug>/               # sequential: one fresh subagent per story
+/andthen:exec-plan --worktree docs/specs/<slug>/    # independent stories in parallel
+```
+
+- Redo stories körs i omgångar om ca fem, var och en på `story/<id>` i en egen worktree
+- Efter varje omgång: `git merge --no-ff story/<id>`, sedan tas worktree och gren bort
+- En misslyckad story behåller sin gren och worktree, och en omkörning återupptar där. De stories som beror på den rapporteras som `skipped` i körrapporten, medan deras `plan.json`-rader är oförändrade
+- En mergekonflikt gör att storyn misslyckas, utom för rader som båda sidor lagt till i changeloggen eller `Learnings`
+
+> notes: **Demomoment.** Kör första storyn sekventiellt så att rummet ser baslinjen, kör sedan `--worktree` på de oberoende och öppna `git worktree list` medan omgången pågår. Avslöjandet är att ingen agent löser en konflikt åt dig: en konflikt får storyn att misslyckas och dess worktree blir kvar, och löser du konflikten blint kan en grön merge leverera en storys krav i trasigt skick. Fallgropar: `--worktree` stannar vid ett smutsigt spårat träd och på en bundle som är ospårad eller gitignorerad, så committa `plan.json` och FIS-filerna först. Den mergar in i grenen du står på, så börja från en feature-gren.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## obevakat, innanför ett stängsel
+
+```bash
+/andthen:exec-plan --auto docs/specs/<slug>/
+/andthen:review --auto --fix docs/specs/<slug>/plan.json    # the Next (fresh session): line the run printed
+```
+
+- **Stängslet först** – sandboxen (eller dev containern) håller vad kommandona rör, auto mode granskar varje åtgärd, deny-regler håller `.env` utanför. Kopiera sandbox och regler från AndThens `permissions/`, lägg till kommandospärren i `hooks/` som golv, bygg inget själv
+- **Roller** – `init` erbjuder `oracle`, `implementer`, `reviewer`, `worker`: en story går till en färsk `implementer`, dess review till en `reviewer`
+- **Koordinerande loop** – en session delegerar varje review- och fixrunda till en färsk `--auto`-subagent och stannar när en fix kräver ett beslut
+- **Läs efteråt** – varje `ASSUMPTION:`-rad och varje `BLOCKED:`-stopp innan du litar på resultatet
+
+> notes: `--auto` tar bort frågor, inte behörigheter, så det är stängslet som gör det säkert. Kör en headless-kedja med `claude -p … --permission-mode auto` och utan tillåtregler: en bred `Bash`-regel stryks i auto mode ändå, så klassificeraren ser varje shellkommando, och i `claude -p` körs en nekad åtgärd inte medan körningen går vidare. Klassificeraren är en bedömning, ingen gräns, så sandboxen eller containern ligger kvar under den. Säg lagren högt: godkännande är en fråga, regler är mönster, bara OS-sandboxen håller ett kommando i schack, och hooks och MCP-servrar körs utanför sandboxen. AndThens exempel håller `git push` bakom en fråga. En plankörning granskar aldrig sig själv, så den utskrivna `Next (fresh session):`-raden måste startas av en person eller av en koordinerande loop. `clarify` har ingen obevakad form, så en obevakad kedja börjar vid `plan`. Rollagenterna gäller från nästa session. Fallgrop: en obevakad körning stannar på grenen den står på och erbjuder ingen feature-gren.
+
+---
+
+## Verifiera: körningen, inte rapporten
+
+- [ ] Rapporten säger `Scope: complete` och `Verification: passed`, från en körning på det slutliga trädet
+- [ ] Varje storyrad är `done` med en `verified.summary` som citerar en kontroll som kördes, och du körde själv ett av de citerade kommandona
+- [ ] `git worktree list` visar ingen kvarglömd worktree och ingen `story/*`-gren utom en misslyckad storys gren, som rapporten nämner
+- [ ] `git log --merges` visar en `--no-ff`-merge per story
+- [ ] Varje `ASSUMPTION:`-rad är läst, och de som spelar roll är överprövade i FIS:en
+- [ ] Planens review är körd, inte bara utskriven
+- [ ] Stängslet höll: ett kommando i sandboxen kan inte läsa `.env` eller nå en extern värd
+
+> notes: Misstro en grön sammanfattning tills du sett raden för det slutliga trädet själv. Sista rutan hoppar team över: be agenten läsa `.env` eller anropa en extern värd inne i sandboxen och se den nekas. AndThens egen kontroll av sina exempelfiler gjorde precis det. Är stängslet inte på plats, säg det och kör sekventiellt och bevakat i stället. En sekventiell plan ska inte betala merkostnaden för worktrees.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när planen kördes som den tillät
+
+Oberoende stories kördes parallellt och resten i ordning, planens review är startad, och en obevakad körning höll sig innanför en sandbox du testat.
+
+**Dimensioneringskoll**
+- En story: `exec-plan <FIS>`, inga växlar
+- En kedja av beroende stories: sekventiellt
+- Två eller fler oberoende stories: `--worktree`
+- Ingen tittar: `--auto` och ett testat stängsel
+
+> notes: Stäng på dimensioneringen: vilken växel, vilken storyuppsättning som motiverade den, vad den sparade eller kostade. Det ärliga utfallet är ibland ”planen hade inget att parallellisera”. En friktionsrad pekar ut gaten eller antagandet som överraskade teamet (PB §14). Labb: `labs/x5-parallel-autonomy.md` i deltagarrepot.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x5-parallel-autonomy.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

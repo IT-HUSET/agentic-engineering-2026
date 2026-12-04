@@ -6,6 +6,8 @@
 
 **What you have at the end:** `plan.html` with the stories' dependencies and status, a dry-run preview of what would be published, and then the issues in your case repo.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x4-show-plan.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x4-show-plan.html)
+
 > **Skills:** `visualize`, `tracker publish`
 
 ## When to pull it

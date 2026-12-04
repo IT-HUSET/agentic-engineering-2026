@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X4 – Show and publish the plan · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X4 · Show and publish the plan">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X4</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X4</p><h1>Show and publish the plan<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> plan (shared)<span class="sep">·</span><span class="k">AndThen</span> <code>visualize</code>, <code>tracker publish</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">X4</div><div class="mark-label">Catalog X4</div></div>
+
+
+## When to pull this
+
+`plan` → **`visualize`** → **`tracker publish`** → `exec-plan`
+
+Pull X4 when an approved `plan.json` has to reach someone who was not in the session:
+
+- **A reader outside the session** – a stakeholder, a lead or a teammate who has to understand the plan without opening JSON
+- **A tracker** – the team works from issues, so the stories should be issues
+- **Not for** – a solo developer reading their own plan. `plan.json` and the FIS files are enough
+
+> notes: The trigger is a person or a system, not a feeling: someone says "send me the plan", or the team's board lives in GitHub issues. Run it after C2, when the plan is approved, and before or alongside `exec-plan`. Under `Record: tracker` in the `Issue Tracker` document, `ship` runs `tracker publish --dry-run` itself before the pull request, so X4 is the by-hand version of what `ship` does later. The multi-story planning demo (size, `plan.json`, `dependsOn`, `OVERSIZE:`) is F4. Do not repeat it here. Playbook: PB §6.
+
+---
+
+## Principle: the bundle is agent truth, the rest is projection
+
+- **Agent truth** – `plan.json` and the FIS files are scoped to the plan's branch, and `ship` offers to delete them on the way to the merge
+- **A page** – a derived copy for a human reader. It is never committed, and it goes stale when the plan changes
+- **Issues** – a human projection of the plan, one way. Reprioritising in the tracker is a re-plan, not a sync
+- **Preview first** – `--dry-run` shows what each issue would gain or lose before anything is written
+
+> notes: Say the mechanism, not the slogan. `plan.json` is the executor's state, written by the session that runs each story, so nothing outside the repo should be edited in the hope of changing it. `visualize` writes `.agent_temp/visualize/plan.html` and says where, because it is a derived copy that drifts from its source. `tracker publish` writes the PRD and a story checklist into a parent issue and one child per story, found again on a re-run through the parent's checklist. A closed issue is the shipped record and is never edited. A tracker edit worth keeping goes into its source first: the PRD through `clarify`, or the story's FIS.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `visualize`
+
+```bash
+/andthen:visualize docs/specs/shared-lists/plan.json "story dependencies and status"
+```
+
+- **One self-contained HTML page** – styles, figures and script inline, opens offline from one file
+- **Draws what the plan says** – stories as a dependency graph from `dependsOn`, each with its status (`pending`, `in-progress`, `done`, `skipped`). Ask for a `done` story's `verified.summary` to bring out its proof
+- **Looks before it hands over** – renders the page in a browser, fixes overlaps and clipped labels, and says so when no browser could be reached
+- **Shows its source** – the artifact's path and its date or revision, so a stale view is visible
+
+> notes: **Demo moment.** Run it on the team's approved plan and open the page. Ask the room to find the first story with no `dependsOn` and the story that blocks the most. Then change one status in `plan.json` and point at the page: it does not move. That is the stale-copy rule in one gesture. Also say what it cannot do: it draws no claim the plan does not make, and a `skipped` story still blocks its dependents. Pitfall: a page that was never rendered and checked. The skill's report names the browser it used, or says unchecked. Any other AndThen artifact works too: the Domain Map from X3, a glossary, an ADR or a review report.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `tracker publish`, dry-run first
+
+```bash
+/andthen:tracker publish docs/specs/shared-lists/plan.json --dry-run
+/andthen:tracker publish docs/specs/shared-lists/plan.json
+```
+
+- **Resolves the tracker first** – reads `docs/ISSUE-TRACKER.md`. On GitHub no document is needed: it runs through `gh`, and `setup` is for another backend or `Record: tracker`
+- **A parent and a child per story** – the parent holds the PRD and a `## Stories` checklist. Each child is titled `shared-lists S03 - <name>`, with scope, intent, outcomes, scenarios and `Blocked by:`
+- **`--dry-run` writes nothing** – it prints each issue to create and what each update would change
+- **The live run asks once** before the first write, and a re-run updates the same issues
+- **No file paths or commits in a body** – both are gone after the merge
+
+> notes: **Demo moment (the one to nail).** Run the dry-run and read one child issue aloud: scope, intent, outcomes, scenarios without their Proof lines, and `Blocked by:` matching `dependsOn`. Then point at what is missing on purpose: no file paths, no commit hashes, because the body has to outlive the branch. Go live in the team's own case repo, after the dry-run (D11). The live run asks once because it replaces any edit made in the tracker since the last publish. Pitfall: no `gh` login.
+
+---
+
+## Verify: the page and the issues against the plan
+
+- [ ] The page draws **every story and every `dependsOn` edge** in `plan.json`. Count both
+- [ ] Statuses on the page match `plan.json`, and the page shows its path and date or revision
+- [ ] The dry-run preview has **one parent and one child per story**, and each `Blocked by:` matches `dependsOn`
+- [ ] **No file path, commit or code snippet** in any issue body
+- [ ] Live run, in the team's case repo only: the parent's checklist links every child, and a second run changes nothing
+
+> notes: Read the artifacts, not the chat. Counting is the point: ten stories in `plan.json` and nine nodes on the page is a visualisation that lies. The dry-run is the cheapest place to catch a wrong `Blocked by:` before it is public. For the re-run check, run the live command twice and expect "found unchanged" for every issue the second time.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when someone outside the session can read the plan
+
+You can point to a page that matches `plan.json`, and, if the team works from issues, a dry-run preview that matches it story for story.
+
+**Sizing check**
+- A solo developer reading their own plan: nothing from X4
+- A plan others must read: `visualize`
+- A team working from issues: `tracker publish`, dry-run first
+- Never edit the tracker to change the plan
+
+> notes: Close on the sizing and log the row. The page is cheap and often worth it for the next reader. A tracker is only worth it when the team actually works from issues, otherwise it is a second place to keep the plan in sync, and the sync only goes one way. Next: back into the case loop with `exec-plan`, one story at a time.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x4-show-plan.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

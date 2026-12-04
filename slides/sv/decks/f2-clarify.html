@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F2 – Förtydliga · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F2 · Förtydliga">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F2</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F2</p><h1>Förtydliga<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> förtydliga<span class="sep">·</span><span class="k">AndThen</span> <code>clarify</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">F2</div><div class="mark-label">Grundpass F2</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → **`clarify`** → `decide` → `plan` → `exec-plan` → `review` → `ship`
+
+Du kommer med en mening, *”let people share their lists”*, och går därifrån med en PRD som är stabil nog att designa och planera mot.
+
+> notes: Markera steget `clarify`. Ingen medförd artefakt: indata är en mening en beställare sagt, plus repot som F1 kartlade. Löfte: deltagarna kan göra en enradsidé till en PRD som namnger luckor, kantfall, scope-gränser och en första slice. Ram: den billigaste buggen att rätta är kravet du aldrig skrev ner. Playbook: PB §6.
+
+---
+
+## Princip: en luddig idé är inget krav
+
+Ger du en agent ”add shared lists” bygger den *något*, med full självsäkerhet. Agenten fyller luckorna med gissningar och du hittar dem i koden. Med **clarify** får du ett billigt steg till: ett samtal som lyfter fram det idén lämnade osagt.
+
+- **Luckor** – det idén inte specificerade: vem delar, med vem, för att göra vad
+- **Kantfall** – dela med en icke-användare, två gånger, med dig själv, sedan återkalla
+- **Scope-gränser** – vad som är med och vad som uttryckligen är utanför
+- **Alternativ** – varianter av featuren som ingen hade övervägt
+
+> notes: Den begreppsliga kärnan. Glidning och omarbete börjar här, med en underspecificerad beställning. Slagordet: en luddig idé är inget krav. Lösningen är ett samtal, inte ett formulär. Betona sista kortet, alternativ: det glöms oftast, eftersom clarify lyfter alternativ som användaren inte visste att fråga efter. Allt nedströms begränsas av hur bra det här samtalet var.
+
+---
+
+## Manuellt en gång: tre acceptanskriterier, för hand
+
+Skriv **tre acceptanskriterier** för *”let people share their lists”* före varje skill. Observerbara och testbara: given, when, then.
+
+**Ingångstestet:** kan du lista tre? **Nej** → börja med `clarify`. **Ja** → gå direkt till `plan`.
+
+Skriv sedan ner varje fråga du inte kunde svara på. Den listan är det intervjun ska reda ut.
+
+> notes: D4-skyddet för ett discovery-steg: den bestående färdigheten är att veta när krav ännu inte är krav, och treskriterietestet är hur `now-what` och du väljer mellan `clarify` och `plan`. Ge rummet en kort tystnad. De skriver happy path (ägaren delar, mottagaren ser den, ägaren återkallar) och kör fast på resten: vem räknas som mottagare, vad får hen göra, vad händer med en icke-användare. Fastkörningen är lärdomen. Spara de obesvarade frågorna till jämförelsen på nästa bild. Fallgrop: att svara på frågorna själv. Håll det till frågor. Dimensionering: det här är också dagens första dimensioneringsval, så säg det högt.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `/andthen:clarify`
+
+```bash
+/andthen:clarify "let people share their lists"
+```
+
+En **intervju i omgångar**, inget formulär. Den slår upp vad koden och projektdokumenten redan svarar på innan den frågar, och frågar sedan det som återstår. Varje fråga kommer med en rekommendation, riktiga alternativ och plats för ditt eget svar.
+
+- Den prövar ett bärande svar innan det godtas och **föreslår alternativ och en mindre MVP**
+- Den kollar `Product`-dokumentet, frågar efter **Proportionality-faktan** om den saknas och lyfter ett **icke-mål** som matchar din idé
+- Den spelar upp den överenskomna bilden och ber dig bekräfta innan den skriver något
+- Den skriver `prd.md` i en katalog under `docs/specs/` som vi kallar `<feature-dir>` framöver. Inga kodändringar
+
+**Din indata är halva resultatet.** Två och två: den ena kör raden som den står, den andra lägger till två begränsningar. Jämför PRD:erna. Båda ändrar minst en rekommendation.
+
+> notes: **Omdömet övas, det predikas inte (D37).** Dela rummet i par före körningen och jämför de två PRD:erna efteråt: vilka frågor försvann, vilka krav blev olika? Ingen av PRD:erna är den rätta: skillnaden är det som prompten avgjorde. Visa följdfrågan en gång före `/clear`: ”What in this PRD are you least sure of, and what did you assume?” **Demomoment.** Kör `clarify` live och låt rummet se den fråga tillbaka. Svara medvetet vagt på en fråga (”anyone should be able to share”) och låt den ställa följdfrågor. Två avslöjanden. Först det seedade icke-målet (kursledaren seedar det före F2): Product-dokumentet säger att fleranvändardelning är utanför, och clarify lyfter det i stället för att tyst ompröva det. Att säga emot är användarens val: säg det högt och låt det skrivas ner. Sedan Proportionality-frågan (stadium, skala, tekniska icke-mål): svaren hamnar i `docs/PRODUCT.md` och senare steg använder dem för att stryka eller flagga det stadiet inte bär, så svara ärligt. Kör två eller tre växlingar och bekräftelsen, inte alla omgångar. PRD:n hamnar i en katalog under `docs/specs/` som döps efter förfrågan: skriv `<feature-dir>` på tavlan, eftersom F3 och F4 använder den. Styr scope: skillen rekommenderar minsta MVP, så be om hela delningsriktningen i faser, med view-only-delning utpekad som första slice, och låt delningsmodellen stå öppen för `decide`. Var faserna hamnar behöver inte avgöra uppdelningen i F4: i auditkörningen på 1.4.1 lade `clarify` fas 2–4 under Out of Scope med en Phases-tabell, och `plan` gav ändå tre stories, alla ur fas 1. `clarify` bearbetar `docs/PRODUCT.md`:s icke-mål i båda riktningarna, så den upphävda punkten kommer tillbaka smalnad eller borttagen; i labbsteg 5 läser deltagaren hela filen och ber agenten rätta varje rad som fortfarande säger att listor bara är personliga (Vision, en Product Principle, Value Propositions, Roadmap Themes och Decisions Log, där en ny rad ersätter den gamla). Räkna med Notes från den färska granskaren: i dogfood-körningen var tre av åtta blockerande motsägelser mot koden.
+
+---
+
+## Verifiera: PRD:n före all design
+
+En PRD du inte kan agera på är inte klar. Kontrollera att:
+- [ ] Intervjun har körts: riktiga svar finns, den överenskomna bilden är bekräftad
+- [ ] Det finns **tre eller fler testbara acceptanskriterier**
+- [ ] **Vad som ingår, vad som är utanför och MVP-gränsen** är uttryckliga: du kan säga vad featuren inte ska göra
+- [ ] Varje kantfall har ett angivet beteende, och varje features acceptanskriterier är EARS-regler med en **`If`-regel** per oönskat tillstånd (eller en rad som säger att det saknas)
+- [ ] `docs/PRODUCT.md` säger inte längre att delning är utanför, varken i **icke-målet** eller i någon rad utanför det, och **Proportionality-faktan** är nedskriven
+- [ ] Varje öppen fråga är så skarp att `decide` eller `plan` kan stänga den, eller börjar med `Area to revisit: …`
+- [ ] Du har **ändrat eller avvisat en rekommendation** och kan säga varför, och du har loggat en friktionsrad eller kan säga att det inte fanns någon
+
+> notes: Förhandstitt på F6: läs en artefakt kritiskt innan arbete läggs på den. Vassaste kontrollen är MVP-gränsen: ingen utpekad första slice betyder en klump, och F4 ärver otydligheten. Ingångstestet sluter cirkeln: kan du fortfarande inte lista tre acceptanskriterier ur PRD:n, ta en omgång till. En PRD som försöker spika allt samarbete på en gång är en produkt, inte en feature: peka ut första slicen, behåll resten som faser eller utanför scope och låt `plan` göra uppdelningen (F4). Dimensioneringsfråga: en enradsfix utan verkliga okända hade aldrig behövt detta, men delade listor förgrenar sig ett dussin gånger.
+
+---
+
+## Skillkort: `clarify`
+
+| | `clarify` |
+|---|---|
+| **Syfte** | Intervjua fram en PRD ur en luddig idé, så att du kan planera mot den |
+| **Läser** | Din mening, fil eller issue; `Product`, `Architecture`, `Decisions`, koden |
+| **Skriver** | `prd.md` under `docs/specs/<feature-dir>/`; icke-mål, raderna som upprepar dem, och Proportionality i `docs/PRODUCT.md` |
+| **Frågar dig** | Frågeomgångar med rekommendationer, en uppspelning att bekräfta, varje Note från granskaren |
+| **Ditt avgörande** | Scope, MVP-gränsen och varje icke-mål du upphäver |
+| **Slutar med** | En `Next (fresh session):`-rad: `decide` vid ett öppet designvägval, `ui-ux-design` när designen går först, annars `plan` |
+
+> notes: Använd kortet som repetition av F2: intervjun är leveransen, så gå igenom raderna en gång mot körningen som rummet såg. Betona raden ”Ditt avgörande”: skillen rekommenderar, men scope, MVP-gränsen och ett icke-mål du upphäver är dina beslut och ska aldrig godtas olästa. Kontrollerat mot `plugin/skills/clarify/SKILL.md` i AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F3 (Besluta)
+
+Du har en PRD med ett vägval den inte kunde avgöra: **hur delning modelleras**. `clarify` slutar med ett förslag på nästa steg, och när ett designval binder oss längre än det här arbetet eller är dyr att backa från är det steget `decide`.
+
+> notes: Enradig överlämning. Frågan ”bygger vi rätt sak?” besvarades här, nedströms är design och planering av ett överenskommet problem. Namnge tråden: samma katalog `<feature-dir>` bär PRD:n in i F3 och F4. Hade PRD:n inte haft något öppet designval vore nästa steg `plan`: det är dimensioneringen som hoppar över F3. Labb: `labs/foundation.md`, avsnitt F2.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f2-clarify.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

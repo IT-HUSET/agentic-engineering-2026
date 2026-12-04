@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F5 – Implementera · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F5 · Implementera">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F5</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F5</p><h1>Implementera<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> implementera<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">F5</div><div class="mark-label">Grundpass F5</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → `clarify` → `decide` → `plan` → **`exec-plan`** → `review` → `ship`
+
+I F4 fick du **kontraktet**: en FIS per story, med scenarier och ett bevis för varje. Nu skriver körningen koden mot det, story för story, en färsk granskare läser varje story, och ingenting räknas som klart förrän ett kommando har körts.
+
+> notes: Markera `exec-plan` i loopremsan. Knyt an till oron ”bygger agenten rätt sak?”: den besvarades uppströms, i FIS:en. Implementationen är avgränsad eftersom definitionen av klart redan finns. Samma plan för delade listor som i F4, vanligen två till fyra stories (D42). Lär inte ut någon handversion av steget: D4 sparar ”manuellt en gång” till F2 och F6, där handversionen är kort. Här är handversionen det som skillen ersätter.
+
+---
+
+## Princip: en story är klar på en citerad rad
+
+En story är `done` först när dess rad i `plan.json` säger det, och det räknas bara med en **rad citerad ur utdata som kördes**:
+
+```json
+"verified": {
+  "at": "<UTC ISO-8601 minute>",
+  "summary": "<proof command> -> exit=0, <the runner's own result line>"
+}
+```
+
+- Kommando, exitstatus och körverktygets egen resultatrad. Enbart en exitkod visar att något kördes, inte vad det fann.
+- ”Ser rätt ut” är aldrig en verifiering.
+- En röd gate är arbete att göra klart, aldrig ett förbehåll vid leverans.
+
+> notes: Stegets kärna, och kärnan i C3 senare. Agenten skriver raden själv och sätter `status: done` sist, efter `verified`. Schemats eget exempel är `{cmd} -> exit=0, Ran 4 tests, OK`. Ställ det mot hur de flesta agentkörningar slutar: ett stycke som säger ”alla tester går igenom” utan något kommando i. Här är påståendet en rad du kan klistra in i en terminal. Fallgrop: att läsa ”tests pass” i en rapport och räkna det som raden. Källa: AndThen `references/plan-schema.md` (State writers, Execution semantics) och `exec-plan/references/story.md` steg 4.
+
+---
+
+## Varför varje del av körningen behövs
+
+| Del av körningen | Det du får |
+|------------------|------------|
+| **Tasks i FIS-ordning**, var och en med sin `Verify` | Fel fångas vid tasken som orsakade dem |
+| **Agenten kör varje bevis själv** | Belägg kommer ur körning, inte ur minne |
+| **En färsk granskare, alltid** (`review --quick --fix`) | Författaren är inte ensam läsare av ändringen |
+| **Chain Attestation** | En mening per utfall som täcker dess scenarier och tasks. Granskaren får dem som påståenden att motbevisa. En saknad länk är ofärdigt arbete |
+| **Raden skrivs sist, sedan en commit** | Trailers `Story-ID:` och `Plan:` knyter committen till storyn |
+| **En färsk subagent per story** | Varje story börjar i en ren kontext, och körningen för det en story fann vidare till de FIS-filer som ännu ska köras |
+
+FIS:ens `Verify`-rader och scenariobevis från F4 är precis det som körs här.
+
+> notes: Gå igenom tabellen en gång. Två rader väger tyngst. Den färska granskaren: `exec-plan` startar en färsk subagent som kör `review --quick --fix` över storyns ändrade sökvägar mot FIS:en, och rapporten har en `Reviewed:`-rad som anger hur ändringen granskades och vad som står öppet. Chain Attestation står inte längre i rapporten (sedan AndThen 1.3): granskaren får den som påståenden att motbevisa. Det är det snabba passet som körs inline. F6 är det fulla, oberoende passet. Committen: stagea per sökväg, en rubrik plus trailers `Story-ID:` och `Plan:`, ingen brödtext. Varje klar story får sedan ett `simplify-code`-pass, som blir en egen `refactor`-commit när det ändrar något. Det snabba granskningspasset ger findings, inget verdikt. Källa: `exec-plan/references/story.md` steg 2–4, `exec-plan/references/between-stories.md` § Simplify.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `/andthen:exec-plan <plan.json>`
+
+```bash
+/andthen:exec-plan <feature-dir>/plan.json
+```
+
+- Du står på `feat/shared-lists` från F1, så skillen bygger där. På remotens standardgren **frågar den först** om en feature-gren ska startas.
+- Den kör en story i taget i `dependsOn`-ordning, **med en färsk subagent för var och en**: tasks, `Verify`, bevis, en färsk granskare och en commit.
+- Mellan två stories: upptäckter förs in i de FIS-filer som ännu inte körts, och ett `simplify-code`-pass per story.
+- Den slutar med en kontroll av det samlade trädet och en rapport: `Scope:`, `Verification:`, hur varje story fungerar, `Decided without asking:` och en `Next (fresh session):`-rad.
+
+> notes: **Demomoment, stegets enda körning live.** Kör den på planen från F4 och låt den gå medan du undervisar (D42). Där `plan`s `Next`-rad nämner en enda storys FIS gäller labbets ordning: kör planen. Skillen frågar om feature-gren bara på remotens standardgren, och F1 skapade redan `feat/shared-lists`. Efter det frågar en plankörning ingenting om inte en upptäckt säger emot en senare story, men Claude Codes behörighetsfrågor stoppar den ändå tills någon svarar: deltagarrepot levererar ingen tillåtelselista, och varje storys `visual-validation`-pass ger fler frågor, så be rummet kolla terminalen mellan dina avsnitt. Låt Studios Plan board stå uppe: stories flyttas till klara en och en. Varje story-subagent körs med `--auto` och `--no-full-tier`, eftersom plankörningen äger den integrerade kontrollen av det samlade trädet i slutet. Rapporten börjar med `Scope:` och `Verification:`, sedan varje storys How it works och `Reviewed:`-rad, en lista Where to read closely och en lista `Decided without asking:` under story-ID:n. Commits och bevisrader följer som referens. Den slutar på granskningen av hela planen, alltså F6. Ingen FIS har en webbläsarpost: sedan 1.4.1 får en FIS en Final Validation Checklist bara när featuren behöver en kontroll som inget annat gör, så webbläsarkontrollen med två användare är deltagarens egen, i labbets Verify. Den som saknar F4-resultat kopierar referensplanen, `solutions/f4-shared-lists-whole-prd/`, hel: varje FIS med sin `plan.json`. En misslyckad storys beroende stories hoppas över, och rapporten ger vägen vidare (`review --fix` över storyns ändrade sökvägar, sedan `exec-plan` igen på planen). Handredigera inte under körningen. Kvot: varje story kostar en implementer, en granskare och en visuell kontroll, så en plan med fem stories kostar långt mer än den gamla körningen med en story. Under tiden skriver deltagarna två förutsägelser och gör reflektionen på story S02:s FIS (Bild 6, D40).
+
+---
+
+## Verifiera: läs raden, kör raden
+
+Öppna `plan.json`. Kontrollera sedan, i den här ordningen:
+
+- [ ] Rapporten säger `Scope: complete` och `Verification: passed`
+- [ ] Varje story är `done` och dess `verified.summary` nämner **kommando, exitstatus och en resultatrad**
+- [ ] Du **kör ett av de kommandona själv** och får samma resultatrad
+- [ ] Varje storys `Reviewed:`-rad anger hur ändringen granskades och vad som **står öppet**
+- [ ] FIS-svansarna (`## Implementation Observations`) är lästa: avvikelser, `NOTICED BUT NOT TOUCHING`, upptäckta krav
+
+**Tests pass ≠ it works.** Bevisen visar scenarierna du skrev. Om det var rätt scenarier avgörs i F6.
+
+> notes: Stegets avslöjande: deltagaren kör summary-kommandot från raden i `plan.json` i sin egen terminal och får raden agenten citerade. Där slutar ”klart” vara ett påstående. Två felmoder att namnge: en ruta som bockats utan riktig verifiering, och ett scenario som F4 skrev så att inget kommando kan observera det (ett `inspect:`-bevis behöver en läsare, det går inte att köra). En svag FIS ger svagt belägg, så ändra FIS:en, inte koden. Facilitatorn gör exakt den här kontrollen vid C3 i casearbetet.
+
+---
+
+## Reflektera före nästa story
+
+Tre frågor, i den här ordningen, innan nästa story körs (PB *Skriv och dela upp uppgiften*):
+
+- **Nådde storyn sin avsikt?** Läs rapporten mot Expected Outcomes, inte bara de gröna kontrollerna.
+- **Är koden fortfarande lätt att ändra?** En agent lägger till men erbjuder sig aldrig att reparera.
+- **Vad vet nästa spec inte än?** Ändra nästa FIS medan dess story fortfarande är `pending`. (Här: läs story S02:s FIS när story S01 är klar.)
+
+En upptäckt som ändrar scope går tillbaka till PRD:n eller planen.
+
+> notes: Det här är det enda mänskliga steget inne i pipelinen, och det är kort. Underlag: storyns FIS-svans (`Discovered Requirements`, `Implementation Observations`, avvikelsenoteringar (Drift Notes)) och rapporten. En FIS kan skrivas om tills dess story lämnar `pending`, så att ändra nästa är den avsedda vägen. I labbet fortsätter plankörningen, så reflektionen är skrivskyddad: när story S01:s rad blir `done` läser deltagarna dess Implementation Observations och sedan story S02:s FIS, och nämner en rad de skulle ändra och en de kan bekräfta. Senare jämför de med det körningen lade till under story S02:s `## Discovered Requirements`. I casearbetet, där stories körs en session i taget, blir det andra halvan av C3 och ändringen på riktigt. En obevakad flerstorykörning hoppar över alla tre frågorna. `exec-plan` för däremot varje upptäckt vidare till de ostartade FIS-filer den berör (tillagd under `## Discovered Requirements` och committad), frågar före nästa story vid en motsägelse eller ändrad omfattning, och under `--auto` avgör och skriver ner den. Det som inte automatiseras är den mänskliga reflektionen: vad storyn lärde dig som ingen upptäcktslista rymmer. Playbook: PB §6 (The reflection), PB §11.
+
+---
+
+## Skillkort: `exec-plan`
+
+| | `exec-plan` |
+|---|---|
+| **Syfte** | Bygga en story mot sin FIS, klar först när beviset har körts |
+| **Läser** | `plan.json` och varje storys FIS, `Key Dev Commands`, `Learnings` |
+| **Skriver** | Kod och tester, raden i `plan.json` (`verified`, `done`), FIS:ens `## Implementation Observations`, `Learnings`-punkter, en commit per story, en `chore`-commit för upptäckter som förts vidare, och en `refactor`-commit när en förenklingsrunda ändrar något |
+| **Frågar dig** | Feature-gren på standardgrenen, en upptäckt som säger emot en senare story |
+| **Ditt avgörande** | `verified.summary` (kör den själv) och listan `Decided without asking:` |
+| **Slutar med** | Rapport: `Scope:`, `Verification:`, hur varje story fungerar, var du ska läsa noga, `Reviewed:`, sedan `Next (fresh session):` |
+
+> notes: Använd kortet som repetition av F5: en story är klar på en citerad rad, inte på ett påstående. Betona raden ”Ditt avgörande”: att köra kommandot i `verified.summary` själv och läsa listan `Decided without asking:` är de två kontroller ingen ska hoppa över. Kontrollerat mot `plugin/skills/exec-plan/SKILL.md` (med `references/plan-run.md`, `references/story.md` och `references/between-stories.md`) i AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F6 (Verifiera och granska)
+
+Alla stories är byggda och bevisade av byggarens egen körning. Härnäst: ett **oberoende** pass över hela ändringen, `review --fix`, som ställer de frågor bevisen inte ställde.
+
+> notes: Byggaren rättade sina egna prov med en snabb granskare. F6 kör den fulla granskningen i färsk kontext. Tråden fortsätter på samma ändring för delade listor. Deltagarlabb: `labs/foundation.md`, avsnitt F6.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f5-implement.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

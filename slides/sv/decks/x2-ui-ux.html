@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X2 – UI/UX · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X2 · UI/UX">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X2</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X2</p><h1>UI/UX<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> designa<span class="sep">·</span><span class="k">AndThen</span> <code>ui-ux-design</code>, <code>visual-validation</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X2</div><div class="mark-label">Katalog X2</div></div>
+
+
+## När du plockar in den här övningen
+
+`clarify` → **`ui-ux-design`** → `plan` → `exec-plan` → `review`
+
+Ställ en fråga först: **har caset en UI-yta?** Plocka in X2 när:
+
+- **Skärmar i PRD:n** – kraven nämner sidor, dialoger eller tillstånd som ingen wireframe täcker
+- **Design först** – PRD:ns Decisions Log lägger design före planeringen, och `clarify` avslutar med att peka på `ui-ux-design` och be om ett designsystem först. För en eller två skärmar: ändra raden till en wireframebegäran
+- **UI-stories på väg** – `plan` kommer att skära stories som ändrar skärmar, och `exec-plan` validerar dem visuellt
+- **Inte för** – ett API, ett skript eller en logikändring. Hoppa över hela posten. Gaten är lektionen
+
+> notes: Det här är katalogposten med en gate som kommer före triggern. Att kunna den handlar mest om att veta när man hoppar över den. Ett team med ett rent API-case ska höra ”hoppa över X2” och känna sig bekväma med det. Delade listor passar: en delningsdialog, en medlemslista, behörighetsbadges och toasts, allt Shoelacekomponenter i `todo-app`. Observerbara fakta: skärmar nämnda i `prd.md`, ingen `docs/wireframes/<feature>/` för dem, eller raden ”design först” från `clarify`. Den raden ber om designsystemsläget först där projektet saknar ett, vilket är överdimensionerat för en dialog: ändra den inklistrade raden till en wireframebegäran när ytan är en eller två skärmar. När dessa fakta finns kan facilitatorn tipsa teamet om X2 (D17). Playbook: PB §8.
+
+---
+
+## Princip: designen dimensioneras på samma sätt
+
+Ett implicit UI glider iväg. Agenten hittar på en layout, döper en kontroll på tre sätt och levererar en interaktion ingen designat. Avgör designen före koden och dimensionera den efter arbetet:
+
+- **Ingen** – en API- eller logikändring designar ingenting
+- **Wireframes** – en skärm eller två. Rutor och tillstånd, en ADR för UI:t
+- **Designsystem** – en produkts alla ytor. Tokens och komponenter
+- **Mockups** – klickbara hi-fi-sidor byggda på designsystemet, så att designen bedöms före bygget
+
+> notes: Samma princip som X1 och X3: design är förarbete som dimensioneras efter arbetet, ingen fast gate. Det svåra med en wireframe är inte att rita utan de tillstånd som ritandet tvingar dig att ta ställning till: tomt, fel, laddar, ”redan delad”, att dela med sig själv. Det är samma kantfall som `clarify` tog fram, nu visuella. Håll det lo-fi: besluten ligger i vilka tillstånd som finns, inte i finishen. Budskapet att ta med: ingen design på en API-ändring, en wireframe på en feature, ett designsystem på en produkt, mockups när ett designsystem finns och utseendet ska godkännas. Resultatet matar `plan`: den skickar wireframes, mockups och designsystemets tillgångar vidare till de stories som behöver dem (`assetRefs`), så varje FIS läser skärmen den bygger.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `ui-ux-design`
+
+```bash
+/andthen:ui-ux-design "wireframe the share dialog and member list" docs/specs/shared-lists/prd.md
+/andthen:ui-ux-design "research the sharing flows, then a design system, then mockups" docs/specs/shared-lists/prd.md
+```
+
+- **Formuleringen väljer läget** – research, designsystem, wireframes eller mockups. Ingen `--mode`-flagga. Skillen säger läget i en rad så att du kan styra om. En begäran om skärmar utan angiven nivå ger mockups om ett designsystem finns, annars wireframes. Mockups utan designsystem blir wireframes
+- **Wireframes** – först en sidinventering, sedan en gråskale-HTML-wireframe per sida och tillstånd i `docs/wireframes/<feature>/`, kontrollerad i fyra viewportstorlekar när webbläsarautomation finns. Inga designsystemstokens
+- **Designsystem** – `docs/design-system/DESIGN.md` (tokens och motivering) och `showcase.html`
+- **Mockups** – klickbara hi-fi-sidor i `docs/mockups/<feature>/`, byggda på designsystemet och kontrollerade för kontrast, värden utanför tokens och döda länkar
+- **En kedja körs i den ordning du anger** – research matar designsystemet, vars tokens mockuperna byggs av
+- **Nästa steg** – `plan` på PRD:n, som för in skärmarna i planens stories
+
+> notes: **Demomoment.** Kör wireframeprompten för delningsdialogen bredvid en handskiss som rummet gjort först. Visa `page-inventory.md`: varje sida och varje tillstånd har en egen rad, och skillen måste täcka alla (100 % sidtäckning). Öppna `index.html`, navigeringssidan. Säg sedan vad den inte gör. Den skriver ingen kod, och en wireframe från skillen är en layout och inget utlåtande om vilken Shoelacekomponent som passar. Ställ den frågan själv. Validering av wireframes kräver webbläsarautomation. Saknas den rapporterar skillen valideringen som inte körd och säger varför. En manuellt öppnad webbläsare räknas inte. Fallgrop: pixelperfekta wireframes. Lo-fi är poängen. Hi-fi-steget är mockupläget, och det kräver designsystemet först.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `visual-validation`
+
+```bash
+/andthen:visual-validation --mode setup
+/andthen:visual-validation "share dialog, empty and error states, mobile and desktop" docs/wireframes/shared-lists/
+```
+
+- **Setup en gång** – skillen startar appen, visar att en capture fungerar och skriver `docs/VISUAL-VALIDATION.md`: startkommando, captureverktyg, rutter och tillstånd, brytpunkter, referenser. Bara det som körts skrivs ner
+- **Skillnader före dom** – per region listar skillen varje synlig skillnad mot referensen och klassificerar sedan P1, P2 eller P3
+- **P1 och P2 blockerar**, P3 rapporteras. En bild skillen inte kan läsa blir `not judged`, aldrig godkänd
+- **`exec-plan` kör den för UI-stories** – en granskare med färsk kontext tar skärmbilder av de skärmar storyn rörde. X2 är handversionen
+
+> notes: Visa en byggd skärm mot sin egen features mockup, annars dess wireframe, och låt rummet läsa skillnadslistan innan de ser domen. Mekaniken: en visionmodell sänker upplösningen på det den får, så varje bild visar en region i viewportstorlek, och referens och bygge är separata bilder. En klippt kant i en sammansatt bild ser fin ut. Därför tar skillen skärmbilder per region och skriver `not judged` i stället för att godkänna. Setup erbjuds också av `init` när den hittar ett UI som går att starta, så team som körde `init` i C1 kan redan ha dokumentet. Utan dokumentet räknar varje körning själv ut hur skärmbilderna ska tas och säger det, och resultaten blir mindre jämförbara mellan körningar.
+
+---
+
+## Verifiera: gaten, sedan designen, sedan bygget
+
+- [ ] **Gaten besvarad ärligt:** caset har en UI-yta. Annars gäller inget annat här
+- [ ] `page-inventory.md` täcker varje sida och tillstånd, inklusive tomt, fel, laddar och ”redan delad”
+- [ ] Wireframes återanvänder det appen redan har (Shoelacekomponenter) innan de hittar på en ny kontroll. Mockups använder designsystemets tokens och rapporterar vad det saknade
+- [ ] `validation-report.md` visar inget P1 eller P2 och ingen `not judged`-region, eller säger att valideringen inte kördes
+- [ ] `plan.json`-stories som bygger en skärm listar wireframen eller mockupen bland sina `assetRefs`
+- [ ] Skärmbilder av det byggda UI:t jämfördes med wireframes: skillnader listade före domen, P1 och P2 åtgärdade och nya skärmbilder tagna
+
+> notes: Den vassaste kontrollen är den första. Läs sedan `page-inventory.md` mot PRD:n: en skärm i PRD:n utan rad är en odesignad yta längre fram i kedjan. Återanvändningskontrollen är mänsklig: fråga vilken befintlig komponent som täcker behovet innan en ny godtas. `assetRefs`-kontrollen är beviset för att designen nådde planen: öppna `plan.json`. Saknas de fick FIS-författaren aldrig se wireframen.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när skärmarna är designade och bygget stämmer
+
+Du har wireframes för varje skärm i scope och en visual-validation-rapport utan öppna P1 eller P2 för det byggda UI:t.
+
+**Dimensioneringskoll**
+- Ingen UI-yta: inget av det här körs
+- En dialog eller skärm: bara wireframes
+- Alla ytor i en produkt: ett designsystem först
+- Skärmar som ska godkännas i produktens utseende: mockups, efter designsystemet
+- Aldrig som en fas efter koden
+
+> notes: Stäng på dialen och logga raden: rätt, för mycket eller för lite. Ett designsystem för en dialog är UI-versionen av en ADR för ett stavfel. Det omvända felet är lika vanligt: ingen wireframe, sedan hittar agenten på det tomma tillståndet. Design hör hemma före koden, innan C2, inte efter den första storyn.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x2-ui-ux.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

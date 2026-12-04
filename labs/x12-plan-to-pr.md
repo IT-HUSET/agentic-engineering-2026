@@ -6,6 +6,8 @@
 
 **What you have at the end:** a PR for your own review, or a run record that says why the run stopped. C2 approval and the C4 review stay yours.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x12-plan-to-pr.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x12-plan-to-pr.html)
+
 ## When to pull it
 
 You have done X5 and X11, but still start implementation, review and delivery by hand. Start with one small plan run sequentially.

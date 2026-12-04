@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F3 – Decide · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F3 · Decide">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F3</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F3</p><h1>Decide<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> design (feature)<span class="sep">·</span><span class="k">AndThen</span> <code>decide</code>, <code>domain --mode glossary</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">F3</div><div class="mark-label">Foundation F3</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → `clarify` → **`decide`** → `plan` → `exec-plan` → `review` → `ship`
+
+The PRD says *what*. Before the plan, one consequential fork needs settling and one vocabulary needs fixing. Here the *how* gets decided once.
+
+> notes: Light `decide`. Input: the PRD from F2 in `<feature-dir>/`. Frame: still no code, not even the plan. One decision and one glossary first, because `plan` bakes both into the contract. Flag the sizing up front: this step is skippable on small work. The step comes after the day 1 talk on the architect role (D22): give one sentence of context if needed and move on, do not reteach. Playbook: PB §5 (architecture, ADRs, trade-offs).
+
+---
+
+## Principle: settle the fork and fix the words before the plan
+
+Go from PRD straight to plan and the agent picks a sharing model for you, mid-implementation. Two cheap moves prevent it:
+
+- **An ADR** for the fork – the *why* and the rejected alternatives, and a label: **one-way or two-way door**, costly or cheap to reverse
+- **A glossary** for the words – one canonical term per concept, the synonyms to avoid listed
+
+**Size-aware:** a renamed button has no fork and no new vocabulary, so this step is skipped there. A whole product with many parts wants more (X3).
+
+> notes: The core. Drift also lives in undecided design: if the sharing model is open when `plan` runs, the agent invents one and you find out in review. The door label is the idea from the day 1 talk on the architect role made practical: a one-way door (a data model that other code and data now depend on) deserves an ADR and a deliberate choice, a two-way door (cheap to change later) does not need the ceremony. One sentence to repeat: settle the fork and fix the words before the contract. Then hand the sizing back: a move for when the work earns it. Design is right-sized the same way: the feature size is `decide` plus `domain --mode glossary`, the product size is a Domain Map.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `decide`
+
+```bash
+/andthen:decide <feature-dir>/
+```
+
+Lists the PRD's open technical forks and **sorts each**: settled (cited), a requirement (back to `clarify`), binds beyond one story or costly to reverse (decided here), local to one story (left to `plan`).
+
+For the sharing model, ask for a **weighted comparison of three options**: ACL per list, workspace ownership, invite link.
+- The comparison **gates on criteria and weights** before it researches anything. **Change one** to what you believe
+- A floor option (do nothing, or extend what exists) is always in the set
+- Options the Proportionality facts do not carry are dropped or flagged
+
+Writes an **ADR** in `docs/adrs/` with a *Reversal* line (door type, what reversing takes), registered in `docs/DECISIONS.md`. No code changes.
+
+> notes: **Demo moment.** Run `decide` and stop at the **criteria-and-weights gate**: that pause is the reveal. A generic prompt jumps to an answer; `decide` makes you confirm the weighting first, because wrong weights mean a wrong recommendation. Every participant changes at least one weight or criterion before the research runs, and says afterwards whether it moved the recommendation (D37): the table only adds up what you put into it. Confirm, then show the ADR: the Reversal line and the rejected alternatives with reasons. `decide` labels the door itself in its first question, so ask the room whether they agree with its label for the sharing model: there is no single right label, the reasoning is the check (what would reversing cost once lists are shared and data exists). Expect four asks in all: the sorting, the weights, the recommendation after research (accept, refine or go deeper), then a playback of what was settled that asks, in the same question, whether the ADR goes in as Accepted or Proposed. Accepted fits, since the user just settled it. Where the host can draw an interactive visual in the chat, the weighted scores appear before the recommendation question with weights you can move, so the room sees whether a changed weight changes the winner; a weight you keep counts as a refine. If the sharing model is labelled a one-way door, a read-only `oracle` second opinion runs before the playback, and an objection the decision is kept over shows in the playback and in the ADR's Consequences. The research runs in subagents: participants write their prediction (which option wins under the confirmed weights, which criterion decides it), and you take the door question (D40). The floor option is always in the set, and can come as a fourth row beside the three. If the `Product` Non-Goals or the PRD's Out of Scope already rule out workspaces and links, `decide` can list them as rejected without scoring them; name all three options, as on the slide, to give them a chance of being compared (untested: they may still be flagged); if they are compared, the comparison confirms the PRD more than it decides. Close options on a two-way door skip the trade-off by design. A question only running code can answer goes to `spike` (X1). If other forks turn up, keep to the sharing model and leave story-local ones to `plan`.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `domain --mode glossary`
+
+```bash
+/andthen:domain --mode glossary "shared lists"
+```
+
+Reads the PRD, the ADR and the code, extracts the domain terms (things, actions, states, rules) and resolves them into **one canonical term per concept** with the synonyms to avoid. Overloaded words get their contexts. Writes `docs/UBIQUITOUS_LANGUAGE.md`, merging into curated terms.
+
+Expect rows for the sharing words: owner, recipient, share, role, viewer, and the ones the PRD defers, such as member and invite.
+
+`plan` reads this next: the glossary's Index entry says to read it before naming domain concepts.
+
+> notes: **Demo moment.** Run it, show one row: the recipient term with "collaborator" and "guest" under Avoid. The reveal is that it resolves synonyms against the real codebase and the PRD, not from a blank page. One fork, a handful of terms, no DDD seminar: this applies strategic DDD from the day 1 talk at the smallest useful size (D23). The mode asks nothing and prints no `Next` line. For shared lists the dogfood run found no overloaded term, so that table can be one sentence. Name deferred terms now (invite, editor) so the next slice does not rename the model. Without a Domain Map the glossary groups by theme; a Domain Map and contexts come with X3 and are never mandatory. Pitfall: a term nobody uses is clutter; keep what the PRD and ADR say, defer the rest explicitly. A glossary row is one sentence, not a spec.
+
+---
+
+## Verify: the ADR and the glossary
+
+A decision you cannot justify is not decided. A term nobody uses is not ubiquitous. Check that:
+- [ ] The **decision is clear**: one option, stated plainly
+- [ ] It is **justified**: weighted criteria, rejected alternatives and the floor option, not a bare preference
+- [ ] The **Reversal line** gives the door type *and* what reversing takes
+- [ ] The ADR is registered in `docs/DECISIONS.md` with the status you chose
+- [ ] Glossary terms are **crisp and canonical**, synonyms in Avoid
+- [ ] Both are ready for `plan` to inline: the chosen option as a line, the terms as its words
+
+> notes: Verify step, preview of F6: read the ADR and glossary critically before the plan consumes them. Catch a fork that is secretly two, or an overloaded term. Escalation: if the one decision turns out to be a tangle of subdomain boundaries, it is no ADR but a signal to size up to strategic design (X3). The Reversal line is the new check this term: a door label without the cost of reversing is decoration. End on the sizing question.
+
+---
+
+## Skill card: `decide` and `domain --mode glossary`
+
+| | `decide` | `domain --mode glossary` |
+|---|---|---|
+| **Purpose** | Settle a consequential technical fork and record why | Fix one canonical term per concept, synonyms to avoid |
+| **Reads** | The PRD, `Decisions`, `Architecture`, `Product` facts, the code | The PRD, the ADR, the code, `Product`, any existing glossary |
+| **Writes** | An ADR in `docs/adrs/`, a row in `docs/DECISIONS.md`, trade-off files in `docs/research/`, the ADR named on each PRD line that parked the fork | `docs/UBIQUITOUS_LANGUAGE.md`, merged into curated terms |
+| **Asks you** | Fork sorting, criteria and weights, accept or refine, ADR status | Nothing |
+| **Your call** | The weights and the door label: one-way or two-way | The canonical terms it picked, since nothing is asked first |
+| **Ends with** | One `Next (fresh session):` line, usually `plan` on the PRD directory | The output path |
+
+> notes: Use this card as the recap of F3: two skills, one fork settled and one vocabulary fixed. Stress the "Your call" row: wrong weights mean a wrong recommendation, and the glossary writes without a gate, so read its terms before `plan` inlines them. Checked against `plugin/skills/decide/SKILL.md` (with `references/trade-off.md` and `references/adr-template.md`) and `plugin/skills/domain/SKILL.md` (with `references/mode-glossary.md`) at AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F4 (Plan)
+
+You have a PRD, a justified decision and a fixed vocabulary. Next: **`plan`** turns them into a spec the agent can execute. The ADR's choice becomes one line in it, the glossary's terms become its words. The decision is made once, here.
+
+Wireframes (X2) and a spike for an empirical question (X1) are catalog items, pulled when a case needs them.
+
+> notes: One-line handoff. "What if the agent picks the wrong model?" is resolved here, before the contract exists: in F4 the Architecture Decision line is a pointer, not a debate, and the scenarios read in one vocabulary. Carry the same PRD, ADR and glossary into F4. Mention X1 and X2 only as pointers; the fuller decision and modelling exercise is X1, wireframes are X2. Lab: `labs/foundation.md`, section F3.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f3-decide.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

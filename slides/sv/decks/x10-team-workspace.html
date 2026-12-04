@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X10 – Teamets workspace · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X10 · Teamets workspace">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X10</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X10</p><h1>Teamets workspace<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> rama in → shippa, på teamets egen kunskap<span class="sep">·</span><span class="k">AndThen</span> <code>clarify</code>, <code>decide</code>, <code>plan</code>, <code>exec-plan</code>, <code>review --fix</code>, <code>ship</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X10</div><div class="mark-label">Katalog X10</div></div>
+
+
+## När du drar den här övningen
+
+Dra X10 när teamet arbetar i flera repon och agenten hela tiden frågar om det inget enskilt repo berättar:
+
+- **Var saker ligger** – vilket repo som äger vad, och var det är klonat
+- **Hur de körs** – varje repos testkommando
+- **Vad som gäller överallt** – en regel teamet har som inget repos `CLAUDE.md` bär
+- **Behövs** – två eller tre av era repon utpekade, åtkomst för alla, och klart besked om vad som får lämna arbetsgivarens nät
+
+> notes: Teamet plockar in den själv, den tilldelas aldrig (D17). Den bygger på X9: skillen och hookarna teamet skrev där är det pluginet bär. Ett team som hoppade över X9 kan använda exemplen i `labs/x9-harness-workshop/examples/`. PB §15 kallar harnesset ”a team asset, not a personal stash”. Förutsättningskollen kommer först: utan åtkomst till riktiga repon blir övningen en demo, inget bygge. Playbook: PB §13, PB §14, PB §15.
+
+---
+
+## Princip: pekare i git, kurerade av människor
+
+- **Pekare, inte kopior** – `AGENTS.md` namnger varje repo, dess sökväg och dess remote, och en katalogfil per repo anger ägare, stack och testkommando
+- **Bara det som avviker** – kontextfiler höjer i regel inte lösningsgraden och lägger på över 20 % kostnad. De hjälper med avvikande arbetssätt som agenten inte kan läsa sig till ur koden
+- **En människa bestämmer** – agenten tar fram fakta och gör utkast, en människa bestämmer varje rad och godkänner den i en PR
+- **Avgränsat** – teamets regler bor i `team-home`; varje repos egen fil gäller i det repots sessioner
+
+> notes: Siffrorna är Gloaguen m.fl., arXiv 2602.11988 (2026): kontextfiler, handskrivna eller genererade, höjer i regel inte lösningsgraden och lägger på över 20 % inferenskostnad, och de hjälper med avvikande arbetssätt. Strukturen följer Home Repo Pattern (aihero.dev): ett repo med pekare till ”other repos”, ungefär 20 repon i en fil, en fil per affärsområde vid ungefär 400. Håll `AGENTS.md` under 200 rader, och pröva varje rad mot PB §14 (”Where a learning goes”): en rad blir kvar bara när ingen sensor, inget arbetsflödessteg, ingen skill och inget dokument kunde bära den, och den har dykt upp tre gånger (fånga på tredje upprepningen).
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## loopen, på teamets kunskap
+
+personligt hem → `clarify` → `decide` → **`plan`** → `exec-plan` → `review --fix` → `ship`
+
+| Steg | Beslutar eller bygger |
+|---|---|
+| Personligt hem | Var och ens pekare till de egna repona, i en fil länkad som `~/work/CLAUDE.md`. Rader som flera hem delar går in i `clarify` |
+| `clarify` | Teamets workspace v1, med skede, skala och stående icke-mål |
+| `decide` | Hur skills, hooks och regler sprids (dörrtyp), och katalogformatet |
+| `plan` | S01 pekare och katalog, en färsk session hittar ett barnrepo. S02 ett plugin i en marketplace, installerat i ett barnrepo |
+| Pröva | Tre frågor i tre armar: `team-home`, ett personligt hem, inget av dem |
+
+> notes: Det personliga hemmet är steg 0, utan loop: agenten listar repona och gör ett utkast till tabellen, och var och en bestämmer raderna. När hemmen läggs sida vid sida får `clarify` sina första kandidater till regler, så teamet hittar inte på dem i intervjun. Strukturen är ett exempel: teamet bestämmer den i `decide`. AndThen lägger ADR:er i `docs/adrs/` som standard, så en `decisions/`-mapp kräver en rad i Project Document Index. Märk spridningsbeslutets dörrtyp: att byta när tio repon beror på det är dyrt. Pröva-steget jämför svaren och hur många filer agenten öppnade. Det avslöjande paret är `team-home` mot det personliga hemmet: teamregeln är det som skiljer dem. v2 (ett mallrepo, sessionsanteckningsflödet, den större mätningen) hör till casedagarna.
+
+---
+
+## Claude Codes fällor
+
+- **`--add-dir`** – laddar inte katalogens `CLAUDE.md` utan `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`, och aldrig dess `AGENTS.md`
+- **`AGENTS.md`** – läses direkt bara när ingen `CLAUDE.md`, `.claude/CLAUDE.md` eller `CLAUDE.local.md` finns i startkatalogen eller ovanför den
+- **Plugins** – en `CLAUDE.md` i pluginroten laddas inte, så reglerna går med `@`-import eller managed settings
+- **`SessionEnd`** – kan inte be Claude om något och har 1,5 s som standard, så en sessionsanteckning är en skill plus ett skript
+
+> notes: Varje fälla står i Claude Codes dokumentation (memory, plugins, hooks). Steg 0 stöter på `AGENTS.md`-fällan först: en personlig `~/work/CLAUDE.md` räknas som en `CLAUDE.md` ovanför varje barnrepo, så ett repo med bara `AGENTS.md` tappar filen tills det får en `CLAUDE.md` med `@AGENTS.md`. Regler sprids med `@`-import eller managed settings, skills och hooks med en plugin-marketplace. Ett plugin skulle kunna lägga in text via en `SessionStart`-hook (utdata begränsad till 10 000 tecken) eller en output style med `force-for-plugin`, som kör över användarens egen stil. Övningen undviker båda och håller reglerna i en fil som människor kan läsa och granska. En `plugin.json` utan `version` låter användarna följa era commits; sätt en och glöm att höja den, så får ingen de nya commitsen. Symlänkar i `~/.claude` fungerar bara för den som skapade dem.
+
+---
+
+## Verifiera: en färsk session, utan att leta
+
+- [ ] Var och ens hem laddas i ett barnrepo (`/context all`) och svarar på var ett annat repo ligger, utan att leta
+- [ ] En färsk session startad i `team-home` svarar på de tre frågorna utan att leta utanför `catalog/`: ingen Read, och ingen Bash `find`, `grep`, `rg`, `ls` eller `cat`
+- [ ] Pluginet är installerat i ett barnrepo: skillen körs, och en hook slår till
+- [ ] `AGENTS.md` är under 200 rader, och varje rad klarar provet i PB *Lär av felen*: inget annat kunde bära den, och den har dykt upp tre gånger
+- [ ] Varje ADR anger sin dörrtyp
+
+> notes: Facilitatorn ber om första punkten live. På macOS, Linux och WSL saknar Claude verktygen Grep och Glob som standard och söker via Bash, så sök- och listningsanrop i Bash räknas som att leta. En session som letar för att svara betyder att katalogen saknar det den behövde, och det är fyndet, inget misslyckande. Jämför med de två sessionerna startade utanför `team-home`, med och utan det personliga hemmet: skillnaderna är vad vart och ett gav.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när teamets kunskap har en adress
+
+En färsk session hittar vilket som helst av era repon, dess testkommando och reglerna som gäller över dem, och skillen och hookarna installeras i vilket repo som helst från en marketplace.
+
+**Dimensioneringskoll, två stegar**
+- Pekare: ett repo, dess egen `AGENTS.md` · en person över en handfull repon, ett personligt hem · ett team över dem, en fil med pekare i `team-home` · hundratals, en fil per affärsområde
+- Spridning: ett repo, dess `.claude/` · från det andra repot som behöver samma uppsättning, ett plugin i en marketplace · alla maskiner, managed settings
+
+> notes: Avsluta med dimensioneringen: ett team med ett repo ska inte bygga det här. Ett team under ungefär 30–50 ingenjörer som vill ha Backstage köper fel kostnadsform (kursens egen uppskattning, research/02 §3.5, inte en uppmätt siffra). Under casedagarna förs case-repot in i katalogen och installerar teamets plugin, och varje rad i friktionsloggen blir ett test av `team-home`: det agenten behövde fråga om saknas i katalogen. Labb: `labs/x10-team-workspace.md` i deltagarrepot.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x10-team-workspace.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

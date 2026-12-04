@@ -6,6 +6,8 @@
 
 **What you have at the end:** every story `done` with its proof, one merged branch per story under `--worktree`, a sandbox you have seen refuse a command, and the run's assumptions read by you. Teams that have done all of it can go on to [Going further](#going-further).
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x5-parallel-autonomy.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x5-parallel-autonomy.html)
+
 > **Skills:** `exec-plan --worktree`, `exec-plan --auto`, the four role agents from `init`, and AndThen's `permissions/` and `hooks/` examples · Your choice: this exercise is pulled after C3, never assigned.
 
 ## When to pull it

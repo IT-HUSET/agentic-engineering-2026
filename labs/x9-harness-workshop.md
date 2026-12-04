@@ -6,6 +6,8 @@
 
 **What you have at the end:** three things your team wants to remove or move, your own subagent and skill, and three hooks (a sensor, a guard and a gate), all committed. H6–H7 continue with a pull request against your team's harness.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x9-harness-workshop.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x9-harness-workshop.html)
+
 > **Skills:** subagent definitions, skills, hooks, `CLAUDE.md` and settings in Claude Code. AndThen is the object of study: its role agents, rules template, `hooks/` and skill guidelines · Claude Code only.
 
 ## When to pull it

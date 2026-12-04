@@ -6,6 +6,8 @@
 
 **What you have at the end:** a PR whose text carries the intent, outcomes, proof and door type, Learnings landed from the FIS observations, if needed a PR opened early with the plan kept on the branch, and issues you have triaged, with an agent brief on the ones that are ready.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x8-ship-backlog.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x8-ship-backlog.html)
+
 > **Skills:** `ship` (in depth), `tracker triage` · Playbook background: the guides *Write and split the task* and *Run the workflow as a team*.
 
 ## When to pull it

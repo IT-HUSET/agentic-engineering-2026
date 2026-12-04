@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F7 – Ship and hand off · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F7 · Ship and hand off">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F7</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F7</p><h1>Ship and hand off<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> ship and maintain<span class="sep">·</span><span class="k">AndThen</span> <code>ship</code>, <code>handoff</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">F7</div><div class="mark-label">Foundation F7</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → `clarify` → `decide` → `plan` → `exec-plan` → `review` → **`ship`**
+
+The change is built, proven and reviewed. It is still stuck in your session and your head. This step moves it out: a **pull request** for the reviewer, a **handoff** for the next session.
+
+> notes: Light `ship` and `handoff` on the loop strip. This is the last step of the foundation, and it closes the loop back toward `clarify`: the next piece of work starts from what this one left behind. Playbook: PB §6 (ship), PB §14 (reflect and learn). Sizing reminder for later: a one-sentence fix still ends in `ship`, it just has no plan bundle to land.
+
+---
+
+## Principle: what leaves the session must stand alone
+
+- **The pull request.** A reviewer decides whether to merge from its text alone: the intent, the outcomes, the proof for each, and whether the change is a one-way or two-way door.
+- **The handoff.** A fresh session resumes from one file: open questions, what was tried, what comes next, and pointers to the artifacts by path.
+
+Both are tested by someone who was **not there**.
+
+> notes: Two things outlive the session and neither can lean on the chat. `ship` usually deletes the plan bundle before the push and the review report is usually never committed, so the PR body is where intent and proof survive the branch. The handoff covers the other boundary, a session that has to end mid-work. The tests of both are the same idea: can a person or session that missed the conversation use it?
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `ship`
+
+```bash
+/andthen:ship <feature-dir>/plan.json
+```
+
+- **Checks open work first.** A plan that is not ready, or an open CRITICAL or HIGH finding, is named and asked about once.
+- Lands each trap from the FIS's `Implementation Observations` that passes its test as a `Learnings` bullet, creating `docs/LEARNINGS.md` on first use.
+- Writes the PR text from `verified.summary` and the review verdict.
+- Commits the Learnings and anything still uncommitted, then **asks once before it pushes**. For a ready plan the same question asks whether to delete the bundle.
+
+> notes: **Demo moment.** Run it, then stop at the question. The skill shows the base branch, the commits leaving, the PR title and the PR body, and waits for a yes: commits run unasked because the branch history keeps them, but a push and a pull request leave the machine, and the bundle's deletion waits for the same yes. A clone with no remote gets no push question, no base branch and no screenshot offer, only the question about the bundle. Read the PR body aloud: intent first, then outcomes, the proof taken from each story's `verified.summary`, and the door type. Then show the parts a reviewer reads closely: where to read closely, what stays open, the visible `## Decided without asking` table (choice, where it is recorded, what would change it) that carries what the runs decided once the FIS files are gone, and the fixed `## Ship summary` that ends the body, collapsed in `<details>` with the per-story detail. Its lens table reads PASS or FAIL per lens, with a `Remediated` column that says whether fixes landed after the verdict. F6's `review --fix` already committed its fixes, so `ship` commits the Learnings and, on a yes, the bundle's deletion. A reviewer should not have to scroll for the merge decision. Only if you are still on the remote's default branch does it first ask whether to start a feature branch (F1 already made `feat/shared-lists`). `--auto` is the consent: it pushes the branch and opens the pull request without the question (since AndThen 1.2), so nobody reads the body first. Do not use it in this lab. The push target is D11: each participant's own repo, created from the course template, so the pull request opens there. Printed commands are the fallback, and the instructor shows one real push. Source: `ship/SKILL.md`, `README.md` § ship.
+
+---
+
+## What stays and what goes
+
+`ship`'s one question before the push also asks whether to delete the plan bundle, and it recommends **delete**.
+
+| After the merge | Which files |
+|-----------------|-------------|
+| **Stays on `main`** | `PRODUCT.md`, `prd.md` (gains a `> **Shipped**:` line when the bundle is deleted), ADRs, the glossary, code and tests, `LEARNINGS.md` |
+| **Lived on the branch only** | `plan.json` and the FIS files: deleted on your yes, after their lessons moved to Learnings |
+| **Never left your machine** | review reports (gitignored), `.agent_temp/` |
+| **On GitHub** | the pull request, which carries intent and proof; your friction issues |
+
+**Two rules.** In this lab: **delete, then squash-merge**, AndThen's default. In case work: **answer keep**, the course's deliberate exception, because there the trail is the product.
+
+> notes: The first run of the course showed that participants did not know which files disappear and why, and that the lab's rule and the case rule were heard as one contradictory rule (D37). Walk the table row by row, then say the two rules as two. A plan governs one branch and goes stale when it merges, which is why deleting is the default. On a yes `ship` commits the deletion of `plan.json` and the FIS files before the push; say no to the push and nothing is deleted. Case work (D24): answer keep for the bundle and for the design folders (`docs/wireframes/<feature>/`, `docs/mockups/<feature>/`), and `plan.json` gets a `shipped` marker that `now-what` reads as a finished record. `init` git-ignores review reports (`*-andthen-*-review-*.md`) and `ship` does not commit them, so a case team deletes that line from `.gitignore` and commits the report itself. A case team that answers delete anyway merges with a merge commit, not a squash, so the commits that hold the bundle stay in `main`'s history. Source: `ship/SKILL.md` step 5 and `README.md` § ship. The question is part of the one ask before the push; a deletion, the `Shipped` stamp and the `shipped` marker happen only when the push goes ahead (or there is no remote, or `--auto`), and a declined push leaves the bundle untouched. Keeping is the course's recommendation for case work (D24), but it is an answer to `ship`'s own question, not a project setting. A kept ready bundle gets `shipped: {at, pr}`, which `now-what` treats as a shipped record, so it does not suggest `ship` again. `ship` does not commit the review report either way (its PR step says the report is usually never committed), which is why the `.gitignore` line goes and you commit the report by hand. A bundle file git does not track is left in place, because it has no copy in history.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `handoff`
+
+```bash
+/andthen:handoff "<what the next session focuses on>"
+```
+
+It triages what the session knows by how long it lives:
+
+| Fragment | Where it goes |
+|----------|---------------|
+| "Watch out for X" (a trap) | a `Learnings` bullet, written |
+| A settled choice, or a decision with real trade-offs | a `Decisions` line, or `decide`: **recommended**, never auto-written |
+| Open questions, things tried, next step | the handoff file itself |
+
+The file is `.agent_temp/handoff/handoff-<UTC-ts>.md`, and it points to artifacts **by path**.
+
+> notes: **Demo moment.** Run it after real work, show the triage, then open the file: Next session focus, Where we are, Open questions, Hypotheses and things tried, Pending durable writes, Recommended next skill (usually `now-what`), and an Index of PRD, `plan.json`, FIS, review reports and ADRs by path. It references, it does not re-paste. Secrets are redacted, but `.agent_temp/` is not private. If you answered delete, the plan bundle is gone from the tree after `ship`, so a handoff written then points at `prd.md`, the PR and Learnings. A handoff in the middle of case work still points at `plan.json` and the FIS. Source: `handoff/SKILL.md`.
+
+---
+
+## Verify: the handoff test
+
+Open a fresh session. Paste only:
+
+```text
+Resume from .agent_temp/handoff/handoff-<UTC-ts>.md
+```
+
+- [ ] It can say **what comes next and why**, naming the right files, without asking you anything but where your case repo is
+- [ ] Every other question it asks is a **gap**: log it as a row in the friction log
+- [ ] **Read the log back**: `gh issue list --label friction`, and route your two costliest rows with a `Route:` comment
+- [ ] The PR text states **intent, outcomes, proof per story and the door type**
+- [ ] Nothing was pushed before **you** said yes
+
+> notes: This is the handoff test, run for real. Alone: a fresh session on the same machine. In a team: `.agent_temp/` is git-ignored (`init`), so a teammate on another computer does not get the file through the repo. Share the handoff's content outside the repo, for example in an issue in the team's repo, and the next person starts a fresh session from that text. Whether this is enough is still unconfirmed (`course-design/BACKLOG.md`, item 5). The point is not whether the agent is clever, it is whether the handoff, the FIS and the rules file carry the work. One question is expected and is no friction row: where the case repo is, because the lab's handoff focus points there and the handoff cannot know it. Any other question the fresh session has to ask is a missing line somewhere, and the friction-log habit (PB §14) turns it into a fix to the harness. The friction log is GitHub issues labelled `friction` (D35), outside the working tree: anything in a working tree ends up in an agent's context. Close the foundation's log here (lab step 8): take two rows from the room and route them aloud, in this order: a test or check, the spec, a skill or hook, a document, a rules-file line. A row is closed only when its fix exists.
+
+---
+
+## Skill card: `ship` and `handoff`
+
+| | `ship` | `handoff` |
+|---|---|---|
+| **Purpose** | Get the change out as a PR that carries its intent and proof | Let a fresh session resume from one file |
+| **Reads** | `plan.json`, each FIS's Implementation Observations, `verified.summary`, the review report | The conversation, the Index's artifacts by path, your focus argument |
+| **Writes** | `Learnings` bullets, commits, the bundle deletion or `shipped` marker, the push and the PR | `.agent_temp/handoff/handoff-<UTC-ts>.md`, `Learnings` bullets |
+| **Asks you** | Ship anyway if work is open; one question for push, PR and bundle deletion | Nothing |
+| **Your call** | The PR body, shown in full: where to read closely, what was decided without asking | The `Decisions` lines and ADRs it only recommends, never writes |
+| **Ends with** | The PR URL, or its title, body and the commands still to run | `Resume from .agent_temp/handoff/handoff-<UTC-ts>.md` |
+
+> notes: Use this card as the recap of F7: what leaves the session must stand alone, in the PR and in the handoff file. Stress the "Your call" row: the yes to the push publishes the PR body, so read it in full, and the decisions `handoff` only recommends stay yours to record. Checked against `plugin/skills/ship/SKILL.md` (with `references/pr-section.md`) and `plugin/skills/handoff/SKILL.md` at AndThen v1.4.1.
+
+---
+
+## Where an issue tracker fits
+
+You ran the loop without a tracker, and that works. A tracker connects at three points:
+
+- **In** – give `clarify` or `plan` an issue URL instead of a sentence
+- **Out** – `tracker publish` projects the PRD and its plan into a parent issue and one child issue per story (X4)
+- **Backlog** – `tracker triage` labels incoming items and routes each to implementation or a human decision (X8)
+
+The files stay the source of truth. The tracker is a view of them.
+
+> notes: No exercise here: this slide answers the question from the first run of the course about where issue trackers belong (D37). The friction log already lives in the tracker, as issues. A team whose backlog lives in GitHub issues starts the next feature with `clarify <issue-url>`. Never publish live from the lab repo: X4 uses `--dry-run` first. Source: `tracker/SKILL.md`, `clarify/SKILL.md` and `plan/SKILL.md` § Input.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to case work
+
+You have run the loop once, on a feature we chose. Next you run it on a **case**: the same steps, with five gates and one idea. **The process is the product.**
+
+> notes: Close of the foundation. Confirm the teams of two to four (D16). The case start opens day 2 (D44): each team gets its brief, creates a new GitHub repo, frames the product and the MVP with `clarify`, decides the stack and scaffolds it, as `labs/case-work.md` describes. Next deck: case work. Participant lab for the foundation: `labs/foundation.md`, section F7.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f7-ship-handoff.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

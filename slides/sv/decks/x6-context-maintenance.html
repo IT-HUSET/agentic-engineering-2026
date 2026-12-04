@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X6 – Kontext, brownfield, förvaltning · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X6 · Kontext, brownfield, förvaltning">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X6</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X6</p><h1>Kontext, brownfield, förvaltning<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> förvalta<span class="sep">·</span><span class="k">AndThen</span> <code>describe --model</code>, <code>init</code>, <code>handoff</code>, <code>simplify-code</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X6</div><div class="mark-label">Katalog X6</div></div>
+
+
+## När du drar den här övningen
+
+`ship` → **`describe`** → `handoff` → `clarify`
+
+Dra X6 när caset eller de första stories visar något av det här:
+
+- **Brownfield** – caset startar från kod som agenten aldrig kartlagt, och den upptäcker arkitekturen på nytt varje session
+- **Kontextröta mellan dagar** – en färsk session behöver samma förklaring två gånger, eller en handoff räcker inte för att ta över
+- **Duplicering vid reflektion** – reflektionen mellan stories visar att samma kod har skrivits två gånger
+- **Ingångskontroll** – fråga en färsk session var besluten finns och hur man kör ett test. Ett felaktigt eller påhittat svar är triggern
+
+> notes: Dras av teamet, i slutet av dag 3 eller när triggern syns (D17). Brownfieldcase drabbas först: grundpasset körde `init` och `describe` en gång på `todo-app`, och det här går djupare. Lär inte ut kontextteori här. PB §10 och förberedelsepasset bär den. Grunderna i `ship` och `handoff` är F7 och upprepas inte: X6 är det som händer runt dem när ett repo används längre än en session. Dimensionering: ett engångsskript behöver inget av detta, ett repo du arbetar i under ett år behöver allt. Playbook: PB §10, PB §14.
+
+---
+
+## Princip: varje sorts kontext hör hemma på ett ställe
+
+| Det du vet | Hör hemma i | Skrivs av |
+|------------|--------|-----------|
+| En fälla: ”se upp med X” | `Learnings` | `triage`, `handoff`, `ship` |
+| Ett val med skäl | en ADR, indexerad i `Decisions` | `decide` (`ship` och `handoff` rekommenderar) |
+| Hur systemet är byggt | `Architecture`-prosa, plus `architecture-model.json` som committad projektion | `describe` |
+| Var sessionen stod | handoff-dokumentet under `.agent_temp/handoff/` | `handoff` |
+
+Markdown är källan, typade modeller är regenererade projektioner, och en modell som avviker från koden är föråldrad. Välj plats enligt tabellen i PB *Lär av felen*: en kontroll slår en regel, ett dokument slår en rad som alltid är inläst.
+
+> notes: Tabellen är tankemodellen för hela bildserien. `Learnings` och `Decisions` har en gräns: ”se upp med X” mot ”vi valde X framför Y för att”. Stegen i Learnings-mallen: koda det som en kontroll eller hook om du kan, sedan en Decisions-post, sedan en Learnings-rad, och harness-minne bara för personlig kontext. Kunskap som projektet ska bära hör aldrig hemma i minne per maskin. Fallgrop: att dumpa allt i den alltid inlästa instruktionsfilen. Den debiteras varje varv.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## återskapa kontext du aldrig skrev
+
+```bash
+/andthen:describe --model
+/andthen:describe --model-only      # refresh the model alone after the code moved
+/andthen:init                       # partial setup: adds what is missing, keeps the rest
+```
+
+- `describe` läser koden och skriver `Architecture`, `Key Dev Commands`, `requirements-discovered.md`, `decisions-discovered.md` och ett avsnitt `## Conventions`
+- `--model` lägger till `architecture-model.json` under `docs/models/`, stämplad med committen den beskriver (`-dirty` om trädet avviker)
+- Nytt innehåll mergas in i befintliga dokument, som aldrig skrivs över. Ett dokument med främmande rubriker får en `.discovered.md` bredvid sig
+- `init` erbjuder resten, en rad vardera: rollagenter, kritiska regler, `Product`, `Decisions`, `Learnings`, `Tech Debt`, filer per delprojekt
+
+> notes: **Demomoment.** Kör `describe --model` på det ärvda repot och öppna `requirements-discovered.md`: varje post har bevis (filsökvägar) och en konfidensnivå, och filen är stämplad ”Discovered – requires validation by team”. Inget är beslutat förrän en människa bekräftat, och `decisions-discovered.md` flyttas in i `Decisions` först då. Kontrast mot en lös ”förklara den här kodbasen”-prompt som anger gissningar som fakta. `plan`, `architecture` och `domain --mode contexts` läser modellen, och därför måste den stämma med HEAD. `init` skriver bara det som saknas och frågar ingenting i ett befintligt repo. Fallgrop: `init` lägger till saknade Index-poster men skriver aldrig om ditt befintliga Index.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">Med AndThen</p>
+
+## hindra att det ruttnar
+
+```bash
+/andthen:handoff "next: finish S03's migration"     # end of a day, from F7
+/andthen:simplify-code src/lists/                   # behavior-preserving, scoped
+```
+
+- **Handoff-underhåll** – avgränsade fällor landar i `Learnings`, strukturella val rekommenderas till `decide`, öppna frågor stannar i handoffen
+- **Learnings förblir korta** – en rad släpps in bara om modellen inte vet det, koden och git inte bär det och det överlever initiativet. Radera när en kontroll kodar det
+- **`simplify-code`** – baslinje först, förenklingar som strider mot FIS:ens icke-mål släpps, `exec-plan` kör den en gång per klar story (ett pass per batch med `--worktree`)
+- **Reflektion → ett område** – när en reflektion visar duplicering: namnge sökvägarna och kör `simplify-code` en gång på dem
+
+> notes: F7 lärde ut handoff och ship. Den här bilden är underhållet: trimma `Learnings` medan du lägger till, kontrollera att en rad inte redan finns i koden eller git-historiken, och flytta en rad till en lintregel eller ett test så fort du kan. Duplicering från reflektion är den billigaste `simplify-code`-triggern eftersom området redan är namngivet. Utan område faller den tillbaka på grenens diff, så namnge sökvägarna. En obevakad körning stannar om diffen inte hänger ihop. Fallgrop: att låta `simplify-code` vidga sig till en intilliggande modul. Det är en egen körning.
+
+---
+
+## Verifiera: är kontexten byggd med avsikt?
+
+- [ ] En färsk session anger var besluten och fällorna finns och vilket kommando som kör ett test, enbart ur Index
+- [ ] `architecture-model.json` har `meta.revision` lika med aktuell commit, utan `-dirty`
+- [ ] Varje upptäckt krav och beslut är bekräftat, omskrivet eller struket av en människa, och `decisions-discovered.md` är flyttad in i `Decisions`
+- [ ] Varje `Learnings`-rad klarar inträdesprovet, och ingen dubblerar en annan
+- [ ] Handoffen återupptas av en färsk session ensam, utan hjälp från förra chatten
+- [ ] `simplify-code` lämnade baslinjens kontroller gröna, och dess uppskjutna och avslagna poster är nedskrivna
+
+> notes: Upptäckt är inte beslutat: rutan gör `describe`s ärlighet till en gate. Handoff-rutan är F7:s överlämningstest igen, så knyt den till ett verkligt sessionsslut i stället för att köra den två gånger. För `Learnings`: be rummet radera en rad live. Folk proppar instruktionsfilen full för kontrollens skull, och en uppsvälld regelfil sänker följsamheten och höjer kostnaden. Hooken `context-hint` i AndThens `hooks/` är en Stop-hook som visar dig ett meddelande med sessionens storlek när den passerat en tröskel (standard 200 000 token), så att du startar en ny session efter en handoff innan den blivit sliten. I Claude Code går meddelandet direkt till dig, och modellen får ingen egen tur. Hooken är tyst i obevakade körningar och medan bakgrundsuppgifter pågår. Det är en hook, inte en vana.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när repot kan tas över kallt
+
+En färsk session hittar beslutsregistret, fällorna och testkommandot enbart ur Index, arkitekturmodellen stämmer med HEAD, och inget upptäckt behandlas som beslutat.
+
+**Dimensioneringskoll**
+- Ett engångsskript: inget från X6
+- En feature i ett repo du behåller: Index och slanka `Learnings`
+- Ett långlivat eller ärvt repo: `describe --model`, en `handoff` när en session blivit lång eller måste sluta mitt i arbetet, `simplify-code` per klar story
+
+> notes: Stäng på dimensioneringen. Dimensionera efter livslängd, inte antal rader. En friktionsrad pekar ut vad harnessen saknade (PB §14). Labb: `labs/x6-context-maintenance.md` i deltagarrepot. Loopen sluts här: det övningen lämnar efter sig är det nästa `clarify` utgår från.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x6-context-maintenance.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 – Orient and set up · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F1 · Orient and set up">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F1</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F1</p><h1>Orient and set up<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> frame (orient and set up)<span class="sep">·</span><span class="k">AndThen</span> <code>now-what</code>, <code>init</code>, <code>describe</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">F1</div><div class="mark-label">Foundation F1</div></div>
+
+
+## Where we are in the loop
+
+**`now-what`** → `clarify` → `decide` → `plan` → `exec-plan` → `review` → `ship`
+
+Today you take one feature, **shared lists** for `todo-app`, from a sentence to a pull request. This step gets the repo ready: a green baseline, a map the agent can read, and the idea that decides how much of the loop each piece of work needs.
+
+> notes: Frame the foundation (BLUEPRINT 3.3): the whole loop for one feature, run once, ending in a PR and a handoff. Everything after the foundation (the case work) reuses it, so teams repeat F1 on their case repo as part of C1. Promise: by the end of F1 the repo is set up and everyone can say how much structure a piece of work deserves. Playbook: PB §6 (the workflow), PB §10 (set the agent up to win).
+
+---
+
+## Warm-up: run the tests first
+
+- **Tests first** – `uv run pytest` in `todo-app/`. Green before any change is your baseline.
+- **One small change** – ask the agent for something safe, watch it gather, act, observe, repeat.
+- **Decide and explain** – say what it got right and what you would have done differently.
+
+Habits, not features. One more starts now: a **friction log**, one GitHub issue per row.
+
+> notes: Show the running app first, a short tour: lists have one owner and there is no sharing. Do not show the finished feature, because F2 depends on a fuzzy idea (D37). Then everyone creates the `friction` label and you log one row live with `gh issue create`: issues stay outside the working tree, and a row is closed when its fix exists (D35). Every step's Verify asks for a row or "none". Reflexes before tooling, no tool tour. The test run is the session-opening ritual: a healthy suite is what later lets a story count as done on a quoted check (C3). The small change (for example a docstring in `src/app/utils.py`) is only there to watch the loop; the point is the third habit, forming a view instead of rubber-stamping. Experienced developers: abbreviate. True beginners: the Gilded Rose kata works as a throwaway (BLUEPRINT 4). Pitfall: skipping the test run because the app looks fine.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## `now-what`, then `init`
+
+```bash
+/andthen:now-what
+/andthen:init
+```
+
+`now-what` **detects first, asks second**. It checks the instruction file Claude Code already loaded and the repo's state, names where you are, and prints one route. A repo with no Project Document Index is `setup: partial`, so the route is `init`.
+
+`init` asks no project questions in an existing repo. It writes the **Project Document Index** into the project's instruction file, `Key Dev Commands` (`fast` and `full` tiers, run-one-test) from the manifest, and the `.gitignore` entries. Its summary offers the rest; an offer you ignore writes nothing.
+
+> notes: **Demo moment, live.** Run `now-what` first on the participant repo. Show that it does not ask what you want: it prints state and route, then `Run it? (Y/n)`. Say yes, let `init` run, then open the instruction file and read the Index. The reveal: skills find inputs and outputs through that Index, so every later step knows where the PRD, the plan and the ADRs live. `init` preserves existing content; the repo's own `CLAUDE.md` stays, and `init` adds short Overview, Guidelines, Documentation Lookup Tools and Key Development Commands sections below it. `PRODUCT.md` and `ARCHITECTURE.md` get an Index entry. The two discovered files from the next slide do not, because the Index has no entry for them. In this app the fast and full test tiers are the same command. `init` offers `describe` only where no filled-in `ARCHITECTURE.md` exists, and a `Product` document only where `PRODUCT.md` is missing. Both are committed here, so neither offer appears; on the case repos in C1 the `describe` offer does. Pitfall: accepting every closing offer (role agents, critical rules) on Day 1; take them only if the facilitator says so.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## `describe`
+
+```bash
+/andthen:describe
+```
+
+Maps what the code **already is** and never changes it. Default output in `docs/`:
+- `ARCHITECTURE.md` and `KEY_DEVELOPMENT_COMMANDS.md`
+- `requirements-discovered.md` and `decisions-discovered.md`, each marked *Discovered – requires validation by team*
+
+Each discovered requirement carries **evidence** (file paths) and a **confidence** (High, Medium, Low). It is inference, not truth.
+
+> notes: **Demo moment.** The `describe` output ships committed in `todo-app/docs/` (D18): three files from a prepared run, `ARCHITECTURE.md`, `requirements-discovered.md` and `decisions-discovered.md`. The run launches parallel analysis subagents and is too heavy to run live for the whole room. Open `requirements-discovered.md` and read two rows: the evidence paths and the confidence column are the point, "discovery, not invention". Then rerun `describe` once as the instructor and show how an existing document is merged into, not overwritten. Since AndThen 1.4.1 the run closes on a `Next (fresh session):` line for `decide` on `decisions-discovered.md`, which records the discovered decisions you confirm in `DECISIONS.md`. Read the line aloud and do not run it: F3 runs `decide` on the PRD. Teams run both skills live on their own case repo in C1. Be exact: `describe` also appends a Conventions section to the instruction file, and `--model` adds a typed architecture model (X6). Pitfall: treating the discovered documents as a spec.
+
+---
+
+## Principle: right-sizing
+
+How much structure does this work deserve?
+
+| Work size | Path | Structure |
+|-----------|------|-----------|
+| One-sentence fix | `implement-fix "<request>"` → `ship` | Minimal. Unknown cause or broken build: `triage` first |
+| One real feature | [`clarify` →] `plan` → `exec-plan <FIS>` → `review --fix` → `ship` | One story: one FIS, a one-story `plan.json` |
+| Several features, MVP | [`clarify` →] `plan <dir>` → `exec-plan <FIS>` per story → `review --fix` → `ship` | Several stories, a FIS each. `plan` closes on the first ready story, and each story run names the next. `exec-plan <dir>` runs the plan in one go, `--worktree` runs independent stories in parallel |
+
+`--worktree` and `--auto` are switches, not sizes. **Design is right-sized the same way:** none for a typo, an ADR and a glossary for a feature, a Domain Map for a product.
+
+**Proportionality sizes the details within a size.** The `Product` document's facts (stage, scale, technical non-goals) size what skills propose. `clarify`, `decide`, `plan`, `architecture` and `domain` drop or flag what the facts do not carry.
+
+> notes: The organizing idea of the course (BLUEPRINT 2). Match the ceremony to the task: skip it for a typo, run the full path for an MVP, never vibe-code a payments flow. Right-sizing sets the process, Proportionality sizes what gets proposed. If the Proportionality facts are missing, the first of those skills you run asks for them once and records the answers in `docs/PRODUCT.md` (you will see this in F2). `plan` picks the feature size or the multi-feature size itself, and "as one story" overrides it. In F4 it picks, and the shared-lists MVP usually comes out as several stories (D42). Design is right-sized the same way: F3 is the feature size, a Domain Map is X3 and never mandatory. Every later step ends on a sizing check, and in the case work each team logs one line per piece of work: size, path, and afterwards right, too much or too little. Playbook: PB §6.
+
+---
+
+## Verify: ready to start
+
+Setup is done when:
+- [ ] `uv run pytest` is green on your checkout
+- [ ] The project's instruction file has a **Project Document Index** (`init` ran)
+- [ ] You read `requirements-discovered.md` and found a row with its evidence and confidence
+- [ ] You can size three requests: *rename a button*, *shared lists*, *a collaboration suite with invites, roles and notifications*
+- [ ] You can name the Proportionality facts and know where they get recorded
+
+> notes: Verify step. The gate is small on purpose: a green baseline, a map, and one sizing judgment. The sizing is the real check: rename a button is `implement-fix`, shared lists is one feature through `plan`, the suite is several stories. If someone's tests are red, fix that now, because C3 later quotes a green run. Facilitators: pair red laptops with green ones. The Proportionality facts are recorded at F2, so the answer here is "stage, scale, technical non-goals, in `docs/PRODUCT.md`".
+
+---
+
+## Skill card: `now-what`, `init` and `describe`
+
+| | `now-what` | `init` | `describe` |
+|---|---|---|---|
+| **Purpose** | Route you to the one skill that fits next | Write the instruction file and defaults the skills rely on | Document what a project already is, never changing its code |
+| **Reads** | Your request, `git ls-files`, the Index's artifact paths | Instruction file, `docs/`, the package manifest | The whole project; optional output directory and `--model` |
+| **Writes** | Nothing. A route can open with a feature branch | `CLAUDE.md` or `AGENTS.md` with the Index, `.gitignore` entries, `docs/KEY_DEVELOPMENT_COMMANDS.md` | `docs/ARCHITECTURE.md`, `KEY_DEVELOPMENT_COMMANDS.md`, `requirements-discovered.md`, `decisions-discovered.md`, `## Conventions` |
+| **Asks you** | At most two questions, then `Run it? (Y/n)` | Nothing in an existing repo, then optional offers (role agents, critical rules) | Nothing |
+| **Your call** | Accept the route only if it fits the work's size | Which closing offers to take. An ignored offer writes nothing | Output is inference with evidence and confidence: validate before relying on it |
+| **Ends with** | Workflow position, the route, `Run it? (Y/n)` | Summary of files created or changed, then offers | Each output path, then one `Next (fresh session):` line: `decide` on the discovered decisions |
+
+> notes: Use this card as the recap of F1: one column per skill, read the rows aloud and tie each to the demo the room just saw. Stress the "Your call" row: the route, the closing offers and the discovered requirements are what nobody should accept unread. Checked against `plugin/skills/now-what/SKILL.md`, `plugin/skills/init/SKILL.md` (with `references/partial-setup.md`) and `plugin/skills/describe/SKILL.md` (with `references/mode-codebase.md`) at AndThen 1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F2 (Clarify)
+
+The repo is mapped and green. Next: **`clarify`** turns one sentence, *"let people share their lists"*, into a PRD you can plan against. The `Product` document already names multi-user sharing as a non-goal: `clarify` will surface it, and contradicting it is your call.
+
+> notes: Hand the room the front door. `now-what` carries the soft-adoption message: take the amount of structure the work deserves, not the whole pipeline. It is also the bridge: F2 starts the single-feature loop on shared lists, carried through F6. Mention that the seeded non-goal is deliberate (BLUEPRINT 5): the old todo-app ruled sharing out, so F2 shows what happens when the user overrides a recorded non-goal. Lab: `labs/foundation.md`, section F1.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f1-orient-setup.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

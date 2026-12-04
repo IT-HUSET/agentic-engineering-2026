@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F3 – Besluta · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F3 · Besluta">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F3</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F3</p><h1>Besluta<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> design (feature)<span class="sep">·</span><span class="k">AndThen</span> <code>decide</code>, <code>domain --mode glossary</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">F3</div><div class="mark-label">Grundpass F3</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → `clarify` → **`decide`** → `plan` → `exec-plan` → `review` → `ship`
+
+PRD:n säger *vad*. Före planen måste du avgöra ett vägval med stora följder och fastställa ett ordförråd. Här avgör du *hur*, en gång för alla.
+
+> notes: Markera `decide`. Indata: PRD:n från F2 i `<feature-dir>/`. Ram: fortfarande ingen kod, inte ens planen. Ett beslut och en ordlista först, eftersom `plan` bakar in båda i kontraktet. Flagga dimensioneringen i förväg: steget går att hoppa över på litet arbete. Steget kommer efter inslaget om arkitektrollen på dag 1 (D22). Ge en mening kontext vid behov och gå vidare, gå inte igenom teorin igen. Playbook: PB §5 (arkitektur, ADR:er, avvägningar).
+
+---
+
+## Princip: avgör vägvalet och fastställ orden före planen
+
+Går du från PRD direkt till plan väljer agenten en delningsmodell åt dig, mitt i implementationen. Två billiga drag förebygger det:
+
+- **En ADR** för vägvalet – *varför* och de förkastade alternativen, plus en etikett: **envägs- eller tvåvägsdörr**, dyrt eller billigt att ändra
+- **En ordlista** för orden – en kanonisk term per begrepp, synonymer att undvika uppräknade
+
+**Dimensioneras efter arbetet:** ett omdöpt knappnamn har inget vägval och inget nytt ordförråd, så där hoppar du över steget. En hel produkt med många delar vill ha mer (X3).
+
+> notes: Kärnan. Glidning uppstår också i obeslutad design: är delningsmodellen öppen när `plan` körs hittar agenten på en, och du får veta det i granskningen. Dörretiketten gör idén ur dag 1-inslaget om arkitektrollen praktisk: en envägsdörr (en datamodell som annan kod och data nu beror på) förtjänar en ADR och ett medvetet val, en tvåvägsdörr (billig att ändra senare) behöver inte ceremonin. En mening att upprepa: avgör vägvalet och fastställ orden före kontraktet. Lämna sedan över till dimensioneringen: steget är ett drag för när arbetet förtjänar det. Designen dimensioneras på samma sätt: feature-nivån är `decide` plus `domain --mode glossary`, produktnivån är en Domain Map.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `decide`
+
+```bash
+/andthen:decide <feature-dir>/
+```
+
+Den listar PRD:ns öppna tekniska vägval och **sorterar vart och ett**: avgjort (citeras), ett krav (tillbaka till `clarify`), binder mer än en story eller dyrt att backa (avgörs här), lokalt för en story (lämnas till `plan`).
+
+För delningsmodellen: be om en **viktad jämförelse av tre alternativ**: ACL per lista, workspace-ägarskap, inbjudningslänk.
+- Jämförelsen **stannar vid kriterier och vikter** och undersöker inget förrän du har bekräftat dem. **Ändra en** till det du själv tror på
+- Ett nollalternativ (gör inget, eller bygg ut det som finns) ingår alltid
+- Alternativ som Proportionality-faktan inte bär stryks eller flaggas
+
+Den skriver en **ADR** i `docs/adrs/` med en *Reversal*-rad (dörrtyp, vad det kostar att backa) och registrerar den i `docs/DECISIONS.md`. Inga kodändringar.
+
+> notes: **Demomoment.** Kör `decide` och stanna vid **gaten för kriterier och vikter**: pausen är avslöjandet. En generisk prompt hoppar till ett svar. `decide` får dig att bekräfta viktningen först, eftersom fel vikter ger fel rekommendation. Varje deltagare ändrar minst en vikt eller ett kriterium innan researchen körs, och säger efteråt om det ändrade rekommendationen (D37): tabellen räknar bara ihop det du stoppar in. Bekräfta och visa sedan ADR:en: Reversal-raden och de förkastade alternativen med skäl. `decide` sätter själv dörretiketten i sin första fråga, så fråga rummet om de håller med om etiketten för delningsmodellen: det finns ingen enda rätt etikett, resonemanget är kontrollen (vad skulle det kosta att backa när listor delas och data finns). Räkna med fyra frågor: sorteringen, vikterna, rekommendationen efter researchen (acceptera, förfina eller gå djupare) och sist en uppspelning av det som avgjorts, där samma fråga tar upp om ADR:en ska in som Accepted eller Proposed. Accepted passar, eftersom användaren just avgjort den. Där värden kan rita en interaktiv visualisering i chatten visas de viktade poängen före rekommendationsfrågan, med vikter som går att flytta, så att rummet ser om en ändrad vikt byter vinnare. En vikt du behåller räknas som valet förfina. Märks delningsmodellen som envägsdörr, körs en skrivskyddad second opinion av `oracle` före uppspelningen, och står beslutet kvar trots en invändning syns invändningen i uppspelningen och under ADR:ens Consequences. Researchen körs i subagenter: deltagarna skriver sin förutsägelse (vilket alternativ vinner med de bekräftade vikterna, vilket kriterium avgör), och du tar dörrfrågan (D40). Nollalternativet ingår alltid och kan komma som en fjärde rad bredvid de tre. Utesluter Non-Goals i `Product` eller PRD:ns Out of Scope redan workspaces och länkar, kan `decide` lista dem som avvisade utan att poängsätta dem. Namnge alla tre alternativen, som på bilden, så har de en chans att jämföras (inte prövat: de kan ändå flaggas). Jämförs de, bekräftar jämförelsen PRD:n mer än den avgör. Vid likvärdiga alternativ på en tvåvägsdörr hoppar `decide` över avvägningen med flit. En fråga som bara körd kod kan besvara går till `spike` (X1). Dyker andra vägval upp, håll dig till delningsmodellen och lämna de som gäller en enda story till `plan`.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `domain --mode glossary`
+
+```bash
+/andthen:domain --mode glossary "shared lists"
+```
+
+Den läser PRD:n, ADR:en och koden, plockar ut domäntermerna (saker, handlingar, tillstånd, regler) och samlar dem i **en kanonisk term per begrepp**, med synonymerna att undvika. Överlastade ord får sina kontexter. Resultatet skrivs till `docs/UBIQUITOUS_LANGUAGE.md` och slås ihop med befintliga, handredigerade termer.
+
+Räkna med rader för delningsorden: owner, recipient, share, role, viewer, och de PRD:n skjuter upp, som member och invite.
+
+`plan` läser den härnäst: ordlistans rad i Indexet säger att den ska läsas innan domänbegrepp får namn.
+
+> notes: **Demomoment.** Kör den och visa en rad: mottagartermen med ”collaborator” och ”guest” under Avoid. Avslöjandet är att den reder ut synonymerna mot den riktiga kodbasen och PRD:n, inte från ett tomt blad. Ett vägval, en handfull termer, inget DDD-seminarium: det här tillämpar strategisk DDD ur dag 1-inslaget i minsta användbara storlek (D23). Läget frågar ingenting och skriver ut ingen `Next`-rad. För delade listor hittade dogfood-körningen inget ord med två betydelser, så den tabellen kan bli en mening. Namnge uppskjutna termer nu (invite, editor) så att nästa slice inte döper om modellen. Utan Domain Map grupperas ordlistan efter tema. En Domain Map och kontexter hör till X3 och är aldrig obligatoriska. Fallgrop: en term ingen använder är skräp. Behåll det PRD:n och ADR:en säger och skjut upp resten uttryckligen. En ordlisterad är en mening, inte en spec.
+
+---
+
+## Verifiera: ADR:en och ordlistan
+
+Ett beslut du inte kan motivera är inte avgjort. En term ingen använder är inte ubiquitous. Kontrollera att:
+- [ ] **Beslutet är tydligt**: ett alternativ, uttryckt rakt
+- [ ] Det är **motiverat**: viktade kriterier, förkastade alternativ och nollalternativet, inte bara en preferens
+- [ ] **Reversal-raden** anger dörrtypen *och* vad det kostar att backa
+- [ ] ADR:en är registrerad i `docs/DECISIONS.md` med den status du valde
+- [ ] Ordlistans termer är **precisa och kanoniska**, synonymer under Avoid
+- [ ] Båda är redo för `plan` att lägga in: det valda alternativet som en rad, termerna som dess ord
+
+> notes: Verifieringssteg, förhandstitt på F6: läs ADR:en och ordlistan kritiskt innan planen konsumerar dem. Fånga ett vägval som egentligen är två, eller en överlastad term. Eskalering: visar sig det ena beslutet vara en härva av subdomängränser är det ingen ADR utan en signal att dimensionera upp till strategisk design (X3). Reversal-raden är den nya kontrollen den här omgången: en dörretikett utan kostnaden för att backa är dekoration. Avsluta med dimensioneringsfrågan.
+
+---
+
+## Skillkort: `decide` och `domain --mode glossary`
+
+| | `decide` | `domain --mode glossary` |
+|---|---|---|
+| **Syfte** | Avgöra ett tekniskt vägval med stora följder och dokumentera varför | Fastställa en kanonisk term per begrepp, med synonymer att undvika |
+| **Läser** | PRD:n, `Decisions`, `Architecture`, `Product`-fakta, koden | PRD:n, ADR:en, koden, `Product`, en eventuell befintlig ordlista |
+| **Skriver** | En ADR i `docs/adrs/`, en rad i `docs/DECISIONS.md`, trade-off-filer i `docs/research/`, ADR:en nämnd på varje PRD-rad som parkerade vägvalet | `docs/UBIQUITOUS_LANGUAGE.md`, ihopslagen med handredigerade termer |
+| **Frågar dig** | Sortering av vägval, kriterier och vikter, godta eller förfina, ADR-status | Inget |
+| **Ditt avgörande** | Vikterna och dörretiketten: envägs eller tvåvägs | De kanoniska termer den valt, eftersom inget frågas först |
+| **Slutar med** | En `Next (fresh session):`-rad, oftast `plan` på PRD-katalogen | Utdatasökvägen |
+
+> notes: Använd kortet som repetition av F3: två skills, ett vägval avgjort och ett ordförråd fastställt. Betona raden ”Ditt avgörande”: fel vikter ger fel rekommendation, och ordlistan skrivs utan gate, så läs termerna innan `plan` för in dem. Kontrollerat mot `plugin/skills/decide/SKILL.md` (med `references/trade-off.md` och `references/adr-template.md`) och `plugin/skills/domain/SKILL.md` (med `references/mode-glossary.md`) i AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F4 (Planera)
+
+Du har en PRD, ett motiverat beslut och ett fastställt ordförråd. Härnäst gör **`plan`** dem till en spec som agenten kan exekvera. ADR:ens val blir en rad i den, ordlistans termer blir dess ord. Beslutet fattas en gång, här.
+
+Wireframes (X2) och en spike för en empirisk fråga (X1) är poster i övningskatalogen som du plockar när ett case behöver dem.
+
+> notes: Enradig överlämning. ”Tänk om agenten väljer fel modell?” löses här, innan kontraktet finns: i F4 är Architecture Decision-raden en pekare, inte en debatt, och scenarierna använder ett enda ordförråd. Ta med samma PRD, ADR och ordlista in i F4. Nämn X1 och X2 bara som pekare. Den fylligare besluts- och modelleringsövningen är X1, wireframes är X2. Labb: `labs/foundation.md`, avsnitt F3.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f3-decide.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

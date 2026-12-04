@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X3 – Strategisk design · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X3 · Strategisk design">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X3</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X3</p><h1>Strategisk design<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> designa (systemnivå)<span class="sep">·</span><span class="k">AndThen</span> <code>domain --mode event-storming</code>, <code>domain --mode subdomains,contexts</code>, <code>visualize</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">X3</div><div class="mark-label">Katalog X3</div></div>
+
+
+## När du plockar in den här övningen
+
+`clarify` → **`domain`** → `plan`
+
+Plocka in X3 när caset visar något av det här:
+
+- **Flera subdomäner** – PRD:n spänner över delar av verksamheten som betyder olika mycket (kärnprodukten, en stödjande feature, en standardvara)
+- **En suddig gräns** – ingen kan säga vilken modul som äger en regel, eller var en story slutar och nästa börjar
+- **En ny domän** – teamet kan inte lista flödets pivotala händelser, så de måste upptäckas först
+- **Hoppa över när** – det gäller ett bibliotek, ett CRUD-verktyg eller en enda feature med ett vägval. Det är X1
+
+> notes: Triggern är ett faktum: en PRD som nämner tre eller fler delar av verksamheten, en review eller `describe`-körning som visar en modul med två uppgifter, eller ett team som inte är överens om vad som händer mellan två händelser. `now-what` styr hit när en förfrågan hänger på verksamhetens delar och ingen Domain Map finns, och hoppar över steget för ett bibliotek eller ett CRUD-verktyg. En todo-app är en blygsam domän för detta. Säg det: delade listor är en läsbar övning, och det starkare underlaget är teamets domäntunga case. Playbook: PB §5.
+
+---
+
+## Princip: fråga först, skär sedan
+
+**Första frågan: förtjänar detta en Domain Map?**
+
+| Fråga | Om ja |
+|-------|-------|
+| Betyder delar av verksamheten olika mycket? | `subdomains` klassar core, supporting, generic |
+| Avgör en gräns vem som äger vad, eller var en story slutar? | `contexts` namnger bounded contexts och ett mönster för varje par som utbyter data |
+| Kan ingen i teamet lista de pivotala händelserna? | `event-storming` först |
+
+Tre nej: ingen karta. Domain Map är aldrig obligatorisk.
+
+> notes: Att avgöra om man ska modellera är en del av lektionen (D10). Därför besvarar teamet först frågan skriftligt och hänvisar till Proportionality-faktan (stadium, skala, icke-mål) i Product-dokumentet. `domain` utgår från dem och stryker eller flaggar klassningar som faktan inte bär. Teorin om core, supporting och generic, om bounded contexts och om de nio integrationsmönstren lärs inte ut här. Om ett inslag på dag 1 tar upp den är öppet (D22 a). PB §5 (Practice 01) namnger DDD-verktygen. De nio mönstren och uppdelningen core/supporting/generic finns i skillens rapportförklaring (`How to Read This Report`). Bilden tillämpar den bara. Kartan lönar sig ett steg längre fram: `plan` läser Domain Map för modul- och contextgränser, så stories följer domänens sömmar i stället för att styras av vem som tog filen först.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `domain --mode event-storming`
+
+```bash
+/andthen:domain --mode event-storming "collaboration on shared lists"
+```
+
+- **Du är domänexperten** – skillen ber dig bekräfta scope och nivå (Big Picture som standard, Design Level på ”aggregates”)
+- **Händelser i tidsordning, orange, preteritum** – ett oförklarat glapp är en fråga till dig. Ett obesvarat blir en lila **hotspot**, aldrig en gissning
+- **Pivotala händelser** – de som ändrar tempo, ägarskap eller en invariant. De är kandidater till subdomängränser
+- **Två artefakter** – en rapport under `reviews/` i Agent Temp-platsen, och en board i `docs/models/event-storms/<slug>.json`. En senare körning på samma scope återupptar boarden
+
+> notes: **Demomoment (det som måste sitta).** Kör den och stanna vid gaten för event harvest. En generisk ”designa min arkitektur”-prompt hoppar till ett diagram, men här måste du bekräfta tidslinjen först. Mata rummet med delade listors händelser och låt dem diskutera vilka som är pivotala: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Visa sedan en hotspot: ”kan en Viewer tilldelas en todo?” är ett krav ni hittat. Det går till `clarify`, inte in i en gissning. På ett brownfieldcase utgår du från observerat beteende och `describe`-utdata från C1. Big Picture slutar med subdomänkandidater och ett nästa steg: `--mode subdomains`.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `subdomains,contexts`, sedan `visualize`
+
+```bash
+/andthen:domain --mode subdomains,contexts "collaboration on shared lists"
+/andthen:visualize docs/DOMAIN-MAP.md
+```
+
+- **Du bekräftar två gånger** – klassningen innan den skrivs, contextlistan innan kartan registreras
+- **`docs/DOMAIN-MAP.md`** – Subdomains och Open Questions, sedan Bounded Contexts (ägda subdomäner, team) och Integration Patterns (ett namngivet mönster per kanal mellan contexts som utbyter data). Den listar inga termer: ordlistan innehåller varje term en gång
+- **Brownfield** – tabellerna Current och Target, och avvikelserna mellan dem
+- **Överlämningar** – en omstridd gräns till `architecture --mode decompose`, omstridda termer till `domain --mode glossary`
+- **`visualize`** – en fristående HTML-sida i `.agent_temp/visualize/DOMAIN-MAP.html`, en härledd kopia som blir inaktuell
+
+> notes: Klassningsgaten är det ögonblick som räknas. Om en förmåga särskiljer verksamheten vet bara teamet, och koden bär inte den kunskapen. En omstridd kärna (Task Management eller Sharing and Permissions) skrivs i Open Questions med båda sidor namngivna och tvingas inte fram. Sedan contexts: dimensionering, ett ägarteam eller ”to be determined” och ett namngivet mönster för varje par som utbyter data, en rad per kanal, inte en pil. Registrering kräver uttryckligt godkännande, eftersom en karta får organisatoriska följder. Under `--auto` registreras ingenting. `visualize` renderar sidan och tittar på den innan den lämnas över. Säg var den sparas och att den visar filens sökväg och revision så att en inaktuell vy syns. Gamla `CONTEXT-MAP.md` och `context-map.json` är borta: Domain Map ersätter dem, och en gammal Index-post som heter Context Map läses som Domain Map.
+
+---
+
+## Verifiera: kartan du kan agera på
+
+- [ ] **Första frågan besvarades skriftligt**: karta eller ingen karta, och varför
+- [ ] Varje subdomän har **en typ** och en motivering på en rad. En omstridd bedömning ligger i Open Questions
+- [ ] Varje context har sina ägda subdomäner, en ägare (eller ”to be determined”) och ett dimensioneringsskäl. Inget context som växt till ett God object
+- [ ] Varje par som utbyter data namnger **ett av de nio mönstren** per kanal, inte en pil. Brownfield: Current och Target, med avvikelserna mellan dem
+- [ ] Hotspots från stormen är noterade, ingen bortgissad
+- [ ] Registrerad i `docs/DOMAIN-MAP.md` först efter att **du** godkänt
+- [ ] Den renderade sidan visar vad kartan säger, inget tillagt
+
+> notes: Läs kartan innan `plan` läser den, det billigaste stället att fånga ett context som egentligen är två eller en ”core” som egentligen är generic. Ställ frågan om det namngivna mönstret högt för varje par som utbyter data: ”Conformist, ACL eller Customer/Supplier, och varför?” En karta av nakna pilar är den vanligaste falska stringensen: den ser ut som arkitektur. Öppna sidan från `visualize` bredvid Markdownfilen och kontrollera att ingen relation syns på sidan som inte finns i filen.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när teamet vet om det behöver en karta och har en vid behov
+
+Du kan peka på ett skriftligt svar på ”förtjänar detta en Domain Map?” och, om svaret är ja, på en registrerad `docs/DOMAIN-MAP.md` som `plan` kommer att läsa.
+
+**Dimensioneringskoll**
+- En feature, ett vägval: X1, ingen karta
+- Flera features med flera subdomäner: en Domain Map, om första frågan gav ja
+- En ny domän: event storming först
+- En omstridd gräns: `architecture --mode decompose`, inte hela domänen
+
+> notes: Stäng på dimensioneringen och logga raden. Att skära contexts för en feature är överarkitektur, så de flesta case besvarar första frågan med nej, och det är ett bra utfall av X3. Byggde teamet en karta är nästa steg `plan`, vars stories nu följer contexten. Kör `domain --mode glossary` igen så att ordlistan grupperas efter kartans bounded contexts.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x3-strategic-design.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

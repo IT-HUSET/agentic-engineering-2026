@@ -6,6 +6,8 @@
 
 **What you have at the end:** your story proofs graded *protects the behavior* or *does not*, a bug reproduced by a failing test and then fixed at its cause, and optionally `docs/TESTING-STRATEGY.md`.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x7-trust-tests.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x7-trust-tests.html)
+
 > **Skills:** `triage`, `testing` (`--mode prove-it`, `--mode strategy`) · Playbook background: the guide *Review and checks*.
 
 ## When to pull it

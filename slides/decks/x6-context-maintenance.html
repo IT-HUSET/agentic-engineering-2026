@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X6 – Context, brownfield, maintenance · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X6 · Context, brownfield, maintenance">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X6</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X6</p><h1>Context, brownfield, maintenance<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> maintain<span class="sep">·</span><span class="k">AndThen</span> <code>describe --model</code>, <code>init</code>, <code>handoff</code>, <code>simplify-code</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">X6</div><div class="mark-label">Catalog X6</div></div>
+
+
+## When to pull this
+
+`ship` → **`describe`** → `handoff` → `clarify`
+
+Pull X6 when the case or the first stories show one of these:
+
+- **Brownfield** – the case starts from code the agent has never mapped, and it rediscovers the architecture every session
+- **Context rot between days** – a fresh session needs the same explanation twice, or a handoff is not enough to pick the work up
+- **Duplication at reflection** – the reflection between stories shows the same code written twice
+- **Entry check** – ask a fresh session where decisions live and how to run one test. A wrong or invented answer is the trigger
+
+> notes: Pulled by the team, at the end of day 3 or when the trigger shows (D17). Brownfield cases hit this first: the foundation session ran `init` and `describe` once on `todo-app`, and this goes deeper. Do not teach context theory here: PB §10 and the prep session carry it. The `ship` and `handoff` basics are F7 and not repeated: X6 is what happens around them when a repo lives longer than one session. Sizing: a one-session script needs none of this, a repo you will live in for a year needs all of it. Playbook: PB §10, PB §14.
+
+---
+
+## Principle: every kind of context has one home
+
+| What you know | Its home | Written by |
+|---------------|----------|------------|
+| A trap: "watch out for X" | `Learnings` | `triage`, `handoff`, `ship` |
+| A choice with reasons | an ADR, indexed in `Decisions` | `decide` (`ship` and `handoff` recommend) |
+| How the system is built | `Architecture` prose, plus `architecture-model.json` as a committed projection | `describe` |
+| Where the session stood | the handoff document under `.agent_temp/handoff/` | `handoff` |
+
+Markdown is the source, typed models are regenerated projections, and a model that disagrees with the code is stale. Route by the table in PB *Learn from errors*: a check beats a rule, a document beats an always-on line.
+
+> notes: This table is the mental model for the whole slide set. `Learnings` and `Decisions` have a boundary: "watch out for X" versus "we chose X over Y because". The graduation ladder from the Learnings template: encode it as a check or hook if you can, then a Decisions entry, then a Learnings bullet, and harness memory only for personal context. Knowledge the project must carry never goes in per-machine memory. Pitfall: dumping everything into the always-loaded instruction file. It is billed every turn.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## recover context you never wrote
+
+```bash
+/andthen:describe --model
+/andthen:describe --model-only      # refresh the model alone after the code moved
+/andthen:init                       # partial setup: adds what is missing, keeps the rest
+```
+
+- `describe` reads the code and writes `Architecture`, `Key Dev Commands`, `requirements-discovered.md`, `decisions-discovered.md` and a `## Conventions` section
+- `--model` adds `architecture-model.json` under `docs/models/`, stamped with the commit it describes (`-dirty` if the tree differs)
+- Existing documents are merged into, never overwritten. A document with foreign headings gets a `.discovered.md` beside it
+- `init` offers the rest, one line each: role agents, critical rules, `Product`, `Decisions`, `Learnings`, `Tech Debt`, per-sub-project files
+
+> notes: **Demo moment.** Run `describe --model` on the inherited repo and open `requirements-discovered.md`: each entry has evidence (file paths) and a confidence, and the file is stamped "Discovered – requires validation by team". Nothing is decided until a person confirms it, and `decisions-discovered.md` is promoted into `Decisions` only then. Contrast with a loose "explain this codebase" prompt that states guesses as facts. `plan`, `architecture` and `domain --mode contexts` read the model, which is why it must match HEAD. `init` writes only what is missing and asks nothing in an existing repo. Pitfall: `init` appends missing Index entries but never rewrites the Index you have.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## keep it from rotting
+
+```bash
+/andthen:handoff "next: finish S03's migration"     # end of a day, from F7
+/andthen:simplify-code src/lists/                   # behavior-preserving, scoped
+```
+
+- **Handoff upkeep** – bounded traps land in `Learnings`, structural choices are recommended to `decide`, open questions stay in the handoff
+- **Learnings stay short** – a bullet is admitted only if the model does not know it, the code and git do not carry it, and it outlives the initiative. Delete once a check encodes it
+- **`simplify-code`** – baseline recorded first, cleanups that contradict the FIS's non-goals are dropped, `exec-plan` runs it once per done story (one pass per batch under `--worktree`)
+- **Reflection → one scope** – when a reflection shows duplication, name the paths and run it once on them
+
+> notes: F7 taught handoff and ship. This slide is the upkeep: trim `Learnings` as you append, check that a bullet is not already in the code or git history, and move a bullet to a lint rule or a test the moment you can. Duplication from reflection is the cheapest `simplify-code` trigger because the scope is already named. Without a scope it falls back to the branch diff, so name the paths. An unattended run stops if that diff is not cohesive. Pitfall: letting `simplify-code` widen into an adjacent module. That is a separate run.
+
+---
+
+## Verify: is the context actually engineered?
+
+- [ ] A fresh session names where decisions and traps live and the command that runs one test, from the Index alone
+- [ ] `architecture-model.json` carries `meta.revision` equal to the current commit, without `-dirty`
+- [ ] Every discovered requirement and decision was confirmed, rewritten or struck by a person, and `decisions-discovered.md` is promoted into `Decisions`
+- [ ] Each `Learnings` bullet passes the admission test, and none duplicates another
+- [ ] The handoff is resumed by a fresh session alone, with no help from the previous chat
+- [ ] `simplify-code` left the baseline checks green, and its deferred and dropped items are written down
+
+> notes: Discovered is not decided: that box is the honesty of `describe` turned into a gate. The handoff box is F7's handoff test again, so tie it to a real session end rather than running it twice. For `Learnings`, ask the room to delete one bullet live. People over-stuff the instruction file for control, and a bloated rules file lowers compliance and raises cost. The context-hint hook in AndThen's `hooks/` is a Stop hook that shows you a message with the session's size past a threshold (default 200,000 tokens), so you start a fresh session after a handoff before it goes stale. The model takes no turn on it (on Claude Code), and it stays silent in unattended runs and while background tasks run. It is a hook, not a habit.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the repo can be picked up cold
+
+A fresh session finds the decision record, the traps and the test command from the Index alone, the architecture model matches HEAD, and nothing discovered is treated as decided.
+
+**Sizing check**
+- A throwaway script: nothing from X6
+- A feature in a repo you keep: the Index and a lean `Learnings`
+- A long-lived or inherited repo: `describe --model`, a `handoff` whenever a session gets long or has to end mid-work, `simplify-code` per done story
+
+> notes: Close on the sizing. Size by lifespan, not by lines. One friction-log line names what the harness lacked (PB §14). Lab: `labs/x6-context-maintenance.md` in the participant repo. The loop closes here: what this exercise leaves behind is what the next `clarify` starts from.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x6-context-maintenance.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

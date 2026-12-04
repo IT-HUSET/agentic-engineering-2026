@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X1 – Besluta och modellera · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X1 · Besluta och modellera">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X1</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X1</p><h1>Besluta och modellera<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> designa<span class="sep">·</span><span class="k">AndThen</span> <code>decide</code>, <code>domain --mode glossary</code>, <code>spike</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X1</div><div class="mark-label">Katalog X1</div></div>
+
+
+## När du plockar in den här övningen
+
+`clarify` → **`decide`** → `plan`
+
+Plocka in X1 när PRD:n eller intervjuerna visar något av det här:
+
+- **Ett vägval** – ett tekniskt val som binder längre än en story eller är dyrt att ångra, och som fortfarande är öppet i PRD:n
+- **Två namn** – ett begrepp har två ord (”share” och ”grant”, ”member” och ”recipient”)
+- **En fråga bara kod kan svara på** – ”håller det vid 10 000 listor?” går inte att avgöra genom att läsa
+- **En föråldrad ordlista** – ordlistan från F3 stämmer inte längre med vad caset säger
+
+> notes: Triggern är ett faktum i teamets artefakter, inte en känsla: en öppen rad i PRD:ns Decisions Log, eller samma begrepp stavat på två sätt i intervjuanteckningarna. När något av det här finns i `plan.json` eller PRD:n kan facilitatorn tipsa teamet om X1 (D17). F3 körde redan `decide` och ordlistan en gång på delningsmodellen för delade listor. X1 börjar där F3 slutade: spike, tvåvägsdörrar, ordredigering. Utan vägval och utan synonym för samma begrepp blir det ingen X1.
+
+---
+
+## Princip: tre drag utöver F3
+
+F3 lärde ut sorteringen, en ADR och en första ordlista. X1 börjar där F3 slutade:
+
+- **Kör en spike på det obesvarbara** – en fråga som bara går att avgöra genom att köra kod blir en spike, inte en debatt. Verdictet är bevis, aldrig produkt
+- **Väg inte en tvåvägsdörr** – sorteringen märker den, nära alternativ är inte omstridda, så hoppa över den viktade trade-offen. Ett verkligt alternativ får ändå sin ADR. Ett bärande val utan alternativ får en Still Current-rad
+- **Redigera orden** – slå ihop ordlistan med caset: synonymkluster, Overloaded Terms, ta bort det ingen använder
+- **Grunderna stannar i F3** – sorteringen, den viktade trade-offen och ADR-formen lärs ut där, inte igen här
+
+> notes: Lär inte ut F3 igen. Teamet har sett sorteringen (avgjord, krav, bindande, lokal för en story), gaten för kriterier och vikter och ADR:n med nollalternativ och Reversal-rad. X1 lägger till de tre saker som F3 lämnade därhän. Den obesvarbara frågan: en debatt om polling håller vid 200 klienter tar aldrig slut. En spike avslutar den med en siffra. Tvåvägsdörren: de flesta vägval i ett riktigt case är billiga att ångra, och en viktad trade-off på nära alternativ är överarkitektur med en tabell runt. ADR:n skrivs ändå, tabellen inte. Vokabulären: F3 skrev en första ordlista på en slice. Ett case får termer snabbare än någon hinner läsa dem. Inslaget om arkitektrollen på dag 1 (D22) och F3 bär teorin. Playbook: PB §5.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `decide` skickar vidare till `spike`
+
+```bash
+/andthen:decide "how does a shared list refresh for the second user?"
+/andthen:spike "Does polling every 5 s keep the list endpoint under 100 ms at 200 open clients on SQLite?"
+```
+
+- **Vidareskickning** – `decide` skickar en fråga som bara går att avgöra genom att köra kod till `spike`, och tar Verdictet tillbaka som bevis
+- **Spiken** – körs i en egen worktree på `spike/<slug>`, mergas aldrig och slutar i ett Spike Verdict med en siffra eller den vägg spiken stötte på
+- **Inget verkligt alternativ** – ”SQLite förblir lagringen” är bärande men saknar konkurrent, så `docs/DECISIONS.md` får en Still Current-rad och ingen ADR
+- **Ett vägval med verkliga alternativ** – en ADR i `docs/adrs/`, i den form F3 lärde ut, med viktad trade-off bara när det är omstritt, som citerar Verdictet som bevis
+
+> notes: **Demomoment.** Ta ett vägval ur teamets egen PRD som ingen kan avgöra genom att läsa. Kör `decide` och låt den skicka frågan vidare. Pausen där den lämnar över till `spike` är det deltagarna ska se. Kör spiken. Den öppnar en egen worktree, så din checkout förblir orörd, och Verdictet måste innehålla en siffra eller en konkret vägg. Visa att grenen finns och inte är mergad. Spikekod är bevis, och den riktiga implementationen går via `plan`. Tillbaka i `decide`: Verdictet citeras i ADR:n, och ”SQLite förblir lagringen” får en Still Current-rad. Upprepa inte F3:s moment (sorteringen, vikt-gaten). Om teamet saknar vägval: använd delningsmodellens vägval från F3 (`solutions/f3-shared-lists-adr.md`), vars öppna fråga ”håller åtkomstuppslaget per request?” går att besvara med en spike.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `domain --mode glossary`
+
+```bash
+/andthen:domain --mode glossary "sharing"
+```
+
+- **Slå ihop, generera inte om** – den bygger ut `docs/UBIQUITOUS_LANGUAGE.md` från F3. En full omskrivning bara när du ber om den
+- **En term per begrepp** – synonymkluster får en kanonisk term och en Avoid-kolumn. Överlastade ord får kontextangivelser under Overloaded Terms
+- **Märkta ändringar** – tillägg får `(new)`, ändringar `(updated)`. Redigeringen består i att granska märkena
+- **Ordlista och inget annat** – en term får en rad när ett fel namn orsakar en defekt. En mening per rad
+
+> notes: F3 körde det här en gång på delningstermerna. X1 är redigeringspasset på caset: kör efter `clarify` och efter varje `decide`, läs sedan märkena. Visa ett kluster som slagits ihop: ”share”, ”grant” och ”permission” blir en kanonisk term med de två andra under Avoid. Ta sedan bort en rad ingen använder. Finns en Domain Map (X3) grupperas termerna efter bounded context och kolumnen Bounded Context fylls. Utan karta grupperas de efter subdomän eller tema. Fallgrop: en ordlista som återger mekanism. En rad som behöver mer än en mening är en spec i en cell, så peka i stället på dokumentet som äger saken.
+
+---
+
+## Verifiera: besluten och orden
+
+- [ ] Varje vägval är dokumenterat: en ADR i F3-formen, eller en Still Current-rad för ett bärande val utan verkligt alternativ
+- [ ] En fråga bara kod kan svara på har ett Spike Verdict med en siffra eller en konkret vägg, och dess gren är inte mergad
+- [ ] ADR:n citerar bevisen i Verdictet (gren och kommando), inte spikekoden
+- [ ] Krav som dök upp gick till PRD:n via `clarify`, inte in i en ADR
+- [ ] Ordlista: en kanonisk term per begrepp, Avoid ifylld, varje `(new)`- och `(updated)`-rad läst
+- [ ] Inget Avoid-ord kvar i PRD:n eller FIS-utkasten
+
+> notes: Läs artefakterna, inte chatten. Den vassaste kontrollen är den första: ett val utan verkligt alternativ som skrivits som ADR, eller ett vägval med verkliga alternativ som pressats in i en rad. Ett val som bara rör en story hör inte hemma i någondera: det går till `plan`s Preflight. Kolla också att ADR:n inte smugglar in ett krav. ”Användare kan återkalla per person” är beteende och hör hemma i PRD:n. ADR:n säger hur modellen stöder det. Sista punkten är den som lönar sig: vokabulären måste nå dokumenten `plan` läser, annars spelade den ingen roll.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när caset har avgjorda vägval och ord
+
+Du kan peka på en ADR eller en Still Current-rad för varje vägval som binder, och på en ordlista som stämmer med PRD:n.
+
+**Dimensioneringskoll**
+- Ett vägval som binder längre än en story: en ADR
+- Nära alternativ bakom en tvåvägsdörr: en ADR, ingen viktad analys
+- Inget verkligt alternativ: en Still Current-rad
+- Bara en story berörs: `plan`s Preflight
+- Ett stavfel, ett namnbyte, en copy-fix: ingenting ur X1
+- Många contexts och gränser i spel: klättra till X3
+
+> notes: Stäng på dimensioneringen. Fråga teamet: förtjänade X1 sin plats här (rätt, för mycket, för lite)? ”För mycket” är vanligt: en ADR för ett val som bara rör en story. Ett vägval som visar sig vara flera contexts med omstridd ägare är ingen ADR utan signalen för X3. Vidare: tillbaka in i caseloopen med `plan`, som läser ADR:n och ordlistan som indata.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x1-decide-model.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

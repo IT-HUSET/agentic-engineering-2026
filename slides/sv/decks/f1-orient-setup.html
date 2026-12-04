@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 – Orientera och sätta upp · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F1 · Orientera och sätta upp">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F1</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F1</p><h1>Orientera och sätta upp<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> rama in (orientera och sätta upp)<span class="sep">·</span><span class="k">AndThen</span> <code>now-what</code>, <code>init</code>, <code>describe</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">F1</div><div class="mark-label">Grundpass F1</div></div>
+
+
+## Var vi är i loopen
+
+**`now-what`** → `clarify` → `decide` → `plan` → `exec-plan` → `review` → `ship`
+
+I dag tar du en feature, **delade listor** i `todo-app`, från en mening till en pull request. Det här steget gör repot redo: en grön baslinje, en karta som agenten kan läsa och idén som avgör hur mycket av loopen varje arbete behöver.
+
+> notes: Rama in grundpasset (BLUEPRINT 3.3): hela loopen för en feature, körd en gång, med PR och handoff som slut. Casearbetet efteråt bygger på den, så teamen upprepar F1 på sitt case-repo som en del av C1. Löfte: efter F1 är repot uppsatt och alla kan säga hur mycket struktur ett arbete förtjänar. Playbook: PB §6 (arbetsflödet), PB §10 (sätt upp agenten för att vinna).
+
+---
+
+## Uppvärmning: kör testerna först
+
+- **Tester först** – `uv run pytest` i `todo-app/`. Grönt före varje ändring är din baslinje.
+- **En liten ändring** – be agenten om något ofarligt och se den samla in, agera, observera, upprepa.
+- **Bedöm och förklara** – säg vad den gjorde rätt och vad du hade gjort annorlunda.
+
+Vanor, inte funktioner. Nu börjar en vana till: en **friktionslogg**, en GitHub-issue per rad.
+
+> notes: Starta appen och visa den först, en kort rundtur: en lista har en enda ägare och delning finns inte. Visa inte den färdiga featuren, eftersom F2 bygger på en luddig idé (D37). Sedan skapar alla etiketten `friction` och du loggar en rad live med `gh issue create`: issues ligger utanför arbetsträdet, och en rad stängs när åtgärden finns (D35). Verifiera-bilden i varje steg frågar efter en rad eller ”ingen”. Reflexer före verktyg, ingen verktygsrundtur. Testkörningen är sessionens öppningsritual: en grön svit är det som senare låter en story räknas som klar på en citerad kontroll (C3). Den lilla ändringen (till exempel en docstring i `src/app/utils.py`) finns bara för att visa loopen. Poängen är den tredje vanan, att bilda sig en uppfattning i stället för att godkänna blint. Erfarna utvecklare: korta ner. Absoluta nybörjare: Gilded Rose-katan fungerar som engångsövning (BLUEPRINT 4). Fallgrop: att hoppa över testkörningen eftersom appen ser ut att fungera.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `now-what`, sedan `init`
+
+```bash
+/andthen:now-what
+/andthen:init
+```
+
+`now-what` **detekterar först och frågar sedan**. Den kontrollerar repots tillstånd och instruktionsfilen som Claude Code redan har laddat, säger var du står och skriver ut en väg. Ett repo utan Project Document Index är `setup: partial`, så vägen är `init`.
+
+`init` ställer inga projektfrågor i ett befintligt repo. Den skriver **Project Document Index** i projektets instruktionsfil, `Key Dev Commands` (nivåerna `fast` och `full` samt kommandot för att köra ett enskilt test) ur manifestet och `.gitignore`-raderna. Sammanfattningen erbjuder resten, och ett erbjudande du ignorerar skriver ingenting.
+
+> notes: **Demomoment, live.** Kör `now-what` först i deltagarrepot. Visa att den inte frågar vad du vill: den skriver ut tillstånd och väg, sedan `Run it? (Y/n)`. Svara ja, låt `init` köra, öppna instruktionsfilen och läs Indexet. Avslöjandet: skills hittar sina indata och utdata via Indexet, så varje senare steg vet var PRD:n, planen och ADR:erna ligger. `init` bevarar befintligt innehåll, så repots egen `CLAUDE.md` finns kvar, och `init` lägger till korta avsnitt för Overview, Guidelines, Documentation Lookup Tools och Key Development Commands under den. `PRODUCT.md` och `ARCHITECTURE.md` får en rad i Indexet. De två discovered-filerna från nästa bild får ingen, eftersom Indexet saknar en rad för dem. I den här appen är den snabba och den fulla testnivån samma kommando. `init` erbjuder `describe` bara där det inte finns någon ifylld `ARCHITECTURE.md`, och ett `Product`-dokument bara där `PRODUCT.md` saknas. Båda ligger committade här, så inget av erbjudandena kommer. På case-repona i C1 kommer `describe`-erbjudandet. Fallgrop: att tacka ja till varje avslutande erbjudande (rollagenter, kritiska regler) på Dag 1. Ta dem bara om facilitatorn säger det.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `describe`
+
+```bash
+/andthen:describe
+```
+
+Den kartlägger vad koden **redan är** och ändrar den aldrig. Standardutdata i `docs/`:
+- `ARCHITECTURE.md` och `KEY_DEVELOPMENT_COMMANDS.md`
+- `requirements-discovered.md` och `decisions-discovered.md`, båda märkta *Discovered – requires validation by team*
+
+Varje upptäckt krav har **bevis** (filsökvägar) och **konfidens** (High, Medium, Low). Det är slutledning, inte sanning.
+
+> notes: **Demomoment.** `describe`-utdatan levereras committad i `todo-app/docs/` (D18): tre filer från en förberedd körning, `ARCHITECTURE.md`, `requirements-discovered.md` och `decisions-discovered.md`. Körningen startar parallella analysagenter och är för tung att köra live för hela rummet. Öppna `requirements-discovered.md` och läs två rader: bevissökvägarna och konfidenskolumnen är poängen, ”discovery, not invention”. Kör sedan `describe` en gång som kursledare och visa hur ett befintligt dokument slås ihop med det nya i stället för att skrivas över. Sedan AndThen 1.4.1 slutar körningen på en `Next (fresh session):`-rad för `decide` på `decisions-discovered.md`, som för in de upptäckta beslut du bekräftar i `DECISIONS.md`. Läs raden högt och kör den inte: F3 kör `decide` på PRD:n. Teamen kör båda skills live på sitt eget case-repo i C1. Var exakt: `describe` lägger också till ett Conventions-avsnitt i instruktionsfilen, och `--model` lägger till en typad arkitekturmodell (X6). Fallgrop: att behandla de upptäckta dokumenten som en spec.
+
+---
+
+## Princip: rätt dimensionering
+
+Hur mycket struktur förtjänar det här arbetet?
+
+| Arbetets storlek | Väg | Struktur |
+|------------------|-----|----------|
+| Fix på en mening | `implement-fix "<request>"` → `ship` | Minimal. Okänd orsak eller trasigt bygge: `triage` först |
+| En riktig feature | [`clarify` →] `plan` → `exec-plan <FIS>` → `review --fix` → `ship` | En story: en FIS, en enstory-`plan.json` |
+| Flera features, MVP | [`clarify` →] `plan <dir>` → `exec-plan <FIS>` per story → `review --fix` → `ship` | Flera stories, FIS per story. `plan` avslutar med första körklara storyn, och varje storykörning pekar ut nästa. `exec-plan <dir>` kör planen i ett svep, `--worktree` kör oberoende stories parallellt |
+
+`--worktree` och `--auto` är växlar, inte nivåer. **Designen dimensioneras på samma sätt:** ingen för ett stavfel, en ADR och en ordlista för en feature, en Domain Map för en produkt.
+
+**Proportionality dimensionerar detaljerna inom en nivå.** `Product`-dokumentets fakta (stadium, skala, tekniska icke-mål) dimensionerar vad skills föreslår. `clarify`, `decide`, `plan`, `architecture` och `domain` stryker eller flaggar det faktan inte bär.
+
+> notes: Kursens organiserande idé (BLUEPRINT 2). Anpassa ceremonin efter uppgiften: hoppa över den för ett stavfel, kör hela vägen för en MVP, vibe-koda aldrig ett betalflöde. Dimensioneringen avgör processen, Proportionality avgör vad som föreslås. Saknas Proportionality-faktan frågar den av dessa skills som du kör först en gång och skriver ner svaren i `docs/PRODUCT.md` (det syns i F2). `plan` väljer själv nivå två eller tre, och ”as one story” åsidosätter det. I F4 väljer den, och MVP:n för delade listor blir vanligen flera stories (D42). Designen dimensioneras på samma sätt: F3 är feature-nivån, en Domain Map är X3 och aldrig obligatorisk. Varje senare steg slutar med en dimensioneringskoll, och i casearbetet loggar varje team en rad per arbete: storlek, väg och, i efterhand, om det blev rätt, för mycket eller för lite. Playbook: PB §6.
+
+---
+
+## Verifiera: redo att börja
+
+Setup är klar när:
+- [ ] `uv run pytest` är grönt på din utcheckning
+- [ ] Projektets instruktionsfil har ett **Project Document Index** (`init` har körts)
+- [ ] Du har läst `requirements-discovered.md` och hittat en rad med bevis och konfidens
+- [ ] Du kan dimensionera tre förfrågningar: *byt namn på en knapp*, *delade listor*, *en samarbetssvit med inbjudningar, roller och notiser*
+- [ ] Du kan nämna Proportionality-faktan och vet var den skrivs
+
+> notes: Verifieringssteget. Gaten är liten med flit: en grön baslinje, en karta och ett dimensioneringsomdöme. Dimensioneringen är den riktiga kontrollen: namnbyte på en knapp är `implement-fix`, delade listor är en feature genom `plan`, sviten är flera stories. Är någons tester röda, ordna det nu, eftersom C3 senare citerar en grön körning. Facilitatorer: para ihop deltagare med röda tester med deltagare med gröna. Proportionality-faktan skrivs i F2, så svaret här är ”stadium, skala, tekniska icke-mål, i `docs/PRODUCT.md`”.
+
+---
+
+## Skillkort: `now-what`, `init` och `describe`
+
+| | `now-what` | `init` | `describe` |
+|---|---|---|---|
+| **Syfte** | Leda dig till den skill som passar härnäst | Skriva instruktionsfilen och de standardvärden skillsen bygger på | Dokumentera vad ett projekt redan är, utan att ändra koden |
+| **Läser** | Din förfrågan, `git ls-files`, sökvägarna till artefakterna i Index | Instruktionsfilen, `docs/`, paketmanifestet | Hela projektet; valfri utdatakatalog och `--model` |
+| **Skriver** | Inget. En väg kan börja med en feature-gren | `CLAUDE.md` eller `AGENTS.md` med Index, poster i `.gitignore`, `docs/KEY_DEVELOPMENT_COMMANDS.md` | `docs/ARCHITECTURE.md`, `KEY_DEVELOPMENT_COMMANDS.md`, `requirements-discovered.md`, `decisions-discovered.md`, `## Conventions` |
+| **Frågar dig** | Högst två frågor, sedan `Run it? (Y/n)` | Inget i ett befintligt repo, sedan valfria erbjudanden (rollagenter, critical rules) | Inget |
+| **Ditt avgörande** | Godta vägen bara om den passar arbetets storlek | Vilka avslutande erbjudanden du antar. Ett ignorerat erbjudande skriver inget | Utdata är slutsatser med belägg och konfidens: validera innan du litar på dem |
+| **Slutar med** | Arbetsflödets läge, vägen, `Run it? (Y/n)` | Sammanfattning av skapade eller ändrade filer, sedan erbjudanden | Varje utdatasökväg, sedan en `Next (fresh session):`-rad: `decide` på de upptäckta besluten |
+
+> notes: Använd kortet som repetition av F1: en kolumn per skill, läs raderna högt och knyt var och en till demon som rummet nyss såg. Betona raden ”Ditt avgörande”: vägen, de avslutande erbjudandena och de upptäckta kraven är det ingen ska godta oläst. Kontrollerat mot `plugin/skills/now-what/SKILL.md`, `plugin/skills/init/SKILL.md` (med `references/partial-setup.md`) och `plugin/skills/describe/SKILL.md` (med `references/mode-codebase.md`) i AndThen 1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F2 (Förtydliga)
+
+Repot är kartlagt och grönt. Härnäst gör **`clarify`** en mening, *”let people share their lists”*, till en PRD du kan planera mot. `Product`-dokumentet anger redan fleranvändardelning som icke-mål: `clarify` lyfter det, och det blir ditt val att säga emot.
+
+> notes: Visa rummet ingången. `now-what` bär budskapet om mjuk introduktion: ta den struktur arbetet förtjänar, inte hela kedjan. Den är också bryggan: F2 startar enfeature-loopen på delade listor, som förs genom F6. Nämn att det seedade icke-målet är med flit (BLUEPRINT 5): den gamla todo-appen uteslöt delning, så F2 visar vad som händer när användaren säger emot ett nedskrivet icke-mål. Labb: `labs/foundation.md`, avsnitt F1.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f1-orient-setup.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

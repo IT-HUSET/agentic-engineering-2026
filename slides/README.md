@@ -1,11 +1,29 @@
 # Slides
 
-The course decks you need during the case work, rendered as HTML and published on the course site:
+The course decks for the foundation (F1–F7), the case work and the catalog exercises (X1–X13), rendered as HTML and published on the course site. Each deck has speaker notes: press **S** for the speaker view.
 
-| Deck | English | Svenska |
-|------|---------|---------|
-| Case work | [case-work.html](https://it-huset.github.io/agentic-engineering-2026/slides/decks/case-work.html) | [case-work.html](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/case-work.html) |
-
-How to start the case: [`labs/case-work.md`](../labs/case-work.md).
+| Deck | English | Svenska | Lab |
+|------|---------|---------|-----|
+| F1 – Orient and set up | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f1-orient-setup.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f1-orient-setup.html) | [`labs/foundation.md`](../labs/foundation.md#f1--orientation-and-set-up) |
+| F2 – Clarify | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f2-clarify.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f2-clarify.html) | [`labs/foundation.md`](../labs/foundation.md#f2--clarify) |
+| F3 – Decide | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f3-decide.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f3-decide.html) | [`labs/foundation.md`](../labs/foundation.md#f3--decide) |
+| F4 – Plan | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f4-plan.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f4-plan.html) | [`labs/foundation.md`](../labs/foundation.md#f4--plan) |
+| F5 – Implement | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f5-implement.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f5-implement.html) | [`labs/foundation.md`](../labs/foundation.md#f5--implement) |
+| F6 – Verify and review | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f6-verify-review.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f6-verify-review.html) | [`labs/foundation.md`](../labs/foundation.md#f6--verify-and-review) |
+| F7 – Ship and hand off | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/f7-ship-handoff.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f7-ship-handoff.html) | [`labs/foundation.md`](../labs/foundation.md#f7--ship-and-hand-off) |
+| Case work | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/case-work.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/case-work.html) | [`labs/case-work.md`](../labs/case-work.md) |
+| X1 – Decide and model | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x1-decide-model.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x1-decide-model.html) | [`labs/x1-decide-model.md`](../labs/x1-decide-model.md) |
+| X2 – UI/UX | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x2-ui-ux.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x2-ui-ux.html) | [`labs/x2-ui-ux.md`](../labs/x2-ui-ux.md) |
+| X3 – Strategic design | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x3-strategic-design.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x3-strategic-design.html) | [`labs/x3-strategic-design.md`](../labs/x3-strategic-design.md) |
+| X4 – Show and publish the plan | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x4-show-plan.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x4-show-plan.html) | [`labs/x4-show-plan.md`](../labs/x4-show-plan.md) |
+| X5 – Parallelize, run unattended | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x5-parallel-autonomy.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x5-parallel-autonomy.html) | [`labs/x5-parallel-autonomy.md`](../labs/x5-parallel-autonomy.md) |
+| X6 – Context, brownfield, maintenance | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x6-context-maintenance.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x6-context-maintenance.html) | [`labs/x6-context-maintenance.md`](../labs/x6-context-maintenance.md) |
+| X7 – Trust the tests | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x7-trust-tests.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x7-trust-tests.html) | [`labs/x7-trust-tests.md`](../labs/x7-trust-tests.md) |
+| X8 – Ship in depth, backlog in | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x8-ship-backlog.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x8-ship-backlog.html) | [`labs/x8-ship-backlog.md`](../labs/x8-ship-backlog.md) |
+| X9 – Harness workshop | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x9-harness-workshop.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x9-harness-workshop.html) | [`labs/x9-harness-workshop.md`](../labs/x9-harness-workshop.md) |
+| X10 – Team workspace | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x10-team-workspace.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x10-team-workspace.html) | [`labs/x10-team-workspace.md`](../labs/x10-team-workspace.md) |
+| X11 – Remote agent environment | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x11-remote-environment.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x11-remote-environment.html) | [`labs/x11-remote-environment.md`](../labs/x11-remote-environment.md) |
+| X12 – From pushed plan to PR | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x12-plan-to-pr.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x12-plan-to-pr.html) | [`labs/x12-plan-to-pr.md`](../labs/x12-plan-to-pr.md) |
+| X13 – Review and fix until clean | [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x13-review-loop.html) | [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x13-review-loop.html) | [`labs/x13-review-loop.md`](../labs/x13-review-loop.md) |
 
 This folder is generated: the sources are in the instructor repo, and its `tools/publish-decks.sh` replaces everything here except this file. Do not edit it by hand.

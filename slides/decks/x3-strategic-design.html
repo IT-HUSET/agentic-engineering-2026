@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X3 – Strategic design · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X3 · Strategic design">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X3</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X3</p><h1>Strategic design<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> design (system)<span class="sep">·</span><span class="k">AndThen</span> <code>domain --mode event-storming</code>, <code>domain --mode subdomains,contexts</code>, <code>visualize</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-lavender" data-background-color="#ECE9F5" -->
+<div class="left"><div class="ghost">X3</div><div class="mark-label">Catalog X3</div></div>
+
+
+## When to pull this
+
+`clarify` → **`domain`** → `plan`
+
+Pull X3 when the case shows one of these:
+
+- **Several subdomains** – the PRD spans parts of the business that matter differently (the core product, a supporting feature, a commodity)
+- **A blurry boundary** – nobody can say which module owns a rule, or where one story ends and the next begins
+- **A new domain** – the team cannot list the pivotal events of the flow, so it has to discover them first
+- **Skip when** – a library, a CRUD tool or a single feature with one fork. That is X1
+
+> notes: The trigger is a fact: a PRD that names three or more parts of the business, a review or `describe` run that shows one module doing two jobs, or a team that disagrees on what happens between two events. `now-what` routes here when a request turns on the business's parts and no Domain Map exists, and skips it for a library or a CRUD tool. A todo app is a modest domain for this. Say so: shared lists is a readable exercise, and the stronger input is a team's domain-heavy case. Playbook: PB §5.
+
+---
+
+## Principle: ask first, then carve
+
+**First question: does this deserve a Domain Map?**
+
+| Ask | If yes |
+|-----|--------|
+| Do parts of the business differ in how much they matter? | `subdomains` classifies core, supporting, generic |
+| Does a boundary decide who owns what, or where a story stops? | `contexts` names bounded contexts and a pattern for each pair that exchanges data |
+| Can nobody on the team list the pivotal events? | `event-storming` first |
+
+Three no's: no map. The Domain Map is never required.
+
+> notes: Deciding whether to model is part of the lesson (D10), so the first thing the team does is answer the question in writing, citing the Proportionality facts (stage, scale, non-goals) in the Product document, which `domain` anchors on and uses to drop or flag classifications they do not carry. The theory of core, supporting and generic, of bounded contexts and of the nine integration patterns is not taught here. Whether a day 1 talk covers it is open (D22 a). PB §5 (Practice 01) names the DDD tools. The nine patterns and the core/supporting/generic split are in the skill's report legend (`How to Read This Report`). The slide only applies it. The map pays off one step later: `plan` reads the Domain Map for module and context boundaries, so stories follow the domain's seams instead of whoever grabbed the file.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `domain --mode event-storming`
+
+```bash
+/andthen:domain --mode event-storming "collaboration on shared lists"
+```
+
+- **You are the domain expert** – it asks you to confirm scope and level (Big Picture by default, Design Level on "aggregates")
+- **Events in time order, orange, past tense** – an unexplained gap is a question to you. An unanswered one becomes a purple **hotspot**, never a guess
+- **Pivotal events** – the ones that change pace, ownership or an invariant. They are the candidate subdomain boundaries
+- **Two records** – a report under `reviews/` in the Agent Temp location, and a board at `docs/models/event-storms/<slug>.json`. A later run on the same scope resumes the board
+
+> notes: **Demo moment (the one to nail).** Run it and stop at the event-harvest gate: a generic "design my architecture" prompt jumps to a diagram, this one makes you confirm the timeline first. Seed the room with the shared-lists events and let them argue which are pivotal: ListCreated, TodoAdded, **ListShared**, **InviteAccepted**, **TodoAssigned**, DueDateApproached, **ReminderSent**, ShareRevoked. Then show a hotspot: "can a Viewer be assigned a todo?" is a found requirement. It goes to `clarify`, not into a guess. On a brownfield case drive from observed behaviour and the `describe` outputs from C1. Big Picture ends with subdomain candidates and a next step: `--mode subdomains`.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-lavender" data-background-color="#ECE9F5" -->
+<p class="eyebrow">With AndThen</p>
+
+## `subdomains,contexts`, then `visualize`
+
+```bash
+/andthen:domain --mode subdomains,contexts "collaboration on shared lists"
+/andthen:visualize docs/DOMAIN-MAP.md
+```
+
+- **You confirm twice** – the classification before it is written, the context list before the map is registered
+- **`docs/DOMAIN-MAP.md`** – Subdomains and Open Questions, then Bounded Contexts (subdomains owned, team) and Integration Patterns (one named pattern per channel between contexts that exchange data). It lists no terms: the glossary holds each term once
+- **Brownfield** – Current and Target tables, and the drift between them
+- **Hand-offs** – a contested boundary to `architecture --mode decompose`, contested terms to `domain --mode glossary`
+- **`visualize`** – one self-contained HTML page at `.agent_temp/visualize/DOMAIN-MAP.html`, a derived copy that goes stale
+
+> notes: The classification gate is the moment: whether a capability sets the business apart is the team's knowledge, the code does not carry it. A contested core (Task Management or Sharing and Permissions) is recorded in Open Questions with both sides named, not forced. Then contexts: sizing, an owning team or "to be determined", and a named pattern for each pair that exchanges data, one row per channel, not an arrow. Registration needs explicit acceptance, because a map has organizational consequences. Under `--auto` nothing is registered. `visualize` renders the page and looks at it before handing it over. Say where it saves and that it shows the file's path and revision so a stale view is visible. The old `CONTEXT-MAP.md` and `context-map.json` are gone: the Domain Map replaces them, and an old Index entry named Context Map is read as the Domain Map.
+
+---
+
+## Verify: the map you can act on
+
+- [ ] **The first question was answered in writing**: map or no map, and why
+- [ ] Every subdomain has **one type** and a one-line rationale. A contested call sits in Open Questions
+- [ ] Each context has the subdomains it owns, an owner (or "to be determined") and a sizing reason. No God-object context
+- [ ] Every pair that exchanges data names **one of the nine patterns** per channel, not an arrow. Brownfield: Current and Target, with drift
+- [ ] Hotspots from the storm are recorded, none guessed away
+- [ ] Registered in `docs/DOMAIN-MAP.md` only after **you** accepted
+- [ ] The rendered page shows what the map says, nothing added
+
+> notes: Read the map before `plan` consumes it, the cheapest place to catch a context that is secretly two or a "core" that is really generic. Ask the named-pattern question out loud for each pair that exchanges data: "Conformist, ACL or Customer/Supplier, and why?" A map of bare arrows is the commonest fake rigor, it looks like architecture. Open the page from `visualize` next to the Markdown and check that no relationship appears on the page that is not in the file.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the team knows whether it needs a map, and has it if so
+
+You can point to a written answer to "does this deserve a Domain Map?", and, if yes, a registered `docs/DOMAIN-MAP.md` that `plan` will read.
+
+**Sizing check**
+- One feature, one fork: X1, no map
+- Several features with several subdomains: a Domain Map, if the first question said yes
+- A new domain: event storming first
+- One contested boundary: `architecture --mode decompose`, not the whole domain
+
+> notes: Close on the sizing and log the row. Carving contexts for one feature is architecture astronautics, so most cases answer the first question with a no, and that is a good outcome of X3. If the team did build a map, the next step is `plan`, whose stories now follow the contexts. Run `domain --mode glossary` again so the glossary clusters by the map's bounded contexts.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x3-strategic-design.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

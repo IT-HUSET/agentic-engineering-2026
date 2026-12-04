@@ -6,6 +6,8 @@
 
 **What you have at the end:** one ADR per real decision, a glossary that the PRD, the FIS files and the code agree with, and a spike verdict for any question only code could answer.
 
+**Deck:** [English](https://it-huset.github.io/agentic-engineering-2026/slides/decks/x1-decide-model.html) · [Svenska](https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/x1-decide-model.html)
+
 > **Skills:** `decide`, `domain --mode glossary`, `spike` · You apply what F3 and the Day 1 architect-role talk covered. This exercise does not re-teach the theory.
 
 ## When to pull it

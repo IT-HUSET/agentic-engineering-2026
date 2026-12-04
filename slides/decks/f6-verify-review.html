@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F6 – Verify and review · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Foundation F6 · Verify and review">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F6</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F6</p><h1>Verify and review<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> verify and review<span class="sep">·</span><span class="k">AndThen</span> <code>review</code> (<code>--fix</code>)</p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-teal" data-background-color="#E4EEEE" -->
+<div class="left"><div class="ghost">F6</div><div class="mark-label">Foundation F6</div></div>
+
+
+## Where we are in the loop
+
+`now-what` → `clarify` → `decide` → `plan` → `exec-plan` → **`review`** → `ship`
+
+In F5 the builder proved its own story and had one quick reviewer look at it. Now a **fresh reviewer** checks the whole change against the plan, and fixes what is mechanically safe to fix.
+
+> notes: Light `review` on the loop strip. The F5 reviewer was `review --quick`: one pass, inline, no report. This is the full review, the one the `exec-plan` run printed as its `Next (fresh session):` line. Independent verification is trust calibration, not distrust: you earn the right to trust the change by checking it once, in a context that did not write it. On case work this runs once more, as `review --fix` over `plan.json` after the last story (C4).
+
+---
+
+## Principle: tests pass ≠ it works
+
+A green suite proves the scenarios you **wrote**. Not the ones you forgot, the spec the code quietly drifted from, or a rule enforced in the UI but not on the server.
+
+Review asks what the proofs did not, then **routes each finding**:
+
+- `Fix`: mechanical, bounded, one determined remedy. Applied.
+- `Note`: surfaced for you, never applied on its own authority.
+
+> notes: The line to land: "tests pass is not it works". Review runs in a fresh subagent because the author cannot be the review's only reader. Routing keys on fix character, not on severity: without that split every accepted finding would flow into `--fix` and marginal observations would become edits. Fix needs confidence of at least 75, a primary-scope finding, class `code-defect`, a remedy that is mechanical and does not expand past the intent. Ties go to Note. Source: `review/SKILL.md`, `references/review-calibration.md` (Structured Finding Contract).
+
+---
+
+## Which lenses ask which question
+
+| Lens | The failure it catches |
+|------|------------------------|
+| **code** | Correctness and edge cases, tests that could not fail, inconsistency with the repo's patterns |
+| **gap** | A scenario quietly unmet, an outcome half-built, scope past "What We're NOT Doing" |
+| **security** | The viewer-cannot-mutate rule holds in the template but not on the route |
+| **outcome** | Built to the FIS, but the PRD's problem is not solved for its user |
+
+Without `--mode`, review picks the lenses itself: `code`, `gap`, `outcome` when a PRD exists, and `security` when the diff touches authorization.
+
+> notes: Walk the table. The security row gets recognition laughs: everyone has shipped a disabled button that a `curl` walks through. That row is the viewer scenario (S05 in the reference FIS). Name the auto-escalation: nobody passed `--mode security`, the lens is added because the diff touches authorization (auth, session, authz, network-exposed handlers are its triggers). `outcome` needs a PRD baseline, which F2 produced. Say the other lens boundaries once: gap is the implementation against its FIS or plan, outcome is the feature against its PRD. Source: `review/SKILL.md` lens table, `references/full-review.md` Step 1, `lens-security.md` Escalation Triggers.
+
+---
+
+## Manual once: hunt the gap by hand
+
+Take the viewer scenario (S05 in the reference FIS, yours may have another number): a viewer cannot change a shared list, *including via a direct request*.
+
+- Open the mutating routes (`src/app/routes/todos.py`, `src/app/routes/todo_lists.py`). Does each call the access resolver and **403 a viewer**, or is a hidden button the only guard?
+- Try the bypass: a viewer sends a mutating `/api/todos` or `/api/lists/{id}` request directly, no browser.
+- **Falsify the proof:** weaken the server-side check in one handler and run the suite. Still green means the test is the bug.
+
+> notes: The D4 hedge: the skill is "I can read a change against its contract and find the gap", not "I can run a skill". Heritage: the old Bug Hunt, the bug shape is UI-only enforcement. Do it live in the routes. If the handlers call a shared access function (`src/app/core/access.py` in the audit run), follow the call to where the check is made. A scratch test in `.agent_temp/` may need `PYTHONPATH=.`. The aha: a suite can be all green while S05 is violated, because the test asserted what the UI shows, not what the server must hold. If F5 built correct server-side enforcement, the hunt confirms it, and the falsify step (weaken the check in one handler, for example lower the access level it requires, run the suite, watch a test fail) is what shows whether the test is worth anything. Red counts only when a viewer's test fails on the refusal and the owner's tests still pass: commenting the call out can crash the handler when the check also returns the object the handler uses (in the 1.4.1 audit run, 2026-12-01: 7 failed with `NameError`, the owner's tests included). For a real bug to find, the facilitator weakens the access check in one mutating route on a demo branch before the session. The `bug-hunt` branch (D28) does not help here: it holds the base app's bugs, not a viewer bug. Keep notes: they get compared with what the skill finds. Deeper test-strength work (`testing --mode prove-it`) is X7.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-teal" data-background-color="#E4EEEE" -->
+<p class="eyebrow">With AndThen</p>
+
+## `/andthen:review --fix`
+
+```bash
+/andthen:review --fix <feature-dir>/plan.json
+```
+
+- A **fresh reviewer** reads the change with the plan, the FIS and the PRD as baseline.
+- It proves coverage first: one row per scenario with a **falsifier attempted**, then a verdict.
+- `--fix` hands the report to `implement-fix`, which applies only `Fix`-routed findings, once, re-checks them and **commits** the verified change.
+
+The report lands beside the plan: verdict, findings with `Class:` and `Routing:`, and a `## Remediation Status`.
+
+> notes: **Demo moment, the one to nail.** Run it live and put the report beside the hand hunt from Slide 4. Before it starts, the hunt notes are written in `.agent_temp/f6-hunt.md` and `git status --short` is empty. While it works, participants do F5's Going deeper or read F7's stays-and-goes table, never F6's own (D40). The participant suspected the UI-only bypass; review proves it (or proves the server holds): it cites the route, ties it to S05 and its outcome, routes it `Fix`. Three reveals, then stop: the auto-added security lens, the coverage row with its falsifier, the `Fix` versus `Note` routing. One reviewer subagent runs all the lenses in one long pass; the report has a heading per lens. On a large diff (20 files, 1000 changed lines, or three top-level modules) the review splits into partitions with a reviewer each, plus a boundary pass. `--fix` runs one round with no re-review, and may dispatch implementer subagents, tests first: the heaviest step of the day for a seat's quota, heavier on a large diff (the audit run: 27 files, two reviewers, a third on the seams, two implementers). The fixes land as a commit staged by path, so `git log` shows them before `ship` runs. If that round fixed a CRITICAL or HIGH finding or left one partly fixed, the skill's output (not the report file) ends on a `Next (fresh session):` line for a second `review --fix`, because this session applied the fixes and must not be its own reader. With a faithful F5, expect `ship`, or `clarify` on the PRD when the outcome lens left Notes about it (the audit run: PASS, two PRD Notes), or `decide` on the report. In the lab the participant parks that `clarify` or `decide`, goes on to F7 and types the `ship` command, and `ship` can list the open findings under what stays open. The reference report in `solutions/f6-shared-lists-review.md` is a real run from 2026-11-09: PASS, 0 CRITICAL or HIGH, 3 MEDIUM, 5 LOW. Its security lens found a real CSS injection through the list color, which sharing made reachable for another user: a better contrast than a planted bug. Whether a run finds one depends on the FIS: in the audit run the color hardening was already in it, and the security lens found nothing live. Source: `review/SKILL.md`, `references/full-review.md`, `README.md` § review.
+
+---
+
+## Verify: PASS, or not yet
+
+Gate before the change ships:
+
+- [ ] Every lens is **PASS**, or **FAIL** with a `**Remediated**:` line and every finding behind it `RESOLVED`. **No open CRITICAL or HIGH**: `DEFERRED` counts as open
+- [ ] Every scenario traces to **evidence that ran** in the Coverage Matrix
+- [ ] `## Remediation Status`: each `Fix` finding `RESOLVED` with evidence, each `Note` decided
+- [ ] The viewer's direct request returns **403**, and a test drives the route, not the button
+- [ ] You can say in one sentence **how much to trust this change**, and why
+
+> notes: The payoff is trust calibration. Pitfall: over-remediation. `--fix` applies only Fix; Notes stay surfaced for you and nothing contradicting a Non-Goal is applied. Verdict model: every lens reads PASS or FAIL. Gap scores three dimensions; code, security and outcome FAIL on a CRITICAL or HIGH finding, three MEDIUM that together need rework, or a failing load-bearing check; a chain is FAIL when any lens fails. A FAIL whose findings `--fix` then fixed keeps its verdict and gains a `**Remediated**:` header line; when the round fixed a CRITICAL or HIGH, the printed follow-up review gives the verdict that counts. AndThen 1.0 wrote Ready, Needs Fixes or Blocked; a report from then reads Ready as PASS and both others as FAIL. Read the `Next` line: a clean plan-level review of a plan whose stories are all done ends on `ship`, unless the outcome lens left Notes about the PRD, which puts `clarify` or `decide` first. If the UI changed, the screenshot half of "tests pass is not it works" is X2 (`visual-validation`). If the suite itself is the doubt, X7. End on the sizing question in the lab note.
+
+---
+
+## Skill card: `review --fix`
+
+| | `review --fix` |
+|---|---|
+| **Purpose** | Check the change against its plan, FIS and PRD in fresh context |
+| **Reads** | `plan.json`, its FIS and PRD as baseline, the changed code |
+| **Writes** | A report beside the plan, committed `Fix` repairs, `## Remediation Status` |
+| **Asks you** | A closing question on open Notes and `DEFERRED` findings |
+| **Your call** | Every `Note` and `DEFERRED` finding: never applied on its own |
+| **Ends with** | The report path, then `Next (fresh session):` a second review, `clarify`, `decide` or `ship`, or `Next: blocked`; the closing question comes last |
+
+> notes: Use this card as the recap of F6: tests pass is not it works, so the fresh reviewer asks what the proofs did not. Stress the "Your call" row: only `Fix` findings are applied, and every `Note` and `DEFERRED` finding is yours to decide, so a CRITICAL or HIGH one left open keeps the plan from being ready to ship. Checked against `plugin/skills/review/SKILL.md` (with `references/full-review.md`) and `plugin/skills/implement-fix/SKILL.md` at AndThen v1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Next up</p>
+
+## Bridge to F7 (Ship and hand off)
+
+The change is built, proven and independently reviewed. Next: it has to **leave the session** in a form someone else can use: a pull request with its proof, and a handoff a fresh session can resume from.
+
+> notes: F6 closes the quality loop. F7 is about what survives the session. Carry the shared-lists change forward: the PR body takes its proof from `verified.summary` and the review verdict you just produced. Participant lab: `labs/foundation.md`, section F7.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/f6-verify-review.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

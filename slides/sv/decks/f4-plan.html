@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F4 – Planera · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Grundpass F4 · Planera">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">F4</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · F4</p><h1>Planera<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> planera<span class="sep">·</span><span class="k">AndThen</span> <code>plan</code>, <code>visualize</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">F4</div><div class="mark-label">Grundpass F4</div></div>
+
+
+## Var vi är i loopen
+
+`now-what` → `clarify` → `decide` → **`plan`** → `exec-plan` → `review` → `ship`
+
+Du har förtydligat *vad* (F2) och bestämt *hur* (F3). Nu skriver du **kontraktet** som en agent kan exekvera utan att fråga.
+
+> notes: Markera `plan`. Knyt an till förra steget: vi skriver fortfarande ingen kod. Ett steg tänkande till, steget som gör koden tråkig. Indata: PRD:n, ADR:en och ordlistan i `<feature-dir>/`. Löfte: deltagarna kan läsa en FIS, göra PRD:n till en plan som en obevakad agent kör och en människa verifierar mot, och de har sett hur `plan` storleksbedömer arbete. Playbook: PB §6, PB §7 (vertikala slices).
+
+---
+
+## Princip: planen är ett körbart kontrakt
+
+Från idé till kod **glider isär** så fort arbetet inte är trivialt. `plan` skriver kontraktet först. Enheten är **FIS**, Feature Implementation Specification:
+
+- **Vad** som ska byggas – syfte och observerbara utfall
+- **Hur du vet** att det funkar – Given/When/Then-scenarier, vart och ett med något som kan bevisa det
+- **Vad som inte ingår** – det en agent som kör planen rimligen skulle kunna bygga men inte ska
+
+`plan` avgör **en story eller flera**. En vertikal slice som ryms i en färsk kontext är en story. Större arbete delas i stories, en FIS per story.
+
+> notes: Grundpassets begreppsliga kärna. Glidningen är utgångspunkten: flytta tänkandet först, in i ett dokument som agenten exekverar och du verifierar mot. FIS:en är indata till implementationen, inte dokumentation i efterhand. ”Testerna går igenom” betyder något bara för att scenarierna skrevs här, först. Storlek är dimensioneringen gjord konkret: `plan` väljer en story eller flera, och ”as one story” åsidosätter valet, men i den här kursen får `plan` välja (D42). Måttet är passform i en färsk kontext (ca 12 tasks), inte en story point-gissning. Vertikal betyder en slice som en användare ser och som går att demonstrera genom alla lager, aldrig ett horisontellt band som ”gör allt databasarbete”.
+
+---
+
+## Genomgång: vad en FIS innehåller
+
+Formatet är lätt. Besluten sitter på några ställen:
+
+- **Syfte och utfall** – varför storyn finns och vad som är sant när den är klar, varje utfall taggat `[OC01]`
+- **Scenarier** – Given/When/Then, vart och ett taggat mot ett utfall: kantfallen avgjorda före all kod
+- **Vad vi INTE gör** – det en agent som kör planen rimligen skulle kunna bygga men inte ska
+- **Architecture Decision** – en rad som pekar på ADR:en, ingen ny debatt
+- **Tasks och deras bevis** – en `Verify` per task: ett test, `cmd:` eller `inspect:`
+
+> notes: **Gå igenom den, skriv den inte.** Öppna referensplanens första FIS, `solutions/f4-shared-lists-whole-prd/s01-share-a-list-and-read-it-as-its-recipient.md` i deltagarrepot, och scrolla avsnitt för avsnitt. Stanna vid scenarierna och ställ rummet två frågor innan du visar svaren: vad händer när ägaren delar med en e-postadress som inte är registrerad, och vad kan mottagaren inte göra, också genom att skicka anropet direkt, och hur skulle du observera det? Svaren är produktbeslut som du annars möter i produktion, och deltagarna jämför dem med sin egen FIS i steg 4. En tasks `Verify` har en av tre bevisformer, varav två körbara: ett test (`file#test`) eller ett kommando (`cmd: …`). Den tredje, `inspect: path:LINE`, kräver en läsare. Fri prosa är inget bevis, och ett bevis ingenting kan köra låter okopplad kod räknas som klar på grönt. Ett scenarios `Proof` knyts bara till ett test som redan finns, så för en ny feature är nästan varje scenario obundet och beviset ligger i en tasks `Verify`. Visa Scope & Boundaries: Work Areas namnger riktiga filer i det här repot, och What We're NOT Doing parkerar editor-roller, inbjudningar och notiser. Håll det kort: poängen är att de vet var de ska titta när deras egen plan landar.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## `plan` på PRD:n
+
+```bash
+/andthen:plan <feature-dir>
+```
+
+`plan` storleksbedömer PRD:n själv, frågar efter det som saknas, skriver sedan en FIS per story och granskar dem tillsammans. **Inga kodändringar.**
+
+- **Läs varje fråga**, i kravrundan och i slutrundan, och **ändra minst en rekommendation**: varje svar blir en rad i kontraktet
+- En rimlig tolkning ställs det ingen fråga om: den blir en `ASSUMPTION:`-rad, listad under **`Assumed:`**
+- Räkna med **två till fyra stories**: antalet följer MVP-gränsen från F2
+
+Behåll planen. F5 kör den.
+
+> notes: **Demomoment, det som måste sitta.** Starta körningen tidigt: den är dagens långsammaste. Den skriver FIS:en för walking skeleton-storyn först och sedan FIS:erna för övriga stories parallellt i en sats (sedan AndThen 1.4.1), och stannar för svar flera gånger. Den kan också köra `clarify` inuti sig för att ändra PRD:n. Läs frågorna högt och svara på en annorlunda än rekommendationen, med skälet. Sista omgången är en fråga per beslut som fortfarande är öppet. Sedan 1.4.1 skriver en körning med flera stories varje rimlig tolkning som en `ASSUMPTION:`-rad utan att fråga, så räkna med en kort slutrunda och en längre `Assumed:`-lista. En slutrunda kan vara tom: då väljer deltagaren en `Assumed:`-rad att avgöra annorlunda och ber sessionen ändra FIS:en (D37). Läs en `Assumed:`-rad högt: den är ett val som ingen fick frågan om. Referenskörningen gav tre stories (2026-12-01) och dogfood-körningen på 1.0 gav fem, så antalet är inget facit. En enda story är också ett resultat: MVP:n rymdes i en körning. Fler än fyra betyder att deltagarens MVP är bredare än labbets, se handledningen innan de börjar F5.
+
+---
+
+## Läs planen
+
+- **Uppdelningen** – hur många stories, var och en en vertikal slice. När huvudflödet går över flera stories är story S01 dess **walking skeleton**
+- **`plan.json`** – `dependsOn`-kanter (varje ordning körningen måste hålla), `status`, `fis`, `scope`
+- **`OVERSIZE:`** – en story som är för bred för en körning: dela om den eller byt bort kravet
+- **Diagrammet** – `/andthen:visualize <feature-dir>/plan.json` ritar stories och deras kanter på en sida
+
+Vilka stories kan köras samtidigt?
+
+> notes: Visa `plan.json` på skärmen. Tre kontraster. Först: `dependsOn` är kanter, inte prosa. En ordning du inte kunde ge en schemaläggare (”efter delningsgrejerna”) blir data, och stories utan ouppfyllt beroende är de som skulle kunna köras tillsammans (X5). En kant betyder inte bara ”använder det den andra byggde”: sedan AndThen 1.4 ordnar den också två stories som ändrar samma eller angränsande rader, eftersom agenten som kör planen inte läser något annat fält och parallella körningar annars inte skulle gå att merga. I referensplanen är svaret S02 och S03, som bara beror på S01. Sedan storleken: planen valde antalet stories, inte du. Till sist: sedan AndThen 1.1 börjar ett flöde som går över flera stories med ett walking skeleton. Story S01:s `scope` namnger flödet och säger att den är skelettet, och varje story som bygger ut det har S01 i `dependsOn`. Kommer en story tillbaka som `OVERSIZE:`, dela om den i tunnare vertikala slices eller byt bort kravet, trimma aldrig FIS:en. Räkna inte med att visa `OVERSIZE:` live: referenskörningen fick ingen. Kör sedan `/andthen:visualize <feature-dir>/plan.json "story dependencies, and which stories could run at the same time"` i en färsk session: fråga rummet först vilka stories som kan köras samtidigt, och visa sedan `.agent_temp/visualize/plan.html` bredvid JSON-filen. Låt AndThen Studios Plan board stå på projektorn under F4 och F5 (`andthen_studio` i `todo-app/`): den visar stories som statuskolumner med beroenden och följer F5:s körning story för story. Deltagarna kan installera Studio från guidens Setup-flik, och dev containern har den: visa den, kräv den inte.
+
+---
+
+## Verifiera: planen före all kod
+
+En spec du inte kan verifiera mot är inget kontrakt. Kontrollera att:
+- [ ] Varje **scenario** är observerbart och taggat mot ett utfall
+- [ ] Varje task har en `Verify` i någon av de tre formerna (test, `cmd:`, `inspect:`; bara de två första körs), och en `Proof` namnger ett test som finns
+- [ ] **Vad vi INTE gör** namnger det en agent som kör planen rimligen skulle kunna bygga
+- [ ] **ADR-beslutet** är en pekare, inte öppnat igen, och ordlistans termer används konsekvent
+- [ ] Varje story är **lagom stor för en körning**: inget `OVERSIZE:` står obesvarat, och var och en är en vertikal slice du kunde demonstrera
+- [ ] `plan.json` har varje story `pending`, med `fis` satt och `dependsOn`-kanter som stämmer med FIS-filerna
+- [ ] Du har **ändrat eller avvisat en rekommendation** (eller en `Assumed:`-rad) och kan säga varför, och du har loggat en friktionsrad eller kan säga att det inte fanns någon
+
+> notes: Förhandstitt på F6: läs planen kritiskt innan implementationsarbete läggs på den. Granska story S01:s FIS noga och skumma de andra. Vassaste kontrollen är beviset: välj ett scenario och fråga vilket kommando som visar det. Är svaret ”titta på det” är scenariot inte klart. Avsluta med dimensioneringsfrågan: var en plan rätt struktur? För view-only-delning över datamodell och behörigheter, ja, och `plan` valde antalet stories. För en enradig copyändring, nej: det är `implement-fix`.
+
+---
+
+## Skillkort: `plan`
+
+| | `plan` |
+|---|---|
+| **Syfte** | Skriva FIS-kontraktet som en agent kan köra utan att fråga |
+| **Läser** | En PRD-katalog, fil, trackerpost eller förfrågan; `Product`, `Decisions`, ordlistan |
+| **Skriver** | `s01-<name>.md` per story och `plan.json` i spec-katalogen |
+| **Frågar dig** | En kravomgång, sedan en Preflight-fråga per beslut som fortfarande är öppet; dela eller behåll vid `OVERSIZE:` |
+| **Ditt avgörande** | Uppdelningen i stories, varje scenarios bevis, de Preflight-svar du godkänner, de `Assumed:`-tolkningar du låter stå |
+| **Slutar med** | Stories, `Decided:`, `Assumed:`, sedan en `Next (fresh session):`-rad |
+
+> notes: Använd kortet som repetition av F4: planen är kontraktet som både agenten och granskaren håller sig till. Betona raden ”Ditt avgörande”: varje svar läses (D37), och uppdelningen, beviset bakom varje scenario och det som ligger utanför scope är det du aldrig godtar oläst. Kontrollerat mot `plugin/skills/plan/SKILL.md` (med `references/breakdown.md` och `references/preflight.md`) i AndThen 1.4.1.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Härnäst</p>
+
+## Vidare till F5 (Implementera)
+
+Du har ett verifierat kontrakt. Härnäst, i en färsk session: **`exec-plan <plan.json>`** implementerar varje story mot det och slutför var och en bara på bevis som faktiskt körts.
+
+> notes: Enradig överlämning. ”Gör agenten rätt sak?” besvarades här, i planen: implementation är nu en kontrollerad, avgränsad aktivitet. `plan` slutar med ett `exec-plan`-kommando för en färsk session. Nämner det en enda storys FIS gäller labbets ordning, och F5 kör hela planen (D42). Labb: `labs/foundation.md`, avsnitt F4.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/f4-plan.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

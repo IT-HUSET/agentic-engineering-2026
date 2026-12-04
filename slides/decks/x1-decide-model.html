@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X1 – Decide and model · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../reveal/reset.css">
+  <link rel="stylesheet" href="../reveal/reveal.css">
+  <link rel="stylesheet" href="../css/ith-deck.css">
+  <link rel="stylesheet" href="../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Principle|Manual once|Verify" data-label="Catalog X1 · Decide and model">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X1</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X1</p><h1>Decide and model<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loop step</span> design<span class="sep">·</span><span class="k">AndThen</span> <code>decide</code>, <code>domain --mode glossary</code>, <code>spike</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-peach" data-background-color="#FBEAE0" -->
+<div class="left"><div class="ghost">X1</div><div class="mark-label">Catalog X1</div></div>
+
+
+## When to pull this
+
+`clarify` → **`decide`** → `plan`
+
+Pull X1 when the PRD or the interviews show one of these:
+
+- **A fork** – a technical choice that binds beyond one story or is costly to reverse, still open in the PRD
+- **Two names** – one concept goes by two words ("share" and "grant", "member" and "recipient")
+- **A question only code answers** – "does it hold at 10,000 lists?" cannot be settled by reading
+- **A stale glossary** – the glossary from F3 no longer matches what the case says
+
+> notes: The trigger is a fact in the team's artifacts, not a feeling: an open row in the PRD's Decisions Log, or the same concept spelled two ways in the interview notes. When one of these is in `plan.json` or the PRD, the facilitator can point the team at X1 (D17). F3 already ran `decide` and the glossary once on the shared-lists sharing model. X1 starts where F3 stopped: spike, two-way doors, curation. No fork and no second name means no X1.
+
+---
+
+## Principle: three moves beyond F3
+
+F3 taught the sort, one ADR and a first glossary. X1 starts where it stopped:
+
+- **Spike the unanswerable** – a question only running code can settle becomes a spike, not a debate. The Verdict is evidence, never product
+- **Don't weigh a two-way door** – the sort labels it, close options are not contested, so skip the weighted trade-off. A real alternative still gets its ADR. A load-bearing choice with none gets a Still Current line
+- **Curate the words** – merge the glossary on the case: synonym clusters, Overloaded Terms, delete what nobody uses
+- **Basics stay in F3** – the sort, the weighted trade-off and the ADR form are taught there, not again here
+
+> notes: Do not re-teach F3. The team has seen the sort (settled, requirement, binding, story-local), the criteria-and-weights gate and the ADR with its floor option and Reversal line. X1 adds the three things F3 left out. The unanswerable question: a debate about whether polling holds at 200 clients never ends, a spike ends it with a number. The two-way door: most forks on a real case are cheap to reverse, and a weighted trade-off on close options is architecture astronautics with a table around it. The ADR is still written, the table is not. The vocabulary: F3 wrote a first glossary on one slice, a case grows terms faster than anyone reads them. The day 1 architect-role talk (D22) and F3 carry the theory. Playbook: PB §5.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## `decide` routes to `spike`
+
+```bash
+/andthen:decide "how does a shared list refresh for the second user?"
+/andthen:spike "Does polling every 5 s keep the list endpoint under 100 ms at 200 open clients on SQLite?"
+```
+
+- **Routing** – `decide` sends a question only running code settles to `spike`, and takes the Verdict back as evidence
+- **The spike** – its own worktree on `spike/<slug>`, never merged, ending in a Spike Verdict with a number or the wall it hit
+- **No real alternative** – "SQLite stays the store" is load-bearing but has no rival, so `docs/DECISIONS.md` gets a Still Current line and no ADR
+- **A fork with real alternatives** – an ADR in `docs/adrs/`, in the form F3 taught, with a weighted trade-off only when contested, citing the Verdict as its evidence
+
+> notes: **Demo moment.** Pick a fork from the team's own PRD that nobody can settle by reading. Run `decide` and let it route the question: the pause where it hands over to `spike` is the reveal. Run the spike. It opens its own worktree, so your checkout stays untouched, and the Verdict must hold a number or a concrete wall. Show that the branch exists and is not merged: spike code is evidence, the real implementation goes through `plan`. Then back in `decide`: the Verdict is cited in the ADR, and "SQLite stays the store" gets one Still Current line. Do not repeat the F3 moments (the sort, the weights gate). Reference input if the team has no fork: the sharing-model fork from F3 (`solutions/f3-shared-lists-adr.md`), whose open question "does the per-request access lookup hold?" is spikeable.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-peach" data-background-color="#FBEAE0" -->
+<p class="eyebrow">With AndThen</p>
+
+## `domain --mode glossary`
+
+```bash
+/andthen:domain --mode glossary "sharing"
+```
+
+- **Merge, not regenerate** – it extends `docs/UBIQUITOUS_LANGUAGE.md` from F3. A full rewrite only when you ask for one
+- **One term per concept** – synonym clusters get a canonical term and an Avoid column. Overloaded words get context qualifiers under Overloaded Terms
+- **Marked changes** – additions say `(new)`, edits say `(updated)`. Reviewing those marks is the curation
+- **Glossary and nothing else** – a term earns a row when a wrong name causes a defect. One sentence per row
+
+> notes: F3 ran this once on the sharing terms. X1 is the curation pass on the case: run it after `clarify` and after each `decide`, then read the marks. Show one cluster merged: "share", "grant" and "permission" collapse into one canonical term with the other two under Avoid. Then delete a row nobody uses. If the Domain Map exists (X3), terms cluster by bounded context and the Bounded Context column fills; without it they cluster by subdomain or theme. Pitfall: a glossary that restates mechanism. A row that needs more than one sentence is a spec in a cell, so point to the owning document.
+
+---
+
+## Verify: the decisions and the words
+
+- [ ] Each fork is recorded: an ADR in the F3 form, or a Still Current line for a load-bearing choice with no real alternative
+- [ ] A code-only question has a Spike Verdict with a number or a concrete wall, and its branch is not merged
+- [ ] The ADR cites the Verdict's evidence (branch and command), not the spike code
+- [ ] Requirements that surfaced went to the PRD through `clarify`, not into an ADR
+- [ ] Glossary: one canonical term per concept, Avoid filled, every `(new)` and `(updated)` row read
+- [ ] No Avoid word left in the PRD or the FIS drafts
+
+> notes: Read the artifacts, not the chat. The sharpest check is the first: a choice with no real alternative written up as an ADR, or a fork with real alternatives squeezed into a line. A choice local to one story belongs in neither: it goes to `plan`'s Preflight. Also check that the ADR does not smuggle in a requirement. "Users can revoke per person" is behaviour, which belongs in the PRD. The ADR says how the model supports it. The last item is the payoff: the vocabulary has to reach the documents `plan` reads, or it did nothing.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Wrap-up</p>
+
+## Done when the case's forks and words are settled
+
+You can point to an ADR or a Still Current line for each fork that binds, and a glossary that matches the PRD.
+
+**Sizing check**
+- A fork that binds beyond one story: an ADR
+- Close options on a two-way door: an ADR, no weighted analysis
+- No real alternative: a Still Current line
+- Local to one story: `plan`'s Preflight
+- A typo, a rename, a copy fix: nothing from X1
+- Many contexts and boundaries in play: climb to X3
+
+> notes: Close on the sizing. Ask the team: did X1 earn its place here (right, too much, too little)? Too much is common: one ADR for a choice that only touches one story. A fork that turns out to be several contexts with contested ownership is no ADR, it is the signal for X3. Next: back into the case loop with `plan`, which reads the ADR and the glossary as inputs.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../index.html" title="All decks" aria-label="All decks">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Language"><span class="lang-opt is-active" aria-current="true">EN</span><a class="lang-opt" href="../sv/decks/x1-decide-model.html" hreflang="sv" lang="sv" title="Svenska">SV</a></div>
+</div>
+<img id="logo-black" src="../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../img/logo-white.png" alt="" hidden>
+
+<script src="../reveal/reveal.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../js/deck.js"></script>
+<script src="../js/deck-overview.js"></script>
+</body>
+</html>

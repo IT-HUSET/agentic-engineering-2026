@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X12 – Från pushad plan till PR · Agentic Software Engineering 2026</title>
+  <link rel="stylesheet" href="../../reveal/reset.css">
+  <link rel="stylesheet" href="../../reveal/reveal.css">
+  <link rel="stylesheet" href="../../css/ith-deck.css">
+  <link rel="stylesheet" href="../../css/deck-course.css">
+</head>
+<body>
+<div class="reveal" data-roles="Princip|Manuellt en gång|Verifiera" data-label="Katalog X12 · Från pushad plan till PR">
+  <div class="slides">
+    <section data-markdown data-separator="^\r?\n---\r?\n$" data-separator-notes="^> notes:">
+<script type="text/template">
+<!-- .slide: class="ith forest s-title" data-background-color="#11251A" -->
+<div class="title-numeral" aria-hidden="true">X12</div><div class="hero"><p class="eyebrow">Agentic Software Engineering 2026 · X12</p><h1>Från pushad plan till PR<span class="dot">.</span></h1><p class="subtitle"><span class="k">Loopsteg</span> implementera → verifiera → granska → åtgärda → shippa<span class="sep">·</span><span class="k">AndThen</span> <code>exec-plan --auto</code>, <code>review --auto</code>, <code>ship --auto</code></p></div>
+
+---
+
+<!-- .slide: class="ith s-ghost s-chapter tint-sage" data-background-color="#EEF1E5" -->
+<div class="left"><div class="ghost">X12</div><div class="mark-label">Katalog X12</div></div>
+
+
+## När övningen passar
+
+- Samma kommandokedja klistras in för varje godkänd plan
+- Färdig kod väntar på att någon ska starta review eller öppna PR
+- En stoppad obevakad körning saknar sparad orsak
+
+X5 ger obevakad exekvering. X11 ger remote-miljön.
+
+> notes: Deltagaren väljer X12 (D17). Den tillför start, orkestrering och publicering utan att lära om X5 eller X11. Det här är förberedelsematerial, ingen provkörd övning. Status och erbjudandevillkor: `labs/x12-plan-to-pr/README.md#status` i deltagarrepot, där körpaketet och checklistan också finns. Deltagarlabb: `labs/x12-plan-to-pr.md`.
+
+---
+
+<!-- .slide: class="ith forest s-quote" data-background-color="#11251A" -->
+<p class="eyebrow">Kärnidén</p>
+
+> Ett remote-jobb ska lämna en verifierad PR eller en sparad orsak till stopp.
+
+> Agentens exit 0 är ingen feature-gate.
+
+> notes: Tillämpa PB §2, §12 och §14. Outer loop förblir mänsklig: skapa planen och godkänn C2. Inner loop har uttryckliga indata, gränser och bevis. Ett semantiskt BLOCKED måste stoppa även om processen ger exit 0. Ogiltigt maskinsvar ska stoppa körningen. Körpaketets statuskontrakt är inget nytt fält i AndThens plan.
+
+---
+
+## Överlämning: lås indata
+
+1. Pusha planpaketet på en feature-branch
+2. Notera plansökväg, start-SHA och målbranch
+3. Starta `workflow_dispatch`
+4. Kör betrodd kontrollkod med en separat jobbcheckout
+
+Runnern stannar på VM-värden. Agenten stannar i devcontainern. VM, repo och token är dina egna.
+
+> notes: Förbered workflowet på default-grenen. GitHub Actions kan använda X11:s self-hosted runner via utgående HTTPS utan en publik webhook-mottagare. Azure är huvudspår, Hetzner alternativ. Begränsa runnern till deltagarens eget repo. Återanvänd hela repots devcontainer-konfiguration; montera inte värdens Docker-socket eller credentials i den. Branch, sökväg och SHA är data, inte shellkod. Avgjort 2026-11-16 (D33): X12 är individuell, som X11. Varje deltagare använder sin egen X11-VM, sitt eget repo och sin egen `setup-token`-token, så modellförbrukningen går på det egna abonnemanget (D11). Det finns ingen delad runner eller plats. API-nyckel är ett separat alternativ som debiteras per token (D11). Exakta kommandon och kopplingar står i körpaketets README.
+
+---
+
+<!-- .slide: class="ith s-text s-tool tint-sage" data-background-color="#EEF1E5" -->
+<p class="eyebrow">Med AndThen</p>
+
+## en begränsad kedja
+
+`exec-plan --auto` → `review --fix --auto` → `review --auto` → fullständiga kontroller → `ship --auto`
+
+- Granska planen med `code,gap,security`
+- Fixrundorna slutar på överlämningen, inte på verdiktet; tre är en reservspärr
+- Sedan bekräftar en färsk deltagranskning den slutliga revisionen
+- Behåll planpaket, designunderlag och reviewbevis
+- Varje steg körs i auto-läge; aldrig ett bypass-läge
+
+> notes: Varje agentanrop startar färskt. exec-plan på plankatalogen kör stories men skriver bara ut uppföljningen med planens review; orkestreringen måste köra den. review --fix gör en fixrunda och granskar inte sina egna ändringar igen. Loopen slutar på överlämningen, aldrig på verdiktet: en Note som ingen fixrunda får tillämpa kan hålla verdiktet på FAIL. Next-raden ber om en ny review först efter att en runda rättat ett CRITICAL- eller HIGH-fynd eller lämnat en rättning halv. Redo att shippa är plan-schemats § Shipping: varje story klar och inget CRITICAL- eller HIGH-fynd öppet, där DEFERRED räknas som öppet. Slutgranskningen är en deltagranskning (arbetet sedan senaste revisionen plus öppna fynd), inte en hel planreview. Stegen körs med `--permission-mode auto`: en klassificerare granskar varje åtgärd, en blockerad åtgärd körs inte och körpaketet stoppar på varje nekning. Lås `v1.2.0`. I dess ship-skill ger `--auto` samtycke till att pusha branchen, publicera en obligatorisk trackerpost och öppna en PR; ofullständig publicering slutar med BLOCKED. `--auto` kan också radera en färdig plans paket, så instruktionen att behålla är ett prov. Det verkliga remote-flödet återstår att prova. Inget ersättningsskript för PR-publicering ingår i X12.
+
+---
+
+## Stoppa: en gräns är ett utfall
+
+- `BLOCKED`, ogiltigt svar eller röd fullständig kontroll
+- Nådd gräns för fixrundor eller körtid, eller ett tak per anrop mot skenande körning
+- Ett CRITICAL- eller HIGH-fynd som fortfarande är öppet
+- Remote-branchen har flyttats sedan den låsta starten
+- Dubbel överlämning eller redan levererat arbete
+
+Stoppa före ship. Spara orsak, loggar och eget arbete.
+
+> notes: Taket per anrop är en listprisuppskattning, inte en faktura (D11). Visa ett lyckat flöde och ett BLOCKED med exit 0 med den lokala attrappagenten. Peka ut att ship inte anropas i det andra. Attrappen provar orkestreringens vägval, inte modellen eller remote-integrationen. Kör ett jobb per branch åt gången och läs befintlig PR-status före omförsök. Använd aldrig force-push. Ett SHA-prov före ship stänger inte loppet mellan kontroll och push; samtidig publicering måste provas mot den låsta `v1.2.0` vid liveaktiveringen. Ett avbrutet ship kan redan ha publicerat, så läs GitHub före omförsök.
+
+---
+
+## Verifiera: prova felvägarna
+
+| Prov | Krävt resultat |
+|---|---|
+| Verkliga kontroller faller | Ingen publicering; sparat kommando och resultat |
+| Samma överlämning startar två gånger | Ingen dubbel PR eller överskrivet jobb |
+| Remote-branchen går framåt | Stopp utan att skriva över commits |
+| Klienten kopplas bort | Remote-jobbet fortsätter; bevisen finns kvar |
+
+> notes: Visa också att gammal version nekas före agentanrop, att ogiltigt svar eller BLOCKED stoppar och att rundgränsen hålls. Facilitatorn kör om en verklig slutkontroll. Notera start-SHA, granskad revision, slut-SHA och verktygsversioner. Kontrollera att plan och designunderlag finns kvar efter ship. Ladda bara upp utvalda bevis utan credentials. Gröna lokala tester är ingen genomförd aktiveringskörning med riktig agent.
+
+---
+
+## Princip: C2 och C4 förblir mänskliga
+
+- **Före:** godkänn den committade planen vid C2
+- **Under:** jobbet implementerar, granskar, kontrollerar och skapar PR
+- **Efter:** läs PR:en vid C4; en människa beslutar om merge
+
+Automatiskt PR-skapande har ett avgränsat mandat i den här övningen.
+
+> notes: X12 tillåter automatiskt PR-skapande bara i konfigurerat repo, på angiven branch och mot angiven målbranch efter uppfyllda gates. Den gör inte all shippning i kursen obevakad eller automatiserar facilitatorns godkännande. C4 läser fortfarande syfte, bevis och review på GitHub. Läs det som inte granskats och antagandena, inte bara PASS. Krävd UI-verifiering gäller fortfarande när planen ändrar ett UI; saknade webbläsarbevis kan inte tyst räknas som grönt.
+
+---
+
+<!-- .slide: class="ith forest s-close" data-background-color="#11251A" -->
+<p class="eyebrow">Avrundning</p>
+
+## Klart när överlämningen går att upprepa
+
+Visa en riktig PR med sina bevis och en stoppad körning med sparad orsak och arbete.
+
+**Dimensioneringskoll:** en runner, en sekventiell kedja, en avsiktlig trigger. För en story kan X5 räcka.
+
+> notes: Genomför aktiveringschecklistan och en live-repetition mot den låsta `v1.2.0` innan övningen erbjuds. Behåll mänsklig C4 och mergebeslutet. Spara kod och bevis före städning, ta bort tillfälliga credentials och följ X11:s avveckling. Push eller webhook som trigger är en fördjupning: kräv avsiktsmarkör och visa att dubbletter och jobbets egna pushar inte startar om publiceringen. Ingen webhook-tjänst, portal eller ny image-pipeline hör till grundlabben.
+
+</script>
+    </section>
+  </div>
+</div>
+<a class="deck-home" href="../../sv/index.html" title="Alla bildspel" aria-label="Alla bildspel">&larr;</a>
+<div class="deck-lang"><div class="lang-switch" role="group" aria-label="Språk"><a class="lang-opt" href="../../decks/x12-plan-to-pr.html" hreflang="en" lang="en" title="English">EN</a><span class="lang-opt is-active" aria-current="true">SV</span></div>
+</div>
+<img id="logo-black" src="../../img/logo-black.png" alt="" hidden>
+<img id="logo-white" src="../../img/logo-white.png" alt="" hidden>
+
+<script src="../../reveal/reveal.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script src="../../js/presenter-sync.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.05,
+    maxScale: 2.0,
+    center: false,          
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,     
+    transition: 'slide',
+    plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+  });
+  
+  Reveal.on('ready', function () { ithPresenterSync(Reveal); });
+</script>
+<script src="../../js/deck.js"></script>
+<script src="../../js/deck-overview.js"></script>
+</body>
+</html>

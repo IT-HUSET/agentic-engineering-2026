@@ -413,7 +413,7 @@ installera AndThen · logga in · kör check</pre>
         <code class="file">PR · handoff</code>
         <p class="teaser">Hela dagen går ni loopen en gång på exempelappen.</p>
         <div class="more"><div class="more-in">
-          <p>Grundpasset tar en feature, delade listor i <code>todo-app</code>, genom stegen F1–F7 och slutar i en PR och en <code>handoff</code>. Korta inslag under dagen tar upp ämnen som att jobba som arkitekt, och inslaget om arkitektrollen ligger före F3.</p>
+          <p>Grundpasset tar en feature, delade listor i <code>todo-app</code>, genom stegen F1–F7 och slutar i en PR och en <code>handoff</code>. Korta inslag under dagen tar upp ämnen som att jobba som arkitekt, och inslaget om arkitektrollen ligger före F3. Bildspelen per steg: <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f1-orient-setup.html">F1</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f2-clarify.html">F2</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f3-decide.html">F3</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f4-plan.html">F4</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f5-implement.html">F5</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f6-verify-review.html">F6</a>, <a href="https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/f7-ship-handoff.html">F7</a>.</p>
         </div></div>
         <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span class="l-closed">Vad som ingår</span><span class="l-open">Stäng</span></span>
       </article>
@@ -852,16 +852,16 @@ installera AndThen · logga in · kör check</pre>
   selItem('r1');booted=true;
   narrow.addEventListener('change',function(){placePanel(current,false);});
 
-  // ---- catalog X1–X8 (BLUEPRINT §3.5): exercise, skills, trigger ----
+  // ---- catalog X1–X8 (BLUEPRINT §3.5): exercise, skills, trigger, deck ----
   var CATALOG=[
-    ['X1','Besluta och modellera','`decide`, `domain --mode glossary`, `spike`','`clarify` visade ett vägval mellan lösningar, eller två namn på samma sak.'],
-    ['X2','UI/UX','`ui-ux-design`, `visual-validation`','Caset behöver mer än MVP:ns wireframes: ett designsystem, klickbara mockups eller en byggd skärm som ska kontrolleras.'],
-    ['X3','Strategisk design','`domain --mode event-storming`, `subdomains,contexts`, `visualize`','Flera subdomäner eller en oklar modulgräns. Första frågan: förtjänar det här en Domain Map?'],
-    ['X4','Visa och publicera planen','`visualize`, `tracker publish`','Någon utanför sessionen ska läsa planen, eller den ska till en tracker.'],
-    ['X5','Parallellisera, köra obevakat','`exec-plan --worktree`, `--auto`','Efter C3, när planen har två stories utan beroenden mellan sig.'],
-    ['X6','Kontext, brownfield, förvaltning','`describe --model`, `handoff`, `simplify-code`','Caset startar från befintlig kod (brownfield), kontextröta mellan dagarna, eller duplicering som syns vid reflektionen.'],
-    ['X7','Lita på testerna','`triage`, `testing`','En opålitlig testsvit, en bugg med okänd orsak eller en story som markerats klar på svaga bevis.'],
-    ['X8','Shippa på djupet, backlog in','`ship`, `tracker triage`','Case-repots issues ska bli indata till `clarify`, eller ni vill förstå hur `ship` för in lärdomarna.']
+    ['X1','Besluta och modellera','`decide`, `domain --mode glossary`, `spike`','`clarify` visade ett vägval mellan lösningar, eller två namn på samma sak.','x1-decide-model'],
+    ['X2','UI/UX','`ui-ux-design`, `visual-validation`','Caset behöver mer än MVP:ns wireframes: ett designsystem, klickbara mockups eller en byggd skärm som ska kontrolleras.','x2-ui-ux'],
+    ['X3','Strategisk design','`domain --mode event-storming`, `subdomains,contexts`, `visualize`','Flera subdomäner eller en oklar modulgräns. Första frågan: förtjänar det här en Domain Map?','x3-strategic-design'],
+    ['X4','Visa och publicera planen','`visualize`, `tracker publish`','Någon utanför sessionen ska läsa planen, eller den ska till en tracker.','x4-show-plan'],
+    ['X5','Parallellisera, köra obevakat','`exec-plan --worktree`, `--auto`','Efter C3, när planen har två stories utan beroenden mellan sig.','x5-parallel-autonomy'],
+    ['X6','Kontext, brownfield, förvaltning','`describe --model`, `handoff`, `simplify-code`','Caset startar från befintlig kod (brownfield), kontextröta mellan dagarna, eller duplicering som syns vid reflektionen.','x6-context-maintenance'],
+    ['X7','Lita på testerna','`triage`, `testing`','En opålitlig testsvit, en bugg med okänd orsak eller en story som markerats klar på svaga bevis.','x7-trust-tests'],
+    ['X8','Shippa på djupet, backlog in','`ship`, `tracker triage`','Case-repots issues ska bli indata till `clarify`, eller ni vill förstå hur `ship` för in lärdomarna.','x8-ship-backlog']
   ];
   var cat=document.getElementById('catalog');
   CATALOG.forEach(function(c){
@@ -870,7 +870,8 @@ installera AndThen · logga in · kör check</pre>
     var dv=document.createElement('div'),b=document.createElement('b');b.textContent=c[1];
     var p1=document.createElement('p');rich(p1,'När: '+c[3]);
     var p2=document.createElement('p');rich(p2,c[2]);p2.style.marginTop='4px';
-    dv.appendChild(b);dv.appendChild(p1);dv.appendChild(p2);li.appendChild(idx);li.appendChild(dv);cat.appendChild(li);
+    var p3=document.createElement('p'),a=document.createElement('a');a.href='https://it-huset.github.io/agentic-engineering-2026/slides/sv/decks/'+c[4]+'.html';a.textContent='Bildspel';p3.appendChild(a);p3.style.marginTop='4px';
+    dv.appendChild(b);dv.appendChild(p1);dv.appendChild(p2);dv.appendChild(p3);li.appendChild(idx);li.appendChild(dv);cat.appendChild(li);
   });
 
   // ---- format cards expand in place ----
