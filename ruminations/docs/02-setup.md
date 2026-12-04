@@ -49,6 +49,8 @@ Component: numbered white cards (01, 02, …), each with title, text and the com
 
 Commands that start with `/` are slash commands: type them at the Claude Code prompt in a terminal session started with `claude`, one at a time. The others, such as `uv run check.py`, run in an ordinary terminal from the repo root.
 
+New to Claude Code, or want more out of it? [Claude Code tips](https://it-huset.github.io/agentic-engineering-2026/tips/claude-code-tips.html) cover one-time setup, auto mode, sessions and how the terminal, desktop app, IDE and cloud differ.
+
 ## Troubleshooting
 
 Component: a collapsed details box.

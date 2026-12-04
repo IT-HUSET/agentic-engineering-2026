@@ -49,6 +49,8 @@ Component: numrerade vita kort (01, 02 …), vart och ett med rubrik, text och k
 
 Kommandon som börjar med `/` är slash-kommandon: skriv dem ett i taget vid prompten i Claude Code, i en terminalsession som du har startat med `claude`. De andra, som `uv run check.py`, kör du i en vanlig terminal från repots rot.
 
+Ny i Claude Code, eller vill du få ut mer av det? [Tips om Claude Code](https://it-huset.github.io/agentic-engineering-2026/tips/sv/claude-code-tips.html) går igenom engångsinställningarna, auto mode, sessioner och skillnaderna mellan terminalen, skrivbordsappen, IDE:n och molnet.
+
 ## Felsökning
 
 Component: en hopfälld detaljruta.
