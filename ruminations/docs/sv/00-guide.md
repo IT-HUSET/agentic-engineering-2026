@@ -1,6 +1,6 @@
 ---
 title: AndThen-guiden
-version: 1.68
+version: 1.69
 date: 2026-12-04
 status: published on GitHub Pages from main
 html: html/andthen-guide.sv.html
@@ -29,4 +29,4 @@ Component: en flikrad under sidhuvudet. Före flikarna, en gång för alla, en l
 
 Component: skogsgrönt band med den vita logotypen.
 
-Byggd på [AndThen](https://github.com/IT-HUSET/andthen) · specdriven agentisk utveckling · [Kurssidan](https://it-huset.github.io/agentic-engineering-2026/course.html) · [Tips om Claude Code](https://it-huset.github.io/agentic-engineering-2026/tips/sv/claude-code-tips.html)
+Byggd på [AndThen](https://github.com/IT-HUSET/andthen) · specdriven agentisk utveckling · [Kurssidan](https://it-huset.github.io/agentic-engineering-2026/course.html) · [Kursens bildspel](https://it-huset.github.io/agentic-engineering-2026/slides/sv/index.html) · [Tips om Claude Code](https://it-huset.github.io/agentic-engineering-2026/tips/sv/claude-code-tips.html)

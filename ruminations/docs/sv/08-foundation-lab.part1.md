@@ -17,13 +17,14 @@ Component: ”Core Loop” i rubriken sätts i accentfärgen.
 
 Du bygger en riktig funktion i kursens todo-app, delade listor, från en idé på en rad till en mergad pull request. Varje steg lämnar en fil på disken som nästa steg läser, och slutar med en checklista och en storlekskontroll.
 
-Component: under ingressen tre fakta som små chips med etikett, sedan en länkknapp.
+Component: under ingressen tre fakta som små chips med etikett, sedan två länkknappar: den första ifylld, den andra med bara kantlinje.
 
 - Projektrot: `todo-app/`
 - Branch: `feat/shared-lists`
 - Funktion: delade listor, en ägare låter en annan registrerad användare se en av sina listor
 
 Button: Läs hela labbet på GitHub → (https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/foundation.md)
+Button: Öppna bildspelen → (https://it-huset.github.io/agentic-engineering-2026/slides/sv/index.html)
 
 ## Så tar du dig igenom labbet
 

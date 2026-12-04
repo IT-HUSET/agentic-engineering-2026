@@ -17,13 +17,14 @@ Component: "Core Loop" in the title is set in the accent colour.
 
 You build one real feature on the course's todo app, shared lists, from a one-line idea to a merged pull request. Every step leaves a file on disk that the next step reads, and ends with a checklist and a sizing check.
 
-Component: under the lead, three facts as small labelled chips, then a link button.
+Component: under the lead, three facts as small labelled chips, then two link buttons: the first filled, the second outlined.
 
 - Project root: `todo-app/`
 - Branch: `feat/shared-lists`
 - Feature: shared lists, an owner lets another registered user see one of their lists
 
 Button: Read the full lab on GitHub → (https://github.com/IT-HUSET/agentic-engineering-2026/blob/main/labs/foundation.md)
+Button: Open the decks → (https://it-huset.github.io/agentic-engineering-2026/slides/)
 
 ## How to work through it
 

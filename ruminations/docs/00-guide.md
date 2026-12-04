@@ -1,6 +1,6 @@
 ---
 title: AndThen Guide
-version: 1.68
+version: 1.69
 date: 2026-12-04
 status: published on GitHub Pages from main
 html: html/andthen-guide.html
@@ -29,4 +29,4 @@ Component: a tab bar under the header. Before the tabs, once for all of them, a 
 
 Component: forest-green band with the white logo.
 
-Built on [AndThen](https://github.com/IT-HUSET/andthen) · spec-driven agentic engineering · [Course page](https://it-huset.github.io/agentic-engineering-2026/course.html) (in Swedish) · [Claude Code tips](https://it-huset.github.io/agentic-engineering-2026/tips/claude-code-tips.html)
+Built on [AndThen](https://github.com/IT-HUSET/andthen) · spec-driven agentic engineering · [Course page](https://it-huset.github.io/agentic-engineering-2026/course.html) (in Swedish) · [Course decks](https://it-huset.github.io/agentic-engineering-2026/slides/) · [Claude Code tips](https://it-huset.github.io/agentic-engineering-2026/tips/claude-code-tips.html)
