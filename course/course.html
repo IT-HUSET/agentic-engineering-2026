@@ -116,7 +116,7 @@
   .panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
   .panel dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-400);padding-top:3px}
   .panel dd{margin:0;color:var(--ink)}
-  .panel dd a{display:block}
+  .panel dd a,.panel dd .pb{display:block}
   .panel ol{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:12px}
   .panel ol li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:15px;line-height:1.5;padding-top:12px;border-top:1px solid var(--line)}
   .panel ol li:first-child{border-top:0;padding-top:0}
@@ -635,18 +635,18 @@ installera AndThen · logga in · kör check</pre>
       <div class="eyebrow">Efter kursen</div>
       <h2>En ändring i er egen harness</h2>
       <p>Var och en väljer en ändring att göra i sin egen harness efter kursen: en regelrad, ett test, en skill eller en hook som tar bort friktionen ni själva loggade. Ni tar med er case-repot på GitHub med PR:erna och plan-paketen. Vill ni föra arbetssättet vidare till ert team finns stödet på playbookens sida om teamets arbetssätt.</p>
-      <p>Kursen återger inte playbooken. Varje steg i loopen länkar till sidan som förklarar varför.</p>
+      <p>Kursen återger inte playbooken. Varje steg i loopen anger guiden i playbooken som förklarar varför.</p>
     </div>
     <div>
       <ul class="contacts">
-        <li><span class="k">Orientering</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/start-here.html">Start här</a> · hela idén i kortformat</span></li>
-        <li><span class="k">Arbetsflödet</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/plan.html#6-the-workflow-clarify--plan--execute--review">Skriv och dela upp uppgiften</a> · Clarify → Plan → Execute → Review</span></li>
-        <li><span class="k">Människan</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/delegate.html#2-where-the-human-stays-hands-on">Bestäm vad du kan delegera</a> · där människan behåller greppet</span></li>
-        <li><span class="k">Harnessen</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/context.html#10-set-the-agent-up-to-win">Kontext</a>, <a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/review.html#11-let-the-agent-catch-its-own-mistakes">kontroller</a> och <a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/environment.html#12-where-the-agent-runs">körmiljö</a></span></li>
+        <li><span class="k">Orientering</span><span>Start här · hela idén i kortformat</span></li>
+        <li><span class="k">Arbetsflödet</span><span>Skriv och dela upp uppgiften · Clarify → Plan → Execute → Review</span></li>
+        <li><span class="k">Människan</span><span>Bestäm vad du kan delegera · där människan behåller greppet</span></li>
+        <li><span class="k">Harnessen</span><span>Kontext, kontroller och körmiljö</span></li>
         <li><span class="k">Verktyget</span><span><a href="https://it-huset.github.io/agentic-engineering-2026/tips/sv/claude-code-tips.html">Tips om Claude Code</a> · inställningar, sessioner och ytor</span></li>
-        <li><span class="k">Att lära</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/learn.html#14-reflect-and-learn-then-teach-the-agent">Lär av återkommande fel</a></span></li>
-        <li><span class="k">Till teamet</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/team.html#15-running-it-in-an-organisation">Inför arbetssättet i teamet</a></span></li>
-        <li><span class="k">Takten</span><span><a href="https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/the-rhythm.html">Rytmen</a> · en dag, en vecka och ett kvartal i ett team</span></li>
+        <li><span class="k">Att lära</span><span>Lär av återkommande fel</span></li>
+        <li><span class="k">Till teamet</span><span>Inför arbetssättet i teamet</span></li>
+        <li><span class="k">Takten</span><span>Rytmen · en dag, en vecka och ett kvartal i ett team</span></li>
       </ul>
     </div>
   </div>
@@ -660,7 +660,9 @@ installera AndThen · logga in · kör check</pre>
 
 <script>
 (function(){
-  // ---- playbook references (Swedish edition, English anchors) ----
+  // ---- playbook references: guide name, page, anchor (Swedish edition, English anchors).
+  // Shown as text: the playbook site's address is not published (D41). Page and
+  // anchor stay for when the playbook has a public address. ----
   var PB={
     2:["Bestäm vad du kan delegera","delegate","2-where-the-human-stays-hands-on"],
     5:["Skriv ner besluten agenten ska följa","context","5-architecture-adrs-and-trade-offs"],
@@ -674,7 +676,7 @@ installera AndThen · logga in · kör check</pre>
     14:["Lär av återkommande fel","learn","14-reflect-and-learn-then-teach-the-agent"],
     15:["Inför arbetssättet i teamet","team","15-running-it-in-an-organisation"]
   };
-  function pbLink(n){var a=document.createElement('a');a.href='https://orange-beach-0e1493b03.7.azurestaticapps.net/sv/handbook/'+PB[n][1]+'.html#'+PB[n][2];a.textContent=PB[n][0];return a;}
+  function pbRef(n){var e=document.createElement('span');e.className='pb';e.textContent=PB[n][0];return e;}
   // text with `code` spans, rendered without innerHTML
   function rich(node,txt){node.textContent='';txt.split('`').forEach(function(part,i){if(i%2){var c=document.createElement('code');c.textContent=part;node.appendChild(c);}else if(part)node.appendChild(document.createTextNode(part));});}
 
@@ -747,7 +749,7 @@ installera AndThen · logga in · kör check</pre>
     rich(document.getElementById('lp-desc'),s.desc);
     rich(document.getElementById('lp-skills'),s.skills.map(function(k){return '`'+k+'`';}).join(', '));
     rich(document.getElementById('lp-course'),s.course);
-    var rd=document.getElementById('lp-read');rd.textContent='';s.pb.forEach(function(n){rd.appendChild(pbLink(n));});
+    var rd=document.getElementById('lp-read');rd.textContent='';s.pb.forEach(function(n){rd.appendChild(pbRef(n));});
   }
   selStep(0);
 
