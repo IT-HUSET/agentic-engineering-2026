@@ -4,6 +4,9 @@
    note's slides link. Tokens come from editorial.css. */
 
 .home-title .title-dot { color: var(--brand-dot); }
+.home-course { margin: 20px 0 0; font-family: var(--font-display); font-weight: 600; }
+.home-course a { color: var(--accent); text-decoration: none; }
+.home-course a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- Deck cards: the playbook doc-card, but an <article> with two links
    (slides + lab note). The title link stretches over the whole card; the

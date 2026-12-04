@@ -103,7 +103,7 @@ In Codex, ask for a skill by name: *Run the `andthen:init` skill*.
 | Path | What it is |
 |------|------------|
 | [`labs/`](labs/README.md) | The foundation lab, the case work guide and gates, and the exercise catalog |
-| [`slides/`](slides/README.md) | The course decks for F1–F7, the case work and X1–X13, rendered, published on the course site; the list is in [`slides/README.md`](slides/README.md) |
+| [`slides/`](slides/README.md) | The course decks for F1–F7, the case work and X1–X13, rendered, published on the course site and listed at [it-huset.github.io/agentic-engineering-2026/slides/](https://it-huset.github.io/agentic-engineering-2026/slides/) |
 | [`tips/`](tips/README.md) | Claude Code tips and tricks from the playbook, in English and Swedish, published at [it-huset.github.io/agentic-engineering-2026/tips/claude-code-tips.html](https://it-huset.github.io/agentic-engineering-2026/tips/claude-code-tips.html) |
 | [`todo-app/`](todo-app/) | The lab's brownfield base: an existing FastAPI app you evolve by running the loop on a real feature |
 | [`solutions/`](solutions/README.md) | What one run of the foundation lab produced, step by step: compare with yours, or catch up |

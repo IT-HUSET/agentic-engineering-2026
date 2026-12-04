@@ -1,6 +1,6 @@
 # Slides
 
-The course decks for the foundation (F1–F7), the case work and the catalog exercises (X1–X13), rendered as HTML and published on the course site. Each deck has speaker notes: press **S** for the speaker view.
+The course decks for the foundation (F1–F7), the case work and the catalog exercises (X1–X13), rendered as HTML and published on the course site, where [it-huset.github.io/agentic-engineering-2026/slides/](https://it-huset.github.io/agentic-engineering-2026/slides/) lists them all. Each deck has speaker notes: press **S** for the speaker view.
 
 | Deck | English | Svenska | Lab |
 |------|---------|---------|-----|
